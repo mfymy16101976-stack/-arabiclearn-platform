@@ -30895,6 +30895,20 @@ html.gold-frame-on #atqan-print-date-control {
     gap: 5px;
   }
 }
+.slm-mastery-chip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  margin-inline-start: 6px;
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-size: .68rem;
+  font-weight: 900;
+  color: #7c4a03;
+  background: linear-gradient(135deg,#fde68a,#facc15);
+  box-shadow: 0 2px 6px -2px rgba(180,83,9,.5);
+  white-space: nowrap;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
