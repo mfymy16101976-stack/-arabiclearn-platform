@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مغامرة حرف الباء</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: مرِح ودافئ لطفل بين 4 و8 سنوات؛ جمل قصيرة جدًا، وتشجيع دائم.
+   IDEA: كتاب قصص مصوّر للصغار: «حرف الباء» شخصية تأخذ الطفل في رحلة من خمس محطات.
+   PICTURE: الحرف بطلًا كبيرًا مبتسمًا، ورسوم مسطّحة لكل كلمة (باب، بطة، بيت، بالون، برتقالة).
+   COLOUR and TYPE: أصفر شمسي يغمر الصفحة، وأزرق سماوي داعم، وأخضر عشبي ونقطة برتقالية؛ خط Baloo Bhaijaan 2 المستدير بأحجام كبيرة جدًا.
+   LAYOUT: شريط محطات أعلاه، ثم مسرح واحد كبير لكل محطة، وزر «التالي» ضخم في الأسفل. */
+:root{color-scheme:light dark;--bg:light-dark(#ffd84d,#14223f);--card:light-dark(#fffdf3,#1e3159);--ink:light-dark(#1f2a44,#f4f1e6);--sky:#2f9bff;--grass:#22a85a;--sun:#ff8a1f;--soft:light-dark(#fff3c4,#253a66);--line:light-dark(#f0c63a,#34508a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:20px/1.6 "Baloo Bhaijaan 2",system-ui,sans-serif;overflow-x:clip;min-height:100vh;background-image:radial-gradient(circle at 12% 8%,rgba(255,255,255,.55) 0 60px,transparent 61px),radial-gradient(circle at 88% 14%,rgba(255,255,255,.4) 0 40px,transparent 41px)}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:4px solid var(--sky);outline-offset:3px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px max(4vw,14px) 6px}
+.top h1{margin:0;font-size:clamp(26px,4vw,38px);line-height:1.1;font-weight:800}
+.top small{display:block;font-size:15px;font-weight:600;opacity:.8}
+.stars{display:flex;align-items:center;gap:6px;padding:6px 16px;border-radius:999px;background:var(--card);font-weight:800;font-size:22px;box-shadow:0 4px 0 var(--line)}
+.stars svg{width:30px;height:30px}
+.path{display:flex;gap:8px;overflow-x:auto;padding:6px max(4vw,14px) 12px;scroll-snap-type:x mandatory}
+.path button{flex:none;display:flex;align-items:center;gap:8px;padding:6px 14px 6px 10px;border:0;border-radius:999px;background:rgba(255,255,255,.55);font-weight:700;font-size:17px;scroll-snap-align:start;min-height:44px}
+.path button i{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#fff;color:var(--ink);font-style:normal;font-weight:800}
+.path button[data-on=true]{background:var(--sky);color:#fff;box-shadow:0 4px 0 #1b6fc0}
+.path button[data-done=true] i{background:var(--grass);color:#fff}
+main{max-width:1100px;margin:0 auto;padding:0 max(3vw,12px) 30px}
+.stage{background:var(--card);border-radius:36px;padding:clamp(18px,3vw,34px);box-shadow:0 10px 0 var(--line),0 30px 60px -30px rgba(0,0,0,.35);min-height:520px;position:relative}
+.stage h2{margin:0 0 4px;font-size:clamp(28px,4vw,40px);line-height:1.1;text-align:center;font-weight:800}
+.hint{text-align:center;margin:0 0 14px;font-size:20px;opacity:.85}
+.say{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;padding:8px 18px;background:var(--sky);color:#fff;font-weight:700;box-shadow:0 4px 0 #1b6fc0;min-height:48px}
+.say svg{width:24px;height:24px}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:center}
+.hero svg.bee{width:100%;max-height:380px}.beeBtn{border:0;background:none;padding:0;width:100%}.beeBtn:active svg{transform:scale(.96)}
+.sub{margin-top:22px!important;font-size:clamp(24px,3.4vw,32px)!important}
+.harakat{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:12px}
+.hk{border:0;border-radius:24px;padding:4px 6px 10px;display:grid;justify-items:center;background:var(--soft);box-shadow:0 5px 0 var(--line);transition:transform .12s}
+.hk:active{transform:translateY(4px);box-shadow:0 1px 0 var(--line)}
+.hk b{font-size:clamp(56px,7vw,76px);line-height:1.35;font-weight:800}
+.hk[data-c="0"] b{color:var(--sky)}.hk[data-c="1"] b{color:var(--grass)}.hk[data-c="2"] b{color:var(--sun)}.hk[data-c="3"] b{color:#7c5cff}
+.hk small{font-size:16px;font-weight:700}
+.quiz{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px}
+.qopts{display:flex;gap:12px}.qopts .hk{width:110px}.qopts .hk b{color:var(--sky)}
+.forms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.forms button{border:0;border-radius:22px;background:var(--soft);padding:6px 4px 10px;display:grid;justify-items:center;box-shadow:0 5px 0 var(--line)}
+.forms b{font-size:clamp(52px,8vw,84px);line-height:1.2;color:var(--sky)}
+.forms small{font-size:15px;font-weight:700;line-height:1.3;text-align:center}
+.words{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}
+.word{border:0;border-radius:28px;background:var(--soft);padding:14px 10px 12px;display:grid;justify-items:center;gap:2px;box-shadow:0 6px 0 var(--line);transition:transform .15s}
+.word:active{transform:translateY(4px);box-shadow:0 2px 0 var(--line)}
+.word svg{width:120px;height:110px}
+.word b{font-size:clamp(40px,5vw,54px);line-height:1.25;font-weight:800}
+.word b span{color:var(--sun)}
+.trace{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:18px;align-items:start}
+.pad{position:relative;width:100%;aspect-ratio:4/3;border-radius:28px;background:light-dark(#fff,#132447);border:4px dashed var(--line);touch-action:none;overflow:hidden}
+.pad canvas{position:absolute;inset:0;width:100%;height:100%}
+.tools{display:grid;gap:10px}
+.btn{border:0;border-radius:20px;padding:10px 16px;font-weight:800;font-size:21px;min-height:56px;background:var(--grass);color:#fff;box-shadow:0 5px 0 #157a3f}
+.btn.alt{background:var(--soft);color:var(--ink);box-shadow:0 5px 0 var(--line)}
+.btn.sun{background:var(--sun);box-shadow:0 5px 0 #c4610a}
+.msg{min-height:40px;text-align:center;font-size:24px;font-weight:800;margin:10px 0 0}
+.msg.ok{color:var(--grass)}.msg.no{color:var(--sun)}
+.sky{position:relative;height:460px;border-radius:28px;overflow:hidden;background:linear-gradient(#8fd3ff,#d8f1ff);touch-action:manipulation}
+.sky .ground{position:absolute;inset:auto 0 0;height:46px;background:#5cc26e}
+.ball{position:absolute;bottom:-130px;width:92px;height:118px;border:0;background:none;padding:0;will-change:transform}
+.ball svg{width:100%;height:100%;overflow:visible}
+.ball b{position:absolute;inset:8px 0 auto;text-align:center;font-size:52px;line-height:1.3;color:#fff;font-weight:800;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.ball.pop{animation:pop .3s forwards}.ball.bad{animation:shake .35s}
+.meter{height:20px;border-radius:999px;background:var(--soft);overflow:hidden;margin:10px 0}
+.meter i{display:block;height:100%;width:0;background:var(--grass);border-radius:inherit;transition:width .3s}
+.build{display:grid;justify-items:center;gap:16px}
+.build .pic{width:170px;height:150px}#bw{display:grid;justify-items:center;gap:14px}.joined{font-size:clamp(70px,10vw,110px);font-weight:800;line-height:1.2;color:var(--grass)}
+.slots{display:flex;gap:10px;direction:rtl}
+.slots span{display:grid;place-items:center;width:96px;height:110px;border-radius:24px;border:4px dashed var(--line);font-size:70px;font-weight:800;color:var(--sky);background:var(--soft)}
+.slots span.full{border-style:solid;border-color:var(--sky)}
+.tiles{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+.tiles button{width:96px;height:96px;border:0;border-radius:24px;font-size:64px;font-weight:800;background:var(--sun);color:#fff;box-shadow:0 6px 0 #c4610a}
+.tiles button:disabled{opacity:.25;box-shadow:none}
+.nav{display:flex;justify-content:space-between;gap:12px;margin-top:18px}
+.end{text-align:center}
+.end svg{width:min(320px,80%);height:auto}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.confetti i{position:absolute;top:-20px;width:12px;height:18px;border-radius:3px;animation:fall 1.6s linear forwards}
+.note{max-width:1100px;margin:6px auto 30px;padding:0 max(3vw,12px);font-size:14px;opacity:.75;text-align:center}
+@keyframes pop{to{transform:scale(1.5);opacity:0}}
+@keyframes shake{25%{translate:-10px 0}75%{translate:10px 0}}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg)}}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.bob{animation:bob 2.4s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){.bob,.ball.pop,.ball.bad,.confetti i{animation:none}}
+@media(max-width:700px){.hero,.trace{grid-template-columns:1fr}.tools{grid-template-columns:1fr 1fr}.forms b{font-size:56px}.slots span{width:74px;height:90px;font-size:54px}.tiles button{width:78px;height:78px;font-size:52px}.sky{height:400px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>مغامرة حرف الباء <small>المستوى الأول · أتعلّم القراءة والكتابة (من 4 إلى 8 سنوات)</small></h1>
+  <div style="display:flex;gap:10px;align-items:center"><button type="button" class="stars" id="mute" aria-pressed="false" aria-label="كتم الصوت">🔊</button><div class="stars" aria-live="polite"><svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="#ffb800" stroke="#e08a00" stroke-width="1.2" stroke-linejoin="round"/></svg><span id="starN">0</span></div></div>
+</header>
+<nav class="path" id="path" aria-label="محطات الرحلة"></nav>
+<main><section class="stage" id="stage" aria-live="polite"></section></main>
+<p class="note">نموذج تجريبي لوحدة واحدة (حرف الباء) لتقييم الفكرة قبل تعميمها على الحروف كلها. الأصوات بصوت الأستاذ محمد السيد.</p>
+<div class="confetti" id="conf" aria-hidden="true"></div>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="i-door"><rect x="22" y="8" width="76" height="96" rx="8" fill="#a0612b"/><rect x="30" y="16" width="60" height="38" rx="5" fill="#c27a3a"/><rect x="30" y="60" width="60" height="38" rx="5" fill="#c27a3a"/><circle cx="80" cy="60" r="5" fill="#ffd84d"/><rect x="14" y="102" width="92" height="6" rx="3" fill="#6b3d17"/></g>
+    <g id="i-duck"><ellipse cx="58" cy="78" rx="40" ry="24" fill="#ffd23f"/><circle cx="82" cy="44" r="20" fill="#ffd23f"/><path d="M98 44l18 4-18 6z" fill="#ff8a1f"/><circle cx="86" cy="40" r="4" fill="#1f2a44"/><path d="M34 74q20 14 40 0" stroke="#f0b400" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="60" cy="104" rx="44" ry="5" fill="#2f9bff" opacity=".5"/></g>
+    <g id="i-house"><rect x="22" y="50" width="76" height="54" rx="6" fill="#2f9bff"/><path d="M12 54L60 14l48 40z" fill="#ff8a1f"/><rect x="50" y="70" width="22" height="34" rx="4" fill="#ffd84d"/><rect x="30" y="62" width="14" height="14" rx="3" fill="#fff"/><rect x="78" y="62" width="14" height="14" rx="3" fill="#fff"/></g>
+    <g id="i-balloon"><path d="M60 92q-6 10 2 22" stroke="#7a8aa8" stroke-width="3" fill="none"/><ellipse cx="60" cy="50" rx="32" ry="40" fill="#22a85a"/><path d="M54 90h12l-6 8z" fill="#22a85a"/><ellipse cx="48" cy="36" rx="8" ry="12" fill="#fff" opacity=".45"/></g>
+    <g id="i-orange"><circle cx="60" cy="64" r="40" fill="#ff8a1f"/><path d="M60 26q4-14 18-16" stroke="#6b3d17" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M62 24q18-12 30 2q-16 10-30-2z" fill="#22a85a"/><circle cx="46" cy="50" r="7" fill="#fff" opacity=".35"/></g>
+    <g id="i-star"><path d="M60 8l15 31 34 4-25 23 7 34-31-17-31 17 7-34L11 43l34-4z" fill="#ffb800" stroke="#e08a00" stroke-width="4" stroke-linejoin="round"/></g>
+  </defs>
+</svg>
+
+<script>
+{
+const $ = (s) => document.querySelector(s);
+const STATIONS = ["أتعرّف الحرف", "أسمع وأقرأ", "أكتب الحرف", "ألعب: البالونات", "أركّب الكلمة"];
+const WORDS = [
+  { w: "بَاب", pre: "", b: "بَ", post: "اب", say: "بَابْ", img: "i-door" },
+  { w: "بَطَّة", pre: "", b: "بَ", post: "طَّة", say: "بَطَّةْ", img: "i-duck" },
+  { w: "بَيْت", pre: "", b: "بَ", post: "يْت", say: "بَيْتْ", img: "i-house" },
+  { w: "بَالُون", pre: "", b: "بَ", post: "الُون", say: "بَالُونْ", img: "i-balloon" },
+  { w: "بُرْتُقَالَة", pre: "", b: "بُ", post: "رْتُقَالَة", say: "بُرْتُقَالَةْ", img: "i-orange" },
+];
+const HARAKAT = [
+  ["بَ", "فتحة", "بَ"], ["بُ", "ضمة", "بُ"], ["بِ", "كسرة", "بِ"], ["بْ", "سكون", "أَبْ"],
+  ["بَا", "مدّ بالألف", "بَا"], ["بُو", "مدّ بالواو", "بُو"], ["بِي", "مدّ بالياء", "بِي"],
+  ["بًا", "تنوين فتح", "بَنْ"], ["بٌ", "تنوين ضم", "بُنْ"], ["بٍ", "تنوين كسر", "بِنْ"], ["بَّ", "شدّة", "أَبَّ"],
+];
+const FORMS = [["ب", "باء وحدها", "بَاءْ وَحْدَهَا"], ["بـ", "باء في أول الكلمة", "بَاءٌ فِي أَوَّلِ الْكَلِمَةْ"], ["ـبـ", "باء في وسط الكلمة", "بَاءٌ فِي وَسَطِ الْكَلِمَةْ"], ["ـب", "باء في آخر الكلمة", "بَاءٌ فِي آخِرِ الْكَلِمَةْ"]];
+const PRAISE = ["أَحْسَنْتَ يَا بَطَلُ!", "رَائِعٌ جِدًّا!", "مُمْتَازٌ! أَنْتَ نَجْمٌ!", "بُورِكْتَ!"];
+let st = 0, stars = 0;
+const done = new Set();
+try { const s = JSON.parse(localStorage.getItem("baa-v1") || "{}"); stars = s.stars || 0; (s.done || []).forEach((d) => done.add(d)); } catch {}
+const save = () => { try { localStorage.setItem("baa-v1", JSON.stringify({ stars, done: [...done] })); } catch {} };
+
+/* ——— الصوت: نطق عربي مشكول، وأصوات حماسية مركّبة ——— */
+let muted = false, voice = null, ac = null;
+function pickVoice() {
+  const vs = (window.speechSynthesis && speechSynthesis.getVoices()) || [];
+  const ar = vs.filter((v) => (v.lang || "").toLowerCase().startsWith("ar"));
+  const rank = (v) => (/natural|neural|online/i.test(v.name) ? 6 : 0) + (/hamed|zariyah|fatima|hamdan/i.test(v.name) ? 3 : 0) + (/google/i.test(v.name) ? 2 : 0) + (/premium|enhanced/i.test(v.name) ? 2 : 0) + (/sa|ae/i.test(v.lang) ? 1 : 0);
+  voice = ar.sort((a, b) => rank(b) - rank(a))[0] || null;
+}
+try { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; } catch {}
+/* تسجيلات بشرية: إن وُجد ملف صوتي للنص في AUDIO يُشغَّل بدل الصوت الآلي */
+const AUDIO = Object.fromEntries(Object.entries({
+  "letter-name": "بَاءْ", fatha: "بَ", damma: "بُ", kasra: "بِ", sukun: "أَبْ", "madd-alif": "بَا", "madd-waw": "بُو", "madd-ya": "بِي",
+  "tanween-fath": "بَنْ", "tanween-damm": "بُنْ", "tanween-kasr": "بِنْ", shadda: "أَبَّ",
+  "form-alone": "بَاءْ وَحْدَهَا", "form-first": "بَاءٌ فِي أَوَّلِ الْكَلِمَةْ", "form-middle": "بَاءٌ فِي وَسَطِ الْكَلِمَةْ", "form-last": "بَاءٌ فِي آخِرِ الْكَلِمَةْ",
+  "w-bab": "بَابْ", "w-batta": "بَطَّةْ", "w-bayt": "بَيْتْ", "w-baloon": "بَالُونْ", "w-burtuqala": "بُرْتُقَالَةْ",
+  "i-write": "اُكْتُبْ حَرْفَ الْبَاءِ", "i-listen": "اِسْمَعْ وَاخْتَرْ", "i-balloons": "اِضْغَطْ عَلَى بَالُونَاتِ الْبَاءِ", "i-build": "رَتِّبِ الْحُرُوفَ لِتُكَوِّنَ الْكَلِمَةَ",
+  "p-1": "أَحْسَنْتَ يَا بَطَلُ!", "p-2": "رَائِعٌ جِدًّا!", "p-3": "مُمْتَازٌ! أَنْتَ نَجْمٌ!", "p-4": "بُورِكْتَ!", "p-5": "هَيَّا، اِسْتَمِرَّ!",
+  "p-6": "حَاوِلْ مَرَّةً أُخْرَى، أَنْتَ قَادِرٌ!", "p-7": "قَرَأْتَ كُلَّ الْكَلِمَاتِ!", "p-8": "أَتْمَمْتَ رِحْلَةَ حَرْفِ الْبَاءِ!",
+}).map(([k, t]) => [t, `audio/${k}.mp3`]));
+// تحميل مسبق للتسجيلات لتعمل فورًا
+Object.values(AUDIO).forEach((u) => { const a = new Audio(); a.preload = "auto"; a.src = u; });
+let clip = null;
+function speak(t, mood = "calm") {
+  if (muted) return;
+  if (AUDIO[t]) { try { speechSynthesis.cancel(); clip && clip.pause(); clip = new Audio(AUDIO[t]); clip.play(); return; } catch {} }
+  try {
+    if (!voice) pickVoice();
+    if (!voice) { showVoiceTip(); }
+    const u = new SpeechSynthesisUtterance(t); u.lang = voice ? voice.lang : "ar-SA"; if (voice) u.voice = voice;
+    u.rate = mood === "cheer" ? .95 : .72; u.pitch = mood === "cheer" ? 1.35 : 1.1;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  } catch {}
+}
+function showVoiceTip() {
+  if (document.getElementById("vtip")) return;
+  const d = document.createElement("p"); d.id = "vtip"; d.className = "note";
+  d.textContent = "لا يوجد صوت عربي على هذا الجهاز. لسماع النطق: أضف اللغة العربية من إعدادات الجهاز ← اللغة ← تحويل النص إلى كلام.";
+  document.querySelector("main").prepend(d);
+}
+function tone(f, start, dur, type = "triangle", vol = .18) {
+  const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(f, ac.currentTime + start);
+  g.gain.setValueAtTime(0, ac.currentTime + start); g.gain.linearRampToValueAtTime(vol, ac.currentTime + start + .02); g.gain.exponentialRampToValueAtTime(.001, ac.currentTime + start + dur);
+  o.connect(g).connect(ac.destination); o.start(ac.currentTime + start); o.stop(ac.currentTime + start + dur + .05);
+}
+function sfx(kind) {
+  if (muted) return;
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === "suspended") ac.resume();
+    if (kind === "pop") { tone(880, 0, .08, "square", .12); tone(1320, .05, .12, "triangle", .14); }
+    else if (kind === "tap") tone(660, 0, .09, "sine", .14);
+    else if (kind === "no") { tone(220, 0, .15, "sawtooth", .08); tone(180, .12, .2, "sawtooth", .07); }
+    else if (kind === "good") [523, 659, 784].forEach((f, i) => tone(f, i * .09, .18));
+    else if (kind === "win") { [523, 659, 784, 1047].forEach((f, i) => tone(f, i * .12, .25, "square", .1)); [1047, 1319, 1568].forEach((f, i) => tone(f, .55 + i * .08, .35)); tone(1568, .85, .6, "triangle", .12); }
+  } catch {}
+}
+function cheer(msg) { sfx("win"); setTimeout(() => speak(msg || PRAISE[Math.floor(Math.random() * PRAISE.length)], "cheer"), 700); }
+const ear = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg>';
+const pic = (id) => `<svg class="pic" viewBox="0 0 120 120" aria-hidden="true"><use href="#${id}"/></svg>`;
+
+function addStar(n = 1) { stars += n; $("#starN").textContent = stars; save(); }
+function confetti() {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const c = $("#conf"); const cols = ["#2f9bff", "#22a85a", "#ff8a1f", "#ffb800", "#7c5cff"];
+  c.innerHTML = Array.from({ length: 40 }, (_, i) => `<i style="left:${Math.random() * 100}%;background:${cols[i % 5]};animation-delay:${Math.random() * .5}s"></i>`).join("");
+  setTimeout(() => (c.innerHTML = ""), 2300);
+}
+function finish(i, msg) {
+  if (!done.has(i)) { done.add(i); addStar(3); }
+  confetti(); cheer(msg); renderPath();
+}
+function renderPath() {
+  $("#path").innerHTML = STATIONS.map((t, i) => `<button type="button" data-i="${i}" data-on="${i === st}" data-done="${done.has(i)}"><i>${done.has(i) ? "✓" : i + 1}</i>${t}</button>`).join("");
+}
+const nav = (i) => `<div class="nav">${i > 0 ? `<button class="btn alt" data-go="${i - 1}">→ السابق</button>` : "<span></span>"}${i < STATIONS.length - 1 ? `<button class="btn" data-go="${i + 1}">التالي ←</button>` : `<button class="btn" data-go="5">النهاية ←</button>`}</div>`;
+
+const views = [
+  () => `<div class="hero">
+      <button type="button" class="beeBtn" id="beeBtn" aria-label="اضغط على حرف الباء لتسمعه"><svg class="bee bob" viewBox="0 0 320 340" role="img" aria-label="حرف الباء يبتسم">
+        <ellipse cx="160" cy="326" rx="120" ry="10" fill="rgba(0,0,0,.12)"/>
+        <path d="M30 140 Q40 232 160 232 Q280 232 290 140" fill="none" stroke="#2f9bff" stroke-width="64" stroke-linecap="round"/>
+        <path d="M52 146 Q66 210 160 210 Q254 210 268 146" fill="none" stroke="#8ccfff" stroke-width="12" stroke-linecap="round" opacity=".7"/>
+        <circle cx="128" cy="226" r="11" fill="#1f2a44"/><circle cx="192" cy="226" r="11" fill="#1f2a44"/><circle cx="131" cy="222" r="3.5" fill="#fff"/><circle cx="195" cy="222" r="3.5" fill="#fff"/>
+        <path d="M146 244 Q160 256 174 244" stroke="#1f2a44" stroke-width="6" fill="none" stroke-linecap="round"/>
+        <circle cx="160" cy="300" r="26" fill="#ff8a1f"/><circle cx="151" cy="291" r="7" fill="#fff" opacity=".5"/>
+      </svg></button>
+      <div>
+        <h2>أنا حرف الباء</h2>
+        <p class="hint">لي نقطة واحدة تحتي. اضغط عليّ لتسمع اسمي وصوتي!</p>
+        <div class="forms">${FORMS.map(([f, l, sy]) => `<button type="button" data-say="${sy}"><b>${f}</b><small>${l}</small></button>`).join("")}</div>
+      </div>
+    </div>
+    <h2 class="sub">أقرأ الباء بالحركات</h2><p class="hint">اضغط على كل بطاقة لتسمع الصوت</p>
+    <div class="harakat">${HARAKAT.map(([h, n, sy], i) => `<button type="button" class="hk" data-c="${i % 4}" data-say="${sy}"><b>${h}</b><small>${n}</small></button>`).join("")}</div>
+    <h2 class="sub">لعبة: اسمع واختر</h2><p class="hint">اضغط «اسمع»، ثم اختر البطاقة الصحيحة</p>
+    <div class="quiz"><button type="button" class="say" id="qPlay">${ear} اسمع</button><div class="qopts" id="qOpts"></div></div>
+    <p class="msg" id="m0">اضغط على البطاقات لتسمع صوتي!</p>${nav(0)}`,
+  () => `<h2>أسمع وأقرأ</h2><p class="hint">اضغط على الصورة لتسمع الكلمة. الباء لونها برتقالي!</p>
+    <div class="words">${WORDS.map((x, i) => `<button type="button" class="word" data-word="${i}">${pic(x.img)}<b><span>${x.b}</span>${x.post}</b></button>`).join("")}</div>
+    <p class="msg" id="m1">اسمع الكلمات الخمس لتحصل على النجوم</p>${nav(1)}`,
+  () => `<h2>أكتب حرف الباء</h2><p class="hint">مرّر إصبعك فوق النقاط، ولا تنسَ النقطة تحت الحرف!</p>
+    <div class="trace"><div class="pad" id="pad"><canvas id="cv"></canvas></div>
+      <div class="tools"><button class="btn" id="check">تحقّق ✓</button><button class="btn alt" id="clear">امسح وابدأ</button><button class="btn sun" id="next">حرف آخر: ${"بـ"}</button></div></div>
+    <p class="msg" id="m2"></p>${nav(2)}`,
+  () => `<h2>اصطد بالونات الباء</h2><p class="hint">اضغط على كل بالون فيه حرف <b style="color:var(--sky);font-size:30px">ب</b> فقط</p>
+    <div class="meter"><i id="bar"></i></div><div class="sky" id="sky"><div class="ground"></div></div>
+    <p class="msg" id="m3"></p>${nav(3)}`,
+  () => `<div class="build"><h2>أركّب الكلمة</h2><p class="hint">ما اسم هذه الصورة؟ رتّب الحروف</p><div id="bw"></div></div>
+    <p class="msg" id="m4"></p>${nav(4)}`,
+  () => `<div class="end"><svg viewBox="0 0 120 120" class="bob" aria-hidden="true"><use href="#i-star"/></svg>
+    <h2>أتممت رحلة حرف الباء!</h2><p class="hint">جمعت <b>${stars}</b> نجمة. الرحلة القادمة: حرف التاء</p>
+    <button class="btn" data-go="0">العب مرة أخرى</button></div>`,
+];
+
+/* ——— محطة الكتابة ——— */
+let traceForm = 0, drawing = false, strokes = [];
+const TRACE = ["ب", "بـ", "ـب"];
+function setupTrace() {
+  const cv = $("#cv"), pad = $("#pad"); if (!cv) return;
+  const ctx = cv.getContext("2d");
+  const size = () => { const r = pad.getBoundingClientRect(); cv.width = r.width * devicePixelRatio; cv.height = r.height * devicePixelRatio; paint(); };
+  const font = () => `800 ${cv.height * .62}px "Baloo Bhaijaan 2", sans-serif`;
+  function guide(c) { c.font = font(); c.textAlign = "center"; c.textBaseline = "middle"; c.direction = "rtl"; }
+  function paint() {
+    ctx.clearRect(0, 0, cv.width, cv.height);
+    guide(ctx); ctx.fillStyle = "rgba(47,155,255,.12)"; ctx.fillText(TRACE[traceForm], cv.width / 2, cv.height * .45);
+    ctx.setLineDash([4 * devicePixelRatio, 10 * devicePixelRatio]); ctx.lineWidth = 4 * devicePixelRatio; ctx.strokeStyle = "rgba(47,155,255,.8)";
+    ctx.strokeText(TRACE[traceForm], cv.width / 2, cv.height * .45); ctx.setLineDash([]);
+    ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = "#ff8a1f"; ctx.lineWidth = cv.width * .035;
+    for (const s of strokes) { ctx.beginPath(); s.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.stroke(); }
+  }
+  const pos = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) * devicePixelRatio, (e.clientY - r.top) * devicePixelRatio]; };
+  cv.onpointerdown = (e) => { drawing = true; cv.setPointerCapture(e.pointerId); strokes.push([pos(e)]); paint(); };
+  cv.onpointermove = (e) => { if (!drawing) return; strokes[strokes.length - 1].push(pos(e)); paint(); };
+  cv.onpointerup = cv.onpointercancel = () => (drawing = false);
+  $("#clear").onclick = () => { strokes = []; paint(); $("#m2").textContent = ""; };
+  $("#next").onclick = () => { traceForm = (traceForm + 1) % TRACE.length; strokes = []; $("#next").textContent = "حرف آخر: " + TRACE[(traceForm + 1) % TRACE.length]; paint(); speak("اُكْتُبْ حَرْفَ الْبَاءِ"); };
+  $("#check").onclick = () => {
+    const W = cv.width, H = cv.height, m = document.createElement("canvas"); m.width = W; m.height = H;
+    const a = m.getContext("2d"); guide(a); a.fillStyle = "#000"; a.fillText(TRACE[traceForm], W / 2, H * .45);
+    const b = document.createElement("canvas"); b.width = W; b.height = H; const k = b.getContext("2d");
+    k.lineCap = "round"; k.lineJoin = "round"; k.lineWidth = W * .05; k.strokeStyle = "#000";
+    for (const s of strokes) { k.beginPath(); s.forEach(([x, y], i) => (i ? k.lineTo(x, y) : k.moveTo(x, y))); k.stroke(); }
+    const A = a.getImageData(0, 0, W, H).data, B = k.getImageData(0, 0, W, H).data;
+    let letter = 0, covered = 0, ink = 0, inside = 0;
+    for (let i = 3; i < A.length; i += 16) { const L = A[i] > 100, S = B[i] > 100; if (L) { letter++; if (S) covered++; } if (S) { ink++; if (L) inside++; } }
+    const cov = covered / Math.max(1, letter), acc = inside / Math.max(1, ink);
+    const msg = $("#m2");
+    if (!strokes.length) { msg.className = "msg no"; msg.textContent = "ابدأ بالكتابة فوق النقاط"; return; }
+    if (cov > .45 && acc > .5) { msg.className = "msg ok"; msg.textContent = "خطّك جميل! ⭐"; finish(2); }
+    else { msg.className = "msg no"; msg.textContent = cov <= .45 ? "أكمل الحرف كله، وارسم النقطة" : "حاول أن تبقى فوق النقاط"; sfx("no"); speak("حَاوِلْ مَرَّةً أُخْرَى، أَنْتَ قَادِرٌ!", "cheer"); }
+  };
+  if (document.fonts) document.fonts.load(font()).then(size); size();
+  new ResizeObserver(size).observe(pad);
+}
+
+/* ——— لعبة البالونات ——— */
+let gameTimer = 0, raf = 0, hits = 0;
+const GOAL = 8, DECOY = ["ت", "ث", "ن", "ي"];
+const COLORS = ["#2f9bff", "#22a85a", "#ff8a1f", "#7c5cff", "#00a6a6"];
+function setupGame() {
+  const sky = $("#sky"); if (!sky) return;
+  hits = 0; $("#bar").style.width = "0%";
+  const balls = [];
+  function spawn() {
+    const good = Math.random() < .45, ch = good ? "ب" : DECOY[Math.floor(Math.random() * DECOY.length)];
+    const el = document.createElement("button"); el.className = "ball"; el.type = "button"; el.setAttribute("aria-label", "بالون حرف " + ch);
+    const col = COLORS[Math.floor(Math.random() * COLORS.length)];
+    el.innerHTML = `<svg viewBox="0 0 92 118"><path d="M46 92q-6 12 2 26" stroke="#7a8aa8" stroke-width="2.5" fill="none"/><ellipse cx="46" cy="46" rx="42" ry="46" fill="${col}"/><path d="M40 90h12l-6 7z" fill="${col}"/><ellipse cx="30" cy="28" rx="9" ry="14" fill="#fff" opacity=".35"/></svg><b>${ch}</b>`;
+    el.style.left = Math.random() * Math.max(10, sky.clientWidth - 96) + "px";
+    sky.appendChild(el);
+    const b = { el, y: -130, v: 1.1 + Math.random() * .9, good, gone: false };
+    el.onclick = () => {
+      if (b.gone) return;
+      if (good) { b.gone = true; el.classList.add("pop"); hits++; $("#bar").style.width = (hits / GOAL) * 100 + "%"; sfx("pop"); if (hits % 3 === 0) speak("هَيَّا، اِسْتَمِرَّ!", "cheer"); setTimeout(() => el.remove(), 300);
+        if (hits >= GOAL) { stop(); $("#m3").className = "msg ok"; $("#m3").textContent = "اصطدت كل بالونات الباء! ⭐"; finish(3); } }
+      else { el.classList.remove("bad"); void el.offsetWidth; el.classList.add("bad"); sfx("no"); $("#m3").className = "msg no"; $("#m3").textContent = "هذا حرف " + ch + "، ابحث عن الباء"; }
+    };
+    balls.push(b);
+  }
+  function tick() {
+    const h = sky.clientHeight;
+    for (const b of balls) { if (b.gone) continue; b.y += b.v; b.el.style.transform = `translateY(${-b.y}px)`; if (b.y > h + 140) { b.gone = true; b.el.remove(); } }
+    raf = requestAnimationFrame(tick);
+  }
+  function stop() { clearInterval(gameTimer); cancelAnimationFrame(raf); }
+  stop(); spawn(); gameTimer = setInterval(spawn, 1100); raf = requestAnimationFrame(tick);
+}
+function stopGame() { clearInterval(gameTimer); cancelAnimationFrame(raf); }
+
+/* ——— تركيب الكلمة ——— */
+const BUILD = [{ letters: ["ب", "ا", "ب"], extra: ["ت"], img: "i-door", say: "بَابْ", show: "بَاب" }, { letters: ["ب", "ي", "ت"], extra: ["ن"], img: "i-house", say: "بَيْتْ", show: "بَيْت" }, { letters: ["ب", "ط", "ة"], extra: ["ث"], img: "i-duck", say: "بَطَّةْ", show: "بَطَّة" }];
+let bi = 0, filled = [];
+function setupBuild() {
+  const box = $("#bw"); if (!box) return;
+  const q = BUILD[bi]; filled = [];
+  const tiles = [...q.letters, ...q.extra].map((l, i) => ({ l, i })).sort(() => Math.random() - .5);
+  const draw = () => {
+    box.innerHTML = `${pic(q.img)}<button class="say" data-say="${q.say}">${ear} اسمع</button>
+      ${filled.length === q.letters.length ? `<div class="joined">${q.show}</div>` : ""}
+      <div class="slots">${q.letters.map((_, i) => `<span class="${filled[i] ? "full" : ""}">${filled[i] ? filled[i].l : ""}</span>`).join("")}</div>
+      <div class="tiles">${tiles.map((t) => `<button type="button" data-t="${t.i}" ${filled.some((f) => f.i === t.i) ? "disabled" : ""}>${t.l}</button>`).join("")}</div>
+      <button class="btn alt" id="undo">تراجع</button>`;
+    box.querySelectorAll("[data-t]").forEach((b) => (b.onclick = () => {
+      const t = tiles.find((x) => x.i === +b.dataset.t), pos = filled.length;
+      if (t.l !== q.letters[pos]) { $("#m4").className = "msg no"; $("#m4").textContent = "ليس هذا الحرف، جرّب غيره"; sfx("no"); return; }
+      sfx("tap");
+      filled.push(t); $("#m4").textContent = ""; draw();
+      if (filled.length === q.letters.length) {
+        $("#m4").className = "msg ok"; $("#m4").textContent = `كوّنت كلمة «${q.show}»! ⭐`; sfx("good"); setTimeout(() => speak(q.say), 450);
+        if (bi === BUILD.length - 1) finish(4, "أَتْمَمْتَ رِحْلَةَ حَرْفِ الْبَاءِ!");
+        else { addStar(); confetti(); setTimeout(() => { bi++; setupBuild(); $("#m4").textContent = ""; }, 1600); }
+      }
+    }));
+    $("#undo").onclick = () => { filled.pop(); draw(); };
+  };
+  draw();
+}
+
+/* ——— اسمع واختر ——— */
+let qRound = 0, qAns = null;
+function sayLetter() {
+  sfx("good");
+  const seq = ["بَاءْ", "بَ", "بُ", "بِ"]; let k = 0;
+  const step = () => {
+    if (k >= seq.length || muted) return;
+    const t = seq[k++];
+    if (AUDIO[t]) { clip && clip.pause(); clip = new Audio(AUDIO[t]); clip.onended = () => setTimeout(step, 250); clip.play().catch(() => {}); return; }
+    try { const u = new SpeechSynthesisUtterance(t); if (voice) u.voice = voice; u.lang = voice ? voice.lang : "ar-SA"; u.rate = .7; u.onend = () => setTimeout(step, 250); speechSynthesis.speak(u); } catch {}
+  };
+  try { speechSynthesis.cancel(); } catch {} setTimeout(step, 350);
+}
+function setupQuiz() {
+  $("#beeBtn").onclick = sayLetter;
+  qRound = 0; next();
+  function next() {
+    const pool = HARAKAT.slice(0, 7).sort(() => Math.random() - .5).slice(0, 3);
+    qAns = pool[Math.floor(Math.random() * 3)];
+    $("#qOpts").innerHTML = pool.map((h) => `<button type="button" class="hk" data-q="${h[0]}"><b>${h[0]}</b></button>`).join("");
+    $("#qOpts").querySelectorAll("[data-q]").forEach((b) => (b.onclick = (e) => {
+      e.stopPropagation();
+      const m = $("#m0");
+      if (b.dataset.q === qAns[0]) {
+        qRound++; sfx("good"); m.className = "msg ok"; m.textContent = `صحيح! ${qAns[0]} · ${qRound} من 4`;
+        if (qRound >= 4) { m.textContent = "قرأت الحركات كلها! ⭐"; finish(0); $("#qOpts").innerHTML = ""; }
+        else setTimeout(() => { next(); speak(qAns[2]); }, 900);
+      } else { sfx("no"); m.className = "msg no"; m.textContent = "اسمع مرة أخرى وجرّب"; speak(qAns[2]); }
+    }));
+  }
+  let firstPlay = true;
+  $("#qPlay").onclick = (e) => { e.stopPropagation(); if (firstPlay) { firstPlay = false; speak("اِسْمَعْ وَاخْتَرْ"); setTimeout(() => speak(qAns[2]), 1700); } else speak(qAns[2]); };
+}
+
+/* ——— التنقل ——— */
+const heard = new Set();
+function go(i) {
+  stopGame(); st = i; $("#stage").innerHTML = views[i](); renderPath();
+  if (i === 2) { strokes = []; setupTrace(); speak("اُكْتُبْ حَرْفَ الْبَاءِ"); }
+  if (i === 3) { setupGame(); speak("اِضْغَطْ عَلَى بَالُونَاتِ الْبَاءِ"); }
+  if (i === 4) { bi = 0; setupBuild(); speak("رَتِّبِ الْحُرُوفَ لِتُكَوِّنَ الْكَلِمَةَ"); }
+  if (i === 5) speak("أَتْمَمْتَ رِحْلَةَ حَرْفِ الْبَاءِ!", "cheer");
+  if (i === 0) setupQuiz();
+  $("#stage").scrollIntoView({ block: "nearest", behavior: "smooth" });
+}
+document.addEventListener("click", (e) => {
+  const t = e.target.closest("[data-go],[data-say],[data-word],.path button"); if (!t) return;
+  if (t.dataset.go) go(+t.dataset.go);
+  else if (t.dataset.i) go(+t.dataset.i);
+  else if (t.dataset.say) speak(t.dataset.say);
+  else if (t.dataset.word) {
+    const w = WORDS[+t.dataset.word]; sfx("tap"); speak(w.say); heard.add(t.dataset.word);
+    const m = $("#m1"); m.className = "msg ok"; m.textContent = `${w.w} · سمعت ${heard.size} من ${WORDS.length}`;
+    if (heard.size === WORDS.length) { m.textContent = "قرأت كل الكلمات! ⭐"; finish(1, "قَرَأْتَ كُلَّ الْكَلِمَاتِ!"); }
+  }
+});
+$("#starN").textContent = stars;
+$("#mute").onclick = () => { muted = !muted; $("#mute").textContent = muted ? "🔇" : "🔊"; $("#mute").setAttribute("aria-pressed", String(muted)); try { speechSynthesis.cancel(); } catch {} };
+go(0);
+}
+</script>
+</body>
+</html>
