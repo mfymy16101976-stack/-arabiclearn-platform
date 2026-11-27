@@ -31138,6 +31138,39 @@ html.gold-frame-on #atqan-print-date-control {
     display: none;
   }
 }
+.t2x-quote {
+  position: relative;
+  margin: 0 0 14px;
+  padding: 16px 22px;
+  border-radius: 18px;
+  text-align: center;
+  font-family: 'Amiri','Cairo',serif;
+  font-size: clamp(1.25rem,2.4vw,1.6rem);
+  font-weight: 700;
+  line-height: 2;
+  color: #064e3b;
+  background: linear-gradient(135deg,#fffbeb,#fef3c7);
+  border: 1.5px solid rgba(202,138,4,.45);
+  box-shadow: inset 0 0 0 4px rgba(255,255,255,.6),0 10px 24px -18px rgba(146,64,14,.6);
+}
+.t2x-quote::before,.t2x-quote::after {
+  content: "۞";
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.1rem;
+  color: #ca8a04;
+  opacity: .8;
+}
+.t2x-quote::before {
+  right: 10px;
+}
+.t2x-quote::after {
+  left: 10px;
+}
+.t2x-quote p {
+  margin: 0;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
