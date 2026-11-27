@@ -26,7 +26,7 @@ h2{font-size:24px;margin:20px 6px 8px}
 .rec{background:var(--sun);color:#fff;box-shadow:0 4px 0 #c4610a;min-width:110px}
 .rec[data-on=true]{background:#d93a2b;box-shadow:0 4px 0 #8f2218;animation:pulse 1s infinite}
 .play{background:var(--sky);color:#fff;box-shadow:0 4px 0 #1b6fc0}
-.play:disabled{opacity:.3}
+.redo{background:#7c5cff;box-shadow:0 4px 0 #5136c4}.del{background:#fff;color:#b42318;box-shadow:0 4px 0 #e5c3bf;min-width:46px}.acts{flex-wrap:wrap;justify-content:flex-end}
 .row[data-done=true]{outline:3px solid var(--grass)}
 .tip{background:#fffdf3;border-radius:18px;padding:10px 16px;margin:10px 6px;font-size:16px}
 @keyframes pulse{50%{opacity:.75}}
@@ -69,8 +69,9 @@ const store = (k, v) => { try { db.transaction("clips", "readwrite").objectStore
 function render() {
   document.getElementById("list").innerHTML = GROUPS.map(([g, items]) => `<h2>${g}</h2>` + items.map(([k, t, n]) => `
     <div class="row" data-done="${!!clips[k]}" id="r-${k}"><div><b>${t}</b>${n ? `<small>${n}</small>` : ""}<small>${k}</small></div>
-    <div class="acts"><button class="rec" data-rec="${k}" data-on="${curKey === k}">${curKey === k ? "⏹ إيقاف" : clips[k] ? "🎙 أعد التسجيل" : "🎙 سجّل"}</button>
-    <button class="play" data-play="${k}" ${clips[k] ? "" : "disabled"}>▶</button></div></div>`).join("")).join("");
+    <div class="acts">${curKey === k ? `<button class="rec" data-rec="${k}" data-on="true">⏹ إيقاف</button>`
+      : clips[k] ? `<button class="play" data-play="${k}">▶ استمع</button><button class="rec redo" data-rec="${k}">🔁 أعد التسجيل</button><button class="del" data-del="${k}" aria-label="احذف التسجيل">🗑</button>`
+      : `<button class="rec" data-rec="${k}">🎙 سجّل</button>`}</div></div>`).join("")).join("");
   const n = ALL.filter(([k]) => clips[k]).length;
   document.getElementById("pg").style.width = (n / ALL.length) * 100 + "%";
   document.getElementById("cnt").textContent = `${n} من ${ALL.length}`;
@@ -89,6 +90,8 @@ async function start(k) {
 document.addEventListener("click", (e) => {
   const r = e.target.closest("[data-rec]"), p = e.target.closest("[data-play]");
   if (r) { const k = r.dataset.rec; if (curKey === k) rec.stop(); else if (!curKey) start(k); }
+  const d = e.target.closest("[data-del]");
+  if (d) { delete clips[d.dataset.del]; try { db.transaction("clips", "readwrite").objectStore("clips").delete(d.dataset.del); } catch {} render(); }
   if (p && clips[p.dataset.play]) { player && player.pause(); player = new Audio(URL.createObjectURL(clips[p.dataset.play])); player.play(); }
 });
 document.getElementById("dl").onclick = async () => {
