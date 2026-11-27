@@ -31848,6 +31848,9 @@ html.gold-frame-on #atqan-print-date-control {
   clip: rect(0 0 0 0);
   white-space: nowrap;
 }
+#atqan-print-date-control {
+  display: none !important;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
