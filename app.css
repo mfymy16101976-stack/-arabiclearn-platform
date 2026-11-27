@@ -30691,6 +30691,156 @@ html.gold-frame-on #atqan-print-date-control {
 .ecp-card__t {
   font-size: .98rem;
 }
+.ecp-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 6px;
+  border-radius: 20px;
+  background: #eaf1ef;
+  border: 1px solid #d7e3e0;
+  margin-bottom: 12px;
+}
+.ecp-tabs button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 0;
+  border-radius: 15px;
+  padding: 10px 14px;
+  font-family: inherit;
+  text-align: start;
+  color: #1f3b44;
+  background: transparent;
+  cursor: pointer;
+  transition: background .25s,box-shadow .25s,color .25s;
+}
+.ecp-tabs button:hover {
+  background: rgba(255,255,255,.7);
+}
+.ecp-tabs__ic {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  color: #0f766e;
+  background: #fff;
+  border: 1px solid #d7e3e0;
+  transition: all .25s;
+}
+.ecp-tabs button[data-path="plans"] .ecp-tabs__ic {
+  color: #4338ca;
+}
+.ecp-tabs__txt small {
+  display: block;
+  font-size: .7rem;
+  font-weight: 900;
+  color: #b45309;
+}
+.ecp-tabs__txt b {
+  display: block;
+  font-size: clamp(1rem,1.8vw,1.25rem);
+  font-weight: 900;
+  line-height: 1.35;
+}
+.ecp-tabs button[data-on="true"] {
+  color: #fff;
+  background: linear-gradient(135deg,#14b8a6,#0f766e);
+  box-shadow: 0 14px 24px -14px #0f766e;
+}
+.ecp-tabs button[data-on="true"][data-path="plans"] {
+  background: linear-gradient(135deg,#818cf8,#4338ca);
+  box-shadow: 0 14px 24px -14px #4338ca;
+}
+.ecp-tabs button[data-on="true"] .ecp-tabs__ic {
+  color: inherit;
+  background: rgba(255,255,255,.2);
+  border-color: rgba(255,255,255,.4);
+}
+.ecp-tabs button[data-on="true"] small {
+  color: #fde68a;
+}
+.ecp-tabs button:focus-visible {
+  outline: 3px solid #facc15;
+  outline-offset: 2px;
+}
+.ecp-tabpanel {
+  animation: ecpIn .35s ease both;
+}
+.ecp-tabpanel__hint {
+  margin: 0 4px 10px;
+  font-weight: 800;
+  font-size: .85rem;
+  color: #56656f;
+}
+.ecp-grid--tall .ecp-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 158px;
+  padding: 14px 16px;
+}
+.ecp-grid--tall .ecp-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.ecp-grid--tall .ecp-card__n {
+  position: static;
+  width: 28px;
+  height: 28px;
+  font-size: .85rem;
+  box-shadow: none;
+}
+.ecp-grid--tall .ecp-card__t {
+  margin-top: 10px;
+  font-size: 1.15rem;
+}
+.ecp-grid--tall .ecp-card__s {
+  margin-top: 2px;
+  font-size: .8rem;
+}
+.ecp-grid--tall .ecp-card__go {
+  margin-top: auto;
+  padding-top: 10px;
+  display: flex;
+  justify-content: space-between;
+}
+.ecp-grid--tall .ecp-card__go span {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip: auto;
+}
+.ecp-grid--tall .ecp-card__wm {
+  inset-inline-end: auto;
+  inset-inline-start: -6px;
+  font-size: 3rem;
+}
+@media (max-width:700px) {
+  .ecp-tabs button {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+  .ecp-tabs__ic {
+    width: 34px;
+    height: 34px;
+  }
+  .ecp-grid--tall {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+  .ecp-grid--tall .ecp-card {
+    min-height: 140px;
+  }
+}
+.ecp-grid--tall .ecp-card {
+  align-items: stretch;
+}
+.ecp-grid--tall .ecp-card__t,.ecp-grid--tall .ecp-card__s {
+  align-self: auto;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
