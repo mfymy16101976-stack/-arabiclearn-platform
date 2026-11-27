@@ -5,44 +5,62 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>تسجيل أصوات مسار القراءة</title>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&family=Amiri:wght@700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#ffd84d;--card:#fffdf3;--ink:#1f2a44;--sky:#2f9bff;--grass:#22a85a;--sun:#ff8a1f;--line:#f0c63a}
+:root{--teal:#0b5e63;--deep:#063b4a;--gold:#eab308;--goldl:#fde68a;--paper:#fffdf7;--ink:#0f2a33;--mut:#64748b;--line:#e7dfc6;--ok:#16a34a;--rec:#dc2626}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 "Baloo Bhaijaan 2",system-ui,sans-serif}
-header{padding:16px max(4vw,14px) 8px}
-h1{margin:0;font-size:clamp(26px,5vw,36px);line-height:1.15}
-.top p{margin:4px 0 0;font-size:16px}
-.bar{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px max(4vw,14px);background:var(--bg)}
-.prog{flex:1;min-width:180px;height:16px;border-radius:999px;background:#fff6cf;overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--grass)}
-button{font:inherit;cursor:pointer;border:0;border-radius:16px;min-height:46px;padding:6px 16px;font-weight:800}
-.dl{background:var(--grass);color:#fff;box-shadow:0 4px 0 #157a3f}
-main{max-width:860px;margin:0 auto;padding:0 12px 40px}
-h2{font-size:24px;margin:20px 6px 8px}
-.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border-radius:22px;padding:10px 14px;margin-bottom:10px;box-shadow:0 4px 0 var(--line)}
-.row b{font-size:clamp(30px,6vw,44px);line-height:1.3}
-.row small{display:block;font-size:14px;opacity:.75}
-.acts{display:flex;gap:8px}
-.rec{background:var(--sun);color:#fff;box-shadow:0 4px 0 #c4610a;min-width:110px}
-.rec[data-on=true]{background:#d93a2b;box-shadow:0 4px 0 #8f2218;animation:pulse 1s infinite}
-.play{background:var(--sky);color:#fff;box-shadow:0 4px 0 #1b6fc0}
-.redo{background:#7c5cff;box-shadow:0 4px 0 #5136c4}.del{background:#fff;color:#b42318;box-shadow:0 4px 0 #e5c3bf;min-width:46px}.acts{flex-wrap:wrap;justify-content:flex-end}
-.row[data-done=true]{outline:3px solid var(--grass)}
-.tip{background:#fffdf3;border-radius:18px;padding:10px 16px;margin:10px 6px;font-size:16px}
-@keyframes pulse{50%{opacity:.75}}
-@media(max-width:560px){.row{grid-template-columns:1fr}.acts{justify-content:flex-end}}
+body{margin:0;background:#eef5f3;color:var(--ink);font:16px/1.6 Cairo,system-ui,sans-serif}
+.hero{background:linear-gradient(140deg,var(--deep),var(--teal));color:#fff;padding:22px max(4vw,16px) 70px}
+.hero .in{max-width:980px;margin:0 auto;display:flex;gap:16px;align-items:center}
+.hero img{width:58px;height:58px;border-radius:16px;background:#fff;padding:5px;flex:none}
+.hero small{color:var(--goldl);font-weight:700}
+h1{margin:2px 0 4px;font-size:clamp(22px,4vw,30px);line-height:1.25;font-weight:900}
+.hero p{margin:0;color:rgba(255,255,255,.82);font-size:15px}
+.panel{max-width:980px;margin:-50px auto 0;padding:0 12px 40px}
+.status{display:flex;flex-wrap:wrap;align-items:center;gap:14px;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:14px 18px;box-shadow:0 20px 40px -30px rgba(6,59,74,.6)}
+.ring{--p:0;width:64px;height:64px;border-radius:50%;flex:none;display:grid;place-items:center;background:conic-gradient(var(--ok) calc(var(--p)*1%),#e6efec 0);font-weight:900}
+.ring span{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;background:var(--paper);font-size:15px}
+.status .t{flex:1;min-width:160px}.status .t b{display:block;font-size:18px}.status .t small{color:var(--mut)}
+button{font:inherit;cursor:pointer;border:0}
+.dl{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 20px;border-radius:14px;font-weight:900;color:#3a2a05;background:linear-gradient(135deg,var(--goldl),var(--gold));box-shadow:0 8px 18px -10px #b45309}
+.chips{position:sticky;top:0;z-index:5;display:flex;gap:8px;overflow-x:auto;padding:12px 2px;background:#eef5f3}
+.chips a{flex:none;text-decoration:none;color:var(--teal);font-weight:800;font-size:14px;padding:7px 14px;border-radius:999px;background:#fff;border:1px solid #d6e5e1}
+.chips a em{font-style:normal;color:var(--mut);font-weight:700;margin-inline-start:4px}
+h2{font-size:19px;margin:18px 4px 10px;color:var(--deep);scroll-margin-top:64px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
+.row{display:flex;flex-direction:column;gap:10px;background:#fff;border:1.5px solid #e3ece9;border-radius:20px;padding:14px 16px;transition:border-color .2s,box-shadow .2s}
+.row[data-done=true]{border-color:#a7e0bb;background:linear-gradient(#fff,#f3fbf6)}
+.row[data-live=true]{border-color:var(--rec);box-shadow:0 0 0 4px rgba(220,38,38,.12)}
+.row .top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.row b{font-family:Amiri,serif;font-size:clamp(30px,5vw,38px);line-height:1.5;color:var(--ink)}
+.row small{display:block;font-size:13px;color:var(--mut)}
+.badge{flex:none;font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px;background:#f1f5f4;color:var(--mut)}
+.row[data-done=true] .badge{background:#dcfce7;color:var(--ok)}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.acts button{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:44px;padding:0 14px;border-radius:12px;font-weight:800;font-size:14px}
+.rec{flex:1;color:#fff;background:var(--teal)}
+.rec[data-on=true]{background:var(--rec)}
+.rec[data-on=true] i{width:10px;height:10px;border-radius:50%;background:#fff;animation:blink 1s infinite}
+.play{color:var(--teal);background:#e6f4f1}
+.redo{color:#3a2a05;background:var(--goldl)}
+.del{color:#b42318;background:#fff1f0;width:44px;padding:0!important}
+.tip{display:flex;gap:10px;align-items:flex-start;margin:12px 0 0;padding:12px 16px;border-radius:16px;background:#fffbeb;border:1px solid #fde68a;font-size:14px;color:#713f12}
+@keyframes blink{50%{opacity:.2}}
+@media(prefers-reduced-motion:reduce){.rec[data-on=true] i{animation:none}}
 </style>
 </head>
 <body>
-<header class="top">
-  <h1>تسجيل أصوات «مغامرة حرف الباء»</h1>
-  <p>اضغط «سجّل» وانطق النص بوضوح، ثم اضغط «إيقاف». استمع للتسجيل، وأعده إن أردت. في النهاية اضغط «تنزيل الكل» وأرسل الملف المضغوط.</p>
-</header>
-<div class="bar"><div class="prog"><i id="pg"></i></div><span id="cnt"></span><button class="dl" id="dl">تنزيل الكل (ZIP)</button></div>
-<main>
-  <p class="tip">نصائح: سجّل في غرفة هادئة، وقرّب الجوال من فمك نحو شبر، وانتظر نصف ثانية بعد الضغط ثم انطق. التسجيلات تُحفظ في هذا المتصفح حتى لو أغلقت الصفحة.</p>
+<header class="hero"><div class="in"><img src="/brand/atqan-logo.png" alt="">
+  <div><small>منصة أتقن اللغة العربية ومارسها · مسار القراءة</small><h1>تسجيل أصوات «مغامرة حرف الباء»</h1>
+  <p>سجّل كل نص بصوتك الفصيح، فيحلّ محلّ الصوت الآلي في اللعبة.</p></div></div></header>
+<div class="panel">
+  <div class="status"><div class="ring" id="ring"><span id="cnt">0</span></div>
+    <div class="t"><b id="stt">لم تبدأ بعد</b><small>التسجيلات محفوظة في هذا المتصفح حتى تنزّلها</small></div>
+    <button class="dl" id="dl">⬇ تنزيل الكل (ZIP)</button></div>
+  <div class="tip">💡 اضغط «سجّل»، وانتظر نصف ثانية ثم انطق بوضوح، ثم اضغط «إيقاف». سجّل في غرفة هادئة والجوال قريب من فمك.</div>
+  <nav class="chips" id="chips"></nav>
   <div id="list"></div>
-</main>
+</div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 <script>
 {
@@ -67,14 +85,18 @@ open.onerror = () => render();
 const store = (k, v) => { try { db.transaction("clips", "readwrite").objectStore("clips").put(v, k); } catch {} };
 
 function render() {
-  document.getElementById("list").innerHTML = GROUPS.map(([g, items]) => `<h2>${g}</h2>` + items.map(([k, t, n]) => `
-    <div class="row" data-done="${!!clips[k]}" id="r-${k}"><div><b>${t}</b>${n ? `<small>${n}</small>` : ""}<small>${k}</small></div>
-    <div class="acts">${curKey === k ? `<button class="rec" data-rec="${k}" data-on="true">⏹ إيقاف</button>`
-      : clips[k] ? `<button class="play" data-play="${k}">▶ استمع</button><button class="rec redo" data-rec="${k}">🔁 أعد التسجيل</button><button class="del" data-del="${k}" aria-label="احذف التسجيل">🗑</button>`
-      : `<button class="rec" data-rec="${k}">🎙 سجّل</button>`}</div></div>`).join("")).join("");
+  document.getElementById("chips").innerHTML = GROUPS.map(([g, items], i) => `<a href="#g${i}">${g}<em>${items.filter(([k]) => clips[k]).length}/${items.length}</em></a>`).join("");
+  document.getElementById("list").innerHTML = GROUPS.map(([g, items], i) => `<h2 id="g${i}">${g}</h2><div class="grid">` + items.map(([k, t, n]) => `
+    <div class="row" data-done="${!!clips[k]}" data-live="${curKey === k}">
+      <div class="top"><div><b>${t}</b>${n ? `<small>${n}</small>` : ""}</div><span class="badge">${curKey === k ? "يسجّل الآن" : clips[k] ? "✓ مسجّل" : "لم يُسجَّل"}</span></div>
+      <div class="acts">${curKey === k ? `<button class="rec" data-rec="${k}" data-on="true"><i></i> إيقاف التسجيل</button>`
+        : clips[k] ? `<button class="play" data-play="${k}">▶ استمع</button><button class="redo" data-rec="${k}">↻ أعد التسجيل</button><button class="del" data-del="${k}" aria-label="احذف التسجيل">🗑</button>`
+        : `<button class="rec" data-rec="${k}">🎙 سجّل</button>`}</div>
+    </div>`).join("") + `</div>`).join("");
   const n = ALL.filter(([k]) => clips[k]).length;
-  document.getElementById("pg").style.width = (n / ALL.length) * 100 + "%";
-  document.getElementById("cnt").textContent = `${n} من ${ALL.length}`;
+  document.getElementById("ring").style.setProperty("--p", Math.round((n / ALL.length) * 100));
+  document.getElementById("cnt").textContent = `${n}/${ALL.length}`;
+  document.getElementById("stt").textContent = n === ALL.length ? "اكتملت التسجيلات! نزّلها وأرسلها" : n ? `سجّلت ${n} من ${ALL.length}` : "لم تبدأ بعد";
 }
 
 async function start(k) {
