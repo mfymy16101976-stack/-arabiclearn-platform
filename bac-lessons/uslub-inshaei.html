@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light" style="color-scheme:light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الأسلوب الإنشائي — شرح تفاعلي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@500;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b1f3a;--navy2:#13315c;--navy3:#1d4477;--gold:#c9a227;--gold2:#e6c65c;--goldsoft:#f7eecd;
+--ink:#14213a;--muted:#5b6780;--line:#dfe4ee;--bg:#f4f6fa;--card:#fff;
+--raf:#1d4ed8;--rafs:#e6eeff;--nasb:#15803d;--nasbs:#e4f5ea;--jarr:#b45309;--jarrs:#fdf0dc;
+--ok:#1f7a4d;--oks:#e3f3ea;--bad:#b3261e;--bads:#fbe7e5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.9;font-size:17px}
+h1,h2,h3,.kufi{font-family:"Noto Kufi Arabic",sans-serif;line-height:1.5}
+button{font-family:inherit;cursor:pointer}
+.q-ar{font-family:Amiri,serif;font-size:1.18em}
+/* hero */
+.hero{position:relative;color:#fff;overflow:hidden;background:radial-gradient(900px 380px at 88% -10%,rgba(201,162,39,.3),transparent 60%),linear-gradient(135deg,var(--navy),var(--navy2) 55%,var(--navy3))}
+.hero::after{content:"";position:absolute;inset:0;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Ctext x='10' y='60' font-size='44' fill='%23e6c65c' font-family='serif'%3E%D8%9F%3C/text%3E%3C/svg%3E")}
+.hero .in{position:relative;z-index:1;max-width:1100px;margin:auto;padding:38px 22px 34px;display:grid;grid-template-columns:1fr 400px;gap:28px;align-items:center}
+.eyebrow{display:inline-block;background:rgba(201,162,39,.16);border:1px solid rgba(230,198,92,.45);color:var(--gold2);padding:3px 14px;border-radius:99px;font-size:13.5px;font-weight:600}
+.hero h1{margin:10px 0 6px;font-size:clamp(36px,6vw,58px);background:linear-gradient(180deg,#fff 35%,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:0;color:#d7e0f0;max-width:620px}
+.credit{margin-top:14px;display:inline-block;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);padding:5px 14px;border-radius:10px;font-size:14.5px}
+.credit b{color:var(--gold2)}
+.five{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-items:stretch}
+.five div{height:124px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px 4px}
+.five div b{font-size:22px;white-space:nowrap;line-height:1.4}
+.five div small{font-size:13px;line-height:1.3}
+@media (max-width:860px){.five div{height:104px}.five div b{font-size:18px}.five div small{font-size:12px}}
+.five div{background:rgba(255,255,255,.07);border:1px solid rgba(230,198,92,.4);border-radius:14px;text-align:center;padding:12px 2px}
+.five b{display:block;font-family:Amiri,serif;font-size:30px;color:var(--gold2);line-height:1.3}
+.five small{font-size:12px;color:#cfd8e8}
+.goldline{height:4px;background:linear-gradient(90deg,transparent,var(--gold),var(--gold2),var(--gold),transparent)}
+/* nav */
+nav.toc{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);box-shadow:0 6px 18px rgba(11,31,58,.06)}
+nav.toc .in{max-width:1100px;margin:auto;padding:8px 16px;display:flex;gap:6px;overflow-x:auto}
+nav.toc a{flex:none;text-decoration:none;color:var(--navy2);font-weight:600;font-size:14px;padding:6px 12px;border-radius:10px;border:1px solid transparent;white-space:nowrap}
+nav.toc a:hover{border-color:var(--gold);background:var(--goldsoft)}
+nav.toc a.on{background:var(--navy);color:#fff}
+.prog{height:3px;background:var(--gold);width:0;transition:width .2s}
+main{max-width:1100px;margin:0 auto;padding:10px 20px 50px}
+section.s{margin-top:34px;scroll-margin-top:70px}
+.sh{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.sh .n{width:44px;height:44px;border-radius:13px;background:linear-gradient(180deg,var(--navy2),var(--navy));color:var(--gold2);display:flex;align-items:center;justify-content:center;font-family:"Noto Kufi Arabic";font-weight:800;font-size:19px;box-shadow:inset 0 -3px 0 var(--gold)}
+.sh h2{margin:0;font-size:24px;color:var(--navy)}
+.sh small{display:block;color:var(--muted);font-size:14px;font-weight:500;font-family:"IBM Plex Sans Arabic"}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px rgba(11,31,58,.06);padding:20px 22px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.obj li{margin:4px 0}
+.obj li::marker{color:var(--gold)}
+.tip{border-inline-start:4px solid var(--gold);background:linear-gradient(90deg,var(--goldsoft),#fff);border-radius:12px;padding:12px 16px;margin-top:14px}
+.tip b{color:var(--navy)}
+.warn{border-inline-start:4px solid var(--bad);background:var(--bads);border-radius:12px;padding:12px 16px;margin-top:14px}
+/* story */
+.story{font-size:18px}
+.story mark{background:none;padding:0 2px;border-bottom:3px solid var(--gold);color:var(--navy);font-weight:700;cursor:pointer}
+.story mark.r{border-color:var(--raf)}.story mark.n{border-color:var(--nasb)}.story mark.j{border-color:var(--jarr)}
+.bubble{margin-top:12px;min-height:52px;background:#f7f9fc;border:1px dashed #c9d3e6;border-radius:12px;padding:10px 14px;color:var(--muted)}
+.bubble b{color:var(--navy)}
+/* words */
+.wcard{border:1px solid var(--line);border-radius:16px;padding:14px 14px 12px;background:#fff;position:relative;overflow:hidden}
+.wcard::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.wcard .w{font-family:Amiri,serif;font-size:34px;color:var(--navy);line-height:1.4}
+.wcard .m{color:var(--muted);font-size:14px}
+.wcard .ex{margin-top:6px;font-size:15.5px}
+/* table */
+table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:16px}
+th,td{padding:10px 12px;text-align:center;border-bottom:1px solid var(--line)}
+th{background:var(--navy);color:#fff;font-family:"Noto Kufi Arabic";font-weight:700;font-size:15px}
+tr:last-child td{border-bottom:0}
+td.r{background:var(--rafs);color:var(--raf);font-weight:700}td.n{background:var(--nasbs);color:var(--nasb);font-weight:700}td.j{background:var(--jarrs);color:var(--jarr);font-weight:700}
+.ar{font-family:Amiri,serif;font-size:21px}
+/* lab */
+.lab{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.seg button{border:1.5px solid #c9d3e6;background:#fff;color:var(--navy2);padding:6px 14px;border-radius:11px;font-weight:700;font-size:15px}
+.seg button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.seg.case button[data-c="r"].on{background:var(--raf);border-color:var(--raf)}
+.seg.case button[data-c="n"].on{background:var(--nasb);border-color:var(--nasb)}
+.seg.case button[data-c="j"].on{background:var(--jarr);border-color:var(--jarr)}
+.out{border-radius:16px;background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;padding:18px 20px;display:flex;flex-direction:column;justify-content:center}
+.out .sent{font-family:Amiri,serif;font-size:30px;line-height:1.7}
+.out .sent em{font-style:normal;color:var(--gold2);border-bottom:2px solid var(--gold)}
+.out .irb{margin-top:10px;background:rgba(255,255,255,.08);border-radius:10px;padding:8px 12px;font-size:15.5px}
+.out .irb b{color:var(--gold2)}
+/* conditions */
+.conds{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.cond{border:1px solid var(--line);border-radius:16px;background:#fff;padding:14px;text-align:center}
+.cond .ic{width:46px;height:46px;margin:0 auto 6px;border-radius:50%;background:var(--goldsoft);color:var(--navy);display:flex;align-items:center;justify-content:center;font-family:"Noto Kufi Arabic";font-weight:800;font-size:20px;border:2px solid var(--gold)}
+.cond h3{margin:2px 0;font-size:16px;color:var(--navy)}
+.cond p{margin:0;font-size:14.5px;color:var(--muted)}
+.checker{margin-top:16px}
+.ex-list{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.ex-list button{border:1.5px solid #c9d3e6;background:#fff;border-radius:12px;padding:6px 14px;font-family:Amiri,serif;font-size:20px;color:var(--navy)}
+.ex-list button.on{border-color:var(--gold);background:var(--goldsoft)}
+.verdict{border-radius:14px;padding:12px 16px;display:none}
+.verdict.show{display:block}
+.verdict.ok{background:var(--oks);border:1px solid #b9dfc9}
+.verdict.no{background:var(--bads);border:1px solid #f1c3be}
+.verdict .chk{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.verdict .chk span{font-size:13.5px;padding:2px 10px;border-radius:99px;background:#fff;border:1px solid var(--line)}
+.verdict .chk .y{color:var(--ok);border-color:#b9dfc9}.verdict .chk .x{color:var(--bad);border-color:#f1c3be}
+/* examples */
+.irab{border:1px solid var(--line);border-radius:16px;background:#fff;margin-bottom:12px;overflow:hidden}
+.irab .top{padding:12px 16px;display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.irab .top .ar{font-size:24px;color:var(--navy)}
+.irab .src{font-size:13px;color:var(--muted)}
+.irab .body{display:none;border-top:1px dashed var(--line);padding:10px 16px;background:#fafbfd}
+.irab.open .body{display:block}
+.btn{border:1px solid var(--line);background:#fff;color:var(--navy2);padding:6px 14px;border-radius:10px;font-weight:600;font-size:14.5px}
+.btn:hover{border-color:var(--gold);background:var(--goldsoft)}
+.btn.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));border-color:var(--gold);color:var(--navy)}
+/* special */
+.spec h3{margin:0 0 6px;color:var(--navy);font-size:17px}
+.spec .ar{font-size:19px}
+/* quiz */
+.qz{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:#fff;margin-bottom:12px}
+.qz .qt{font-weight:600}
+.qz .qt .ar{font-size:21px;color:var(--navy)}
+.qz .tag{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 10px;border-radius:99px;margin-inline-end:6px;background:var(--goldsoft);color:#7a5a00;border:1px solid #ead9a0}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.opts button{text-align:right;border:1.5px solid #c9d3e6;background:#fff;border-radius:12px;padding:8px 12px;font-size:16px;color:var(--ink)}
+.opts button:hover:not(:disabled){border-color:var(--gold);background:var(--goldsoft)}
+.opts button .L{display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:8px;background:var(--navy);color:#fff;font-weight:700;margin-inline-end:8px;font-size:14px}
+.opts button.ok{border-color:var(--ok);background:var(--oks)}.opts button.ok .L{background:var(--ok)}
+.opts button.bad{border-color:var(--bad);background:var(--bads)}.opts button.bad .L{background:var(--bad)}
+.fb{display:none;margin-top:8px;font-size:15px;border-radius:10px;padding:8px 12px;background:#f3f6fb;border:1px solid #dbe3f0}
+.fb.show{display:block}
+.reveal{display:none;margin-top:8px;background:#f7f9fc;border:1px solid #dbe3f0;border-inline-start:4px solid var(--navy3);border-radius:10px;padding:10px 13px}
+.reveal.show{display:block}
+.scorebar{position:sticky;bottom:12px;z-index:15;margin:18px auto 0;max-width:520px;background:var(--navy);color:#fff;border-radius:14px;padding:10px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 10px 30px rgba(11,31,58,.3);border:1px solid var(--gold)}
+.scorebar .bar{flex:1;height:8px;background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden}
+.scorebar .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .3s}
+.scorebar b{color:var(--gold2)}
+/* summary map */
+.map{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center}
+.map .core{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;border-radius:50%;width:170px;height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:4px solid var(--gold);font-family:"Noto Kufi Arabic";font-weight:800;font-size:20px}
+.map .core small{font-family:Amiri,serif;font-weight:400;color:var(--gold2);font-size:17px}
+.map .col{display:flex;flex-direction:column;gap:10px}
+.map .node{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:15px}
+.map .node b{color:var(--navy);display:block;font-family:"Noto Kufi Arabic";font-size:14.5px}
+footer{background:var(--navy);color:#cfd8e8;text-align:center;padding:20px;font-size:14px;border-top:4px solid var(--gold);margin-top:30px}
+footer b{color:var(--gold2)}
+@media (max-width:860px){
+ .hero .in{grid-template-columns:1fr}.grid2,.grid3,.lab,.conds,.opts{grid-template-columns:1fr}
+ .conds{grid-template-columns:1fr 1fr}.map{grid-template-columns:1fr}.map .core{margin:auto}
+ .out .sent{font-size:25px}
+}
+@media print{nav.toc,.scorebar,.btn{display:none!important}.irab .body,.reveal,.fb{display:block!important}.card,.qz,.irab{break-inside:avoid}}
+</style><style>
+.types{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.tbox{border-radius:18px;padding:16px 18px;color:#fff;background:linear-gradient(160deg,var(--navy),var(--navy2));border:1px solid var(--gold)}
+.tbox h3{margin:0 0 6px;color:var(--gold2);font-size:19px}
+.tbox .pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tbox .pills a{color:#fff;text-decoration:none;background:rgba(255,255,255,.1);border:1px solid rgba(230,198,92,.45);border-radius:99px;padding:3px 12px;font-size:14.5px}
+.tbox .pills a:hover{background:rgba(230,198,92,.25)}
+.tbox.light{background:#fff;color:var(--ink);border-color:var(--line)}
+.tbox.light h3{color:var(--navy)}
+.tbox.light .pills span{background:var(--goldsoft);border:1px solid #ead9a0;border-radius:99px;padding:3px 12px;font-size:14.5px;color:#6b4e00}
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.tabs button{border:1.5px solid #c9d3e6;background:#fff;color:var(--navy2);padding:7px 16px;border-radius:12px;font-weight:700;font-size:15px}
+.tabs button.on{background:var(--navy);color:#fff;border-color:var(--navy);box-shadow:inset 0 -3px 0 var(--gold)}
+.style-panel h3{margin:0 0 4px;color:var(--navy);font-size:20px}
+.forms{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 14px}
+.forms div{background:#f7f9fc;border:1px solid var(--line);border-radius:12px;padding:6px 12px;font-size:15px}
+.forms div b{color:var(--navy);display:block;font-size:13.5px}
+.purp{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.pc{border:1px solid var(--line);border-radius:14px;background:#fff;padding:10px 12px;cursor:pointer;transition:.15s;position:relative}
+.pc:hover{border-color:var(--gold)}
+.pc .pn{font-family:"Noto Kufi Arabic";font-weight:700;color:var(--navy);font-size:15px}
+.pc .pe{font-family:Amiri,serif;font-size:19px;line-height:1.7;margin-top:2px}
+.pc .px{display:none;font-size:14px;color:var(--muted);border-top:1px dashed var(--line);margin-top:6px;padding-top:6px}
+.pc.open .px{display:block}
+.pc .hint{position:absolute;top:8px;left:10px;font-size:12px;color:var(--gold)}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.vs>div{padding:16px 18px}
+.vs>div:first-child{background:var(--rafs)}
+.vs>div:last-child{background:var(--goldsoft)}
+.vs h3{margin:0 0 6px;font-size:18px}
+.sorter .item{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:8px;background:#fff}
+.sorter .item .ar{flex:1 1 300px;font-size:21px;color:var(--navy)}
+.sorter .item .bt{display:flex;gap:6px}
+.sorter .item .bt button{border:1.5px solid #c9d3e6;background:#fff;border-radius:10px;padding:4px 12px;font-weight:700;color:var(--navy2)}
+.sorter .item .bt button.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.sorter .item .bt button.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.sorter .item .why{flex-basis:100%;display:none;font-size:14.5px;color:var(--muted)}
+.sorter .item.done .why{display:block}
+.an{border:1px solid var(--line);border-radius:16px;background:#fff;margin-bottom:12px;overflow:hidden}
+.an .top{padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.an .top .ar{font-size:23px;color:var(--navy)}
+.an .src{font-size:13px;color:var(--muted)}
+.an .body{display:none;border-top:1px dashed var(--line);padding:10px 16px;background:#fafbfd}
+.an.open .body{display:block}
+.steps{counter-reset:st;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.steps div{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;position:relative}
+.steps div::before{counter-increment:st;content:counter(st);position:absolute;top:-12px;right:14px;width:28px;height:28px;border-radius:50%;background:var(--gold);color:var(--navy);font-weight:800;display:flex;align-items:center;justify-content:center;font-family:"Noto Kufi Arabic"}
+.steps b{color:var(--navy);display:block;margin-top:6px}
+@media (max-width:860px){.types,.vs,.steps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="in">
+ <div>
+  <span class="eyebrow">✦ البلاغة · اللغة العربية للبكالوريا · شرح تفاعلي</span>
+  <h1>الأسلوب الإنشائي</h1>
+  <p>كلام لا يحتمل الصدق ولا الكذب؛ به نأمر وننهى ونسأل ونتمنى وننادي ونتعجب. تعرّف أنواعه وصيغه، واكتشف أغراضه البلاغية، ثم درّب نفسك على تحليله بأسلوب أسئلة كتاب التقييمات.</p>
+  <span class="credit">إعداد المعلم: <b>محمد السيد محمد</b></span>
+ </div>
+ <div class="five">
+  <div><b>اِفعلْ</b><small>أمر</small></div><div><b>لا تفعلْ</b><small>نهي</small></div><div><b>هل؟</b><small>استفهام</small></div><div><b>ليت</b><small>تمنٍّ</small></div><div><b>يا</b><small>نداء</small></div>
+ </div>
+</div></header>
+<div class="goldline"></div>
+<nav class="toc"><div class="in" id="toc">
+ <a href="#s1">نواتج التعلم</a><a href="#s2">تمهيد</a><a href="#s3">الخبر والإنشاء</a><a href="#s4">أنواع الإنشاء</a><a href="#s5">الأساليب الطلبية وأغراضها</a><a href="#s6">الإنشاء غير الطلبي</a><a href="#s7">صنّف بنفسك</a><a href="#s8">خطوات التحليل</a><a href="#s9">نماذج محللة</a><a href="#s10">اختبر نفسك</a><a href="#s11">الخلاصة</a>
+</div><div class="prog" id="prog"></div></nav>
+
+<main>
+<section class="s" id="s1"><div class="sh"><span class="n">1</span><h2>نواتج التعلم<small>في نهاية الدرس يُتوقع منك أن:</small></h2></div>
+<div class="card"><ul class="obj">
+ <li>تميّز بين الأسلوب الخبري والأسلوب الإنشائي.</li>
+ <li>تفرّق بين الإنشاء الطلبي والإنشاء غير الطلبي، وتعدّد صيغ كلٍّ منهما.</li>
+ <li>تحدد نوع الأسلوب الإنشائي في الجملة وتستنتج غرضه البلاغي من السياق.</li>
+ <li>تبيّن أثر الأسلوب الإنشائي في المعنى وفي نفس المتلقي، وتوازن بين الأساليب في قوة التأثير.</li>
+ <li>توظّف الأساليب الإنشائية في كتابتك توظيفًا مؤثرًا.</li>
+</ul></div></section>
+
+<section class="s" id="s2"><div class="sh"><span class="n">2</span><h2>تمهيد: لاحِظ الفرق<small>من نص «أثر الكلمة وحفظ اللسان»</small></h2></div>
+<div class="vs">
+ <div><h3 style="color:var(--raf)">جملة تخبرك</h3><p class="q-ar" style="font-size:22px">«إنّ الزجاجةَ كسرُها لا يُشعَبُ»</p><p>يمكن أن تقول لقائلها: <b>صدقتَ</b> أو <b>كذبتَ</b>؛ فهو ينقل إليك خبرًا عن الواقع.</p></div>
+ <div><h3 style="color:#7a5a00">جملة تطلب منك</h3><p class="q-ar" style="font-size:22px">«والسرَّ فاكتمْهُ ولا تنطقْ به»</p><p>لا يصح أن تقول: صدقت أو كذبت؛ فالشاعر لا يخبرك بشيء، بل <b>يطلب</b> منك فعلًا وتركًا.</p></div>
+</div>
+<div class="tip"><b>استنتاج:</b> الجملة الأولى <b>أسلوب خبري</b>، والثانية <b>أسلوب إنشائي</b>. والشاعر جمع بينهما: طلب (إنشاء) ثم علّل الطلب (خبر)؛ فالإنشاء يحرّك المتلقي، والخبر يقنعه.</div>
+</section>
+
+<section class="s" id="s3"><div class="sh"><span class="n">3</span><h2>الخبر والإنشاء<small>المعيار: احتمال الصدق والكذب</small></h2></div>
+<div class="card">
+<table>
+ <thead><tr><th></th><th>الأسلوب الخبري</th><th>الأسلوب الإنشائي</th></tr></thead>
+ <tbody>
+  <tr><td><b>تعريفه</b></td><td>كلام يحتمل الصدق أو الكذب لذاته.</td><td>كلام لا يحتمل الصدق ولا الكذب لذاته.</td></tr>
+  <tr><td><b>وظيفته</b></td><td>الإخبار والتقرير والإقناع بالحقائق.</td><td>الطلب أو التعبير عن انفعال، وإثارة المتلقي وإشراكه.</td></tr>
+  <tr><td><b>مثال</b></td><td class="ar">العلمُ يبني بيوتًا لا عمادَ لها</td><td class="ar">يا طالبَ العلمِ لا تكسلْ عن الطلبِ</td></tr>
+  <tr><td><b>أثره في النص</b></td><td>يمنح النص هدوءًا وثقة، ويعرض الأفكار حقائقَ مسلّمًا بها.</td><td>يمنح النص حيوية وحركة، ويوقظ الانتباه، ويُشرك القارئ في التفكير.</td></tr>
+ </tbody>
+</table>
+<div class="tip"><b>قاعدة سريعة:</b> إذا رأيت في الجملة فعل أمر، أو «لا» الناهية، أو أداة استفهام، أو «ليت»، أو أداة نداء، فأنت غالبًا أمام <b>أسلوب إنشائي طلبي</b>.</div>
+</div></section>
+
+<section class="s" id="s4"><div class="sh"><span class="n">4</span><h2>نوعا الإنشاء<small>اضغط على أي أسلوب طلبي للانتقال إلى شرحه</small></h2></div>
+<div class="types">
+ <div class="tbox"><h3>الإنشاء الطلبي</h3><p style="margin:0;color:#d7e0f0">يُطلب به شيء غير حاصل وقت الطلب، وهو موضع البحث البلاغي لأن له أغراضًا تُفهم من السياق.</p>
+  <div class="pills"><a href="#s5" data-goto="amr">الأمر</a><a href="#s5" data-goto="nahy">النهي</a><a href="#s5" data-goto="istifham">الاستفهام</a><a href="#s5" data-goto="tamanni">التمني</a><a href="#s5" data-goto="nidaa">النداء</a></div></div>
+ <div class="tbox light"><h3>الإنشاء غير الطلبي</h3><p style="margin:0;color:var(--muted)">لا يُطلب به شيء، بل يعبّر عن انفعال أو إنشاء أمر؛ ولا يُبحث له عادة عن غرض بلاغي.</p>
+  <div class="pills"><span>التعجب</span><span>المدح والذم</span><span>القسم</span><span>الرجاء (لعلّ، عسى)</span><span>صيغ العقود</span></div></div>
+</div></section>
+
+<section class="s" id="s5"><div class="sh"><span class="n">5</span><h2>الأساليب الطلبية: صيغها وأغراضها<small>اضغط على بطاقة الغرض لترى الشرح</small></h2></div>
+<div class="card">
+ <div class="tabs" id="tabs"></div>
+ <div class="style-panel" id="panel"></div>
+ <div class="tip"><b>كيف أحدد الغرض؟</b> المعنى الحقيقي للأمر مثلًا: طلب الفعل من الأعلى إلى الأدنى على وجه الإلزام. فإذا خرج عن ذلك فابحث في <b>العلاقة بين المتكلم والمخاطَب</b> و<b>السياق</b>: من الأدنى إلى الأعلى ← دعاء، بين متساويين ← التماس، لما لا يُستطاع ← تعجيز، وهكذا.</div>
+</div></section>
+
+<section class="s" id="s6"><div class="sh"><span class="n">6</span><h2>الإنشاء غير الطلبي</h2></div>
+<div class="card"><table>
+ <thead><tr><th>الأسلوب</th><th>صيغه</th><th>مثال</th></tr></thead>
+ <tbody>
+  <tr><td><b>التعجب</b></td><td>قياسي: ما أفعلَه! / أفعِلْ به! — سماعي: لله درّه! سبحان الله!</td><td class="ar">ما أضيقَ صدرَ المتعصب! — أكرِمْ بقومٍ يزين العلمُ ناديَهم!</td></tr>
+  <tr><td><b>المدح والذم</b></td><td>نِعْمَ، بِئْسَ، حبّذا، لا حبّذا</td><td class="ar">نِعْمَ الجليسُ الكتابُ — بئسَ الخُلُقُ الكذبُ</td></tr>
+  <tr><td><b>القسم</b></td><td>الواو، الباء، التاء، لَعَمْرُك</td><td class="ar">لعمرُك ما ضاقت بلادٌ بأهلها</td></tr>
+  <tr><td><b>الرجاء</b></td><td>لعلّ، عسى، حرى، اخلولق</td><td class="ar">لعلّ الصدقَ ينجي صاحبَه</td></tr>
+  <tr><td><b>صيغ العقود</b></td><td>أفعال ماضية يُنشأ بها العقد</td><td class="ar">بعتُك الكتابَ — قبلتُ</td></tr>
+ </tbody></table>
+<div class="warn"><b>انتبه:</b> «كم» الخبرية في «كم أممٍ سادت بالعلم!» تفيد التكثير، والجملة <b>خبرية</b> وإن خُتمت بعلامة تعجب. أما «كم» الاستفهامية فتُعدّ من الإنشاء الطلبي: «كم كتابًا قرأت؟».</div>
+</div></section>
+
+<section class="s" id="s7"><div class="sh"><span class="n">7</span><h2>صنّف بنفسك<small>خبر أم إنشاء؟ اضغط اختيارك</small></h2></div>
+<div class="card sorter" id="sorter"></div></section>
+
+<section class="s" id="s8"><div class="sh"><span class="n">8</span><h2>خطوات تحليل الأسلوب الإنشائي<small>طريقة الإجابة النموذجية في الامتحان</small></h2></div>
+<div class="steps">
+ <div><b>حدّد نوع الأسلوب</b>خبري أم إنشائي؟ ثم طلبي أم غير طلبي.</div>
+ <div><b>سمِّ الصيغة</b>أمر، نهي، استفهام، تمنٍّ، نداء… واذكر أداته.</div>
+ <div><b>استنتج الغرض</b>من السياق والعلاقة بين المتكلم والمخاطَب.</div>
+ <div><b>بيّن الأثر</b>كيف خدم الفكرة؟ وماذا أثار في نفس المتلقي؟</div>
+</div>
+<div class="tip"><b>نموذج إجابة مكتملة:</b> «لا تظلمنّ إذا ما كنتَ مقتدرًا» ← أسلوب إنشائي طلبي، نوعه: نهي بـ«لا» الناهية، غرضه: النصح والإرشاد، وأثره: يحذّر القوي من الاغترار بقوته، وقد قوّاه الشاعر بالتعليل الخبري بعده «فالظلم ترجع عقباه إلى الندم».</div>
+</section>
+
+<section class="s" id="s9"><div class="sh"><span class="n">9</span><h2>نماذج محللة من نصوص المنهج<small>اضغط «أظهر التحليل»</small></h2></div>
+<div id="ans"></div></section>
+
+<section class="s" id="s10"><div class="sh"><span class="n">10</span><h2>اختبر نفسك<small>بأسلوب أسئلة كتاب الأداءات والتقييمات</small></h2></div>
+<div id="quiz"></div>
+<div class="scorebar"><span>نتيجتك: <b id="sc">0</b> / <span id="tot">0</span></span><span class="bar"><i id="scbar"></i></span><button class="btn" id="reset" style="padding:3px 10px">إعادة</button></div>
+</section>
+
+<section class="s" id="s11"><div class="sh"><span class="n">11</span><h2>الخلاصة في خريطة</h2></div>
+<div class="card"><div class="map">
+ <div class="col">
+  <div class="node"><b>التعريف</b>كلام لا يحتمل الصدق ولا الكذب لذاته.</div>
+  <div class="node"><b>الطلبي</b>أمر · نهي · استفهام · تمنٍّ · نداء — له أغراض بلاغية.</div>
+  <div class="node"><b>غير الطلبي</b>تعجب · مدح وذم · قسم · رجاء · صيغ عقود.</div>
+ </div>
+ <div class="core">الأسلوب الإنشائي<small>يحرّك المتلقي</small></div>
+ <div class="col">
+  <div class="node"><b>تحديد الغرض</b>من السياق، ومن العلاقة بين المتكلم والمخاطَب.</div>
+  <div class="node"><b>أشهر الأغراض</b>النصح · الدعاء · الالتماس · التعجب · النفي · التقرير · التحسر · التمني · التحقير.</div>
+  <div class="node"><b>أثره</b>إثارة الانتباه، وإشراك القارئ، وتنويع الأسلوب، وتقوية التأثير الوجداني.</div>
+ </div>
+</div></div></section>
+</main>
+<footer>إعداد المعلم: <b>محمد السيد محمد</b> — الأسلوب الإنشائي · البلاغة · اللغة العربية للبكالوريا</footer>
+
+<script>
+const $=s=>document.querySelector(s);
+const ST={
+ amr:{n:'الأمر',d:'طلب الفعل على وجه الاستعلاء والإلزام.',f:[['فعل الأمر','اكتمِ السرَّ'],['المضارع المقرون بلام الأمر','فليُحْيِ ضمائرَهم'],['اسم فعل الأمر','صهْ، آمين، حيَّ على الصلاة'],['المصدر النائب عن فعله','صبرًا على الشدائد']],
+  p:[['النصح والإرشاد','وزِنِ الكلامَ إذا نطقتَ','من ناصح حكيم إلى من يرشده.'],['الدعاء','ربِّ اغفرْ لي ولوالديّ','من الأدنى (العبد) إلى الأعلى (الله).'],['الالتماس','ناولني كتابَك يا صديقي','بين متساويين في المنزلة.'],['التعجيز','فأتوا بسورةٍ من مثله','طلب ما لا يقدر عليه المخاطَب.'],['التمني','ألا أيها الليلُ الطويلُ ألا انجلِ','طلب أمر محبوب بعيد الحصول، والمخاطَب لا يعقل.'],['التهديد','اعملوا ما شئتم','الأمر بما فيه وعيد.'],['التحقير','كن كيفما شئتَ فلن تبلغَ مكانته','الاستهانة بالمخاطَب.'],['الإباحة','كلوا واشربوا','الإذن بالفعل دون إلزام.']]},
+ nahy:{n:'النهي',d:'طلب الكفّ عن الفعل على وجه الاستعلاء والإلزام.',f:[['لا الناهية + المضارع المجزوم','لا تظلمنّ إذا ما كنتَ مقتدرًا']],
+  p:[['النصح والإرشاد','لا يكن للخصام قلبُك مأوى','توجيه بالحكمة والرفق.'],['الدعاء','ربّنا لا تؤاخذنا إن نسينا','من الأدنى إلى الأعلى.'],['الالتماس','يا أخي لا تمِلْ بوجهك عني','بين متساويين، بتلطف وتودد.'],['التحذير','لا تأمنِ الدهرَ الخؤونَ','تنبيه على خطر.'],['التيئيس','لا تعتذروا اليومَ','قطع الأمل.'],['التمني','يا ليلُ لا تنقضِ','لما لا يعقل.'],['التوبيخ','لا تنهَ عن خلقٍ وتأتيَ مثلَه','لوم على فعل قبيح.']]},
+ istifham:{n:'الاستفهام',d:'طلب العلم بشيء لم يكن معلومًا من قبل، بأداة من أدواته.',f:[['الهمزة وهل','أتعلم؟ هل يستوي…؟'],['مَن، ما، ماذا','من القائل؟ ماذا عسى أن يكون؟'],['متى، أيّان، أين، أنّى','متى نصر الله؟'],['كيف، كم، أيّ','وأيُّ شيءٍ يؤبَّد؟']],
+  p:[['النفي','هل يعيدُ البكاءُ ما فاتَ؟','يصح وضع «ما/لا» مكان الأداة: لا يعيد البكاء…'],['الإنكار','هل يستوي الذين يعلمون والذين لا يعلمون؟','إنكار التسوية بينهما.'],['التقرير','ألم نشرحْ لك صدرَك؟','حمل المخاطَب على الإقرار.'],['التعجب','فلماذا يا صاحبي التيهُ والصدُّ؟','التعجب من أمر غريب.'],['التحسر','أين الشبابُ؟ وأين أيامُه؟','الحزن على ما فات.'],['التشويق','هل أدلّكم على تجارةٍ تنجيكم؟','إثارة الرغبة في معرفة الجواب.'],['التهويل والتحقير','ماذا عسى أن يكون؟ وماذا عسى أن تكون حياته؟','تصوير الإنسان بلا ذوق شيئًا تافهًا.'],['النفي مع التعجب','وأيُّ شيءٍ يؤبَّد؟','لا شيء يدوم.']]},
+ tamanni:{n:'التمني',d:'طلب أمر محبوب لا يُرجى حصوله؛ لاستحالته أو لبعده.',f:[['ليت (الأصلية)','ألا ليت الشبابَ يعود يومًا'],['هل (غير أصلية)','فهل لنا من شفعاء؟'],['لو (غير أصلية)','لو أنّ لنا كرّة'],['لعلّ (غير أصلية)','لعلّي أبلغ الأسباب']],
+  p:[['التحسر','ألا ليت الشبابَ يعود يومًا ... فأخبرَه بما فعل المشيبُ','تمنٍّ لأمر مستحيل يفيد الحسرة والأسى.'],['إظهار الشوق','ليت الديارَ تعودُ لي','تعلق بمحبوب بعيد.'],['الندم','يا ليتني قدّمتُ لحياتي','ندم على ما فات.']]},
+ nidaa:{n:'النداء',d:'طلب إقبال المخاطَب بحرف ينوب عن «أدعو».',f:[['للقريب: الهمزة، أيْ','أيْ بُنيَّ'],['للبعيد: يا، أيا، هيا','يا أخي الإنسان'],['«يا» لكل منادى','يا طالبَ العلم']],
+  p:[['التودد والتلطف','يا أخي لا تمِلْ بوجهك عني','الأخوّة تستميل القلب.'],['التحبب والشفقة','أيْ بُنيَّ! إنّ للذوق مراحلَ','النداء بالتصغير يفيد الحنو.'],['التنبيه','يا طالبَ العلمِ لا تكسلْ','لفت الانتباه إلى ما بعده.'],['التحسر','يا حسرتا على ما فرّطتُ','الحزن والندم.'],['التعظيم','يا خيرَ من دُفنتْ في التربِ أعظمُه','الإجلال.'],['الزجر','يا قلبُ ويحك ما سمعتَ لناصحٍ','اللوم والردع.'],['الإغراء','يا مظلومُ تكلّمْ','حث على أمر محمود.']]}};
+let cur='amr';
+function tabs(){
+ $('#tabs').innerHTML=Object.keys(ST).map(k=>`<button class="${k===cur?'on':''}" data-t="${k}">${ST[k].n}</button>`).join('');
+ document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{cur=b.dataset.t;tabs()});
+ const s=ST[cur];
+ $('#panel').innerHTML=`<h3>${s.n}</h3><p style="margin:0;color:var(--muted)">${s.d}</p><div class="forms">${s.f.map(f=>`<div><b>${f[0]}</b><span class="q-ar">${f[1]}</span></div>`).join('')}</div>
+ <div class="kufi" style="font-weight:700;color:var(--navy);margin-bottom:6px">أغراضه البلاغية (${s.p.length})</div>
+ <div class="purp">${s.p.map(p=>`<div class="pc"><span class="hint">اضغط</span><div class="pn">${p[0]}</div><div class="pe">${p[1]}</div><div class="px">${p[2]}</div></div>`).join('')}</div>`;
+ document.querySelectorAll('.pc').forEach(c=>c.onclick=()=>c.classList.toggle('open'));
+}
+tabs();
+document.querySelectorAll('[data-goto]').forEach(a=>a.addEventListener('click',()=>{cur=a.dataset.goto;tabs()}));
+/* sorter */
+const SO=[
+ ['المرءُ مخبوءٌ تحت لسانه','خ','خبري: يحتمل الصدق والكذب.'],
+ ['حافظْ على الوقت؛ فإنه من ذهب','إ','إنشائي طلبي (أمر) يليه تعليل خبري.'],
+ ['ما أجملَ التسامحَ!','إ','إنشائي غير طلبي: تعجب قياسي.'],
+ ['الصدقُ منجاةٌ والكذبُ خيبةٌ','خ','خبري تقريري.'],
+ ['ليت الشبابَ يعودُ يومًا','إ','إنشائي طلبي: تمنٍّ بـ«ليت».'],
+ ['كم أممٍ سادتْ بالعلم والعمل!','خ','خبري: «كم» الخبرية تفيد التكثير.'],
+ ['أيُّها الشبابُ، أنتم أملُ الأمة','إ','إنشائي طلبي: نداء، ثم خبر.'],
+ ['إنما الأممُ الأخلاقُ ما بقيتْ','خ','خبري مؤكد بالقصر «إنما».'],
+ ['نِعْمَ الجليسُ الكتابُ','إ','إنشائي غير طلبي: مدح بـ«نعم».'],
+ ['هل يعيدُ البكاءُ ما فاتَ؟','إ','إنشائي طلبي: استفهام غرضه النفي.']];
+$('#sorter').innerHTML=SO.map((x,i)=>`<div class="item" id="so${i}"><span class="ar">${x[0]}</span><span class="bt"><button data-so="${i}" data-v="خ">خبري</button><button data-so="${i}" data-v="إ">إنشائي</button></span><span class="why">${x[2]}</span></div>`).join('')+
+ `<div class="tip" id="sotip" style="display:none"></div>`;
+let soDone=0,soOk=0;
+document.querySelectorAll('[data-so]').forEach(b=>b.onclick=()=>{const i=+b.dataset.so,it=$('#so'+i);if(it.classList.contains('done'))return;it.classList.add('done');soDone++;
+ const ok=b.dataset.v===SO[i][1];if(ok)soOk++;it.querySelectorAll('button').forEach(x=>{if(x.dataset.v===SO[i][1])x.classList.add('ok');else if(x===b)x.classList.add('bad')});
+ if(soDone===SO.length){const t=$('#sotip');t.style.display='block';t.innerHTML=`<b>نتيجتك في التصنيف: ${soOk} من ${SO.length}.</b> ${soOk>=8?'ممتاز! أنت جاهز للأغراض البلاغية.':'راجع قسم «الخبر والإنشاء» ثم حاول مرة أخرى.'}`}});
+/* analysed examples */
+const AN=[
+ ['والسرَّ فاكتمْهُ ولا تنطقْ به ... إنّ الزجاجةَ كسرُها لا يُشعَبُ','أثر الكلمة وحفظ اللسان','أمر «فاكتمه» ونهي «ولا تنطق به»: إنشائي طلبي غرضهما <b>النصح والإرشاد</b>. الجمع بين الأمر والنهي في شطر واحد يؤكد المعنى ويسد كل منفذ لإفشاء السر، ثم جاء الشطر الثاني خبرًا يعلل الطلب بصورة محسوسة.'],
+ ['وزِنِ الكلامَ إذا نطقتَ ولا تكنْ ... ثرثارةً في كلّ نادٍ تخطبُ','أثر الكلمة وحفظ اللسان','أمر «زِنْ» ونهي «لا تكن»: غرضهما <b>النصح والإرشاد</b>؛ يرسمان صورتين متقابلتين: المتكلم المتأني، والثرثار المتسرع.'],
+ ['يا أخي لا تمِلْ بوجهك عني ... ما أنا فحمةٌ ولا أنتَ فرقدْ','يا أخي الإنسان','نداء «يا أخي» غرضه <b>التودد والتلطف</b>، ونهي «لا تمل» غرضه <b>الالتماس</b> (بين متساويين في الإنسانية). والخبر بعدهما يعلل الطلب ويسقط وهم التفاوت.'],
+ ['فلماذا يا صاحبي التيهُ والصدُّ؟','يا أخي الإنسان','استفهام غرضه <b>التعجب والإنكار</b>؛ يتعجب الشاعر من تكبر من لا يملك مبررًا للتكبر، ونداء «يا صاحبي» غرضه التودد.'],
+ ['وأيُّ شيءٍ يؤبَّدُ؟','يا أخي الإنسان','استفهام غرضه <b>النفي</b>: لا شيء يدوم؛ فينزع صفة الخلود عن مقتنيات المتعالي.'],
+ ['فليُحْيِ ضمائرَهم، وليبثَّ في نفوسهم الشعورَ بحب الفضيلة','الخلق جوهر الفضيلة','أمر بصيغة المضارع المقرون بلام الأمر، غرضه <b>النصح والإرشاد</b>؛ يجعل إصلاح الأخلاق يبدأ من الداخل.'],
+ ['أيْ بُنيَّ! إنّ للذوق مراحلَ كمراحل الطريق','بين الذوق والعقل','نداء بـ«أيْ» للقريب مع تصغير «بُنيّ»، غرضه <b>التحبب والشفقة</b>؛ يستميل الكاتب قلب المخاطَب ليتقبل النصيحة.'],
+ ['ثم انظرْ بعد ذلك ماذا عسى أن يكون؟ وماذا عسى أن تكون حياته؟','بين الذوق والعقل','أمر «انظر» غرضه <b>الحث على التأمل</b>، واستفهام «ماذا عسى…؟» غرضه <b>التهويل والتحقير</b>: الإنسان بلا ذوق لا يكاد يكون شيئًا.'],
+ ['ألا ليتَ الشبابَ يعودُ يومًا ... فأخبرَه بما فعلَ المشيبُ','شاهد شعري','تمنٍّ بـ«ليت» مسبوق بـ«ألا» الاستفتاحية، غرضه <b>التحسر</b> على شباب لا يعود.']];
+$('#ans').innerHTML=AN.map((a,i)=>`<div class="an" id="an${i}"><div class="top"><div><div class="ar">${a[0]}</div><div class="src">${a[1]}</div></div><button class="btn" data-an="${i}">أظهر التحليل</button></div><div class="body">${a[2]}</div></div>`).join('');
+document.querySelectorAll('[data-an]').forEach(b=>b.onclick=()=>{const e=$('#an'+b.dataset.an);const o=e.classList.toggle('open');b.textContent=o?'إخفاء التحليل':'أظهر التحليل'});
+/* quiz */
+const Q=[
+ {t:'حدّد',q:'نوع الأسلوب في «العلمُ يبني بيوتًا لا عمادَ لها»:',o:['إنشائي طلبي','إنشائي غير طلبي','خبري','نداء'],k:2,w:'يحتمل الصدق والكذب.'},
+ {t:'حدّد',q:'الغرض البلاغي من الاستفهام في «هل يعيدُ البكاءُ ما فاتَ؟»:',o:['التشويق','النفي','التقرير','التعظيم'],k:1,w:'المعنى: لا يعيد البكاء ما فات.'},
+ {t:'حدّد',q:'الغرض من الأمر في «ربِّ اغفرْ لي»:',o:['النصح','الالتماس','الدعاء','التعجيز'],k:2,w:'من الأدنى إلى الأعلى.'},
+ {t:'حدّد',q:'الغرض من النهي في «يا أخي لا تمِلْ بوجهك عني»:',o:['الدعاء','الالتماس','التهديد','التيئيس'],k:1,w:'بين متساويين، بتلطف.'},
+ {t:'ميّز',q:'أيّ الجمل الآتية أسلوب إنشائي غير طلبي؟',o:['لا تكسلْ عن الطلب','هل يستوي الأعمى والبصير؟','أكرِمْ بقومٍ يزين العلمُ ناديَهم!','يا طالبَ العلم'],k:2,w:'تعجب قياسي بصيغة «أفعِل به».'},
+ {t:'حدّد',q:'الغرض من النداء في «أيْ بُنيَّ!»:',o:['الزجر','التحسر','التحبب والشفقة','التعظيم'],k:2,w:'النداء بالتصغير للحنو والتحبب.'},
+ {t:'حدّد',q:'الغرض من التمني في «ألا ليتَ الشبابَ يعودُ يومًا»:',o:['التحسر','التشويق','الالتماس','التهديد'],k:0,w:'تمنٍّ لأمر مستحيل.'},
+ {t:'ميّز',q:'نوع الأسلوب في «كمْ أممٍ سادتْ بالعلمِ والعملِ!»:',o:['إنشائي: استفهام','إنشائي: تعجب','خبري','إنشائي: نداء'],k:2,w:'«كم» الخبرية تفيد التكثير.'},
+ {t:'حدّد',q:'الغرض من الاستفهام في «فلماذا يا صاحبي التيهُ والصدُّ؟»:',o:['التعجب والإنكار','التقرير','التشويق','الدعاء'],k:0,w:'يتعجب الشاعر من تكبر بلا مبرر وينكره.'},
+ {t:'حدّد',q:'صيغة الأمر في «فليُحْيِ ضمائرَهم»:',o:['فعل الأمر','المضارع المقرون بلام الأمر','اسم فعل الأمر','المصدر النائب'],k:1,w:'«ليُحيِ» مضارع مجزوم بلام الأمر.'},
+ {t:'حدّد',q:'الغرض من الأمر في «فأتوا بسورةٍ من مثله»:',o:['الإباحة','النصح','التعجيز','الدعاء'],k:2,w:'طلب ما لا يُستطاع.'},
+ {t:'ميّز',q:'نوع الأسلوب في «لعلّ الصدقَ ينجي صاحبَه»:',o:['خبري','إنشائي غير طلبي (رجاء)','إنشائي طلبي (تمنٍّ)','إنشائي طلبي (أمر)'],k:1,w:'«لعلّ» للترجي، وهو من الإنشاء غير الطلبي.'}];
+const OPEN=[
+ {t:'وضّح',q:'بيّن نوع الأسلوب الإنشائي وغرضه البلاغي في «والسرَّ فاكتمْهُ ولا تنطقْ به»، موضحًا القيمة الجمالية للجمع بين الأمر والنهي.',a:'إنشائي طلبي: أمر (فاكتمه) ونهي (لا تنطق به)، غرضهما النصح والإرشاد. والجمع بينهما في شطر واحد يؤكد المعنى ويسد كل منفذ لإفشاء السر؛ فالأمر يطلب الكتمان، والنهي يمنع النطق.'},
+ {t:'وازن',q:'حدّد نوع الأسلوب في الجمل الآتية، ثم بيّن أيّها أقوى تأثيرًا في رأيك ولماذا: (أ) «إنما الأممُ الأخلاقُ ما بقيتْ» (ب) «حافظْ على الوقت؛ فإنه من ذهب» (ج) «هل يعيدُ البكاءُ ما فاتَ؟».',a:'(أ) خبري مؤكد بالقصر. (ب) إنشائي (أمر) يليه تعليل خبري. (ج) إنشائي (استفهام غرضه النفي). الأقوى (رأي معلَّل): (ج)؛ لأن الاستفهام يُشرك السامع في الجواب فيقتنع بنفسه أن البكاء لا يعيد ما فات.'},
+ {t:'وظّف',q:'اكتب فقرة من ثلاثة أسطر عن «احترام الرأي الآخر» توظّف فيها: نداءً، ونهيًا، واستفهامًا، مع بيان غرض كلٍّ منها.',a:'نموذج: «يا صديقي، لا تُغلقْ أذنيك أمام من يخالفك؛ أليس في اختلاف الآراء ما يكشف لك ما غاب عنك؟» — النداء: التودد. النهي: النصح والإرشاد. الاستفهام: التقرير.'},
+ {t:'علّل',q:'لماذا يكثر الشعراء من الأسلوب الإنشائي في مقام النصح والعتاب؟',a:'لأن الإنشاء يخاطب المتلقي مباشرة ويحرّك وجدانه، ويُشركه في التفكير، ويمنح النص حيوية؛ فيكون أقدر على التأثير من الخبر الذي يقرر المعنى بهدوء.'}];
+let score=0;const ans={};
+function quiz(){
+ $('#quiz').innerHTML=Q.map((x,i)=>`<div class="qz"><div class="qt"><span class="tag">${x.t}</span>${i+1}. ${x.q}</div><div class="opts">${x.o.map((o,j)=>`<button data-q="${i}" data-j="${j}"><span class="L">${'أبجد'[j]}</span><span style="font-size:16.5px">${o}</span></button>`).join('')}</div><div class="fb" id="fb${i}"></div></div>`).join('')+
+ OPEN.map((x,i)=>`<div class="qz"><div class="qt"><span class="tag">${x.t}</span>${Q.length+i+1}. ${x.q}</div><button class="btn" style="margin-top:8px" data-o="${i}">أظهر الإجابة النموذجية</button><div class="reveal" id="op${i}">${x.a}</div></div>`).join('');
+ $('#tot').textContent=Q.length;
+ document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{
+  const i=+b.dataset.q,j=+b.dataset.j;if(ans[i]!==undefined)return;ans[i]=j;const x=Q[i];
+  document.querySelectorAll(`[data-q="${i}"]`).forEach(o=>{o.disabled=true;if(+o.dataset.j===x.k)o.classList.add('ok');else if(+o.dataset.j===j)o.classList.add('bad')});
+  if(j===x.k)score++;const f=$('#fb'+i);f.classList.add('show');f.innerHTML=(j===x.k?'<b style="color:var(--ok)">✓ أحسنت!</b> ':'<b style="color:var(--bad)">✗ الإجابة الصحيحة: ('+'أبجد'[x.k]+')</b> ')+x.w;
+  $('#sc').textContent=score;$('#scbar').style.width=(score/Q.length*100)+'%';});
+ document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const r=$('#op'+b.dataset.o);const o=r.classList.toggle('show');b.textContent=o?'إخفاء الإجابة':'أظهر الإجابة النموذجية'});
+}
+quiz();
+$('#reset').onclick=()=>{score=0;for(const k in ans)delete ans[k];$('#sc').textContent=0;$('#scbar').style.width='0';quiz()};
+const secs=[...document.querySelectorAll('section.s')],links=[...document.querySelectorAll('#toc a')];
+addEventListener('scroll',()=>{const y=scrollY+90;let c=0;secs.forEach((s,i)=>{if(s.offsetTop<=y)c=i});links.forEach((l,i)=>l.classList.toggle('on',i===c));
+ $('#prog').style.width=(scrollY/(document.body.scrollHeight-innerHeight)*100)+'%'},{passive:true});
+</script>
+</body>
+</html>

@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light" style="color-scheme:light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الممنوع من الصرف — شرح تفاعلي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@500;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b1f3a;--navy2:#13315c;--navy3:#1d4477;--gold:#c9a227;--gold2:#e6c65c;--goldsoft:#f7eecd;
+--ink:#14213a;--muted:#5b6780;--line:#dfe4ee;--bg:#f4f6fa;--card:#fff;
+--raf:#1d4ed8;--rafs:#e6eeff;--nasb:#15803d;--nasbs:#e4f5ea;--jarr:#b45309;--jarrs:#fdf0dc;
+--ok:#1f7a4d;--oks:#e3f3ea;--bad:#b3261e;--bads:#fbe7e5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.9;font-size:17px}
+h1,h2,h3,.kufi{font-family:"Noto Kufi Arabic",sans-serif;line-height:1.5}
+button{font-family:inherit;cursor:pointer}
+.q-ar{font-family:Amiri,serif;font-size:1.18em}
+/* hero */
+.hero{position:relative;color:#fff;overflow:hidden;background:radial-gradient(900px 380px at 88% -10%,rgba(201,162,39,.3),transparent 60%),linear-gradient(135deg,var(--navy),var(--navy2) 55%,var(--navy3))}
+.hero::after{content:"";position:absolute;inset:0;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='90'%3E%3Ctext x='14' y='60' font-size='40' fill='%23e6c65c' font-family='serif'%3E%D8%B5%D8%B1%D9%81%3C/text%3E%3C/svg%3E")}
+.hero .in{position:relative;z-index:1;max-width:1100px;margin:auto;padding:38px 22px 34px;display:grid;grid-template-columns:1fr 330px;gap:28px;align-items:center}
+.eyebrow{display:inline-block;background:rgba(201,162,39,.16);border:1px solid rgba(230,198,92,.45);color:var(--gold2);padding:3px 14px;border-radius:99px;font-size:13.5px;font-weight:600}
+.hero h1{margin:10px 0 6px;font-size:clamp(36px,6vw,58px);background:linear-gradient(180deg,#fff 35%,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:0;color:#d7e0f0;max-width:620px}
+.credit{margin-top:14px;display:inline-block;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);padding:5px 14px;border-radius:10px;font-size:14.5px}
+.credit b{color:var(--gold2)}
+.five{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.five div{background:rgba(255,255,255,.07);border:1px solid rgba(230,198,92,.4);border-radius:14px;text-align:center;padding:12px 2px}
+.five b{display:block;font-family:Amiri,serif;font-size:30px;color:var(--gold2);line-height:1.3}
+.five small{font-size:12px;color:#cfd8e8}
+.goldline{height:4px;background:linear-gradient(90deg,transparent,var(--gold),var(--gold2),var(--gold),transparent)}
+/* nav */
+nav.toc{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);box-shadow:0 6px 18px rgba(11,31,58,.06)}
+nav.toc .in{max-width:1100px;margin:auto;padding:8px 16px;display:flex;gap:6px;overflow-x:auto}
+nav.toc a{flex:none;text-decoration:none;color:var(--navy2);font-weight:600;font-size:14px;padding:6px 12px;border-radius:10px;border:1px solid transparent;white-space:nowrap}
+nav.toc a:hover{border-color:var(--gold);background:var(--goldsoft)}
+nav.toc a.on{background:var(--navy);color:#fff}
+.prog{height:3px;background:var(--gold);width:0;transition:width .2s}
+main{max-width:1100px;margin:0 auto;padding:10px 20px 50px}
+section.s{margin-top:34px;scroll-margin-top:70px}
+.sh{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.sh .n{width:44px;height:44px;border-radius:13px;background:linear-gradient(180deg,var(--navy2),var(--navy));color:var(--gold2);display:flex;align-items:center;justify-content:center;font-family:"Noto Kufi Arabic";font-weight:800;font-size:19px;box-shadow:inset 0 -3px 0 var(--gold)}
+.sh h2{margin:0;font-size:24px;color:var(--navy)}
+.sh small{display:block;color:var(--muted);font-size:14px;font-weight:500;font-family:"IBM Plex Sans Arabic"}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px rgba(11,31,58,.06);padding:20px 22px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.obj li{margin:4px 0}
+.obj li::marker{color:var(--gold)}
+.tip{border-inline-start:4px solid var(--gold);background:linear-gradient(90deg,var(--goldsoft),#fff);border-radius:12px;padding:12px 16px;margin-top:14px}
+.tip b{color:var(--navy)}
+.warn{border-inline-start:4px solid var(--bad);background:var(--bads);border-radius:12px;padding:12px 16px;margin-top:14px}
+/* story */
+.story{font-size:18px}
+.story mark{background:none;padding:0 2px;border-bottom:3px solid var(--gold);color:var(--navy);font-weight:700;cursor:pointer}
+.story mark.r{border-color:var(--raf)}.story mark.n{border-color:var(--nasb)}.story mark.j{border-color:var(--jarr)}
+.bubble{margin-top:12px;min-height:52px;background:#f7f9fc;border:1px dashed #c9d3e6;border-radius:12px;padding:10px 14px;color:var(--muted)}
+.bubble b{color:var(--navy)}
+/* words */
+.wcard{border:1px solid var(--line);border-radius:16px;padding:14px 14px 12px;background:#fff;position:relative;overflow:hidden}
+.wcard::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.wcard .w{font-family:Amiri,serif;font-size:34px;color:var(--navy);line-height:1.4}
+.wcard .m{color:var(--muted);font-size:14px}
+.wcard .ex{margin-top:6px;font-size:15.5px}
+/* table */
+table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:16px}
+th,td{padding:10px 12px;text-align:center;border-bottom:1px solid var(--line)}
+th{background:var(--navy);color:#fff;font-family:"Noto Kufi Arabic";font-weight:700;font-size:15px}
+tr:last-child td{border-bottom:0}
+td.r{background:var(--rafs);color:var(--raf);font-weight:700}td.n{background:var(--nasbs);color:var(--nasb);font-weight:700}td.j{background:var(--jarrs);color:var(--jarr);font-weight:700}
+.ar{font-family:Amiri,serif;font-size:21px}
+/* lab */
+.lab{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.seg button{border:1.5px solid #c9d3e6;background:#fff;color:var(--navy2);padding:6px 14px;border-radius:11px;font-weight:700;font-size:15px}
+.seg button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.seg.case button[data-c="r"].on{background:var(--raf);border-color:var(--raf)}
+.seg.case button[data-c="n"].on{background:var(--nasb);border-color:var(--nasb)}
+.seg.case button[data-c="j"].on{background:var(--jarr);border-color:var(--jarr)}
+.out{border-radius:16px;background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;padding:18px 20px;display:flex;flex-direction:column;justify-content:center}
+.out .sent{font-family:Amiri,serif;font-size:30px;line-height:1.7}
+.out .sent em{font-style:normal;color:var(--gold2);border-bottom:2px solid var(--gold)}
+.out .irb{margin-top:10px;background:rgba(255,255,255,.08);border-radius:10px;padding:8px 12px;font-size:15.5px}
+.out .irb b{color:var(--gold2)}
+/* conditions */
+.conds{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.cond{border:1px solid var(--line);border-radius:16px;background:#fff;padding:14px;text-align:center}
+.cond .ic{width:46px;height:46px;margin:0 auto 6px;border-radius:50%;background:var(--goldsoft);color:var(--navy);display:flex;align-items:center;justify-content:center;font-family:"Noto Kufi Arabic";font-weight:800;font-size:20px;border:2px solid var(--gold)}
+.cond h3{margin:2px 0;font-size:16px;color:var(--navy)}
+.cond p{margin:0;font-size:14.5px;color:var(--muted)}
+.checker{margin-top:16px}
+.ex-list{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.ex-list button{border:1.5px solid #c9d3e6;background:#fff;border-radius:12px;padding:6px 14px;font-family:Amiri,serif;font-size:20px;color:var(--navy)}
+.ex-list button.on{border-color:var(--gold);background:var(--goldsoft)}
+.verdict{border-radius:14px;padding:12px 16px;display:none}
+.verdict.show{display:block}
+.verdict.ok{background:var(--oks);border:1px solid #b9dfc9}
+.verdict.no{background:var(--bads);border:1px solid #f1c3be}
+.verdict .chk{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.verdict .chk span{font-size:13.5px;padding:2px 10px;border-radius:99px;background:#fff;border:1px solid var(--line)}
+.verdict .chk .y{color:var(--ok);border-color:#b9dfc9}.verdict .chk .x{color:var(--bad);border-color:#f1c3be}
+/* examples */
+.irab{border:1px solid var(--line);border-radius:16px;background:#fff;margin-bottom:12px;overflow:hidden}
+.irab .top{padding:12px 16px;display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.irab .top .ar{font-size:24px;color:var(--navy)}
+.irab .src{font-size:13px;color:var(--muted)}
+.irab .body{display:none;border-top:1px dashed var(--line);padding:10px 16px;background:#fafbfd}
+.irab.open .body{display:block}
+.btn{border:1px solid var(--line);background:#fff;color:var(--navy2);padding:6px 14px;border-radius:10px;font-weight:600;font-size:14.5px}
+.btn:hover{border-color:var(--gold);background:var(--goldsoft)}
+.btn.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));border-color:var(--gold);color:var(--navy)}
+/* special */
+.spec h3{margin:0 0 6px;color:var(--navy);font-size:17px}
+.spec .ar{font-size:19px}
+/* quiz */
+.qz{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:#fff;margin-bottom:12px}
+.qz .qt{font-weight:600}
+.qz .qt .ar{font-size:21px;color:var(--navy)}
+.qz .tag{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 10px;border-radius:99px;margin-inline-end:6px;background:var(--goldsoft);color:#7a5a00;border:1px solid #ead9a0}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.opts button{text-align:right;border:1.5px solid #c9d3e6;background:#fff;border-radius:12px;padding:8px 12px;font-size:16px;color:var(--ink)}
+.opts button:hover:not(:disabled){border-color:var(--gold);background:var(--goldsoft)}
+.opts button .L{display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:8px;background:var(--navy);color:#fff;font-weight:700;margin-inline-end:8px;font-size:14px}
+.opts button.ok{border-color:var(--ok);background:var(--oks)}.opts button.ok .L{background:var(--ok)}
+.opts button.bad{border-color:var(--bad);background:var(--bads)}.opts button.bad .L{background:var(--bad)}
+.fb{display:none;margin-top:8px;font-size:15px;border-radius:10px;padding:8px 12px;background:#f3f6fb;border:1px solid #dbe3f0}
+.fb.show{display:block}
+.reveal{display:none;margin-top:8px;background:#f7f9fc;border:1px solid #dbe3f0;border-inline-start:4px solid var(--navy3);border-radius:10px;padding:10px 13px}
+.reveal.show{display:block}
+.scorebar{position:sticky;bottom:12px;z-index:15;margin:18px auto 0;max-width:520px;background:var(--navy);color:#fff;border-radius:14px;padding:10px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 10px 30px rgba(11,31,58,.3);border:1px solid var(--gold)}
+.scorebar .bar{flex:1;height:8px;background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden}
+.scorebar .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .3s}
+.scorebar b{color:var(--gold2)}
+/* summary map */
+.map{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center}
+.map .core{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;border-radius:50%;width:170px;height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:4px solid var(--gold);font-family:"Noto Kufi Arabic";font-weight:800;font-size:20px}
+.map .core small{font-family:Amiri,serif;font-weight:400;color:var(--gold2);font-size:17px}
+.map .col{display:flex;flex-direction:column;gap:10px}
+.map .node{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:15px}
+.map .node b{color:var(--navy);display:block;font-family:"Noto Kufi Arabic";font-size:14.5px}
+footer{background:var(--navy);color:#cfd8e8;text-align:center;padding:20px;font-size:14px;border-top:4px solid var(--gold);margin-top:30px}
+footer b{color:var(--gold2)}
+@media (max-width:860px){
+ .hero .in{grid-template-columns:1fr}.grid2,.grid3,.lab,.conds,.opts{grid-template-columns:1fr}
+ .conds{grid-template-columns:1fr 1fr}.map{grid-template-columns:1fr}.map .core{margin:auto}
+ .out .sent{font-size:25px}
+}
+@media print{nav.toc,.scorebar,.btn{display:none!important}.irab .body,.reveal,.fb{display:block!important}.card,.qz,.irab{break-inside:avoid}}
+/* الممنوع من الصرف */
+.five{grid-template-columns:repeat(auto-fit,minmax(92px,1fr))}
+.five b{font-size:24px}
+.hero .in>div{min-width:0}
+@media(max-width:640px){.conds{grid-template-columns:1fr!important}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="in">
+ <div>
+  <span class="eyebrow">✦ النحو والصرف · شرح تفاعلي</span>
+  <h1>الممنوع من الصرف</h1>
+  <p>أسماء معربة لا يلحقها التنوين، تُرفع بالضمة وتُنصب بالفتحة، وتُجرّ بالفتحة نيابة عن الكسرة، إلا إذا أُضيفت أو دخلتها «أل». تعرّف على علل منعها، وجرّبها في المختبر، ثم اختبر نفسك.</p>
+  <span class="credit">إعداد المعلم: <b>محمد السيد محمد</b></span>
+ </div>
+ <div class="five">
+  <div><b>أحمدُ</b><small>علم + وزن الفعل</small></div><div><b>مساجدُ</b><small>منتهى الجموع</small></div><div><b>صحراءُ</b><small>ألف التأنيث</small></div><div><b>عثمانُ</b><small>علم + الألف والنون</small></div><div><b>أحمرُ</b><small>وصف + وزن الفعل</small></div>
+ </div>
+</div></header>
+<div class="goldline"></div>
+<nav class="toc"><div class="in" id="toc">
+ <a href="#s1">نواتج التعلم</a><a href="#s2">تمهيد</a><a href="#s3">التعريف والإعراب</a><a href="#s4">علل المنع</a><a href="#s5">صور المنع</a><a href="#s6">مختبر العلة</a><a href="#s7">مع أل والإضافة</a><a href="#s8">شواهد معربة</a><a href="#s9">أخطاء شائعة</a><a href="#s10">اختبر نفسك</a><a href="#s11">الخلاصة</a>
+</div><div class="prog" id="prog"></div></nav>
+
+<main>
+<section class="s" id="s1"><div class="sh"><span class="n">1</span><h2>نواتج التعلم<small>في نهاية الدرس يُتوقع منك أن:</small></h2></div>
+<div class="card"><ul class="obj">
+ <li>تعرّف الاسم الممنوع من الصرف، وتعرف معنى «الصرف» (تنوين التمكين).</li>
+ <li>تعربه: رفعًا بالضمة، ونصبًا بالفتحة، وجرًّا بالفتحة نيابة عن الكسرة.</li>
+ <li>تحدد علة المنع: ما يمنع وحده، وما يمنع مع العلمية، وما يمنع مع الوصفية.</li>
+ <li>تجرّه بالكسرة إذا أُضيف أو دخلته «أل».</li>
+ <li>تضبطه بلا تنوين في القراءة والكتابة، وتصحّح الأخطاء الشائعة فيه.</li>
+</ul></div></section>
+
+<section class="s" id="s2"><div class="sh"><span class="n">2</span><h2>تمهيد: لاحِظ واستنتِج<small>اضغط على الكلمات الملوّنة في الفقرة</small></h2></div>
+<div class="card">
+ <p class="story q-ar">سافر <mark class="r" data-i="0">إبراهيمُ</mark> مع أسرته إلى <mark class="j" data-i="1">مكةَ</mark>، فصلّى في <mark class="j" data-i="2">المسجدِ</mark> الحرام، ثم زار <mark class="n" data-i="3">مساجدَ</mark> كثيرة، وعبر <mark class="n" data-i="4">صحراءَ</mark> واسعة، ونزل في <mark class="j" data-i="5">أجملِ</mark> الفنادق، وسلّم على صديقه <mark class="j" data-i="6">أحمدَ</mark>.</p>
+ <div class="bubble" id="bubble">اضغط على أي كلمة مُعلَّمة لترى إعرابها…</div>
+ <div class="tip"><b>ماذا تلاحظ؟</b> لم يُنوَّن أيٌّ من (إبراهيم، مكة، مساجد، صحراء، أحمد)، وجاءت «مكةَ» و«أحمدَ» مجرورتين بالفتحة لا بالكسرة. أما «أجملِ» فجُرّت بالكسرة لأنها أُضيفت. هذه الأسماء هي <b>الممنوع من الصرف</b>.</div>
+</div></section>
+
+<section class="s" id="s3"><div class="sh"><span class="n">3</span><h2>التعريف والإعراب<small>من ألفية ابن مالك وشرحها</small></h2></div>
+<div class="card">
+ <div class="tip" style="margin-top:0"><b>قال ابن مالك:</b><br><span class="q-ar">وجُرَّ بالفتحةِ ما لا ينصرفْ ... ما لم يُضَفْ أو يكُ بعدَ «أل» رَدِفْ</span></div>
+ <p>هو الباب <b>الخامس</b> من أبواب النيابة، وفيه تنوب <b>الفتحة عن الكسرة</b>. والممنوع من الصرف: هو <b>الاسم المتمكّن غير الأمكن</b>، لا تنوّنه العرب تنوين الصرف؛ لعلة فيه.</p>
+ <table>
+  <thead><tr><th>الحالة</th><th>العلامة</th><th>مثال</th></tr></thead>
+  <tbody>
+   <tr><td>الرفع</td><td class="r">الضمة (على الأصل)</td><td class="ar">جاء إبراهيمُ</td></tr>
+   <tr><td>النصب</td><td class="n">الفتحة (على الأصل)</td><td class="ar">رأيتُ إبراهيمَ</td></tr>
+   <tr><td>الجر</td><td class="j">الفتحة نيابة عن الكسرة</td><td class="ar">سلّمتُ على إبراهيمَ</td></tr>
+   <tr><td>الجر مع أل أو الإضافة</td><td class="j">الكسرة (على الأصل)</td><td class="ar">في المساجدِ · في أحسنِ تقويم</td></tr>
+  </tbody>
+ </table>
+</div></section>
+
+<section class="s" id="s4"><div class="sh"><span class="n">4</span><h2>علل المنع التسع<small>اضغط على العلة لترى أمثلتها</small></h2></div>
+<div class="tip" style="margin-top:0"><b>جمعها بعضهم في بيتين:</b><br><span class="q-ar">عدلٌ ووصفٌ وتأنيثٌ ومعرفةٌ ... وعُجمةٌ ثمّ جمعٌ ثمّ تركيبُ<br>والنونُ زائدةٌ من قبلِها ألفٌ ... ووزنُ فعلٍ وهذا القولُ تقريبُ</span></div>
+<div class="card checker">
+ <div class="ex-list" id="illaList"></div>
+ <div class="verdict" id="illaOut"></div>
+</div>
+</section>
+
+<section class="s" id="s5"><div class="sh"><span class="n">5</span><h2>صور المنع (إحدى عشرة صورة)<small>علتان تمنعان وحدهما، وست مع العلمية، وثلاث مع الوصفية</small></h2></div>
+<div class="conds">
+ <div class="cond"><div class="ic">1</div><h3>ما يمنع وحده</h3><p><b>ألف التأنيث</b> ممدودة أو مقصورة: صحراء، حمراء، أصدقاء، سلمى، حُبلى.<br><b>صيغة منتهى الجموع</b> (مفاعل، مفاعيل، أفاعيل): مساجد، دراهم، مصابيح، عصافير.</p></div>
+ <div class="cond"><div class="ic">2</div><h3>العلمية مع…</h3><p>العُجمة: إبراهيم، إسماعيل · العدل: عُمَر · التأنيث: فاطمة، عائشة، زينب، حمزة · التركيب المزجي: بعلبك، حضرموت · الألف والنون: عثمان، سلمان · وزن الفعل: أحمد، يزيد.</p></div>
+ <div class="cond"><div class="ic">3</div><h3>الوصفية مع…</h3><p>العدل: مَثنى، ثُلاث، رُباع · الألف والنون: سكران، عطشان، غضبان · وزن الفعل: أحمر، أصفر، أفضل، أكبر.</p></div>
+</div>
+<div class="tip"><b>لطيفة من الشرح:</b> ألّف بعض علماء شنقيط رسالة في صرف «عُمَر»، فلم يوافقه العلماء، وقال بعضهم: لا ندري ما الذي جعلهم يصرفونه؛ أينكرون علميته أم عدله؟ وكلاهما لا ينكره أحد.</div>
+</section>
+
+<section class="s" id="s6"><div class="sh"><span class="n">6</span><h2>مختبر العلة<small>اختر الاسم، ثم الحالة، وشاهد العلة والإعراب</small></h2></div>
+<div class="lab">
+ <div class="card">
+  <div class="kufi" style="font-weight:700;color:var(--navy)">1) اختر الاسم</div>
+  <div class="seg" id="segW"></div>
+  <div class="kufi" style="font-weight:700;color:var(--navy)">2) اختر الحالة</div>
+  <div class="seg case" id="segC"></div>
+  <div class="kufi" style="font-weight:700;color:var(--navy)">3) ماذا اتصل به؟</div>
+  <div class="seg" id="segV"></div>
+ </div>
+ <div class="out"><div class="sent" id="sent"></div><div class="irb" id="irb"></div></div>
+</div>
+</section>
+
+<section class="s" id="s7"><div class="sh"><span class="n">7</span><h2>«ما لم يُضَفْ أو يكُ بعدَ أل رَدِفْ»<small>متى يعود الجر بالكسرة؟</small></h2></div>
+<div class="grid2 spec">
+ <div class="card"><h3>إذا أُضيف</h3><p><span class="ar">﴿لَقَدْ خَلَقْنَا الْإِنْسَانَ فِي أَحْسَنِ تَقْوِيمٍ﴾</span> (التين: 4)<br>«أحسن» ممنوعة من الصرف (وصف على وزن أفعل)، لكنها لما أُضيفت إلى «تقويم» جُرّت بالكسرة.</p></div>
+ <div class="card"><h3>إذا دخلته «أل»</h3><p><span class="ar">﴿وَأَنْتُمْ عَاكِفُونَ فِي الْمَسَاجِدِ﴾</span> (البقرة: 187)<br>«المساجد» جُرّت بالكسرة مع أنها على صيغة منتهى الجموع؛ لأن فيها «أل».</p></div>
+ <div class="card"><h3>العلم وحده لا يمنع</h3><p><span class="ar">مررتُ بمحمدٍ وخالدٍ</span> ← مصروفان؛ لأن العلمية وحدها لا تمنع حتى تنضم إليها علة أخرى.</p></div>
+ <div class="card"><h3>لا تنوين أبدًا</h3><p><span class="ar">رأيتُ أحمدَ</span> لا «أحمدًا»، و<span class="ar">هذه صحراءُ</span> لا «صحراءٌ». فالمنع من الصرف هو المنع من التنوين أولًا.</p></div>
+</div>
+</section>
+
+<section class="s" id="s8"><div class="sh"><span class="n">8</span><h2>شواهد معربة<small>اضغط «أظهر الإعراب» لكل شاهد</small></h2></div>
+<div id="irabs"></div>
+</section>
+
+<section class="s" id="s9"><div class="sh"><span class="n">9</span><h2>أخطاء شائعة… وتصويبها</h2></div>
+<div class="card">
+<table>
+ <thead><tr><th>الخطأ</th><th>الصواب</th><th>السبب</th></tr></thead>
+ <tbody>
+  <tr><td class="ar" style="color:var(--bad)">رأيتُ أحمدًا</td><td class="ar" style="color:var(--ok)">رأيتُ أحمدَ</td><td>ممنوع من الصرف لا يُنوَّن</td></tr>
+  <tr><td class="ar" style="color:var(--bad)">صلّيتُ في مساجدٍ كثيرة</td><td class="ar" style="color:var(--ok)">صلّيتُ في مساجدَ كثيرة</td><td>يُجرّ بالفتحة بلا تنوين</td></tr>
+  <tr><td class="ar" style="color:var(--bad)">سافرتُ إلى مكةِ</td><td class="ar" style="color:var(--ok)">سافرتُ إلى مكةَ</td><td>علم مؤنث يُجرّ بالفتحة</td></tr>
+  <tr><td class="ar" style="color:var(--bad)">مشيتُ في الشوارعَ</td><td class="ar" style="color:var(--ok)">مشيتُ في الشوارعِ</td><td>دخلته «أل» فيُجرّ بالكسرة</td></tr>
+  <tr><td class="ar" style="color:var(--bad)">استمتعنا بأجملَ الأيام</td><td class="ar" style="color:var(--ok)">استمتعنا بأجملِ الأيام</td><td>مضاف فيُجرّ بالكسرة</td></tr>
+  <tr><td class="ar" style="color:var(--bad)">مررتُ بمحمدَ</td><td class="ar" style="color:var(--ok)">مررتُ بمحمدٍ</td><td>«محمد» مصروف؛ ليس فيه علة ثانية</td></tr>
+ </tbody>
+</table>
+<div class="warn"><b>انتبه:</b> اسأل نفسك قبل الضبط: هل في الاسم علة منع؟ ثم: هل دخلته «أل» أو أُضيف؟ فإن كان ممنوعًا ومجرّدًا فلا تنوين، وجرّه بالفتحة.</div>
+</div></section>
+
+<section class="s" id="s10"><div class="sh"><span class="n">10</span><h2>اختبر نفسك<small>أسئلة بنمط الامتحانات</small></h2></div>
+<div id="quiz"></div>
+<div class="scorebar"><span>نتيجتك: <b id="sc">0</b> / <span id="tot">0</span></span><span class="bar"><i id="scbar"></i></span><button class="btn" id="reset" style="padding:3px 10px">إعادة</button></div>
+<div class="tip">هل أتقنت الدرس؟ انتقل إلى <b>مسار إتقان الممنوع من الصرف</b> في «مهارات النحو» لتتدرّب حتى الإتقان.</div>
+</section>
+
+<section class="s" id="s11"><div class="sh"><span class="n">11</span><h2>الخلاصة في خريطة</h2></div>
+<div class="card"><div class="map">
+ <div class="col">
+  <div class="node"><b>تعريفه</b>اسم معرب لا يلحقه تنوين الصرف لعلة فيه</div>
+  <div class="node"><b>إعرابه</b><span style="color:var(--raf)">الضمة رفعًا</span> · <span style="color:var(--nasb)">الفتحة نصبًا</span> · <span style="color:var(--jarr)">الفتحة جرًّا</span></div>
+  <div class="node"><b>يُجرّ بالكسرة</b>إذا أُضيف أو دخلته «أل»</div>
+ </div>
+ <div class="core">الممنوع من الصرف<small>يُجرّ بالفتحة</small></div>
+ <div class="col">
+  <div class="node"><b>يمنع وحده</b>ألف التأنيث · صيغة منتهى الجموع</div>
+  <div class="node"><b>مع العلمية</b>العجمة · العدل · التأنيث · التركيب المزجي · الألف والنون · وزن الفعل</div>
+  <div class="node"><b>مع الوصفية</b>العدل · الألف والنون · وزن الفعل</div>
+ </div>
+</div></div>
+</section>
+</main>
+<footer>إعداد المعلم: <b>محمد السيد محمد</b> — الممنوع من الصرف · شرح تفاعلي</footer>
+
+<script>
+const $=s=>document.querySelector(s);
+const STORY=[
+ '<b>إبراهيمُ:</b> فاعل مرفوع وعلامة رفعه <b style="color:var(--raf)">الضمة</b> بلا تنوين؛ لأنه ممنوع من الصرف للعلمية والعُجمة.',
+ '<b>مكةَ:</b> اسم مجرور بـ«إلى» وعلامة جره <b style="color:var(--jarr)">الفتحة نيابة عن الكسرة</b>؛ لأنه ممنوع من الصرف للعلمية والتأنيث.',
+ '<b>المسجدِ:</b> اسم مجرور بالكسرة، وهو مصروف أصلًا (مفرد، ليس فيه علة).',
+ '<b>مساجدَ:</b> مفعول به منصوب وعلامة نصبه <b style="color:var(--nasb)">الفتحة</b> بلا تنوين؛ لأنه على صيغة منتهى الجموع.',
+ '<b>صحراءَ:</b> مفعول به منصوب وعلامة نصبه <b style="color:var(--nasb)">الفتحة</b> بلا تنوين؛ لأنه مختوم بألف التأنيث الممدودة.',
+ '<b>أجملِ:</b> اسم مجرور وعلامة جره <b style="color:var(--jarr)">الكسرة</b>؛ لأنه أُضيف إلى «الفنادق»، مع أنه ممنوع من الصرف (وصف على وزن أفعل).',
+ '<b>أحمدَ:</b> بدل مجرور وعلامة جره <b style="color:var(--jarr)">الفتحة نيابة عن الكسرة</b>؛ لأنه ممنوع من الصرف للعلمية ووزن الفعل.'];
+document.querySelectorAll('.story mark').forEach(m=>m.onclick=()=>{$('#bubble').innerHTML=STORY[+m.dataset.i]});
+/* العلل */
+const IL=[
+ ['العدل','تحويل الاسم من صيغة إلى أخرى مع بقاء معناه.','عُمَر (عن عامر) · مَثنى، ثُلاث، رُباع'],
+ ['الوصف','أن يكون الاسم صفة.','أحمر، سكران، ثُلاث'],
+ ['التأنيث','بالتاء أو بالمعنى أو بألف التأنيث.','فاطمة، زينب، حمزة · صحراء، سلمى'],
+ ['المعرفة (العلمية)','أن يكون الاسم علمًا، ولا تمنع وحدها.','أحمد، عثمان، إبراهيم'],
+ ['العُجمة','أن يكون العلم أعجميًّا.','إبراهيم، إسماعيل، يوسف'],
+ ['الجمع','صيغة منتهى الجموع، وتمنع وحدها.','مساجد، دراهم، مصابيح'],
+ ['التركيب','التركيب المزجي في الأعلام.','بعلبك، حضرموت'],
+ ['الألف والنون الزائدتان','في آخر العلم أو الصفة.','عثمان، سلمان · عطشان، غضبان'],
+ ['وزن الفعل','أن يكون الاسم على وزن خاص بالفعل أو غالب فيه.','أحمد، يزيد · أكبر، أصفر']];
+$('#illaList').innerHTML=IL.map((c,i)=>`<button data-i="${i}">${c[0]}</button>`).join('');
+document.querySelectorAll('#illaList button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('#illaList button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+ const c=IL[+b.dataset.i];const v=$('#illaOut');v.className='verdict show ok';
+ v.innerHTML=`<b class="kufi" style="color:var(--navy)">${c[0]}</b><br>${c[1]}<br><span class="ar" style="font-size:20px">${c[2]}</span>`;});
+/* المختبر */
+const D={
+ 'أحمد':{illa:'العلمية ووزن الفعل',r:['جاء {} مبكرًا','أحمدُ','فاعل'],n:['رأيتُ {} في المكتبة','أحمدَ','مفعول به'],j:['سلّمتُ على {}','أحمدَ','اسم مجرور'],al:null,ad:null},
+ 'إبراهيم':{illa:'العلمية والعُجمة',r:['رفع {} القواعد','إبراهيمُ','فاعل'],n:['إنّ {} كان أمة','إبراهيمَ','اسم إنّ'],j:['اتبعْ ملةَ {}','إبراهيمَ','مضاف إليه'],al:null,ad:null},
+ 'فاطمة':{illa:'العلمية والتأنيث',r:['نجحتْ {} بتفوق','فاطمةُ','فاعل'],n:['كافأتُ {}','فاطمةَ','مفعول به'],j:['استمعتُ إلى {}','فاطمةَ','اسم مجرور'],al:null,ad:null},
+ 'مساجد':{illa:'صيغة منتهى الجموع (مفاعل)',r:['في المدينة {} قديمة','مساجدُ','مبتدأ مؤخر'],n:['زرنا {} كثيرة','مساجدَ','مفعول به'],j:['صلّيتُ في {} كثيرة','مساجدَ','اسم مجرور'],al:['صلّيتُ في {}','المساجدِ'],ad:['صلّيتُ في {}','مساجدِ المدينة']},
+ 'صحراء':{illa:'ألف التأنيث الممدودة',r:['هذه {} واسعة','صحراءُ','خبر'],n:['قطعنا {} واسعة','صحراءَ','مفعول به'],j:['سرنا في {} واسعة','صحراءَ','اسم مجرور'],al:['سرنا في {}','الصحراءِ'],ad:['سرنا في {}','صحراءِ الربع الخالي']},
+ 'أفضل':{illa:'الوصفية ووزن الفعل',r:['هذا كتابٌ {} من غيره','أفضلُ','نعت'],n:['اخترتُ كتابًا {}','أفضلَ','نعت'],j:['مررتُ بطالبٍ {} من غيره','أفضلَ','نعت'],al:['اعتنيتُ ب{}','الأفضلِ'],ad:['اعتنيتُ ب{}','أفضلِ الكتب']},
+ 'عطشان':{illa:'الوصفية وزيادة الألف والنون',r:['جاء رجلٌ {}','عطشانُ','نعت'],n:['رأيتُ رجلًا {}','عطشانَ','نعت'],j:['مررتُ برجلٍ {}','عطشانَ','نعت'],al:null,ad:null}};
+const CN={r:['الضمة','مرفوع','رفعه'],n:['الفتحة','منصوب','نصبه'],j:['الفتحة نيابة عن الكسرة','مجرور','جره']};
+const L={w:'أحمد',c:'r',v:'none'};
+function seg(el,items,cur,key){el.innerHTML=items.map(([v,t])=>`<button data-v="${v}" ${key==='c'?`data-c="${v}"`:''} class="${String(v)===String(cur)?'on':''}">${t}</button>`).join('');
+ el.querySelectorAll('button').forEach(b=>b.onclick=()=>{L[key]=b.dataset.v;if(key==='w'||(key==='c'&&b.dataset.v!=='j'))L.v='none';lab()})}
+function lab(){
+ const d=D[L.w];
+ seg($('#segW'),Object.keys(D).map(k=>[k,k]),L.w,'w');
+ seg($('#segC'),[['r','الرفع'],['n','النصب'],['j','الجر']],L.c,'c');
+ const vs=[['none','مجرّد']];if(L.c==='j'){if(d.al)vs.push(['al','دخلته أل']);if(d.ad)vs.push(['ad','مضاف'])}
+ seg($('#segV'),vs,L.v,'v');
+ if(L.c==='j'&&L.v!=='none'){const [tpl,form]=d[L.v];$('#sent').innerHTML=tpl.replace('{}',`<em>${form}</em>`);
+  $('#irb').innerHTML=`<b>${form.split(' ')[0]}:</b> اسم مجرور وعلامة جره <b>الكسرة</b>؛ لأنه ${L.v==='al'?'دخلته «أل»':'أُضيف إلى ما بعده'}، مع أنه في الأصل ممنوع من الصرف (${d.illa}).`;return}
+ const [tpl,form,role]=d[L.c];const c=CN[L.c];
+ $('#sent').innerHTML=tpl.replace('{}',`<em>${form}</em>`);
+ $('#irb').innerHTML=`<b>${form}:</b> ${role} ${c[1]} وعلامة ${c[2]} <b>${c[0]}</b> بلا تنوين؛ لأنه ممنوع من الصرف، والعلة: <b>${d.illa}</b>.`;
+}
+lab();
+/* شواهد */
+const IR=[
+ ['﴿وَشَرَوْهُ بِثَمَنٍ بَخْسٍ دَرَاهِمَ مَعْدُودَةٍ﴾','سورة يوسف: 20','<b>دراهمَ:</b> بدل من «ثمن» مجرور، وعلامة جره الفتحة نيابة عن الكسرة؛ لأنه ممنوع من الصرف لصيغة منتهى الجموع.'],
+ ['﴿لَقَدْ خَلَقْنَا الْإِنْسَانَ فِي أَحْسَنِ تَقْوِيمٍ﴾','سورة التين: 4','<b>أحسنِ:</b> اسم مجرور بـ«في» وعلامة جره الكسرة؛ لأنه مضاف، و«تقويم» مضاف إليه.'],
+ ['﴿وَلَا تُبَاشِرُوهُنَّ وَأَنْتُمْ عَاكِفُونَ فِي الْمَسَاجِدِ﴾','سورة البقرة: 187','<b>المساجدِ:</b> اسم مجرور بـ«في» وعلامة جره الكسرة؛ لدخول «أل» عليه.'],
+ ['﴿وَلَقَدْ زَيَّنَّا السَّمَاءَ الدُّنْيَا بِمَصَابِيحَ﴾','سورة الملك: 5','<b>مصابيحَ:</b> اسم مجرور بالباء وعلامة جره الفتحة نيابة عن الكسرة؛ لأنه على صيغة منتهى الجموع (مفاعيل).'],
+ ['﴿وَإِذْ يَرْفَعُ إِبْرَاهِيمُ الْقَوَاعِدَ مِنَ الْبَيْتِ وَإِسْمَاعِيلُ﴾','سورة البقرة: 127','<b>إبراهيمُ:</b> فاعل مرفوع بالضمة بلا تنوين، و<b>إسماعيلُ</b> معطوف مرفوع؛ وكلاهما ممنوع من الصرف للعلمية والعُجمة.'],
+ ['﴿أُولِي أَجْنِحَةٍ مَثْنَىٰ وَثُلَاثَ وَرُبَاعَ﴾','سورة فاطر: 1','<b>مثنى:</b> نعت لـ«أجنحة» مجرور وعلامة جره الفتحة المقدرة، و<b>ثلاثَ ورباعَ</b> معطوفان مجروران بالفتحة الظاهرة؛ للوصفية والعدل.'],
+ ['﴿فَحَيُّوا بِأَحْسَنَ مِنْهَا أَوْ رُدُّوهَا﴾','سورة النساء: 86','<b>بأحسنَ:</b> اسم مجرور بالباء وعلامة جره الفتحة نيابة عن الكسرة؛ للوصفية ووزن الفعل، ولم يُضف ولم تدخله «أل».']];
+$('#irabs').innerHTML=IR.map((r,i)=>`<div class="irab" id="ir${i}"><div class="top"><div><div class="ar">${r[0]}</div><div class="src">${r[1]}</div></div><button class="btn" data-ir="${i}">أظهر الإعراب</button></div><div class="body">${r[2]}</div></div>`).join('');
+document.querySelectorAll('[data-ir]').forEach(b=>b.onclick=()=>{const e=$('#ir'+b.dataset.ir);const o=e.classList.toggle('open');b.textContent=o?'إخفاء الإعراب':'أظهر الإعراب'});
+/* اختبار */
+const Q=[
+ {t:'اختر',q:'«سلّمتُ على .......... »:',o:['يوسفٍ','يوسفَ','يوسفِ','يوسفُ'],k:1,w:'علم أعجمي ممنوع من الصرف، يُجرّ بالفتحة بلا تنوين.'},
+ {t:'اختر',q:'«صلّيتُ في .......... كثيرة»:',o:['مساجدٍ','مساجدِ','مساجدَ','المساجدَ'],k:2,w:'صيغة منتهى الجموع، تُجرّ بالفتحة.'},
+ {t:'اختر',q:'«مشيتُ في .......... الواسعة»:',o:['الشوارعَ','الشوارعِ','شوارعَ','شوارعٍ'],k:1,w:'دخلته «أل» فيُجرّ بالكسرة.'},
+ {t:'علّل',q:'لماذا جُرّت «أحسن» بالكسرة في ﴿فِي أَحْسَنِ تَقْوِيمٍ﴾؟',o:['لأنها مصروفة','لأنها دخلتها أل','لأنها مضافة','لأنها نعت'],k:2,w:'الممنوع من الصرف إذا أُضيف جُرّ بالكسرة.'},
+ {t:'ميّز',q:'أيّ الأعلام الآتية مصروف؟',o:['عثمان','خالد','زينب','يزيد'],k:1,w:'«خالد» علم عربي مذكر ليس فيه علة ثانية.'},
+ {t:'اختر',q:'علة منع «حضرموت» من الصرف:',o:['العلمية والعجمة','العلمية والتركيب المزجي','العلمية ووزن الفعل','صيغة منتهى الجموع'],k:1,w:'علم مركب تركيبًا مزجيًّا.'},
+ {t:'اختر',q:'علة منع «عطشان» من الصرف:',o:['العلمية وزيادة الألف والنون','الوصفية وزيادة الألف والنون','ألف التأنيث','الوصفية ووزن الفعل'],k:1,w:'صفة مؤنثها «عطشى».'},
+ {t:'اختر',q:'العلتان اللتان تمنعان الاسم من الصرف وحدهما:',o:['العلمية والوصفية','العدل ووزن الفعل','ألف التأنيث وصيغة منتهى الجموع','العجمة والتركيب'],k:2,w:'كما في الشرح: علتان تمنعان بمفردهما.'},
+ {t:'صحّح',q:'صواب الخطأ في: (رأيتُ إبراهيمًا في المسجد):',o:['إبراهيمِ','إبراهيمَ','إبراهيمٌ','لا خطأ'],k:1,w:'مفعول به منصوب بالفتحة بلا تنوين.'},
+ {t:'اختر',q:'إعراب «دراهمَ» في ﴿بِثَمَنٍ بَخْسٍ دَرَاهِمَ﴾:',o:['مفعول به منصوب','بدل مجرور بالفتحة','حال منصوبة','بدل مجرور بالكسرة'],k:1,w:'بدل من «ثمن» المجرور، ممنوع من الصرف.'}];
+const OPEN=[
+ {t:'وظّف',q:'اكتب جملة فيها اسم ممنوع من الصرف مجرور بالفتحة، وأخرى يُجرّ فيها بالكسرة، وعلّل.',a:'سافرتُ إلى دمشقَ (ممنوع للعلمية والتأنيث فجُرّ بالفتحة). · سافرتُ إلى أجملِ المدن (ممنوع لكنه أُضيف فجُرّ بالكسرة).'},
+ {t:'استخرج',q:'استخرج الممنوع من الصرف وعلته من: (زار عثمانُ حدائقَ بغداد مع أصدقاءَ كرام).',a:'عثمانُ: العلمية وزيادة الألف والنون · حدائقَ: صيغة منتهى الجموع · بغدادَ: العلمية والعجمة/التأنيث · أصدقاءَ: ألف التأنيث الممدودة.'}];
+let score=0;const ans={};
+function quiz(){
+ $('#quiz').innerHTML=Q.map((x,i)=>`<div class="qz"><div class="qt"><span class="tag">${x.t}</span>${i+1}. ${x.q}</div><div class="opts">${x.o.map((o,j)=>`<button data-q="${i}" data-j="${j}"><span class="L">${'أبجد'[j]}</span><span class="ar" style="font-size:19px">${o}</span></button>`).join('')}</div><div class="fb" id="fb${i}"></div></div>`).join('')+
+ OPEN.map((x,i)=>`<div class="qz"><div class="qt"><span class="tag">${x.t}</span>${Q.length+i+1}. ${x.q}</div><button class="btn" style="margin-top:8px" data-o="${i}">أظهر الإجابة النموذجية</button><div class="reveal" id="op${i}">${x.a}</div></div>`).join('');
+ $('#tot').textContent=Q.length;
+ document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{
+  const i=+b.dataset.q,j=+b.dataset.j;if(ans[i]!==undefined)return;ans[i]=j;const x=Q[i];
+  document.querySelectorAll(`[data-q="${i}"]`).forEach(o=>{o.disabled=true;if(+o.dataset.j===x.k)o.classList.add('ok');else if(+o.dataset.j===j)o.classList.add('bad')});
+  if(j===x.k)score++;const f=$('#fb'+i);f.classList.add('show');f.innerHTML=(j===x.k?'<b style="color:var(--ok)">✓ أحسنت!</b> ':'<b style="color:var(--bad)">✗ الإجابة الصحيحة: ('+'أبجد'[x.k]+')</b> ')+x.w;
+  $('#sc').textContent=score;$('#scbar').style.width=(score/Q.length*100)+'%';});
+ document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const r=$('#op'+b.dataset.o);const o=r.classList.toggle('show');b.textContent=o?'إخفاء الإجابة':'أظهر الإجابة النموذجية'});
+}
+quiz();
+$('#reset').onclick=()=>{score=0;for(const k in ans)delete ans[k];$('#sc').textContent=0;$('#scbar').style.width='0';quiz()};
+const secs=[...document.querySelectorAll('section.s')],links=[...document.querySelectorAll('#toc a')];
+addEventListener('scroll',()=>{const y=scrollY+90;let c=0;secs.forEach((s,i)=>{if(s.offsetTop<=y)c=i});links.forEach((l,i)=>l.classList.toggle('on',i===c));
+ $('#prog').style.width=(scrollY/(document.body.scrollHeight-innerHeight)*100)+'%'},{passive:true});
+</script>
+</body>
+</html>

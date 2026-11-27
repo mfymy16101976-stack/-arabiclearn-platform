@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light" style="color-scheme:light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الأسماء الخمسة — شرح تفاعلي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@500;700;800&family=Amiri:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b1f3a;--navy2:#13315c;--navy3:#1d4477;--gold:#c9a227;--gold2:#e6c65c;--goldsoft:#f7eecd;
+--ink:#14213a;--muted:#5b6780;--line:#dfe4ee;--bg:#f4f6fa;--card:#fff;
+--raf:#1d4ed8;--rafs:#e6eeff;--nasb:#15803d;--nasbs:#e4f5ea;--jarr:#b45309;--jarrs:#fdf0dc;
+--ok:#1f7a4d;--oks:#e3f3ea;--bad:#b3261e;--bads:#fbe7e5}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.9;font-size:17px}
+h1,h2,h3,.kufi{font-family:"Noto Kufi Arabic",sans-serif;line-height:1.5}
+button{font-family:inherit;cursor:pointer}
+.q-ar{font-family:Amiri,serif;font-size:1.18em}
+/* hero */
+.hero{position:relative;color:#fff;overflow:hidden;background:radial-gradient(900px 380px at 88% -10%,rgba(201,162,39,.3),transparent 60%),linear-gradient(135deg,var(--navy),var(--navy2) 55%,var(--navy3))}
+.hero::after{content:"";position:absolute;inset:0;opacity:.08;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Ctext x='18' y='60' font-size='44' fill='%23e6c65c' font-family='serif'%3E%D8%B0%D9%88%3C/text%3E%3C/svg%3E")}
+.hero .in{position:relative;z-index:1;max-width:1100px;margin:auto;padding:38px 22px 34px;display:grid;grid-template-columns:1fr 330px;gap:28px;align-items:center}
+.eyebrow{display:inline-block;background:rgba(201,162,39,.16);border:1px solid rgba(230,198,92,.45);color:var(--gold2);padding:3px 14px;border-radius:99px;font-size:13.5px;font-weight:600}
+.hero h1{margin:10px 0 6px;font-size:clamp(36px,6vw,58px);background:linear-gradient(180deg,#fff 35%,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:0;color:#d7e0f0;max-width:620px}
+.credit{margin-top:14px;display:inline-block;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);padding:5px 14px;border-radius:10px;font-size:14.5px}
+.credit b{color:var(--gold2)}
+.five{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.five div{background:rgba(255,255,255,.07);border:1px solid rgba(230,198,92,.4);border-radius:14px;text-align:center;padding:12px 2px}
+.five b{display:block;font-family:Amiri,serif;font-size:30px;color:var(--gold2);line-height:1.3}
+.five small{font-size:12px;color:#cfd8e8}
+.goldline{height:4px;background:linear-gradient(90deg,transparent,var(--gold),var(--gold2),var(--gold),transparent)}
+/* nav */
+nav.toc{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);box-shadow:0 6px 18px rgba(11,31,58,.06)}
+nav.toc .in{max-width:1100px;margin:auto;padding:8px 16px;display:flex;gap:6px;overflow-x:auto}
+nav.toc a{flex:none;text-decoration:none;color:var(--navy2);font-weight:600;font-size:14px;padding:6px 12px;border-radius:10px;border:1px solid transparent;white-space:nowrap}
+nav.toc a:hover{border-color:var(--gold);background:var(--goldsoft)}
+nav.toc a.on{background:var(--navy);color:#fff}
+.prog{height:3px;background:var(--gold);width:0;transition:width .2s}
+main{max-width:1100px;margin:0 auto;padding:10px 20px 50px}
+section.s{margin-top:34px;scroll-margin-top:70px}
+.sh{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.sh .n{width:44px;height:44px;border-radius:13px;background:linear-gradient(180deg,var(--navy2),var(--navy));color:var(--gold2);display:flex;align-items:center;justify-content:center;font-family:"Noto Kufi Arabic";font-weight:800;font-size:19px;box-shadow:inset 0 -3px 0 var(--gold)}
+.sh h2{margin:0;font-size:24px;color:var(--navy)}
+.sh small{display:block;color:var(--muted);font-size:14px;font-weight:500;font-family:"IBM Plex Sans Arabic"}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 10px 30px rgba(11,31,58,.06);padding:20px 22px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.obj li{margin:4px 0}
+.obj li::marker{color:var(--gold)}
+.tip{border-inline-start:4px solid var(--gold);background:linear-gradient(90deg,var(--goldsoft),#fff);border-radius:12px;padding:12px 16px;margin-top:14px}
+.tip b{color:var(--navy)}
+.warn{border-inline-start:4px solid var(--bad);background:var(--bads);border-radius:12px;padding:12px 16px;margin-top:14px}
+/* story */
+.story{font-size:18px}
+.story mark{background:none;padding:0 2px;border-bottom:3px solid var(--gold);color:var(--navy);font-weight:700;cursor:pointer}
+.story mark.r{border-color:var(--raf)}.story mark.n{border-color:var(--nasb)}.story mark.j{border-color:var(--jarr)}
+.bubble{margin-top:12px;min-height:52px;background:#f7f9fc;border:1px dashed #c9d3e6;border-radius:12px;padding:10px 14px;color:var(--muted)}
+.bubble b{color:var(--navy)}
+/* words */
+.wcard{border:1px solid var(--line);border-radius:16px;padding:14px 14px 12px;background:#fff;position:relative;overflow:hidden}
+.wcard::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.wcard .w{font-family:Amiri,serif;font-size:34px;color:var(--navy);line-height:1.4}
+.wcard .m{color:var(--muted);font-size:14px}
+.wcard .ex{margin-top:6px;font-size:15.5px}
+/* table */
+table{width:100%;border-collapse:separate;border-spacing:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;font-size:16px}
+th,td{padding:10px 12px;text-align:center;border-bottom:1px solid var(--line)}
+th{background:var(--navy);color:#fff;font-family:"Noto Kufi Arabic";font-weight:700;font-size:15px}
+tr:last-child td{border-bottom:0}
+td.r{background:var(--rafs);color:var(--raf);font-weight:700}td.n{background:var(--nasbs);color:var(--nasb);font-weight:700}td.j{background:var(--jarrs);color:var(--jarr);font-weight:700}
+.ar{font-family:Amiri,serif;font-size:21px}
+/* lab */
+.lab{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:stretch}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.seg button{border:1.5px solid #c9d3e6;background:#fff;color:var(--navy2);padding:6px 14px;border-radius:11px;font-weight:700;font-size:15px}
+.seg button.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.seg.case button[data-c="r"].on{background:var(--raf);border-color:var(--raf)}
+.seg.case button[data-c="n"].on{background:var(--nasb);border-color:var(--nasb)}
+.seg.case button[data-c="j"].on{background:var(--jarr);border-color:var(--jarr)}
+.out{border-radius:16px;background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;padding:18px 20px;display:flex;flex-direction:column;justify-content:center}
+.out .sent{font-family:Amiri,serif;font-size:30px;line-height:1.7}
+.out .sent em{font-style:normal;color:var(--gold2);border-bottom:2px solid var(--gold)}
+.out .irb{margin-top:10px;background:rgba(255,255,255,.08);border-radius:10px;padding:8px 12px;font-size:15.5px}
+.out .irb b{color:var(--gold2)}
+/* conditions */
+.conds{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.cond{border:1px solid var(--line);border-radius:16px;background:#fff;padding:14px;text-align:center}
+.cond .ic{width:46px;height:46px;margin:0 auto 6px;border-radius:50%;background:var(--goldsoft);color:var(--navy);display:flex;align-items:center;justify-content:center;font-family:"Noto Kufi Arabic";font-weight:800;font-size:20px;border:2px solid var(--gold)}
+.cond h3{margin:2px 0;font-size:16px;color:var(--navy)}
+.cond p{margin:0;font-size:14.5px;color:var(--muted)}
+.checker{margin-top:16px}
+.ex-list{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.ex-list button{border:1.5px solid #c9d3e6;background:#fff;border-radius:12px;padding:6px 14px;font-family:Amiri,serif;font-size:20px;color:var(--navy)}
+.ex-list button.on{border-color:var(--gold);background:var(--goldsoft)}
+.verdict{border-radius:14px;padding:12px 16px;display:none}
+.verdict.show{display:block}
+.verdict.ok{background:var(--oks);border:1px solid #b9dfc9}
+.verdict.no{background:var(--bads);border:1px solid #f1c3be}
+.verdict .chk{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
+.verdict .chk span{font-size:13.5px;padding:2px 10px;border-radius:99px;background:#fff;border:1px solid var(--line)}
+.verdict .chk .y{color:var(--ok);border-color:#b9dfc9}.verdict .chk .x{color:var(--bad);border-color:#f1c3be}
+/* examples */
+.irab{border:1px solid var(--line);border-radius:16px;background:#fff;margin-bottom:12px;overflow:hidden}
+.irab .top{padding:12px 16px;display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+.irab .top .ar{font-size:24px;color:var(--navy)}
+.irab .src{font-size:13px;color:var(--muted)}
+.irab .body{display:none;border-top:1px dashed var(--line);padding:10px 16px;background:#fafbfd}
+.irab.open .body{display:block}
+.btn{border:1px solid var(--line);background:#fff;color:var(--navy2);padding:6px 14px;border-radius:10px;font-weight:600;font-size:14.5px}
+.btn:hover{border-color:var(--gold);background:var(--goldsoft)}
+.btn.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));border-color:var(--gold);color:var(--navy)}
+/* special */
+.spec h3{margin:0 0 6px;color:var(--navy);font-size:17px}
+.spec .ar{font-size:19px}
+/* quiz */
+.qz{border:1px solid var(--line);border-radius:16px;padding:14px 16px;background:#fff;margin-bottom:12px}
+.qz .qt{font-weight:600}
+.qz .qt .ar{font-size:21px;color:var(--navy)}
+.qz .tag{display:inline-block;font-size:12.5px;font-weight:700;padding:1px 10px;border-radius:99px;margin-inline-end:6px;background:var(--goldsoft);color:#7a5a00;border:1px solid #ead9a0}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.opts button{text-align:right;border:1.5px solid #c9d3e6;background:#fff;border-radius:12px;padding:8px 12px;font-size:16px;color:var(--ink)}
+.opts button:hover:not(:disabled){border-color:var(--gold);background:var(--goldsoft)}
+.opts button .L{display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:8px;background:var(--navy);color:#fff;font-weight:700;margin-inline-end:8px;font-size:14px}
+.opts button.ok{border-color:var(--ok);background:var(--oks)}.opts button.ok .L{background:var(--ok)}
+.opts button.bad{border-color:var(--bad);background:var(--bads)}.opts button.bad .L{background:var(--bad)}
+.fb{display:none;margin-top:8px;font-size:15px;border-radius:10px;padding:8px 12px;background:#f3f6fb;border:1px solid #dbe3f0}
+.fb.show{display:block}
+.reveal{display:none;margin-top:8px;background:#f7f9fc;border:1px solid #dbe3f0;border-inline-start:4px solid var(--navy3);border-radius:10px;padding:10px 13px}
+.reveal.show{display:block}
+.scorebar{position:sticky;bottom:12px;z-index:15;margin:18px auto 0;max-width:520px;background:var(--navy);color:#fff;border-radius:14px;padding:10px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 10px 30px rgba(11,31,58,.3);border:1px solid var(--gold)}
+.scorebar .bar{flex:1;height:8px;background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden}
+.scorebar .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .3s}
+.scorebar b{color:var(--gold2)}
+/* summary map */
+.map{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center}
+.map .core{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;border-radius:50%;width:170px;height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:4px solid var(--gold);font-family:"Noto Kufi Arabic";font-weight:800;font-size:20px}
+.map .core small{font-family:Amiri,serif;font-weight:400;color:var(--gold2);font-size:17px}
+.map .col{display:flex;flex-direction:column;gap:10px}
+.map .node{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-size:15px}
+.map .node b{color:var(--navy);display:block;font-family:"Noto Kufi Arabic";font-size:14.5px}
+footer{background:var(--navy);color:#cfd8e8;text-align:center;padding:20px;font-size:14px;border-top:4px solid var(--gold);margin-top:30px}
+footer b{color:var(--gold2)}
+@media (max-width:860px){
+ .hero .in{grid-template-columns:1fr}.grid2,.grid3,.lab,.conds,.opts{grid-template-columns:1fr}
+ .conds{grid-template-columns:1fr 1fr}.map{grid-template-columns:1fr}.map .core{margin:auto}
+ .out .sent{font-size:25px}
+}
+@media print{nav.toc,.scorebar,.btn{display:none!important}.irab .body,.reveal,.fb{display:block!important}.card,.qz,.irab{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="in">
+ <div>
+  <span class="eyebrow">✦ النحو والصرف · شرح تفاعلي</span>
+  <h1>الأسماء الخمسة</h1>
+  <p>خمسة أسماء معربة تخرج عن العلامات الأصلية، فتُرفع بالواو، وتُنصب بالألف، وتُجرّ بالياء، بشروط محددة. تعرّف عليها، وجرّبها في المختبر، ثم اختبر نفسك.</p>
+  <span class="credit">إعداد المعلم: <b>محمد السيد محمد</b></span>
+ </div>
+ <div class="five">
+  <div><b>أبٌ</b><small>الوالد</small></div><div><b>أخٌ</b><small>الشقيق</small></div><div><b>حَمٌ</b><small>قريب الزوج</small></div><div><b>فُو</b><small>الفم</small></div><div><b>ذُو</b><small>صاحب</small></div>
+ </div>
+</div></header>
+<div class="goldline"></div>
+<nav class="toc"><div class="in" id="toc">
+ <a href="#s1">نواتج التعلم</a><a href="#s2">تمهيد</a><a href="#s3">ما هي؟</a><a href="#s4">علامات الإعراب</a><a href="#s5">مختبر الإعراب</a><a href="#s6">شروط الإعراب بالحروف</a><a href="#s7">حالات خاصة</a><a href="#sadv">مواقع متقدّمة</a><a href="#sshw">شواهد</a><a href="#s8">نماذج معربة</a><a href="#s9">أخطاء شائعة</a><a href="#s10">اختبر نفسك</a><a href="#s11">الخلاصة</a>
+</div><div class="prog" id="prog"></div></nav>
+
+<main>
+<!-- 1 -->
+<section class="s" id="s1"><div class="sh"><span class="n">1</span><h2>نواتج التعلم<small>في نهاية الدرس يُتوقع منك أن:</small></h2></div>
+<div class="card"><ul class="obj">
+ <li>تتعرّف الأسماء الخمسة وتذكر معنى كلٍّ منها.</li>
+ <li>تحدد علامات إعرابها: الواو في الرفع، والألف في النصب، والياء في الجر.</li>
+ <li>تطبّق شروط إعرابها بالحروف، وتميّز متى تُعرب بالحركات.</li>
+ <li>تفرّق بين «ذو» بمعنى صاحب و«ذا» اسم الإشارة، وبين «ذوو/ذوي» الجمع.</li>
+ <li>تُعرب الأسماء الخمسة في جمل وأبيات وآيات إعرابًا صحيحًا، وتصحّح الأخطاء الشائعة فيها.</li>
+</ul></div></section>
+
+<!-- 2 -->
+<section class="s" id="s2"><div class="sh"><span class="n">2</span><h2>تمهيد: لاحِظ واستنتِج<small>اضغط على الكلمات الملوّنة في الفقرة</small></h2></div>
+<div class="card">
+ <p class="story q-ar">إنّ العلم الحقيقي لا ينفصل عن الضمير الإنساني، فـ<mark class="r" data-i="0">أخوك</mark> في الإنسانية يحتاج منك أن توظّف معرفتك لخدمته، وقد كان <mark data-i="1">أبي</mark> يرشدني دائمًا إلى أنّ <mark class="n" data-i="2">ذا</mark> العلم مكرَّم من الجميع، فاستمعْ إلى نصيحة <mark class="j" data-i="3">أبيك</mark>، ولا يخرج من <mark class="j" data-i="4">فيك</mark> إلا الحق.</p>
+ <div class="bubble" id="bubble">اضغط على أي كلمة مُعلَّمة لترى إعرابها…</div>
+ <div class="tip"><b>ماذا تلاحظ؟</b> الكلمات (أخوك، ذا، أبيك، فيك) أصلها: أخ، ذو، أب، فو، وقد تغيّر آخرها بين <b style="color:var(--raf)">الواو</b> و<b style="color:var(--nasb)">الألف</b> و<b style="color:var(--jarr)">الياء</b> حسب موقعها، أما «أبي» فلم تتغيّر لأنها مضافة إلى ياء المتكلم. هذه هي <b>الأسماء الخمسة</b>.</div>
+</div></section>
+
+<!-- 3 -->
+<section class="s" id="s3"><div class="sh"><span class="n">3</span><h2>ما الأسماء الخمسة؟<small>خمسة أسماء معربة، ومعنى كلٍّ منها</small></h2></div>
+<div class="grid3" style="grid-template-columns:repeat(5,1fr)" id="wcards"></div>
+<div class="tip"><b>من ألفية ابن مالك:</b><br><span class="q-ar">وارفعْ بواوٍ وانصبَنَّ بالألفْ ... واجرُرْ بياءٍ ما من الأسما أَصِفْ<br>من ذاك «ذو» إنْ صحبةً أبانا ... والفمُ حيث الميمُ منه بانا<br>أبٌ أخٌ حمٌ كذاك وهَنُ ... والنقصُ في هذا الأخيرِ أحسنُ</span><br>ولذلك يعدّها بعض النحاة ستة بإضافة «هَنٌ»، والأحسن فيه الإعراب بالحركات، فتُدرَّس خمسة.</div>
+</section>
+
+<!-- 4 -->
+<section class="s" id="s4"><div class="sh"><span class="n">4</span><h2>علامات إعرابها<small>تنوب الحروف عن الحركات</small></h2></div>
+<div class="card">
+<table>
+ <thead><tr><th>الاسم</th><th>الرفع ← الواو</th><th>النصب ← الألف</th><th>الجر ← الياء</th></tr></thead>
+ <tbody>
+  <tr><td class="ar">أب</td><td class="r ar">جاء أبوك</td><td class="n ar">أكرمتُ أباك</td><td class="j ar">سلّمتُ على أبيك</td></tr>
+  <tr><td class="ar">أخ</td><td class="r ar">نجح أخوك</td><td class="n ar">شكرتُ أخاك</td><td class="j ar">مررتُ بأخيك</td></tr>
+  <tr><td class="ar">حم</td><td class="r ar">زارنا حموكِ</td><td class="n ar">احترمي حماكِ</td><td class="j ar">أصغيتُ إلى حميكِ</td></tr>
+  <tr><td class="ar">فو</td><td class="r ar">طاب فوك</td><td class="n ar">نظّفْ فاك</td><td class="j ar">لا تقل بفيك إلا خيرًا</td></tr>
+  <tr><td class="ar">ذو</td><td class="r ar">ذو العلم مكرَّم</td><td class="n ar">احترمْ ذا العلم</td><td class="j ar">استمعْ إلى ذي الخبرة</td></tr>
+ </tbody>
+</table>
+<div class="tip"><b>قاعدة ذهبية:</b> الأسماء الخمسة <b>تُرفع بالواو نيابةً عن الضمة، وتُنصب بالألف نيابةً عن الفتحة، وتُجرّ بالياء نيابةً عن الكسرة</b>، إذا استوفت شروطها.</div>
+</div></section>
+
+<!-- 5 -->
+<section class="s" id="s5"><div class="sh"><span class="n">5</span><h2>مختبر الإعراب<small>اختر الاسم والحالة الإعرابية، وشاهد الجملة وإعرابها</small></h2></div>
+<div class="lab">
+ <div class="card">
+  <div class="kufi" style="font-weight:700;color:var(--navy)">1) اختر الاسم</div>
+  <div class="seg" id="segW"></div>
+  <div class="kufi" style="font-weight:700;color:var(--navy)">2) اختر الموقع الإعرابي</div>
+  <div class="seg case" id="segC"></div>
+  <div class="kufi" style="font-weight:700;color:var(--navy)">3) غيّر الموقع داخل الحالة</div>
+  <div class="seg" id="segV"></div>
+ </div>
+ <div class="out"><div class="sent" id="sent"></div><div class="irb" id="irb"></div></div>
+</div>
+</section>
+
+<!-- 6 -->
+<section class="s" id="s6"><div class="sh"><span class="n">6</span><h2>شروط إعرابها بالحروف<small>إذا اختلّ شرط واحد أُعربت بالحركات</small></h2></div>
+<div class="conds">
+ <div class="cond"><div class="ic">1</div><h3>أن تكون مفردة</h3><p>فإن ثُنّيت أو جُمعت أُعربت إعراب المثنى أو الجمع: أَبوان، آباء، إخوة.</p></div>
+ <div class="cond"><div class="ic">2</div><h3>أن تكون مكبّرة</h3><p>فإن صُغّرت أُعربت بالحركات: «هذا أُخَيُّك».</p></div>
+ <div class="cond"><div class="ic">3</div><h3>أن تكون مضافة</h3><p>فإن لم تُضَف أُعربت بالحركات: «له أخٌ كريمٌ».</p></div>
+ <div class="cond"><div class="ic">4</div><h3>لغير ياء المتكلم</h3><p>فإن أُضيفت إليها أُعربت بحركات مقدّرة: «أبي مسافر».</p></div>
+</div>
+<div class="grid2" style="margin-top:12px">
+ <div class="tip" style="margin:0"><b>شرط خاص بـ«فو»:</b> أن تخلو من الميم؛ فإن وُجدت الميم أُعربت بالحركات: «فمُك نظيف، نظّفْ فمَك».</div>
+ <div class="tip" style="margin:0"><b>شرط خاص بـ«ذو»:</b> أن تكون بمعنى «صاحب»، مضافة إلى اسم ظاهر دالّ على جنس (ذو علم، ذو مال)، ولا تضاف إلى ضمير ولا إلى صفة.</div>
+</div>
+<div class="card checker">
+ <div class="kufi" style="font-weight:700;color:var(--navy)">فاحص الشروط: اضغط على كلمة لتعرف هل تُعرب بالحروف أم بالحركات</div>
+ <div class="ex-list" id="exList"></div>
+ <div class="verdict" id="verdict"></div>
+</div>
+</section>
+
+<!-- 7 -->
+<section class="s" id="s7"><div class="sh"><span class="n">7</span><h2>حالات خاصة تستحق الانتباه</h2></div>
+<div class="grid2 spec">
+ <div class="card"><h3>«ذو» و«ذا» اسم الإشارة</h3><p><span class="ar">احترمْ ذا الخلق</span> ← «ذا» بمعنى صاحب: مفعول به منصوب بالألف.<br><span class="ar">ما ذا التعليم؟</span> / <span class="ar">كان ذا التعليمُ نافعًا</span> ← «ذا» اسم إشارة مبني، وما بعده المعرّف بأل بدل.</p><p style="color:var(--muted);font-size:14.5px">علامة التمييز: «ذو» بمعنى صاحب يليها اسم نكرة غالبًا أو معرّف يدل على صفة يملكها صاحبها، ولا تقع اسم إشارة.</p></div>
+ <div class="card"><h3>جمع «ذو»: ذوو / ذوي</h3><p><span class="ar">نجح ذوو العزيمة</span> ← فاعل مرفوع بالواو لأنه <b>ملحق بجمع المذكر السالم</b>.<br><span class="ar">إذا كنتم ذوي رأي</span> ← خبر كان منصوب بالياء (ملحق بجمع المذكر السالم)، وليس من الأسماء الخمسة.</p></div>
+ <div class="card"><h3>مؤنث «ذو»: ذات</h3><p><span class="ar">هي ذاتُ خلقٍ</span> ← «ذات» تُعرب بالحركات: خبر مرفوع بالضمة. ومثناها «ذواتا»، وجمعها «ذوات».</p></div>
+ <div class="card"><h3>المضاف إلى ياء المتكلم</h3><p><span class="ar">إنّ أبي معلّم</span> ← «أبي» اسم إنّ منصوب بالفتحة المقدّرة على ما قبل الياء منع من ظهورها اشتغال المحل بحركة المناسبة، والياء ضمير في محل جر مضاف إليه.</p></div>
+ <div class="card"><h3>«حَم» خاص بأقارب الزوج</h3><p>«حموكِ» تخاطب بها المرأة: أبو زوجها أو أخوه. ولذلك يأتي غالبًا مضافًا إلى كاف المخاطبة أو ضمير المؤنث: <span class="ar">زارها حموها</span>.</p></div>
+ <div class="card"><h3>إذا جاء بعدها ساكن</h3><p>تُحذف حروف العلّة نطقًا لا كتابةً: <span class="ar">جاء أبو الطالبِ</span> تُنطق «أبُ ططالب»، لكنها تُكتب بالواو وتُعرب بالواو.</p></div>
+</div>
+</section>
+
+
+<!-- مواقع متقدمة -->
+<section class="s" id="sadv"><div class="sh"><span class="n">8</span><h2>الأسماء الخمسة في مواقع إعرابية متقدّمة<small>التوابع، وإعمال المشتقات، وكاد وأخواتها، ولا النافية للجنس، وظنّ وأخواتها</small></h2></div>
+<div class="tip" style="margin:0 0 16px"><b>القاعدة الذهبية:</b> حدّد موقع الكلمة أولًا (تابع؟ معمول لمشتق؟ اسم كاد؟ اسم لا؟)، ثم أعطها علامتها: الواو للرفع، والألف للنصب، والياء للجر، ما دامت مستوفية شروطها.</div>
+<div class="adv-list"><div class="card adv-group"><h3><span class="adv-num">1</span>التوابع: النعت والعطف والبدل</h3><p class="adv-rule">التابع يأخذ حكم متبوعه؛ فإن كان المتبوع مرفوعًا رُفع الاسم بالواو، وإن كان منصوبًا نُصب بالألف، وإن كان مجرورًا جُرّ بالياء.</p><div class="irab adv-ex"><div class="top"><div><div class="ar">مررتُ برجلٍ <b>ذي</b> خُلُقٍ.</div><div class="src"><span class="adv-pos">نعت</span> <span class="adv-case" style="color:var(--jarr);background:var(--jarrs)">مجرور بالياء</span></div></div><button class="btn" type="button" data-adv>أظهر الإعراب</button></div><div class="body">ذي: نعت لـ«رجل» مجرور مثله، وعلامة جرّه الياء لأنه من الأسماء الخمسة، وهو مضاف، و«خلقٍ» مضاف إليه مجرور.</div></div><div class="irab adv-ex"><div class="top"><div><div class="ar">رأيتُ عالمًا <b>ذا</b> تواضعٍ.</div><div class="src"><span class="adv-pos">نعت</span> <span class="adv-case" style="color:var(--nasb);background:var(--nasbs)">منصوب بالألف</span></div></div><button class="btn" type="button" data-adv>أظهر الإعراب</button></div><div class="body">ذا: نعت لـ«عالمًا» منصوب مثله، وعلامة نصبه الألف، وهو مضاف، و«تواضعٍ» مضاف إليه مجرور.</div></div><div class="irab adv-ex"><div class="top"><div><div class="ar">سلّمتُ على المعلّمِ و<b>أخيه</b>.</div><div class="src"><span class="adv-pos">معطوف</span> <span class="adv-case" style="color:var(--jarr);background:var(--jarrs)">مجرور بالياء</span></div></div><button class="btn" type="button" data-adv>أظهر الإعراب</button></div><div class="body">أخيه: اسم معطوف على «المعلّم» مجرور، وعلامة جرّه الياء لأنه من الأسماء الخمسة، والهاء ضمير متصل في محل جر مضاف إليه.</div></div><div class="irab adv-ex"><div class="top"><div><div class="ar">استقبلَ المديرُ الطالبَ و<b>أباه</b>.</div><div class="src"><span class="adv-pos">معطوف</span> <span class="adv-case" style="color:var(--nasb);background:var(--nasbs)">منصوب بالألف</span></div></div><button class="btn" type="button" data-adv>أظهر الإعراب</button></div><div class="body">أباه: اسم معطوف على «الطالب» منصوب، وعلامة نصبه الألف، والهاء ضمير في محل جر مضاف إليه.</div></div><div class="irab adv-ex"><div class="top"><div><div class="ar">حضرَ الطبيبُ <b>أبوك</b>.</div><div class="src"><span class="adv-pos">بدل</span> <span class="adv-case" style="color:var(--raf);background:var(--rafs)">مرفوع بالواو</span></div></div><button class="btn" type="button" data-adv>أظهر الإعراب</button></div><div class="body">أبوك: بدل من «الطبيب» مرفوع، وعلامة رفعه الواو، والكاف ضمير في محل جر مضاف إليه.</div></div><div class="irab adv-ex"><div class="top"><div><div class="ar">صافحتُ عليًّا <b>أخاك</b>.</div><div class="src"><span class="adv-pos">بدل</span> <span class="adv-case" style="color:var(--nasb);background:var(--nasbs)">منصوب بالألف</span></div></div><button class="btn" type="button" data-adv>أظهر الإعراب</button></div><div class="body">أخاك: بدل من «عليًّا» منصوب، وعلامة نصبه الألف، والكاف ضمير في محل جر مضاف إليه.</div></div></div><div class="card adv-group"><h3><span class="adv-num">2</span>إعمال المشتقات</h3><p class="adv-rule">المشتق العامل يعمل عمل فعله: اسم الفاعل وصيغة المبالغة ينصبان مفعولًا ويرفعان فاعلًا، والصفة المشبهة ترفع فاعلًا، واسم المفعول يرفع نائب فاعل.</p><div class="irab adv-ex"><div class="top"><div><div class="ar">هذا مُكرِمٌ <b>أخاه</b>.</div><div class="src"><span class="adv-pos">مفعول به لاسم الفاعل</span> <span class="adv-case" style="color:var(--nasb);background:var(--nasbs)">منصوب بالألف</span></div></div><button class="btn" type="button" data-adv>أظهر الإعراب</button></div><div class="body">مكرمٌ: خبر مرفوع، وهو اسم فاعل يعمل عمل فعله، وفاعله ضمير مستتر تقديره هو. أخاه: مفعول به لاسم الفاعل منصوب، وعلامة نصبه الألف، والهاء مضاف إليه.</div></div><div class="irab adv-ex"><div class="top"><div><div class="ar">أمُحترمٌ أنت <b>أباك</b>؟</div><div class="src"><span class="adv-pos">مفعول به لاسم الفاعل</span> <span class="adv-case" style="color:var(--nasb);background:var(--nasbs)">منصوب بالألف</span></div></div><button class="btn" type="button" data-adv>أظهر الإعراب</button></div><div class="body">أباك: مفعول به لاسم الفاعل «محترم» منصوب، وعلامة نصبه الألف. وقد عمل اسم الفاعل لأنه منوّن معتمد على الاستفهام.</div></div><div class="irab adv-ex"><div class="top"><div><div class="ar">المسلمُ نَصُوحٌ <b>أخاه</b>.</div><div class="src"><span class="adv-pos">مفعول به لصيغة المبالغة</span> <span class="adv-case" style="color:var(--nasb);background:var(--nasbs)">منصوب بالألف</span></div></div><button class="btn" type="button" data-adv>أظهر الإعراب</button></div><div class="body">نصوحٌ: خبر مرفوع، وهو صيغة مبالغة على وزن «فَعُول» من «نصح» تعمل عمل فعلها. أخاه: مفعول به لصيغة المبالغة منصوب، وعلامة نصبه الألف.</div></div><div class="irab adv-ex"><div class="top"><div><div class="ar">محمدٌ قائمٌ <b>أبوه</b>.</div><div class="src"><span class="adv-pos">فاعل لاسم الفاعل</span> <span class="adv-case" style="color:var(--raf);background:var(--rafs)">مرفوع بالواو</span></div></div><button class="btn" type="button" data-adv>أظهر الإعراب</button></div><div class="body">أبوه: فاعل لاسم الفاعل «قائم» مرفوع، وعلامة رفعه الواو، والهاء مضاف إليه.</div></div><div class="irab adv-ex"><div class="top"><div><div class="ar">الطالبُ كريمٌ <b>أخوه</b>.</div><div class="src"><span class="adv-pos">فاعل للصفة المشبهة</span> <span class="adv-case" style="color:var(--raf);background:var(--rafs)">مرفوع بالواو</span></div></div><button class="btn" type="button" data-adv>أظهر الإعراب</button></div><div class="body">أخوه: فاعل للصفة المشبهة «كريم» مرفوع، وعلامة رفعه الواو، والهاء مضاف إليه.</div></div><div class="irab adv-ex"><div class="top"><div><div class="ar">الصديقُ محبوبٌ <b>أخوه</b>.</div><div class="src"><span class="adv-pos">نائب فاعل لاسم المفعول</span> <span class="adv-case" style="color:var(--raf);background:var(--rafs)">مرفوع بالواو</span></div></div><button class="btn" type="button" data-adv>أظهر الإعراب</button></div><div class="body">أخوه: نائب فاعل لاسم المفعول «محبوب» مرفوع، وعلامة رفعه الواو. (حوّله إلى فعل: يُحَبّ أخوه).</div></div></div><div class="card adv-group"><h3><span class="adv-num">3</span>كاد وأخواتها (أفعال المقاربة والرجاء والشروع)</h3><p class="adv-rule">تعمل عمل «كان»: ترفع المبتدأ ويسمى اسمها، وخبرها جملة فعلية فعلها مضارع. فإذا جاء اسمها من الأسماء الخمسة رُفع بالواو.</p><div class="irab adv-ex"><div class="top"><div><div class="ar">كاد <b>أخوك</b> يفوزُ بالجائزة.</div><div class="src"><span class="adv-pos">اسم كاد</span> <span class="adv-case" style="color:var(--raf);background:var(--rafs)">مرفوع بالواو</span></div></div><button class="btn" type="button" data-adv>أظهر الإعراب</button></div><div class="body">أخوك: اسم كاد مرفوع، وعلامة رفعه الواو، والكاف مضاف إليه. وجملة «يفوز» في محل نصب خبر كاد.</div></div><div class="irab adv-ex"><div class="top"><div><div class="ar">أوشكَ <b>أبوك</b> أن يصلَ.</div><div class="src"><span class="adv-pos">اسم أوشك</span> <span class="adv-case" style="color:var(--raf);background:var(--rafs)">مرفوع بالواو</span></div></div><button class="btn" type="button" data-adv>أظهر الإعراب</button></div><div class="body">أبوك: اسم أوشك مرفوع، وعلامة رفعه الواو. والمصدر المؤول «أن يصل» في محل نصب خبر أوشك.</div></div><div class="irab adv-ex"><div class="top"><div><div class="ar">عسى <b>ذو</b> الحاجةِ أن تُقضى حاجتُه.</div><div class="src"><span class="adv-pos">اسم عسى</span> <span class="adv-case" style="color:var(--raf);background:var(--rafs)">مرفوع بالواو</span></div></div><button class="btn" type="button" data-adv>أظهر الإعراب</button></div><div class="body">ذو: اسم عسى مرفوع، وعلامة رفعه الواو، وهو مضاف، و«الحاجة» مضاف إليه.</div></div><div class="irab adv-ex"><div class="top"><div><div class="ar">شرعَ <b>أخوك</b> يذاكرُ دروسَه.</div><div class="src"><span class="adv-pos">اسم شرع</span> <span class="adv-case" style="color:var(--raf);background:var(--rafs)">مرفوع بالواو</span></div></div><button class="btn" type="button" data-adv>أظهر الإعراب</button></div><div class="body">أخوك: اسم شرع مرفوع، وعلامة رفعه الواو، وجملة «يذاكر» في محل نصب خبر شرع.</div></div></div><div class="card adv-group"><h3><span class="adv-num">4</span>لا النافية للجنس</h3><p class="adv-rule">اسم «لا» إذا كان مضافًا كان معربًا منصوبًا؛ فإن كان من الأسماء الخمسة نُصب بالألف. أما إذا كان مفردًا غير مضاف فيُبنى على الفتح، ويخرج من الأسماء الخمسة.</p><div class="irab adv-ex"><div class="top"><div><div class="ar">لا <b>ذا</b> علمٍ مُهانٌ.</div><div class="src"><span class="adv-pos">اسم لا مضاف</span> <span class="adv-case" style="color:var(--nasb);background:var(--nasbs)">منصوب بالألف</span></div></div><button class="btn" type="button" data-adv>أظهر الإعراب</button></div><div class="body">ذا: اسم لا النافية للجنس منصوب، وعلامة نصبه الألف لأنه من الأسماء الخمسة، وهو مضاف، و«علمٍ» مضاف إليه. مهانٌ: خبر لا مرفوع.</div></div><div class="irab adv-ex"><div class="top"><div><div class="ar">لا <b>أخا</b> كذبٍ محبوبٌ.</div><div class="src"><span class="adv-pos">اسم لا مضاف</span> <span class="adv-case" style="color:var(--nasb);background:var(--nasbs)">منصوب بالألف</span></div></div><button class="btn" type="button" data-adv>أظهر الإعراب</button></div><div class="body">أخا: اسم لا النافية للجنس منصوب، وعلامة نصبه الألف، و«كذبٍ» مضاف إليه. محبوبٌ: خبر لا مرفوع.</div></div><div class="irab adv-ex"><div class="top"><div><div class="ar">لا <b>أخَ</b> لي في هذه المدينة.</div><div class="src"><span class="adv-pos">اسم لا مفرد</span> <span class="adv-case" style="color:#64748b;background:#eef2f6">مبني على الفتح</span></div></div><button class="btn" type="button" data-adv>أظهر الإعراب</button></div><div class="body">أخَ: اسم لا النافية للجنس مبني على الفتح في محل نصب؛ لأنه مفرد غير مضاف، فلا يُعرب إعراب الأسماء الخمسة. «لي»: جار ومجرور متعلق بمحذوف خبر لا.</div></div></div><div class="card adv-group"><h3><span class="adv-num">5</span>ظنّ وأخواتها</h3><p class="adv-rule">تنصب مفعولين أصلهما مبتدأ وخبر؛ فإذا كان أحدهما من الأسماء الخمسة نُصب بالألف.</p><div class="irab adv-ex"><div class="top"><div><div class="ar">ظننتُ <b>أخاك</b> مسافرًا.</div><div class="src"><span class="adv-pos">مفعول أول</span> <span class="adv-case" style="color:var(--nasb);background:var(--nasbs)">منصوب بالألف</span></div></div><button class="btn" type="button" data-adv>أظهر الإعراب</button></div><div class="body">أخاك: مفعول به أول منصوب، وعلامة نصبه الألف، والكاف مضاف إليه. مسافرًا: مفعول به ثانٍ منصوب.</div></div><div class="irab adv-ex"><div class="top"><div><div class="ar">وجدتُ الكريمَ <b>ذا</b> مروءةٍ.</div><div class="src"><span class="adv-pos">مفعول ثانٍ</span> <span class="adv-case" style="color:var(--nasb);background:var(--nasbs)">منصوب بالألف</span></div></div><button class="btn" type="button" data-adv>أظهر الإعراب</button></div><div class="body">ذا: مفعول به ثانٍ منصوب، وعلامة نصبه الألف، و«مروءةٍ» مضاف إليه.</div></div></div></div>
+<div class="card adv-quiz"><h3>تحقّق سريع: اختر الصواب</h3><div class="adv-q" data-a="2"><p class="ar">1. مررتُ بصديقٍ ـــــ فضلٍ.</p><div class="adv-opts"><button type="button" class="btn adv-opt" data-i="0">ذو</button><button type="button" class="btn adv-opt" data-i="1">ذا</button><button type="button" class="btn adv-opt" data-i="2">ذي</button></div><p class="adv-fb">«ذي» نعت لـ«صديق» المجرور، فيُجرّ بالياء.</p></div><div class="adv-q" data-a="2"><p class="ar">2. كاد ـــــ يسقطُ من شدّة التعب.</p><div class="adv-opts"><button type="button" class="btn adv-opt" data-i="0">أخاك</button><button type="button" class="btn adv-opt" data-i="1">أخيك</button><button type="button" class="btn adv-opt" data-i="2">أخوك</button></div><p class="adv-fb">اسم كاد مرفوع بالواو.</p></div><div class="adv-q" data-a="1"><p class="ar">3. لا ـــــ مالٍ بخيلٌ محمود.</p><div class="adv-opts"><button type="button" class="btn adv-opt" data-i="0">ذو</button><button type="button" class="btn adv-opt" data-i="1">ذا</button><button type="button" class="btn adv-opt" data-i="2">ذي</button></div><p class="adv-fb">اسم لا النافية للجنس المضاف منصوب بالألف.</p></div><div class="adv-q" data-a="1"><p class="ar">4. الفتى مطيعٌ ـــــ.</p><div class="adv-opts"><button type="button" class="btn adv-opt" data-i="0">أبيه</button><button type="button" class="btn adv-opt" data-i="1">أباه</button><button type="button" class="btn adv-opt" data-i="2">أبوه</button></div><p class="adv-fb">«مطيع» اسم فاعل من «أطاع» المتعدي، و«أباه» مفعول به له منصوب بالألف.</p></div><div class="adv-q" data-a="2"><p class="ar">5. زارنا خالدٌ و ـــــ.</p><div class="adv-opts"><button type="button" class="btn adv-opt" data-i="0">أخيه</button><button type="button" class="btn adv-opt" data-i="1">أخاه</button><button type="button" class="btn adv-opt" data-i="2">أخوه</button></div><p class="adv-fb">معطوف على «خالد» المرفوع، فيُرفع بالواو.</p></div><div class="adv-q" data-a="1"><p class="ar">6. الطالبُ مشهورٌ ـــــ بالكرم.</p><div class="adv-opts"><button type="button" class="btn adv-opt" data-i="0">أبيه</button><button type="button" class="btn adv-opt" data-i="1">أبوه</button><button type="button" class="btn adv-opt" data-i="2">أباه</button></div><p class="adv-fb">نائب فاعل لاسم المفعول «مشهور» مرفوع بالواو.</p></div><p class="adv-score" aria-live="polite"></p></div>
+<style>
+.adv-list{display:flex;flex-direction:column;gap:16px}
+.adv-group h3{display:flex;align-items:center;gap:10px;margin:0 0 6px;color:var(--navy)}
+.adv-num{width:30px;height:30px;border-radius:9px;display:inline-grid;place-items:center;background:var(--goldsoft);color:var(--navy);font-weight:800}
+.adv-rule{margin:0 0 12px;color:var(--muted);line-height:1.9}
+.adv-pos{font-weight:700;color:var(--navy)}
+.adv-case{display:inline-block;padding:1px 10px;border-radius:99px;font-weight:700;font-size:12.5px;margin-inline-start:6px}
+.adv-ex .ar b{color:var(--navy);background:linear-gradient(transparent 60%,var(--goldsoft) 60%)}
+.adv-q{padding:12px 0;border-bottom:1px dashed var(--line)}
+.adv-q:last-of-type{border-bottom:0}
+.adv-q .ar{margin:0 0 8px}
+.adv-opts{display:flex;flex-wrap:wrap;gap:8px}
+.adv-opt.ok{background:var(--nasb)!important;color:#fff!important;border-color:var(--nasb)!important}
+.adv-opt.no{background:var(--jarrs)!important;color:var(--jarr)!important;border-color:var(--jarr)!important}
+.adv-fb{display:none;margin:8px 0 0;color:var(--muted)}
+.adv-q.done .adv-fb{display:block}
+.adv-score{font-weight:800;color:var(--navy)}
+@media print{.adv-ex .body,.adv-fb{display:block!important}.adv-group{break-inside:auto}}
+</style>
+<script>
+document.querySelectorAll('#sadv [data-adv]').forEach(b=>b.addEventListener('click',()=>{const r=b.closest('.irab');r.classList.toggle('open');b.textContent=r.classList.contains('open')?'إخفاء الإعراب':'أظهر الإعراب';}));
+(function(){let right=0,done=0;const qs=document.querySelectorAll('.adv-q'),sc=document.querySelector('.adv-score');
+qs.forEach(q=>q.querySelectorAll('.adv-opt').forEach(o=>o.addEventListener('click',()=>{if(q.classList.contains('done'))return;q.classList.add('done');done++;const a=+q.dataset.a,i=+o.dataset.i;if(i===a)right++;else o.classList.add('no');q.querySelectorAll('.adv-opt')[a].classList.add('ok');if(done===qs.length)sc.textContent='نتيجتك: '+right+' من '+qs.length+(right===qs.length?' — ممتاز!':' — راجع الأمثلة المعربة أعلاه.');})));})();
+</script>
+</section>
+
+
+<!-- شواهد -->
+<section class="s" id="sshw"><div class="sh"><span class="n">9</span><h2>شواهد من القرآن الكريم والشعر العربي<small>مرتّبة حسب الموقع الإعرابي · اضغط «أظهر الإعراب»</small></h2></div>
+<div class="shw-filter" role="group" aria-label="تصفية الشواهد"><button type="button" class="btn on" data-f="all">الكل</button><button type="button" class="btn" data-f="adv-k-q">القرآن الكريم</button><button type="button" class="btn" data-f="adv-k-p">الشعر</button></div>
+<div class="adv-list"><div class="card adv-group"><h3><span class="adv-num">1</span>الرفع بالواو</h3><div class="irab adv-ex shw"><div class="top"><div><div class="ar shq">﴿وَأَبُونَا شَيْخٌ كَبِيرٌ﴾</div><div class="src"><span class="shw-kind adv-k-q">قرآن</span> سورة القصص: 23</div><div class="src" style="margin-top:4px"><span class="adv-pos">«أبونا»: مبتدأ</span> <span class="adv-case" style="color:var(--raf);background:var(--rafs)">مرفوع بالواو</span></div></div><button class="btn" type="button" data-adv>أظهر الإعراب</button></div><div class="body">أبونا: مبتدأ مرفوع، وعلامة رفعه الواو لأنه من الأسماء الخمسة، و«نا» ضمير متصل في محل جر مضاف إليه. شيخٌ: خبر مرفوع.</div></div><div class="irab adv-ex shw"><div class="top"><div><div class="ar shq">﴿قَالَ أَبُوهُمْ إِنِّي لَأَجِدُ رِيحَ يُوسُفَ﴾</div><div class="src"><span class="shw-kind adv-k-q">قرآن</span> سورة يوسف: 94</div><div class="src" style="margin-top:4px"><span class="adv-pos">«أبوهم»: فاعل</span> <span class="adv-case" style="color:var(--raf);background:var(--rafs)">مرفوع بالواو</span></div></div><button class="btn" type="button" data-adv>أظهر الإعراب</button></div><div class="body">أبوهم: فاعل مرفوع، وعلامة رفعه الواو، و«هم» ضمير في محل جر مضاف إليه.</div></div><div class="irab adv-ex shw"><div class="top"><div><div class="ar shq">﴿وَإِن كَانَ ذُو عُسْرَةٍ فَنَظِرَةٌ إِلَىٰ مَيْسَرَةٍ﴾</div><div class="src"><span class="shw-kind adv-k-q">قرآن</span> سورة البقرة: 280</div><div class="src" style="margin-top:4px"><span class="adv-pos">«ذو»: فاعل كان التامة</span> <span class="adv-case" style="color:var(--raf);background:var(--rafs)">مرفوع بالواو</span></div></div><button class="btn" type="button" data-adv>أظهر الإعراب</button></div><div class="body">كان: فعل ماضٍ تام بمعنى «وُجِد». ذو: فاعل مرفوع، وعلامة رفعه الواو، وهو مضاف، و«عسرةٍ» مضاف إليه.</div></div><div class="irab adv-ex shw"><div class="top"><div><div class="ar">ذو العقلِ يشقى في النعيمِ بعقلِه ... وأخو الجهالةِ في الشقاوةِ ينعمُ</div><div class="src"><span class="shw-kind adv-k-p">شعر</span> المتنبي</div><div class="src" style="margin-top:4px"><span class="adv-pos">«ذو / أخو»: مبتدأ</span> <span class="adv-case" style="color:var(--raf);background:var(--rafs)">مرفوع بالواو</span></div></div><button class="btn" type="button" data-adv>أظهر الإعراب</button></div><div class="body">ذو: مبتدأ مرفوع بالواو، و«العقل» مضاف إليه، وجملة «يشقى» خبر. وأخو: الواو عاطفة، و«أخو» مبتدأ مرفوع بالواو، و«الجهالة» مضاف إليه، وجملة «ينعم» خبر.</div></div></div><div class="card adv-group"><h3><span class="adv-num">2</span>النصب بالألف</h3><div class="irab adv-ex shw"><div class="top"><div><div class="ar shq">﴿وَآتِ ذَا الْقُرْبَىٰ حَقَّهُ﴾</div><div class="src"><span class="shw-kind adv-k-q">قرآن</span> سورة الإسراء: 26</div><div class="src" style="margin-top:4px"><span class="adv-pos">«ذا»: مفعول به أول</span> <span class="adv-case" style="color:var(--nasb);background:var(--nasbs)">منصوب بالألف</span></div></div><button class="btn" type="button" data-adv>أظهر الإعراب</button></div><div class="body">ذا: مفعول به أول منصوب، وعلامة نصبه الألف، و«القربى» مضاف إليه مجرور بكسرة مقدّرة. حقَّه: مفعول به ثانٍ.</div></div><div class="irab adv-ex shw"><div class="top"><div><div class="ar shq">﴿أَن كَانَ ذَا مَالٍ وَبَنِينَ﴾</div><div class="src"><span class="shw-kind adv-k-q">قرآن</span> سورة القلم: 14</div><div class="src" style="margin-top:4px"><span class="adv-pos">«ذا»: خبر كان</span> <span class="adv-case" style="color:var(--nasb);background:var(--nasbs)">منصوب بالألف</span></div></div><button class="btn" type="button" data-adv>أظهر الإعراب</button></div><div class="body">ذا: خبر كان منصوب، وعلامة نصبه الألف، و«مالٍ» مضاف إليه.</div></div><div class="irab adv-ex shw"><div class="top"><div><div class="ar shq">﴿فَقُولُوا يَا أَبَانَا إِنَّ ابْنَكَ سَرَقَ﴾</div><div class="src"><span class="shw-kind adv-k-q">قرآن</span> سورة يوسف: 81</div><div class="src" style="margin-top:4px"><span class="adv-pos">«أبانا»: منادى مضاف</span> <span class="adv-case" style="color:var(--nasb);background:var(--nasbs)">منصوب بالألف</span></div></div><button class="btn" type="button" data-adv>أظهر الإعراب</button></div><div class="body">يا: حرف نداء. أبانا: منادى مضاف منصوب، وعلامة نصبه الألف، و«نا» مضاف إليه.</div></div><div class="irab adv-ex shw"><div class="top"><div><div class="ar">إنّ أخاك الحقَّ مَن كان معكْ ... ومَن يضرّ نفسَه لينفعكْ</div><div class="src"><span class="shw-kind adv-k-p">شعر</span> بيت مشهور</div><div class="src" style="margin-top:4px"><span class="adv-pos">«أخاك»: اسم إنّ</span> <span class="adv-case" style="color:var(--nasb);background:var(--nasbs)">منصوب بالألف</span></div></div><button class="btn" type="button" data-adv>أظهر الإعراب</button></div><div class="body">أخاك: اسم إنّ منصوب، وعلامة نصبه الألف، والكاف مضاف إليه. الحقَّ: نعت منصوب.</div></div></div><div class="card adv-group"><h3><span class="adv-num">3</span>الجر بالياء</h3><div class="irab adv-ex shw"><div class="top"><div><div class="ar shq">﴿أَيُحِبُّ أَحَدُكُمْ أَن يَأْكُلَ لَحْمَ أَخِيهِ مَيْتًا﴾</div><div class="src"><span class="shw-kind adv-k-q">قرآن</span> سورة الحجرات: 12</div><div class="src" style="margin-top:4px"><span class="adv-pos">«أخيه»: مضاف إليه</span> <span class="adv-case" style="color:var(--jarr);background:var(--jarrs)">مجرور بالياء</span></div></div><button class="btn" type="button" data-adv>أظهر الإعراب</button></div><div class="body">أخيه: مضاف إليه مجرور، وعلامة جرّه الياء، والهاء ضمير في محل جر مضاف إليه.</div></div><div class="irab adv-ex shw"><div class="top"><div><div class="ar shq">﴿إِذًا لَّابْتَغَوْا إِلَىٰ ذِي الْعَرْشِ سَبِيلًا﴾</div><div class="src"><span class="shw-kind adv-k-q">قرآن</span> سورة الإسراء: 42</div><div class="src" style="margin-top:4px"><span class="adv-pos">«ذي»: اسم مجرور</span> <span class="adv-case" style="color:var(--jarr);background:var(--jarrs)">مجرور بالياء</span></div></div><button class="btn" type="button" data-adv>أظهر الإعراب</button></div><div class="body">إلى: حرف جر. ذي: اسم مجرور، وعلامة جرّه الياء، و«العرش» مضاف إليه.</div></div></div><div class="card adv-group"><h3><span class="adv-num">4</span>في التوابع</h3><div class="irab adv-ex shw"><div class="top"><div><div class="ar shq">﴿وَيَبْقَىٰ وَجْهُ رَبِّكَ ذُو الْجَلَالِ وَالْإِكْرَامِ﴾</div><div class="src"><span class="shw-kind adv-k-q">قرآن</span> سورة الرحمن: 27</div><div class="src" style="margin-top:4px"><span class="adv-pos">«ذو»: نعت</span> <span class="adv-case" style="color:var(--raf);background:var(--rafs)">مرفوع بالواو</span></div></div><button class="btn" type="button" data-adv>أظهر الإعراب</button></div><div class="body">ذو: نعت لـ«وجه» المرفوع، مرفوع مثله، وعلامة رفعه الواو، و«الجلال» مضاف إليه.</div></div><div class="irab adv-ex shw"><div class="top"><div><div class="ar shq">﴿تَبَارَكَ اسْمُ رَبِّكَ ذِي الْجَلَالِ وَالْإِكْرَامِ﴾</div><div class="src"><span class="shw-kind adv-k-q">قرآن</span> سورة الرحمن: 78</div><div class="src" style="margin-top:4px"><span class="adv-pos">«ذي»: نعت</span> <span class="adv-case" style="color:var(--jarr);background:var(--jarrs)">مجرور بالياء</span></div></div><button class="btn" type="button" data-adv>أظهر الإعراب</button></div><div class="body">ذي: نعت لـ«ربّك» المجرور بالإضافة، مجرور مثله، وعلامة جرّه الياء. قارنها بالآية 27: «ذو» هناك نعت للوجه المرفوع.</div></div><div class="irab adv-ex shw"><div class="top"><div><div class="ar shq">﴿يَتِيمًا ذَا مَقْرَبَةٍ ۝ أَوْ مِسْكِينًا ذَا مَتْرَبَةٍ﴾</div><div class="src"><span class="shw-kind adv-k-q">قرآن</span> سورة البلد: 15–16</div><div class="src" style="margin-top:4px"><span class="adv-pos">«ذا»: نعت</span> <span class="adv-case" style="color:var(--nasb);background:var(--nasbs)">منصوب بالألف</span></div></div><button class="btn" type="button" data-adv>أظهر الإعراب</button></div><div class="body">ذا: نعت لـ«يتيمًا» المنصوب، منصوب مثله، وعلامة نصبه الألف، و«مقربةٍ» مضاف إليه. وكذلك «ذا متربةٍ» نعت لـ«مسكينًا».</div></div><div class="irab adv-ex shw"><div class="top"><div><div class="ar shq">﴿اذْهَبْ أَنتَ وَأَخُوكَ بِآيَاتِي﴾</div><div class="src"><span class="shw-kind adv-k-q">قرآن</span> سورة طه: 42</div><div class="src" style="margin-top:4px"><span class="adv-pos">«أخوك»: معطوف</span> <span class="adv-case" style="color:var(--raf);background:var(--rafs)">مرفوع بالواو</span></div></div><button class="btn" type="button" data-adv>أظهر الإعراب</button></div><div class="body">أخوك: اسم معطوف على الضمير المستتر في «اذهب» المؤكَّد بـ«أنت»، مرفوع، وعلامة رفعه الواو.</div></div><div class="irab adv-ex shw"><div class="top"><div><div class="ar shq">﴿إِذْ قَالَ لَهُمْ أَخُوهُمْ نُوحٌ أَلَا تَتَّقُونَ﴾</div><div class="src"><span class="shw-kind adv-k-q">قرآن</span> سورة الشعراء: 106</div><div class="src" style="margin-top:4px"><span class="adv-pos">«أخوهم»: فاعل متبوع ببدل</span> <span class="adv-case" style="color:var(--raf);background:var(--rafs)">مرفوع بالواو</span></div></div><button class="btn" type="button" data-adv>أظهر الإعراب</button></div><div class="body">أخوهم: فاعل مرفوع بالواو. نوحٌ: بدل من «أخوهم» مرفوع مثله.</div></div><div class="irab adv-ex shw"><div class="top"><div><div class="ar shq">﴿وَإِلَىٰ عَادٍ أَخَاهُمْ هُودًا﴾</div><div class="src"><span class="shw-kind adv-k-q">قرآن</span> سورة الأعراف: 65</div><div class="src" style="margin-top:4px"><span class="adv-pos">«أخاهم»: مفعول به متبوع ببدل</span> <span class="adv-case" style="color:var(--nasb);background:var(--nasbs)">منصوب بالألف</span></div></div><button class="btn" type="button" data-adv>أظهر الإعراب</button></div><div class="body">أخاهم: مفعول به لفعل محذوف تقديره «أرسلنا» منصوب، وعلامة نصبه الألف. هودًا: بدل منصوب.</div></div><div class="irab adv-ex shw"><div class="top"><div><div class="ar">أخاك أخاك إنّ مَن لا أخا لهُ ... كساعٍ إلى الهيجا بغيرِ سلاحِ</div><div class="src"><span class="shw-kind adv-k-p">شعر</span> يُنسب إلى مسكين الدارمي</div><div class="src" style="margin-top:4px"><span class="adv-pos">«أخاك أخاك»: مفعول به وتوكيد</span> <span class="adv-case" style="color:var(--nasb);background:var(--nasbs)">منصوب بالألف</span></div></div><button class="btn" type="button" data-adv>أظهر الإعراب</button></div><div class="body">أخاك الأولى: مفعول به لفعل محذوف تقديره «الزمْ» (أسلوب إغراء) منصوب بالألف. أخاك الثانية: توكيد لفظي منصوب بالألف.</div></div></div><div class="card adv-group"><h3><span class="adv-num">5</span>في إعمال المشتقات</h3><div class="irab adv-ex shw"><div class="top"><div><div class="ar">وكلُّ أخٍ مُفارِقُهُ أخوهُ ... لَعَمرُ أبيكَ إلّا الفرقدانِ</div><div class="src"><span class="shw-kind adv-k-p">شعر</span> عمرو بن معديكرب</div><div class="src" style="margin-top:4px"><span class="adv-pos">«أخوه»: فاعل لاسم الفاعل</span> <span class="adv-case" style="color:var(--raf);background:var(--rafs)">مرفوع بالواو</span></div></div><button class="btn" type="button" data-adv>أظهر الإعراب</button></div><div class="body">مفارقه: اسم فاعل خبر مرفوع، والهاء مضاف إليه. أخوه: فاعل لاسم الفاعل «مفارق» مرفوع بالواو. أبيك: مضاف إليه مجرور بالياء. أما «أخٍ» فغير مضاف، فأُعرب بالحركات.</div></div></div><div class="card adv-group"><h3><span class="adv-num">6</span>مع لا النافية للجنس</h3><div class="irab adv-ex shw"><div class="top"><div><div class="ar">أخاك أخاك إنّ مَن لا أخا لهُ ... كساعٍ إلى الهيجا بغيرِ سلاحِ</div><div class="src"><span class="shw-kind adv-k-p">شعر</span> يُنسب إلى مسكين الدارمي</div><div class="src" style="margin-top:4px"><span class="adv-pos">«لا أخا له»: اسم لا</span> <span class="adv-case" style="color:var(--nasb);background:var(--nasbs)">منصوب بالألف</span></div></div><button class="btn" type="button" data-adv>أظهر الإعراب</button></div><div class="body">أخا: اسم لا النافية للجنس منصوب، وعلامة نصبه الألف؛ لأنه في حكم المضاف، واللام في «له» مقحمة، وخبر لا محذوف.</div></div><div class="irab adv-ex shw"><div class="top"><div><div class="ar">سئمتُ تكاليفَ الحياةِ ومَن يعشْ ... ثمانين حولًا لا أبا لكَ يسأمِ</div><div class="src"><span class="shw-kind adv-k-p">شعر</span> زهير بن أبي سُلمى</div><div class="src" style="margin-top:4px"><span class="adv-pos">«لا أبا لك»: اسم لا</span> <span class="adv-case" style="color:var(--nasb);background:var(--nasbs)">منصوب بالألف</span></div></div><button class="btn" type="button" data-adv>أظهر الإعراب</button></div><div class="body">أبا: اسم لا النافية للجنس منصوب، وعلامة نصبه الألف؛ لأنه في حكم المضاف، واللام مقحمة. وجملة «لا أبا لك» اعتراضية لا محل لها.</div></div></div><div class="card adv-group"><h3><span class="adv-num">7</span>شواهد خرجت فيها عن الأسماء الخمسة</h3><div class="irab adv-ex shw"><div class="top"><div><div class="ar shq">﴿وَأَخِي هَارُونُ هُوَ أَفْصَحُ مِنِّي لِسَانًا﴾</div><div class="src"><span class="shw-kind adv-k-q">قرآن</span> سورة القصص: 34</div><div class="src" style="margin-top:4px"><span class="adv-pos">«أخي»: مضاف إلى ياء المتكلم</span> <span class="adv-case" style="color:#64748b;background:#eef2f6">بالحركات</span></div></div><button class="btn" type="button" data-adv>أظهر الإعراب</button></div><div class="body">أخي: مبتدأ مرفوع بضمة مقدّرة على ما قبل ياء المتكلم، والياء مضاف إليه. خرجت من الأسماء الخمسة لإضافتها إلى ياء المتكلم.</div></div><div class="irab adv-ex shw"><div class="top"><div><div class="ar">«الحَمْوُ الموتُ»</div><div class="src"><span class="shw-kind adv-k-h">حديث</span> حديث شريف · متفق عليه</div><div class="src" style="margin-top:4px"><span class="adv-pos">«الحمو»: غير مضاف</span> <span class="adv-case" style="color:#64748b;background:#eef2f6">بالحركات</span></div></div><button class="btn" type="button" data-adv>أظهر الإعراب</button></div><div class="body">الحمو: مبتدأ مرفوع بالضمة الظاهرة؛ لأنه غير مضاف (معرّف بأل)، فلا يُعرب بالحروف. الموتُ: خبر مرفوع.</div></div></div></div>
+<style>
+.shq{font-family:Amiri,serif;font-size:23px;line-height:2}
+.shw-kind{display:inline-block;padding:1px 9px;border-radius:99px;font-weight:700;font-size:12px;margin-inline-end:4px}
+.adv-k-q{background:#e7f3ee;color:#0f5f46}.adv-k-p{background:var(--goldsoft);color:#7a5414}.adv-k-h{background:#eef2f6;color:#334155}
+.shw-filter{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.shw-filter .btn.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.shw.hide{display:none}
+</style>
+<script>
+document.querySelectorAll('#sshw [data-adv]').forEach(b=>b.addEventListener('click',()=>{const r=b.closest('.irab');r.classList.toggle('open');b.textContent=r.classList.contains('open')?'إخفاء الإعراب':'أظهر الإعراب';}));
+document.querySelectorAll('#sshw [data-f]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#sshw [data-f]').forEach(x=>x.classList.toggle('on',x===b));const f=b.dataset.f;document.querySelectorAll('#sshw .shw').forEach(e=>e.classList.toggle('hide',f!=='all'&&!e.querySelector('.'+f)));document.querySelectorAll('#sshw .adv-group').forEach(g=>g.style.display=[...g.querySelectorAll('.shw')].some(e=>!e.classList.contains('hide'))?'':'none');}));
+</script>
+</section>
+
+<!-- 8 -->
+<section class="s" id="s8"><div class="sh"><span class="n">10</span><h2>نماذج معربة<small>اضغط «أظهر الإعراب» لكل شاهد</small></h2></div>
+<div id="irabs"></div>
+</section>
+
+<!-- 9 -->
+<section class="s" id="s9"><div class="sh"><span class="n">11</span><h2>أخطاء شائعة… وتصويبها</h2></div>
+<div class="card">
+<table>
+ <thead><tr><th>الخطأ</th><th>الصواب</th><th>السبب</th></tr></thead>
+ <tbody>
+  <tr><td class="ar" style="color:var(--bad)">حضر أبا الباحث</td><td class="ar" style="color:var(--ok)">حضر أبو الباحث</td><td>فاعل مرفوع بالواو</td></tr>
+  <tr><td class="ar" style="color:var(--bad)">استمعتُ إلى أخو الطالب</td><td class="ar" style="color:var(--ok)">استمعتُ إلى أخي الطالب</td><td>مجرور بـ«إلى» فعلامته الياء</td></tr>
+  <tr><td class="ar" style="color:var(--bad)">مررتُ بذو خلق</td><td class="ar" style="color:var(--ok)">مررتُ بذي خلق</td><td>مجرور بالباء فعلامته الياء</td></tr>
+  <tr><td class="ar" style="color:var(--bad)">كان أبيك رجلًا صالحًا</td><td class="ar" style="color:var(--ok)">كان أبوك رجلًا صالحًا</td><td>اسم كان مرفوع بالواو</td></tr>
+  <tr><td class="ar" style="color:var(--bad)">إنّ أخوك طموح</td><td class="ar" style="color:var(--ok)">إنّ أخاك طموح</td><td>اسم إنّ منصوب بالألف</td></tr>
+  <tr><td class="ar" style="color:var(--bad)">أصبح المعلم ذو مكانة</td><td class="ar" style="color:var(--ok)">أصبح المعلم ذا مكانة</td><td>خبر أصبح منصوب بالألف</td></tr>
+ </tbody>
+</table>
+<div class="warn"><b>انتبه:</b> لا تحكم على الكلمة من شكلها؛ حدّد موقعها الإعرابي أولًا (فاعل؟ مفعول؟ مجرور؟ اسم ناسخ أو خبره؟) ثم اختر الحرف المناسب.</div>
+</div></section>
+
+<!-- 10 -->
+<section class="s" id="s10"><div class="sh"><span class="n">12</span><h2>اختبر نفسك<small>بأسلوب أسئلة كتاب الأداءات والتقييمات</small></h2></div>
+<div id="quiz"></div>
+<div class="scorebar"><span>نتيجتك: <b id="sc">0</b> / <span id="tot">0</span></span><span class="bar"><i id="scbar"></i></span><button class="btn" id="reset" style="padding:3px 10px">إعادة</button></div>
+</section>
+
+<!-- 11 -->
+<section class="s" id="s11"><div class="sh"><span class="n">13</span><h2>الخلاصة في خريطة</h2></div>
+<div class="card"><div class="map">
+ <div class="col">
+  <div class="node"><b>الأسماء</b>أب، أخ، حم، فو، ذو (بمعنى صاحب)</div>
+  <div class="node"><b>الإعراب بالحروف</b><span style="color:var(--raf)">الواو رفعًا</span> · <span style="color:var(--nasb)">الألف نصبًا</span> · <span style="color:var(--jarr)">الياء جرًّا</span></div>
+  <div class="node"><b>الشروط العامة</b>مفردة · مكبّرة · مضافة · لغير ياء المتكلم</div>
+ </div>
+ <div class="core">الأسماء الخمسة<small>تُعرب بالحروف</small></div>
+ <div class="col">
+  <div class="node"><b>شرط «فو»</b>أن تخلو من الميم (فمك ← بالحركات)</div>
+  <div class="node"><b>شرط «ذو»</b>بمعنى صاحب، مضافة إلى اسم ظاهر دالّ على جنس</div>
+  <div class="node"><b>تنبيهات</b>ذوو/ذوي جمع ملحق بجمع المذكر السالم · ذات بالحركات · «أبي» بحركات مقدّرة</div>
+ </div>
+</div></div>
+</section>
+</main>
+<footer>إعداد المعلم: <b>محمد السيد محمد</b> — الأسماء الخمسة · شرح تفاعلي</footer>
+
+<script>
+const $=s=>document.querySelector(s);
+/* story */
+const STORY=[
+ '<b>أخوك:</b> مبتدأ مرفوع وعلامة رفعه <b style="color:var(--raf)">الواو</b> لأنه من الأسماء الخمسة، والكاف ضمير في محل جر مضاف إليه.',
+ '<b>أبي:</b> اسم «كان» مرفوع بالضمة المقدّرة على ما قبل ياء المتكلم؛ <b>لا يُعرب بالحروف</b> لأنه مضاف إلى ياء المتكلم.',
+ '<b>ذا:</b> اسم «أنّ» منصوب وعلامة نصبه <b style="color:var(--nasb)">الألف</b> لأنه من الأسماء الخمسة، و«العلم» مضاف إليه مجرور.',
+ '<b>أبيك:</b> مضاف إليه مجرور وعلامة جره <b style="color:var(--jarr)">الياء</b> لأنه من الأسماء الخمسة.',
+ '<b>فيك:</b> اسم مجرور بـ«من» وعلامة جره <b style="color:var(--jarr)">الياء</b> لأنه من الأسماء الخمسة (فو بلا ميم).'];
+document.querySelectorAll('.story mark').forEach(m=>m.onclick=()=>{$('#bubble').innerHTML=STORY[+m.dataset.i]});
+/* word cards */
+const W=[['أب','الوالد','«وأبونا شيخ كبير»'],['أخ','الشقيق أو الصديق','«أخوك من صدقك»'],['حم','أبو الزوج أو أخوه','«زارها حموها»'],['فو','الفم بلا ميم','«لا يَفضُض اللهُ فاك»'],['ذو','بمعنى صاحب','«إنه لذو علم»']];
+$('#wcards').innerHTML=W.map(w=>`<div class="wcard"><div class="w">${w[0]}</div><div class="m">${w[1]}</div><div class="ex q-ar">${w[2]}</div></div>`).join('');
+/* lab */
+const D={
+ 'أب':{r:[['فاعل','جاءَ {} مبكرًا','أبوك'],['مبتدأ','{} كريمٌ','أبوك'],['اسم كان','كان {} حاضرًا','أبوك']],
+       n:[['مفعول به','احترمتُ {}','أباك'],['اسم إنّ','إنّ {} ناجحٌ','أباك'],['خبر كان','كان الضيفُ {}','أباك']],
+       j:[['اسم مجرور','سلّمتُ على {}','أبيك'],['مضاف إليه','أصغيتُ لنصيحةِ {}','أبيك'],['مجرور بالباء','وثقتُ ب{}','أبيك']]},
+ 'أخ':{r:[['فاعل','نجحَ {} بتفوق','أخوك'],['مبتدأ','{} سندُك','أخوك'],['اسم كان','كان {} مسافرًا','أخوك']],
+       n:[['مفعول به','شكرتُ {}','أخاك'],['اسم إنّ','إنّ {} طموحٌ','أخاك'],['خبر ليس','ليس الخائنُ {}','أخاك']],
+       j:[['اسم مجرور','مررتُ ب{}','أخيك'],['مضاف إليه','قرأتُ رسالةَ {}','أخيك'],['اسم مجرور','ذهبتُ إلى {}','أخيك']]},
+ 'حم':{r:[['فاعل','زاركِ {} أمس','حموكِ'],['مبتدأ','{} رجلٌ فاضلٌ','حموكِ'],['اسم كان','كان {} كريمًا','حموكِ']],
+       n:[['مفعول به','احترمي {}','حماكِ'],['اسم إنّ','إنّ {} طيبٌ','حماكِ'],['خبر كان','كان الضيفُ {}','حماكِ']],
+       j:[['اسم مجرور','أصغيتُ إلى {}','حميكِ'],['مضاف إليه','وصلتْ هديةُ {}','حميكِ'],['مجرور بالباء','رحّبتُ ب{}','حميكِ']]},
+ 'فو':{r:[['فاعل','طابَ {}','فوك'],['مبتدأ','{} طاهرٌ','فوك'],['اسم كان','كان {} صادقًا','فوك']],
+       n:[['مفعول به','نظِّفْ {}','فاك'],['اسم إنّ','إنّ {} لا ينطق إلا حقًّا','فاك'],['مفعول به','لا يفضُضِ اللهُ {}','فاك']],
+       j:[['مجرور بالباء','لا تقلْ ب{} إلا خيرًا','فيك'],['اسم مجرور','لا يخرجْ من {} إلا الصدق','فيك'],['مضاف إليه','طهارةُ {} من طهارة قلبك','فيك']]},
+ 'ذو':{r:[['فاعل','فاز {}','ذو العلمِ'],['مبتدأ','{} مكرَّمٌ','ذو العلمِ'],['خبر إنّ','إنه لَ{}','ذو علمٍ']],
+       n:[['مفعول به','احترمْ {}','ذا العلمِ'],['خبر كان','كان المعلمُ {}','ذا خبرةٍ'],['خبر أصبح','أصبح الطالبُ {}','ذا مكانةٍ']],
+       j:[['اسم مجرور','استمعْ إلى {}','ذي الخبرةِ'],['مجرور بالباء','مررتُ ب{}','ذي خلقٍ'],['مضاف إليه','نصيحةُ {} غاليةٌ','ذي الحكمةِ']]}};
+const CN={r:['الواو','الضمة','مرفوع','رفعه'],n:['الألف','الفتحة','منصوب','نصبه'],j:['الياء','الكسرة','مجرور','جره']};
+const L={w:'أب',c:'r',v:0};
+function seg(el,items,cur,key){el.innerHTML=items.map(([v,t])=>`<button data-v="${v}" ${key==='c'?`data-c="${v}"`:''} class="${String(v)===String(cur)?'on':''}">${t}</button>`).join('');
+ el.querySelectorAll('button').forEach(b=>b.onclick=()=>{L[key]=key==='v'?+b.dataset.v:b.dataset.v;if(key!=='v')L.v=0;lab()})}
+function lab(){
+ seg($('#segW'),Object.keys(D).map(k=>[k,k]),L.w,'w');
+ seg($('#segC'),[['r','الرفع'],['n','النصب'],['j','الجر']],L.c,'c');
+ const rows=D[L.w][L.c];seg($('#segV'),rows.map((x,i)=>[i,x[0]]),L.v,'v');
+ const [k,tpl,form]=rows[L.v];const c=CN[L.c];
+ $('#sent').innerHTML=tpl.replace('{}',`<em>${form}</em>`);
+ const parts=form.split(' ');const head=parts[0].replace(/^(أبو|أبا|أبي|أخو|أخا|أخي|حمو|حما|حمي|فو|فا|في|ذو|ذا|ذي)(.*)$/,'$1');
+ const tail=parts.length>1?`، و«${parts[1].replace(/[ِ]$/,'')}» مضاف إليه مجرور.`:'، والضمير المتصل بعده في محل جر مضاف إليه.';
+ $('#irb').innerHTML=`<b>${head}:</b> ${k} ${c[2]} وعلامة ${c[3]} <b>${c[0]}</b> نيابةً عن ${c[1]}؛ لأنه من الأسماء الخمسة${tail}`;
+}
+lab();
+/* checker */
+const CK=[
+ ['أبوك',1,'مفرد، مكبّر، مضاف إلى الكاف (غير ياء المتكلم).',[1,1,1,1]],
+ ['أبٌ',0,'غير مضاف؛ فيُعرب بالحركات: «له أبٌ كريمٌ».',[1,1,0,1]],
+ ['أبي',0,'مضاف إلى ياء المتكلم؛ فيُعرب بحركات مقدّرة.',[1,1,1,0]],
+ ['أبوان',0,'مثنى؛ يُعرب إعراب المثنى (بالألف رفعًا والياء نصبًا وجرًّا).',[0,1,1,1]],
+ ['آباؤك',0,'جمع تكسير؛ يُعرب بالحركات: «آباؤك» مرفوع بالضمة.',[0,1,1,1]],
+ ['أُخَيُّك',0,'مصغّر؛ يُعرب بالحركات.',[1,0,1,1]],
+ ['فمُك',0,'«فم» بالميم؛ يُعرب بالحركات.',[1,1,1,1]],
+ ['فوك',1,'«فو» بلا ميم، مفرد مكبّر مضاف لغير ياء المتكلم.',[1,1,1,1]],
+ ['ذو مالٍ',1,'«ذو» بمعنى صاحب، مضافة إلى اسم ظاهر دالّ على جنس.',[1,1,1,1]],
+ ['ذوو العلم',0,'جمع «ذو»؛ ملحق بجمع المذكر السالم، فيُرفع بالواو لأنه جمع لا لأنه من الأسماء الخمسة.',[0,1,1,1]],
+ ['أخو الطالب',1,'مفرد مكبّر مضاف إلى اسم ظاهر.',[1,1,1,1]]];
+$('#exList').innerHTML=CK.map((c,i)=>`<button data-i="${i}">${c[0]}</button>`).join('');
+const CL=['مفردة','مكبّرة','مضافة','لغير ياء المتكلم'];
+document.querySelectorAll('#exList button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('#exList button').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+ const c=CK[+b.dataset.i];const v=$('#verdict');v.className='verdict show '+(c[1]?'ok':'no');
+ v.innerHTML=`<b class="kufi" style="color:${c[1]?'var(--ok)':'var(--bad)'}">«${c[0]}» ${c[1]?'تُعرب بالحروف ✓':'تُعرب بالحركات ✗'}</b><div class="chk">${CL.map((n,i)=>`<span class="${c[3][i]?'y':'x'}">${c[3][i]?'✓':'✗'} ${n}</span>`).join('')}</div>${c[2]}`;});
+/* irab */
+const IR=[
+ ['﴿إِنَّ أَبَانَا لَفِي ضَلَالٍ مُّبِينٍ﴾','سورة يوسف: 8','<b>أبانا:</b> اسم إنّ منصوب وعلامة نصبه الألف لأنه من الأسماء الخمسة، و«نا» ضمير مبني في محل جر مضاف إليه.'],
+ ['﴿وَجَاءُوا أَبَاهُمْ عِشَاءً يَبْكُونَ﴾','سورة يوسف: 16','<b>أباهم:</b> مفعول به منصوب وعلامة نصبه الألف لأنه من الأسماء الخمسة، و«هم» ضمير في محل جر مضاف إليه.'],
+ ['﴿ارْجِعُوا إِلَىٰ أَبِيكُمْ﴾','سورة يوسف: 81','<b>أبيكم:</b> اسم مجرور بـ«إلى» وعلامة جره الياء لأنه من الأسماء الخمسة، و«كم» ضمير في محل جر مضاف إليه.'],
+ ['﴿وَإِنَّهُ لَذُو عِلْمٍ لِّمَا عَلَّمْنَاهُ﴾','سورة يوسف: 68','<b>لذو:</b> اللام المزحلقة للتوكيد، و«ذو» خبر إنّ مرفوع وعلامة رفعه الواو لأنه من الأسماء الخمسة، و«علم» مضاف إليه مجرور.'],
+ ['إِنَّ أخاك ذو خُلُقٍ حَسَنٍ','كتاب التقييمات','<b>أخاك:</b> اسم إنّ منصوب بالألف. <b>ذو:</b> خبر إنّ مرفوع بالواو. وكلاهما من الأسماء الخمسة.'],
+ ['ما زال أبوكم ذا فضلٍ عليكم','كتاب التقييمات','<b>أبوكم:</b> اسم «ما زال» مرفوع بالواو. <b>ذا:</b> خبر «ما زال» منصوب بالألف، و«فضل» مضاف إليه مجرور.'],
+ ['ومَن يكُ ذا فمٍ مُرٍّ مريضٍ ... يجدْ مُرًّا به الماءَ الزلالا','المتنبي','<b>ذا:</b> خبر «يكن» منصوب وعلامة نصبه الألف لأنه من الأسماء الخمسة، و«فم» مضاف إليه مجرور. (ولاحظ أن «فم» بالميم أُعربت بالحركات)'],
+ ['لا تقلْ بفيك غيرَ الحقّ','كتاب التقييمات','<b>بفيك:</b> الباء حرف جر، و«في» اسم مجرور وعلامة جره الياء لأنه من الأسماء الخمسة، والكاف مضاف إليه.']];
+$('#irabs').innerHTML=IR.map((r,i)=>`<div class="irab" id="ir${i}"><div class="top"><div><div class="ar">${r[0]}</div><div class="src">${r[1]}</div></div><button class="btn" data-ir="${i}">أظهر الإعراب</button></div><div class="body">${r[2]}</div></div>`).join('');
+document.querySelectorAll('[data-ir]').forEach(b=>b.onclick=()=>{const e=$('#ir'+b.dataset.ir);const o=e.classList.toggle('open');b.textContent=o?'إخفاء الإعراب':'أظهر الإعراب'});
+/* quiz */
+const Q=[
+ {t:'اختر',q:'(إنّ أخاك .......... طموح) املأ الفراغ بالإجابة الصحيحة:',o:['لذو','لذي','لذا','لذوي'],k:0,w:'خبر إنّ مرفوع بالواو، واللام هي المزحلقة.'},
+ {t:'اختر',q:'«كان .......... رجلًا صالحًا يحب الخير»:',o:['أباك','أبوك','أبيك','أبك'],k:1,w:'اسم كان مرفوع بالواو.'},
+ {t:'اختر',q:'«مررتُ بـ.......... العلم لأستفيد منه»:',o:['ذو','ذا','ذي','ذوي'],k:2,w:'اسم مجرور بالباء وعلامة جره الياء.'},
+ {t:'اختر',q:'«أصبح .......... ذا مكانة مرموقة»:',o:['أباك','أبيك','أبوك','أبي'],k:2,w:'اسم أصبح مرفوع بالواو. (و«أبي» تُعرب بحركات مقدّرة، والمطلوب ما يُعرب بالحروف)'},
+ {t:'اختر',q:'إعراب «ذوي» في: (إذا كنتم ذوي رأيٍ فكونوا ذوي عزيمة):',o:['اسم كان مرفوع بالواو','اسم كان منصوب بالياء','خبر كان منصوب بالياء','خبر كان مرفوع بالواو'],k:2,w:'«ذوي» جمع «ذو» ملحق بجمع المذكر السالم، فهو خبر كان منصوب بالياء.'},
+ {t:'ميّز',q:'في أي جملة أُعربت الكلمة بالحروف؟',o:['له أخٌ في القاهرة','إن أبي معلّم','نجح أخو الطالب','نظّف فمَك'],k:2,w:'«أخو» مفرد مكبّر مضاف لغير ياء المتكلم. أما «أخٌ» فغير مضاف، و«أبي» مضاف لياء المتكلم، و«فم» بالميم.'},
+ {t:'علّل',q:'لماذا أُعربت «آبائه» بالحركات في: (يستمع إلى نصح آبائه)؟',o:['لأنها مضافة إلى ضمير','لأنها جمع تكسير لا مفردة','لأنها مصغّرة','لأنها غير مضافة'],k:1,w:'من شروط الإعراب بالحروف أن يكون الاسم مفردًا.'},
+ {t:'اختر',q:'«ألقى .......... المروءة التحية على الحضور»:',o:['ذو','ذا','ذي','ذات'],k:0,w:'فاعل مرفوع بالواو.'},
+ {t:'صحّح',q:'صواب الخطأ في: (أبَك رجلٌ كريم يحب الخير):',o:['أباك','أبيك','أبوك','أبُك'],k:2,w:'مبتدأ مرفوع بالواو.'},
+ {t:'ميّز',q:'«ذا» في جملة (كان ذا التعليمُ نافعًا) هي:',o:['من الأسماء الخمسة بمعنى صاحب','اسم إشارة مبني','خبر كان منصوب بالألف','مفعول به'],k:1,w:'«ذا» هنا اسم إشارة في محل رفع اسم كان، و«التعليم» بدل.'},
+ {t:'اختر',q:'العلامة الإعرابية لكلمة «حميكِ» في: (أصغيتُ إلى حميكِ):',o:['الكسرة','الياء','الفتحة','الكسرة المقدرة'],k:1,w:'اسم مجرور بإلى وعلامة جره الياء.'},
+ {t:'اختر',q:'أيّ الجمل وظّفت الأسماء الخمسة توظيفًا صحيحًا؟',o:['كرّمت المعلمةُ أخوك','كرّمت المعلمةُ أخاك','كرّمت المعلمةُ أخيك','كرّمت المعلمةُ أخُك'],k:1,w:'«أخاك» مفعول به منصوب بالألف.'}];
+const OPEN=[
+ {t:'حوّل',q:'(إن ذوي العلم أفواههم تنطق بالصواب) اجعل الجملة للمفرد وغيّر ما يلزم.',a:'«إنّ ذا العلم فوه ينطق بالصواب»: ذا: اسم إنّ منصوب بالألف، وفوه: مبتدأ مرفوع بالواو.'},
+ {t:'استخرج',q:'«كان ذو الخلق يحترم أباه، ويعطف على أخيه، فلا يسمع الناس من فيه إلا الحق». استخرج مرفوعًا ومنصوبًا ومجرورًا من الأسماء الخمسة.',a:'مرفوع: «ذو» (اسم كان). منصوب: «أباه» (مفعول به). مجرور: «أخيه» (بعلى) أو «فيه» (بمن).'},
+ {t:'أعرب',q:'أعرب: «سافرتُ مع أخيك إلى المدينة».',a:'أخيك: مضاف إليه مجرور وعلامة جره الياء لأنه من الأسماء الخمسة، والكاف ضمير مبني في محل جر مضاف إليه. («مع» ظرف منصوب، وهو مضاف)'},
+ {t:'وظّف',q:'كوّن جملًا عن «برّ الوالدين» توظّف فيها: أخو – أباك – ذي.',a:'نموذج: «أخو البارّ لا يرفع صوته على والديه» (مبتدأ مرفوع بالواو) — «أطِعْ أباك في المعروف» (مفعول به منصوب بالألف) — «أصغِ إلى ذي الحكمة من أهلك» (مجرور بالياء).'}];
+let score=0;const ans={};
+function quiz(){
+ $('#quiz').innerHTML=Q.map((x,i)=>`<div class="qz"><div class="qt"><span class="tag">${x.t}</span>${i+1}. ${x.q}</div><div class="opts">${x.o.map((o,j)=>`<button data-q="${i}" data-j="${j}"><span class="L">${'أبجد'[j]}</span><span class="ar" style="font-size:19px">${o}</span></button>`).join('')}</div><div class="fb" id="fb${i}"></div></div>`).join('')+
+ OPEN.map((x,i)=>`<div class="qz"><div class="qt"><span class="tag">${x.t}</span>${Q.length+i+1}. ${x.q}</div><button class="btn" style="margin-top:8px" data-o="${i}">أظهر الإجابة النموذجية</button><div class="reveal" id="op${i}">${x.a}</div></div>`).join('');
+ $('#tot').textContent=Q.length;
+ document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{
+  const i=+b.dataset.q,j=+b.dataset.j;if(ans[i]!==undefined)return;ans[i]=j;const x=Q[i];
+  document.querySelectorAll(`[data-q="${i}"]`).forEach(o=>{o.disabled=true;if(+o.dataset.j===x.k)o.classList.add('ok');else if(+o.dataset.j===j)o.classList.add('bad')});
+  if(j===x.k)score++;const f=$('#fb'+i);f.classList.add('show');f.innerHTML=(j===x.k?'<b style="color:var(--ok)">✓ أحسنت!</b> ':'<b style="color:var(--bad)">✗ الإجابة الصحيحة: ('+'أبجد'[x.k]+')</b> ')+x.w;
+  $('#sc').textContent=score;$('#scbar').style.width=(score/Q.length*100)+'%';});
+ document.querySelectorAll('[data-o]').forEach(b=>b.onclick=()=>{const r=$('#op'+b.dataset.o);const o=r.classList.toggle('show');b.textContent=o?'إخفاء الإجابة':'أظهر الإجابة النموذجية'});
+}
+quiz();
+$('#reset').onclick=()=>{score=0;for(const k in ans)delete ans[k];$('#sc').textContent=0;$('#scbar').style.width='0';quiz()};
+/* toc */
+const secs=[...document.querySelectorAll('section.s')],links=[...document.querySelectorAll('#toc a')];
+addEventListener('scroll',()=>{const y=scrollY+90;let c=0;secs.forEach((s,i)=>{if(s.offsetTop<=y)c=i});links.forEach((l,i)=>l.classList.toggle('on',i===c));
+ $('#prog').style.width=(scrollY/(document.body.scrollHeight-innerHeight)*100)+'%'},{passive:true});
+</script>
+</body>
+</html>
