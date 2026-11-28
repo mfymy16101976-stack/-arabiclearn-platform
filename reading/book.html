@@ -111,6 +111,7 @@ h2{margin:0 0 4px;font-size:clamp(28px,4vw,40px);line-height:1.2;text-align:cent
 .wb-col{width:38px;height:38px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #cbd5e1}.wb-col.on{box-shadow:0 0 0 3px #1f2a44}
 .wb-btn{border-radius:14px;padding:6px 14px;min-height:44px;font-weight:800;background:#f1f5f9}
 .wb-rec{border-radius:14px;padding:6px 18px;min-height:48px;font-weight:800;color:#fff;background:var(--grass);box-shadow:0 4px 0 #157a3f}.wb-rec.live{background:#e11d48;box-shadow:0 4px 0 #9f1239}
+.wb-pics{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px;border-radius:16px;background:#f8fafc}.wb-pics[hidden]{display:none}.wb-pic{width:60px;height:60px;border-radius:14px;background:#fff;box-shadow:0 0 0 2px #e2e8f0;padding:6px}.wb-pic.on{box-shadow:0 0 0 3px var(--c)}.wb-pic img{width:100%;height:100%;object-fit:contain}.wb-up{display:inline-flex;align-items:center;cursor:pointer}
 .wb-time{font-weight:800;color:#e11d48}.wb-note{margin:0;font-size:15px;color:#64748b}
 #vtip{max-width:980px;margin:0 auto 8px;padding:0 12px;font-size:14px;text-align:center}
 @keyframes pop{to{transform:scale(1.5);opacity:0}}@keyframes shake{25%{translate:-10px 0}75%{translate:10px 0}}@keyframes fall{to{transform:translateY(105vh) rotate(540deg)}}
@@ -224,8 +225,8 @@ function finish(page, msg) {
   confetti(); sfx("win"); setTimeout(() => speak(msg || PRAISE[Math.floor(Math.random() * PRAISE.length)], true), 650);
 }
 const ear = "🔊";
-/* رسوم ملوّنة (Noto Emoji من Google، رخصة Apache 2.0) بدل رموز الجهاز، مع الرجوع للرمز إن تعذّر التحميل */
-const EMO = (e) => "https://cdn.jsdelivr.net/gh/googlefonts/noto-emoji@v2.042/svg/emoji_u" + [...e].map((c) => c.codePointAt(0)).filter((c) => c !== 0xfe0f).map((c) => c.toString(16)).join("_") + ".svg";
+/* رسوم ملوّنة (Noto Color Emoji، رخصة OFL، محفوظة مع الدفاتر) بدل رموز الجهاز، مع الرجوع للرمز إن تعذّر التحميل */
+const EMO = (e) => "img/" + [...e].map((c) => c.codePointAt(0)).filter((c) => c !== 0xfe0f).map((c) => c.toString(16)).join("_") + ".png";
 const img = (e, size, cls = "") => `<img class="ill ${cls}" src="${EMO(e)}" alt="" width="${size}" height="${size}" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'${e}',style:'font-size:${Math.round(size * .8)}px;line-height:1'}))">`;
 const hl = (w) => { const m = w.match(/^[ء-ي][ً-ْ]*/); return m ? `<span>${m[0]}</span>${w.slice(m[0].length)}` : w; };
 
@@ -334,14 +335,19 @@ function openBoard(page) {
   let stopAt = 0, dur = 0, events = [], drawing = null, color = "#1f2a44", width = .008, t0 = 0, recording = false, mr = null, chunks = [], audio = null, raf2 = 0, shown = 0;
   const now = () => (performance.now() - t0) / 1000;
   const size = () => { const r = cv.parentElement; cv.width = r.clientWidth * devicePixelRatio; cv.height = r.clientHeight * devicePixelRatio; redraw(Infinity); };
+  const IMGS = {};
+  const getImg = (src) => { if (!IMGS[src]) { const im = new Image(); im.crossOrigin = "anonymous"; im.onload = () => redraw(lastT); im.src = src; IMGS[src] = im; } return IMGS[src]; };
+  let lastT = Infinity, pendingImg = null;
   function drawEv(ev, upto) {
     const W = cv.width, H = cv.height;
+    if (ev.type === "i") { const im = getImg(ev.src); if (im.complete && im.naturalWidth) { const w = ev.w * W, h = w * im.naturalHeight / im.naturalWidth; ctx.drawImage(im, ev.x * W - w / 2, ev.y * H - h / 2, w, h); } return; }
     if (ev.type === "l") { ctx.save(); ctx.font = `800 ${H * .62}px "Baloo Bhaijaan 2",sans-serif`; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.direction = "rtl"; ctx.fillStyle = "rgba(47,155,255,.18)"; ctx.fillText(ev.ch, W / 2, H * .5); ctx.restore(); return; }
     const pts = ev.p.filter((q) => q[2] <= upto); if (!pts.length) return;
     ctx.strokeStyle = ev.c; ctx.lineWidth = ev.w * W; ctx.lineCap = "round"; ctx.lineJoin = "round";
     ctx.beginPath(); pts.forEach(([x, y], i) => (i ? ctx.lineTo(x * W, y * H) : ctx.moveTo(x * W, y * H))); if (pts.length === 1) ctx.lineTo(pts[0][0] * W + .5, pts[0][1] * H); ctx.stroke();
   }
   function redraw(upto) {
+    lastT = upto;
     ctx.clearRect(0, 0, cv.width, cv.height);
     let start = 0; events.forEach((e, i) => { if (e.type === "c" && e.t <= upto) start = i + 1; });
     for (let i = start; i < events.length; i++) { const e = events[i]; if (e.t > upto) break; if (e.type !== "c") drawEv(e, upto); }
@@ -350,12 +356,30 @@ function openBoard(page) {
   const COLS = ["#1f2a44", "#2f9bff", "#e11d48", "#22a85a", "#ff8a1f"];
   function teacherUI() {
     T.innerHTML = `<div class="wb-tools">${COLS.map((c, i) => `<button class="wb-col ${i ? "" : "on"}" data-c="${c}" style="background:${c}" aria-label="لون"></button>`).join("")}
-      <button class="wb-btn" id="wbW">✏️ رفيع</button><button class="wb-btn" id="wbL">${Lt.ch} أضف الحرف</button><button class="wb-btn" id="wbClr">🧽 امسح السبورة</button></div>
+      <button class="wb-btn" id="wbW">✏️ رفيع</button><button class="wb-btn" id="wbL">${Lt.ch} أضف الحرف</button><button class="wb-btn" id="wbImg">🖼️ أضف صورة</button><button class="wb-btn" id="wbClr">🧽 امسح السبورة</button></div>
+      <div class="wb-pics" id="wbPics" hidden>${Lt.words.map(([w, e]) => `<button class="wb-pic" data-src="${EMO(e)}" aria-label="${w}"><img src="${EMO(e)}" alt=""></button>`).join("")}<label class="wb-btn wb-up">📁 صورة من جهازي<input type="file" accept="image/*" id="wbFile" hidden></label><span class="wb-note">اختر صورة ثم اضغط على السبورة حيث تريد وضعها.</span></div>
       <div class="wb-tools"><button class="wb-rec" id="wbRec">🔴 ابدأ التسجيل</button>${has ? `<button class="wb-btn" id="wbPlay">▶ استمع للشرح الحالي</button>` : ""}<span class="wb-time" id="wbTime"></span></div>
       <p class="wb-note">ارسم واكتب على السبورة وأنت تتكلم؛ يحفظ الصوت والرسم معًا، ويشاهدهما الطالب كما شرحتَهما.</p>`;
     T.querySelectorAll(".wb-col").forEach((b) => (b.onclick = () => { color = b.dataset.c; T.querySelectorAll(".wb-col").forEach((x) => x.classList.toggle("on", x === b)); }));
     $("#wbW").onclick = () => { width = width < .01 ? .016 : .008; $("#wbW").textContent = width < .01 ? "✏️ رفيع" : "🖍️ عريض"; };
     $("#wbL").onclick = () => { events.push({ t: recording ? now() : 0, type: "l", ch: Lt.ch }); redraw(Infinity); };
+    $("#wbImg").onclick = () => { $("#wbPics").hidden = !$("#wbPics").hidden; };
+    T.querySelectorAll(".wb-pic").forEach((b) => (b.onclick = () => { pendingImg = b.dataset.src; getImg(pendingImg); T.querySelectorAll(".wb-pic").forEach((x) => x.classList.toggle("on", x === b)); cv.style.cursor = "copy"; }));
+    $("#wbFile").onchange = async (e) => {
+      const f = e.target.files[0]; if (!f) return;
+      if (f.size > 4 * 1024 * 1024) { recBanner("الصورة كبيرة؛ اختر صورة أقل من 4 ميغابايت", "err"); setTimeout(() => recBanner(""), 3500); return; }
+      recBanner("جارٍ رفع الصورة…", "busy");
+      try {
+        const t = await token(); if (!t) throw new Error("سجّل الدخول من المنصة أولًا");
+        const ext = (f.type.split("/")[1] || "png").replace("jpeg", "jpg").replace("svg+xml", "svg");
+        const path = `${Lt.id}/img-${Date.now()}.${ext}`;
+        const r = await fetch(`${SB}/storage/v1/object/voices/${path}`, { method: "POST", headers: { apikey: SBK, Authorization: "Bearer " + t, "Content-Type": f.type }, body: f });
+        if (!r.ok) throw new Error((await r.json().catch(() => ({}))).message || "تعذّر رفع الصورة");
+        pendingImg = `${SB}/storage/v1/object/public/voices/${path}`; getImg(pendingImg); cv.style.cursor = "copy";
+        recBanner("✓ اضغط على السبورة لوضع الصورة", "ok"); setTimeout(() => recBanner(""), 2500);
+      } catch (x) { recBanner("✖ " + x.message, "err"); setTimeout(() => recBanner(""), 4000); }
+      e.target.value = "";
+    };
     $("#wbClr").onclick = () => { if (recording) events.push({ t: now(), type: "c" }); else events = []; redraw(Infinity); };
     if ($("#wbPlay")) $("#wbPlay").onclick = () => { T.innerHTML = ""; studentUI(); };
     $("#wbRec").onclick = async () => {
@@ -400,7 +424,9 @@ function openBoard(page) {
     if ($("#wbNew")) $("#wbNew").onclick = () => { audio.pause(); events = []; redraw(0); teacherUI(); };
   }
   const pos = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; };
-  cv.onpointerdown = (e) => { if (!isTeacher || audio && !audio.paused || T.querySelector("#wbP")) return; cv.setPointerCapture(e.pointerId); const [x, y] = pos(e); drawing = { t: recording ? now() : 0, type: "s", c: color, w: width, p: [[x, y, recording ? now() : 0]] }; events.push(drawing); redraw(Infinity); };
+  cv.onpointerdown = (e) => { if (!isTeacher || audio && !audio.paused || T.querySelector("#wbP")) return; const [x, y] = pos(e);
+    if (pendingImg) { events.push({ t: recording ? +now().toFixed(2) : 0, type: "i", src: pendingImg, x: +x.toFixed(4), y: +y.toFixed(4), w: .24 }); pendingImg = null; cv.style.cursor = "crosshair"; T.querySelectorAll(".wb-pic").forEach((b) => b.classList.remove("on")); redraw(Infinity); return; }
+    cv.setPointerCapture(e.pointerId); drawing = { t: recording ? now() : 0, type: "s", c: color, w: width, p: [[x, y, recording ? now() : 0]] }; events.push(drawing); redraw(Infinity); };
   cv.onpointermove = (e) => { if (!drawing) return; const [x, y] = pos(e); drawing.p.push([+x.toFixed(4), +y.toFixed(4), recording ? +now().toFixed(2) : 0]); redraw(Infinity); };
   cv.onpointerup = cv.onpointercancel = () => (drawing = null);
   const close = () => { if (recording) { recording = false; mr.stop(); } if (audio) audio.pause(); cancelAnimationFrame(raf2); box.remove(); };
