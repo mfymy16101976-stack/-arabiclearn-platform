@@ -21377,7 +21377,7 @@ html.fixed-page-active:has(.fixed-page-frame--home), body.fixed-page-active:has(
 }
 .lib-cat-grid {
   display: grid;
-  grid-template-columns: repeat(6,minmax(0,1fr));
+  grid-template-columns: repeat(7,minmax(0,1fr));
   gap: 12px;
 }
 .lib-cat {
@@ -27072,7 +27072,7 @@ button.ex-opt:hover:not(:disabled) {
 }
 @media (min-width:900px) {
   .lib-cat-grid {
-    grid-template-columns: repeat(6,minmax(0,1fr)) !important;
+    grid-template-columns: repeat(7,minmax(0,1fr)) !important;
   }
 }
 html.gold-frame-on,html.gold-frame-on body {
