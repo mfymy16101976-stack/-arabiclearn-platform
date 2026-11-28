@@ -32304,6 +32304,9 @@ html.gold-frame-on #atqan-print-date-control {
 .mp-pri {
   color: #fff;
 }
+.lgn-page {
+  padding-bottom: 120px !important;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
