@@ -32048,6 +32048,15 @@ html.gold-frame-on #atqan-print-date-control {
     display: none;
   }
 }
+.pb-edit {
+  padding: 8px;
+  border-radius: 14px;
+  background: #fff7e6;
+  box-shadow: 0 0 0 2px #fcd34d;
+}
+.pb-del {
+  color: #b91c1c;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
