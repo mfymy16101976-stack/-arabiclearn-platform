@@ -113,6 +113,7 @@ h2{margin:0 0 4px;font-size:clamp(28px,4vw,40px);line-height:1.2;text-align:cent
 .wb-btn{border-radius:14px;padding:6px 14px;min-height:44px;font-weight:800;background:#f1f5f9}
 .wb-rec{border-radius:14px;padding:6px 18px;min-height:48px;font-weight:800;color:#fff;background:var(--grass);box-shadow:0 4px 0 #157a3f}.wb-rec.live{background:#e11d48;box-shadow:0 4px 0 #9f1239}
 .wb-pics{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:8px;border-radius:16px;background:#f8fafc}.wb-pics[hidden]{display:none}.wb-pic{width:60px;height:60px;border-radius:14px;background:#fff;box-shadow:0 0 0 2px #e2e8f0;padding:6px}.wb-pic.on{box-shadow:0 0 0 3px var(--c)}.wb-pic img{width:100%;height:100%;object-fit:contain}.wb-up{display:inline-flex;align-items:center;cursor:pointer}
+.wb-edit{padding:8px;border-radius:16px;background:#fff7e6;box-shadow:0 0 0 2px #ffd38a}.wb-btn.on{background:#1f2a44;color:#fff}.wb-del{color:#b91c1c}
 .wb-time{font-weight:800;color:#e11d48}.wb-note{margin:0;font-size:15px;color:#64748b}
 #vtip{max-width:980px;margin:0 auto 8px;padding:0 12px;font-size:14px;text-align:center}
 @keyframes pop{to{transform:scale(1.5);opacity:0}}@keyframes shake{25%{translate:-10px 0}75%{translate:10px 0}}@keyframes fall{to{transform:translateY(105vh) rotate(540deg)}}
@@ -355,7 +356,7 @@ function openBoard(page) {
   const size = () => { const r = cv.parentElement; cv.width = r.clientWidth * devicePixelRatio; cv.height = r.clientHeight * devicePixelRatio; redraw(Infinity); };
   const IMGS = {};
   const getImg = (src) => { if (!IMGS[src]) { const im = new Image(); im.crossOrigin = "anonymous"; im.onload = () => redraw(lastT); im.src = src; IMGS[src] = im; } return IMGS[src]; };
-  let lastT = Infinity, pendingImg = null;
+  let lastT = Infinity, pendingImg = null, editing = false, edHooks = null, edT = 0;
   function drawEv(ev, upto) {
     const W = cv.width, H = cv.height;
     if (ev.type === "i") { const im = getImg(ev.src); if (im.complete && im.naturalWidth) { const w = ev.w * W, h = w * im.naturalHeight / im.naturalWidth; ctx.drawImage(im, ev.x * W - w / 2, ev.y * H - h / 2, w, h); } return; }
@@ -432,7 +433,7 @@ function openBoard(page) {
   }
   async function studentUI() {
     const aSrc = REMOTE[explainKey(page)]; if (!aSrc) { if (isTeacher) teacherUI(); return; }
-    T.innerHTML = `<div class="wb-tools"><button class="wb-rec" id="wbP">▶ شغّل الشرح</button><input type="range" dir="ltr" id="wbS" min="0" max="1000" value="0" aria-label="موضع الشرح" style="flex:1">${isTeacher ? `<button class="wb-btn" id="wbNew">🎙 سجّل شرحًا جديدًا</button>` : ""}</div>`;
+    T.innerHTML = `<div class="wb-tools"><button class="wb-rec" id="wbP">▶ شغّل الشرح</button><input type="range" dir="ltr" id="wbS" min="0" max="1000" value="0" aria-label="موضع الشرح" style="flex:1">${isTeacher ? `<button class="wb-btn" id="wbEdit">✏️ عدّل الشرح</button><button class="wb-btn" id="wbNew">🎙 سجّل شرحًا جديدًا</button>` : ""}</div><div id="wbEd"></div>`;
     try { const j = REMOTE[wbKey(page)] ? await (await fetch(REMOTE[wbKey(page)])).json() : { events: [] }; events = j.events || []; dur = j.dur || 0; } catch { events = []; }
     if (isTeacher && !events.some((e) => e.type === "s")) { recBanner("⚠ هذا الشرح محفوظ بالصوت فقط بلا كتابة؛ سجّله من جديد واكتب أثناء التسجيل", "err"); setTimeout(() => recBanner(""), 6000); }
     redraw(0);
@@ -444,13 +445,83 @@ function openBoard(page) {
     audio.onended = () => { redraw(Infinity); $("#wbP").textContent = "↺ أعد الشرح"; };
     $("#wbP").onclick = () => { try { speechSynthesis.cancel(); } catch {} audio.paused ? audio.play() : audio.pause(); };
     $("#wbS").oninput = (e) => { if (D()) { audio.currentTime = (e.target.value / 1000) * D(); redraw(audio.currentTime); } };
-    if ($("#wbNew")) $("#wbNew").onclick = () => { audio.pause(); events = []; redraw(0); teacherUI(); };
+    if ($("#wbNew")) $("#wbNew").onclick = () => { audio.pause(); editing = false; events = []; redraw(0); teacherUI(); };
+    if ($("#wbEdit")) $("#wbEdit").onclick = () => editUI(D);
   }
+  /* ——— تعديل الشرح المحفوظ: أوقف الصوت عند أي لحظة ثم أضف كتابة أو صورة أو امسح خطًّا، واحفظ ——— */
+  function editUI(D) {
+    if (editing) return; editing = true; audio.pause(); const before = JSON.stringify(events); let erase = false, added = [], delConfirm = false;
+    const cols = ["#1f2a44", "#2f9bff", "#e11d48", "#1fa855", "#ff8a1f"];
+    $("#wbEd").innerHTML = `<div class="wb-tools wb-edit">
+      ${cols.map((c) => `<button class="wb-col${c === color ? " on" : ""}" data-c="${c}" style="background:${c}" aria-label="لون"></button>`).join("")}
+      <button class="wb-btn" id="edW">${width > .01 ? "🖍 عريض" : "✏️ رفيع"}</button>
+      <button class="wb-btn" id="edErase">🧹 امسح خطًّا</button>
+      <button class="wb-btn" id="edUndo">↩ تراجع</button>
+      <label class="wb-btn wb-up">🖼️ صورة<input type="file" accept="image/*" id="edFile" hidden></label>
+      <button class="wb-rec" id="edSave">💾 احفظ التعديلات</button>
+      <button class="wb-btn" id="edCancel">إلغاء</button>
+      <button class="wb-btn wb-del" id="edDel">🗑 احذف الشرح</button></div>
+      <p class="wb-note">أوقف الشرح عند اللحظة التي تريدها (أو حرّك الشريط)، ثم اكتب أو ضع صورة؛ ستظهر للطالب في تلك اللحظة. لحذف خطّ اضغط «امسح خطًّا» ثم المس الخط.</p>`;
+    const E = $("#wbEd");
+    E.querySelectorAll(".wb-col").forEach((b) => (b.onclick = () => { color = b.dataset.c; E.querySelectorAll(".wb-col").forEach((x) => x.classList.toggle("on", x === b)); }));
+    $("#edW").onclick = () => { width = width > .01 ? .008 : .016; $("#edW").textContent = width > .01 ? "🖍 عريض" : "✏️ رفيع"; };
+    $("#edErase").onclick = () => { erase = !erase; $("#edErase").classList.toggle("on", erase); cv.style.cursor = erase ? "not-allowed" : "crosshair"; };
+    $("#edUndo").onclick = () => { const x = added.pop(); if (x) { events = events.filter((e) => e !== x); redraw(audio.currentTime); } };
+    $("#edFile").onchange = async (e) => {
+      const f = e.target.files[0]; if (!f) return;
+      if (f.size > 4 * 1024 * 1024) { recBanner("الصورة أكبر من 4 ميغابايت", "err"); setTimeout(() => recBanner(""), 3000); return; }
+      recBanner("جارٍ رفع الصورة…", "busy");
+      try { const t = await token(); if (!t) throw new Error("سجّل الدخول من المنصة أولًا"); const ext = (f.type.split("/")[1] || "png").replace("jpeg", "jpg").replace("svg+xml", "svg"); const path = `${Lt.id}/img-${Date.now()}.${ext}`;
+        const r = await fetch(`${SB}/storage/v1/object/voices/${path}`, { method: "POST", headers: { apikey: SBK, Authorization: "Bearer " + t, "Content-Type": f.type }, body: f }); if (!r.ok) throw new Error("تعذّر رفع الصورة");
+        pendingImg = `${SB}/storage/v1/object/public/voices/${path}`; getImg(pendingImg); cv.style.cursor = "copy"; recBanner("✓ اضغط على الصفحة لوضع الصورة", "ok"); setTimeout(() => recBanner(""), 2500);
+      } catch (x) { recBanner("✖ " + x.message, "err"); setTimeout(() => recBanner(""), 4000); }
+      e.target.value = "";
+    };
+    const done = () => { editing = false; edHooks = null; E.innerHTML = ""; cv.style.cursor = "crosshair"; redraw(audio.currentTime); };
+    $("#edCancel").onclick = () => { events = JSON.parse(before); done(); };
+    $("#edSave").onclick = async () => {
+      recBanner("جارٍ حفظ التعديلات…", "busy");
+      try { const t = await token(); if (!t) throw new Error("سجّل الدخول من المنصة أولًا");
+        const body = JSON.stringify({ v: 1, ratio: cv.width / cv.height, dur, events });
+        const r = await fetch(`${SB}/storage/v1/object/voices/${wbKey(page)}.json`, { method: "POST", headers: { apikey: SBK, Authorization: "Bearer " + t, "x-upsert": "true", "Content-Type": "application/json" }, body });
+        if (!r.ok) throw new Error((await r.json().catch(() => ({}))).message || "تعذّر الحفظ");
+        REMOTE[wbKey(page)] = URL.createObjectURL(new Blob([body])); recBanner("✓ حُفظت التعديلات", "ok"); setTimeout(() => recBanner(""), 2500); done();
+      } catch (x) { recBanner("✖ " + x.message, "err"); setTimeout(() => recBanner(""), 4500); }
+    };
+    $("#edDel").onclick = async () => {
+      if (!delConfirm) { delConfirm = true; $("#edDel").textContent = "⚠ اضغط مرة أخرى لتأكيد الحذف"; setTimeout(() => { delConfirm = false; const b = $("#edDel"); if (b) b.textContent = "🗑 احذف الشرح"; }, 4000); return; }
+      recBanner("جارٍ حذف الشرح…", "busy");
+      try { const t = await token(); if (!t) throw new Error("سجّل الدخول من المنصة أولًا");
+        const names = Object.keys(REMOTE).filter((k) => k === explainKey(page) || k === wbKey(page));
+        const files = []; for (const k of names) { const u = REMOTE[k]; const m = u.match(/voices\/([^?]+)/); if (m) files.push(decodeURIComponent(m[1])); }
+        if (!files.length) files.push(`${wbKey(page)}.json`);
+        const r = await fetch(`${SB}/storage/v1/object/voices`, { method: "DELETE", headers: { apikey: SBK, Authorization: "Bearer " + t, "Content-Type": "application/json" }, body: JSON.stringify({ prefixes: files }) });
+        if (!r.ok) throw new Error("تعذّر الحذف");
+        names.forEach((k) => delete REMOTE[k]); audio.pause(); editing = false; recBanner("✓ حُذف الشرح", "ok"); setTimeout(() => recBanner(""), 2500); render(); close();
+      } catch (x) { recBanner("✖ " + x.message, "err"); setTimeout(() => recBanner(""), 4500); }
+    };
+    edHooks = {
+      down(x, y) {
+        const tt = +audio.currentTime.toFixed(2);
+        if (erase) {
+          const W = cv.width, H = cv.height; let start = 0; events.forEach((e, i) => { if (e.type === "c" && e.t <= tt) start = i + 1; });
+          const hit = events.slice(start).filter((e) => e.t <= tt).reverse().find((e) => e.type === "s" ? e.p.some((q) => Math.hypot((q[0] - x) * W, (q[1] - y) * H) < 18 * devicePixelRatio) : e.type === "i" ? Math.abs(e.x - x) * W < e.w * W / 2 && Math.abs(e.y - y) * H < e.w * W / 2 : false);
+          if (hit) { events = events.filter((e) => e !== hit); redraw(tt); }
+          return null;
+        }
+        if (pendingImg) { const ev = { t: tt, type: "i", src: pendingImg, x: +x.toFixed(4), y: +y.toFixed(4), w: .24 }; pendingImg = null; cv.style.cursor = "crosshair"; insertEv(ev); added.push(ev); redraw(tt); return null; }
+        const ev = { t: tt, type: "s", c: color, w: width, p: [[+x.toFixed(5), +y.toFixed(5), tt]] }; insertEv(ev); added.push(ev); return ev;
+      },
+    };
+  }
+  function insertEv(ev) { let i = events.length; while (i > 0 && events[i - 1].t > ev.t) i--; events.splice(i, 0, ev); }
   const pos = (e) => { const r = cv.getBoundingClientRect(); return [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; };
-  cv.onpointerdown = (e) => { if (!isTeacher || audio && !audio.paused || T.querySelector("#wbP")) return; const [x, y] = pos(e);
+  cv.onpointerdown = (e) => {
+    if (editing && edHooks) { if (!audio.paused) return; const [x, y] = pos(e); const d = edHooks.down(x, y); if (d) { cv.setPointerCapture(e.pointerId); drawing = d; edT = d.t; redraw(d.t); } return; }
+    if (!isTeacher || audio && !audio.paused || T.querySelector("#wbP")) return; const [x, y] = pos(e);
     if (pendingImg) { events.push({ t: recording ? +now().toFixed(2) : 0, type: "i", src: pendingImg, x: +x.toFixed(4), y: +y.toFixed(4), w: .24 }); pendingImg = null; cv.style.cursor = "crosshair"; T.querySelectorAll(".wb-pic").forEach((b) => b.classList.remove("on")); redraw(Infinity); return; }
     cv.setPointerCapture(e.pointerId); drawing = { t: recording ? now() : 0, type: "s", c: color, w: width, p: [[x, y, recording ? now() : 0]] }; events.push(drawing); redraw(Infinity); };
-  cv.onpointermove = (e) => { if (!drawing) return; const tt = recording ? +now().toFixed(2) : 0; (e.getCoalescedEvents?.() || []).concat(e.getCoalescedEvents?.().length ? [] : [e]).forEach((ce) => { const [x, y] = pos(ce); drawing.p.push([+x.toFixed(5), +y.toFixed(5), tt]); }); redraw(Infinity); };
+  cv.onpointermove = (e) => { if (!drawing) return; const tt = editing ? edT : recording ? +now().toFixed(2) : 0; (e.getCoalescedEvents?.() || []).concat(e.getCoalescedEvents?.().length ? [] : [e]).forEach((ce) => { const [x, y] = pos(ce); drawing.p.push([+x.toFixed(5), +y.toFixed(5), tt]); }); redraw(editing ? edT : Infinity); };
   cv.onpointerup = cv.onpointercancel = () => (drawing = null);
   const close = () => { if (recording) { recording = false; mr.stop(); } if (audio) audio.pause(); cancelAnimationFrame(raf2); box.remove(); };
   $("#wbX").onclick = close; box.addEventListener("keydown", (e) => { if (e.key === "Escape") close(); });
