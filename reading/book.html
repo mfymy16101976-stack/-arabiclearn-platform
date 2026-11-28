@@ -124,7 +124,7 @@ h2{margin:0 0 4px;font-size:clamp(28px,4vw,40px);line-height:1.2;text-align:cent
 </head>
 <body>
 <header class="top">
-  <a href="./">← كل الحروف</a>
+  <div style="display:flex;gap:8px"><a class="pill" href="#" onclick="event.preventDefault();(history.length>1&&document.referrer?history.back():location.assign('./'))">→ رجوع</a><a class="pill" href="./">🔤 كل الحروف</a></div>
   <div style="display:flex;gap:8px"><button class="pill" id="recToggle" hidden aria-pressed="false">🎙 وضع التسجيل</button><button class="pill" id="mute" aria-pressed="false" aria-label="كتم الصوت">🔊</button><span class="pill" aria-live="polite">⭐ <span id="starN">0</span></span></div>
 </header>
 <main class="wrap"><div class="book"><section class="page" id="page" aria-live="polite"></section></div></main>
