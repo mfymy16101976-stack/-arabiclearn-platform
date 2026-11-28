@@ -32291,6 +32291,16 @@ html.gold-frame-on #atqan-print-date-control {
   font-weight: 800;
   color: #0b6b68;
 }
+.lib-cat--mastery {
+  --c1: #0e7490;
+  --c2: #14b8a6;
+}
+.mp-btn {
+  color: #1f2a44;
+}
+.mp-pri {
+  color: #fff;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
