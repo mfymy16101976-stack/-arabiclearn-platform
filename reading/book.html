@@ -104,6 +104,7 @@ h2{margin:0 0 4px;font-size:clamp(28px,4vw,40px);line-height:1.2;text-align:cent
 .wb-h{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 16px;background:var(--c);color:#fff;font-size:20px}
 .wb-x{width:44px;height:44px;border-radius:14px;background:rgba(255,255,255,.2);color:#fff;font-size:20px}
 .wb-board{position:relative;aspect-ratio:16/9;background:#fdfdfb;border:10px solid #c9b48a;border-width:10px 10px 14px;box-shadow:inset 0 0 0 2px #a8925f;touch-action:none}
+.wb-board{margin:8px auto;overflow:hidden;background:var(--paper);border:0!important;box-shadow:0 0 0 8px #c9b48a,0 0 0 10px #a8925f!important;aspect-ratio:auto}.wb-snap{position:absolute;inset:0;pointer-events:none;overflow:hidden}.wb-snap>.page{transform-origin:top right!important;position:absolute;top:0;right:0;border-radius:0;box-shadow:none}
 .wb-board canvas{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair}
 .wb-empty[hidden]{display:none}.wb-empty{position:absolute;inset:0;pointer-events:none;display:grid;place-items:center;font-weight:800;color:#64748b}
 .wb-t{padding:10px 14px 14px;display:grid;gap:8px}
@@ -292,8 +293,8 @@ async function token() {
 }
 function recBanner(txt, kind) { let b = $("#recbar"); if (!b) { b = document.createElement("div"); b.id = "recbar"; document.body.appendChild(b); } b.className = kind || ""; b.textContent = txt; b.hidden = !txt; }
 async function startRec(key, label, el) {
-  if (!recStream) recStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
-  const chunks = []; rec = new MediaRecorder(recStream); recTarget = { key, el };
+  if (!recStream) recStream = await navigator.mediaDevices.getUserMedia(MIC);
+  const chunks = []; rec = new MediaRecorder(recStream, REC_OPT()); recTarget = { key, el };
   rec.ondataavailable = (e) => e.data.size && chunks.push(e.data);
   rec.onstop = async () => {
     const type = rec.mimeType || "audio/webm", ext = /mp4|aac/.test(type) ? "m4a" : /ogg/.test(type) ? "ogg" : "webm";
@@ -321,6 +322,20 @@ const wbKey = (i) => Lt.id + "/wb-" + i;
 
 /* ——— السبورة البيضاء: يرسم المعلم ويتكلم، ويشاهد الطالب الرسم متزامنًا مع الصوت ——— */
 let WB = null;
+const MIC = { audio: { channelCount: 1, sampleRate: 48000, echoCancellation: false, noiseSuppression: true, autoGainControl: true } };
+const REC_OPT = () => { const m = ["audio/webm;codecs=opus", "audio/mp4;codecs=mp4a.40.2", "audio/mp4", "audio/ogg;codecs=opus"].find((t) => window.MediaRecorder && MediaRecorder.isTypeSupported(t)); return m ? { mimeType: m, audioBitsPerSecond: 128000 } : { audioBitsPerSecond: 128000 }; };
+/* صورة ثابتة من الصفحة نفسها خلف السبورة، بعرض ثابت ليتطابق الرسم على كل الأجهزة */
+const PW = 1000;
+function pageSnapshot() {
+  const src = $("#page"), wrap = document.createElement("div"); wrap.className = "wb-snap";
+  const c = src.cloneNode(true); c.removeAttribute("id"); c.style.cssText = `width:${PW}px;transform:none;animation:none;margin:0`;
+  c.querySelectorAll(".explain").forEach((n) => n.remove());
+  c.querySelectorAll("[id]").forEach((n) => n.removeAttribute("id"));
+  c.querySelectorAll("button,a,input").forEach((n) => n.setAttribute("tabindex", "-1"));
+  const oc = src.querySelectorAll("canvas"), cc = c.querySelectorAll("canvas");
+  cc.forEach((k, i) => { try { k.width = oc[i].width; k.height = oc[i].height; k.getContext("2d").drawImage(oc[i], 0, 0); } catch {} });
+  wrap.appendChild(c); return wrap;
+}
 function openBoard(page) {
   const old = $("#wb"); if (old) old.remove();
   const box = document.createElement("div"); box.id = "wb"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", "سبورة الشرح");
@@ -331,6 +346,9 @@ function openBoard(page) {
     <div class="wb-t" id="wbT"></div>
   </div>`;
   document.body.appendChild(box);
+  const board = box.querySelector(".wb-board"), snap = pageSnapshot(); board.insertBefore(snap, board.firstChild);
+  const fit = () => { const inner = snap.firstChild, h = inner.offsetHeight || 700, maxW = box.querySelector(".wb").clientWidth - 24, maxH = innerHeight - 250, w = Math.min(maxW, maxH * PW / h); board.style.width = w + "px"; board.style.aspectRatio = `${PW} / ${h}`; inner.style.transform = `scale(${w / PW})`; board.style.height = (w * h / PW) + "px"; };
+  fit(); addEventListener("resize", fit);
   const cv = $("#wbC"), ctx = cv.getContext("2d");
   let stopAt = 0, dur = 0, events = [], drawing = null, color = "#1f2a44", width = .008, t0 = 0, recording = false, mr = null, chunks = [], audio = null, raf2 = 0, shown = 0;
   const now = () => (performance.now() - t0) / 1000;
@@ -388,10 +406,10 @@ function openBoard(page) {
     if ($("#wbPlay")) $("#wbPlay").onclick = () => { T.innerHTML = ""; studentUI(); };
     $("#wbRec").onclick = async () => {
       if (!recording) {
-        try { if (!recStream) recStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); }
+        try { if (!recStream) recStream = await navigator.mediaDevices.getUserMedia(MIC); }
         catch { recBanner("اسمح للمتصفح باستخدام الميكروفون", "err"); setTimeout(() => recBanner(""), 3500); return; }
         const keepLetter = events.filter((e) => e.type === "l").map((e) => ({ ...e, t: 0 }));
-        events = keepLetter; redraw(Infinity); chunks = []; mr = new MediaRecorder(recStream);
+        events = keepLetter; redraw(Infinity); chunks = []; mr = new MediaRecorder(recStream, REC_OPT());
         mr.ondataavailable = (e) => e.data.size && chunks.push(e.data);
         mr.onstop = save; t0 = performance.now(); recording = true; mr.start();
         $("#wbRec").textContent = "⏹ أنهِ التسجيل واحفظ"; $("#wbRec").classList.add("live");
