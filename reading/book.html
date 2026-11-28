@@ -90,6 +90,14 @@ h2{margin:0 0 4px;font-size:clamp(28px,4vw,40px);line-height:1.2;text-align:cent
 .buildpic{display:grid;place-items:center;width:190px;height:190px;margin:0 auto 8px;border-radius:50%;background:radial-gradient(circle,#fff 0 55%,color-mix(in srgb,var(--c) 18%,#fff) 56%)}
 .certrow{display:flex;align-items:center;justify-content:center;gap:14px}
 @media(max-width:700px){.orb{width:86px;height:86px}.orb .ill{width:60px;height:60px}.word .pic{width:110px;height:110px}.word .pic .ill{width:80px;height:80px}}
+
+.explain{position:absolute;top:14px;left:16px;z-index:3;display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 16px;font-weight:800;font-size:17px;color:#fff;background:var(--c);box-shadow:0 4px 0 var(--c2)}
+.explain.empty{background:#fff;color:#5a6680;box-shadow:0 4px 0 #e3dcc4}
+.recmode [data-say],.recmode [data-w],.recmode #charBtn,.recmode .explain{outline:3px dashed #e11d48;outline-offset:3px}
+.recording{outline:5px solid #e11d48!important;animation:recp 1s infinite}
+@keyframes recp{50%{outline-color:#fca5a5}}
+#recbar{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:80;max-width:92vw;border-radius:18px;padding:10px 20px;font-weight:800;font-size:17px;color:#fff;background:#1f2a44;box-shadow:0 12px 24px -10px rgba(0,0,0,.5);text-align:center}
+#recbar.live{background:#e11d48}#recbar.ok{background:#16a34a}#recbar.err{background:#b45309}#recbar.busy{background:#475569}
 #vtip{max-width:980px;margin:0 auto 8px;padding:0 12px;font-size:14px;text-align:center}
 @keyframes pop{to{transform:scale(1.5);opacity:0}}@keyframes shake{25%{translate:-10px 0}75%{translate:10px 0}}@keyframes fall{to{transform:translateY(105vh) rotate(540deg)}}
 @keyframes bob{50%{transform:translateY(-10px)}}.bob{animation:bob 2.4s ease-in-out infinite}
@@ -100,7 +108,7 @@ h2{margin:0 0 4px;font-size:clamp(28px,4vw,40px);line-height:1.2;text-align:cent
 <body>
 <header class="top">
   <a href="./">← كل الحروف</a>
-  <div style="display:flex;gap:8px"><button class="pill" id="mute" aria-pressed="false" aria-label="كتم الصوت">🔊</button><span class="pill" aria-live="polite">⭐ <span id="starN">0</span></span></div>
+  <div style="display:flex;gap:8px"><button class="pill" id="recToggle" hidden aria-pressed="false">🎙 وضع التسجيل</button><button class="pill" id="mute" aria-pressed="false" aria-label="كتم الصوت">🔊</button><span class="pill" aria-live="polite">⭐ <span id="starN">0</span></span></div>
 </header>
 <main class="wrap"><div class="book"><section class="page" id="page" aria-live="polite"></section></div></main>
 <div class="confetti" id="conf" aria-hidden="true"></div>
@@ -144,6 +152,19 @@ const CLIPS = {}; // النص المشكول ← مسار التسجيل
 const COMMON = { "أَحْسَنْتَ يَا بَطَلُ!":"p-1","رَائِعٌ جِدًّا!":"p-2","مُمْتَازٌ! أَنْتَ نَجْمٌ!":"p-3","بُورِكْتَ!":"p-4","هَيَّا، اِسْتَمِرَّ!":"p-5","حَاوِلْ مَرَّةً أُخْرَى، أَنْتَ قَادِرٌ!":"p-6","اِسْمَعْ وَاخْتَرْ":"i-listen","رَتِّبِ الْحُرُوفَ لِتُكَوِّنَ الْكَلِمَةَ":"i-build" };
 for (const [t, k] of Object.entries(COMMON)) CLIPS[t] = "audio/common/" + k + ".mp3";
 fetch("audio/" + Lt.id + "/map.json").then((r) => (r.ok ? r.json() : {})).then((m) => { for (const [t, f] of Object.entries(m)) CLIPS[t] = "audio/" + Lt.id + "/" + f; }).catch(() => {});
+/* ——— تسجيلات المعلم المحفوظة على الخادم (Supabase Storage) ——— */
+const SB = "https://rscrkltibqfjwpwmmfup.supabase.co", SBK = "sb_publishable_Daxk49FDSzamuqRgcDDAmA_k98-WBRY";
+const hashT = (t) => { let h = 0x811c9dc5; for (const c of t) { h ^= c.codePointAt(0); h = Math.imul(h, 0x01000193) >>> 0; } return h.toString(16).padStart(8, "0"); };
+const REMOTE = {}; // المسار المختصر ← رابط الملف
+async function loadRemote(prefix) {
+  try {
+    const r = await fetch(SB + "/storage/v1/object/list/voices", { method: "POST", headers: { apikey: SBK, "Content-Type": "application/json" }, body: JSON.stringify({ prefix, limit: 1000 }) });
+    if (!r.ok) return;
+    for (const o of await r.json()) { if (!o.name || !o.id) continue; const stem = o.name.replace(/\.[^.]+$/, ""); REMOTE[prefix + stem] = `${SB}/storage/v1/object/public/voices/${prefix}${o.name}?v=${encodeURIComponent(o.updated_at || "")}`; }
+  } catch {}
+}
+const remoteFor = (t) => REMOTE[Lt.id + "/" + hashT(t)] || REMOTE["common/" + hashT(t)];
+const voicesReady = Promise.all([loadRemote(Lt.id + "/"), loadRemote("common/")]).then(() => { try { render(); } catch {} });
 const PRAISE = ["أَحْسَنْتَ يَا بَطَلُ!", "رَائِعٌ جِدًّا!", "مُمْتَازٌ! أَنْتَ نَجْمٌ!", "بُورِكْتَ!"];
 function pickVoice() {
   const vs = (window.speechSynthesis && speechSynthesis.getVoices()) || [];
@@ -155,7 +176,8 @@ function speak(t, cheer, done) {
   if (muted) { done && done(); return; }
   try { speechSynthesis.cancel(); } catch {}
   if (clip) { clip.pause(); clip = null; }
-  if (CLIPS[t]) { clip = new Audio(CLIPS[t]); clip.onended = () => done && done(); clip.play().catch(() => done && done()); return; }
+  const src = remoteFor(t) || CLIPS[t];
+  if (src) { clip = new Audio(src); clip.onended = () => done && done(); clip.play().catch(() => done && done()); return; }
   try {
     if (!voice) pickVoice();
     const u = new SpeechSynthesisUtterance(t); u.lang = voice ? voice.lang : "ar-SA"; if (voice) u.voice = voice;
@@ -239,14 +261,61 @@ const PAGES = [
     mount() { if (mine.done.length) { confetti(); sfx("win"); } } },
 ];
 
+/* ——— وضع التسجيل للمعلم ——— */
+const sess = (() => { try { return JSON.parse(localStorage.getItem("atqan-sb-session-v1") || "null"); } catch { return null; } })();
+const isTeacher = (() => { try { return JSON.parse(localStorage.getItem("atqan-sb-profile-v1") || "null")?.role === "teacher"; } catch { return false; } })() && !!sess;
+let recMode = false, recStream = null, rec = null, recTarget = null;
+async function token() {
+  let s2 = JSON.parse(localStorage.getItem("atqan-sb-session-v1") || "null"); if (!s2) return null;
+  if (s2.expires_at - 60 < Date.now() / 1000) {
+    const r = await fetch(SB + "/auth/v1/token?grant_type=refresh_token", { method: "POST", headers: { apikey: SBK, "Content-Type": "application/json" }, body: JSON.stringify({ refresh_token: s2.refresh_token }) });
+    if (!r.ok) return null; const j = await r.json();
+    s2 = { access_token: j.access_token, refresh_token: j.refresh_token, expires_at: j.expires_at || Math.floor(Date.now() / 1000) + 3600, user: j.user || s2.user };
+    localStorage.setItem("atqan-sb-session-v1", JSON.stringify(s2));
+  }
+  return s2.access_token;
+}
+function recBanner(txt, kind) { let b = $("#recbar"); if (!b) { b = document.createElement("div"); b.id = "recbar"; document.body.appendChild(b); } b.className = kind || ""; b.textContent = txt; b.hidden = !txt; }
+async function startRec(key, label, el) {
+  if (!recStream) recStream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+  const chunks = []; rec = new MediaRecorder(recStream); recTarget = { key, el };
+  rec.ondataavailable = (e) => e.data.size && chunks.push(e.data);
+  rec.onstop = async () => {
+    const type = rec.mimeType || "audio/webm", ext = /mp4|aac/.test(type) ? "m4a" : /ogg/.test(type) ? "ogg" : "webm";
+    const blob = new Blob(chunks, { type }); el && el.classList.remove("recording");
+    recBanner("جارٍ الحفظ…", "busy");
+    try {
+      const t = await token(); if (!t) throw new Error("سجّل الدخول من المنصة أولًا");
+      for (const old of Object.keys(REMOTE)) if (old === key) { /* سيُستبدل */ }
+      const r = await fetch(`${SB}/storage/v1/object/voices/${key}.${ext}`, { method: "POST", headers: { apikey: SBK, Authorization: "Bearer " + t, "x-upsert": "true", "Content-Type": type }, body: blob });
+      if (!r.ok) throw new Error((await r.json().catch(() => ({}))).message || "تعذّر الحفظ");
+      REMOTE[key] = URL.createObjectURL(blob); recBanner("✓ حُفظ التسجيل: " + label, "ok"); setTimeout(() => recBanner(""), 2200);
+      new Audio(REMOTE[key]).play().catch(() => {}); render();
+    } catch (x) { recBanner("✖ " + x.message, "err"); setTimeout(() => recBanner(""), 4000); }
+    rec = null; recTarget = null;
+  };
+  rec.start(); el && el.classList.add("recording"); recBanner("🔴 يسجّل الآن: «" + label + "» — اضغط مرة أخرى للإيقاف", "live");
+}
+async function toggleRec(key, label, el) {
+  if (rec) { rec.stop(); return; }
+  try { await startRec(key, label, el); } catch { recBanner("اسمح للمتصفح باستخدام الميكروفون", "err"); setTimeout(() => recBanner(""), 3500); }
+}
+const keyFor = (t) => Lt.id + "/" + hashT(t);
+const explainKey = (i) => Lt.id + "/explain-" + i;
+
 let cur = 0, turning = false;
 function render() {
   const p = PAGES[cur], el = $("#page");
   stopGame();
   el.className = "page" + (p.cover ? " cover" : "");
-  el.innerHTML = `<div class="rings" aria-hidden="true">${"<i></i>".repeat(7)}</div>` + p.html() +
+  const ek = explainKey(cur), hasEx = !!REMOTE[ek];
+  const exBtn = (!p.cover && (hasEx || isTeacher)) ? `<button class="explain ${hasEx ? "" : "empty"}" id="exBtn" aria-label="شرح المعلم لهذه الصفحة">🎧 <span>${recMode ? (hasEx ? "أعد تسجيل الشرح" : "سجّل شرح الصفحة") : (hasEx ? "شرح المعلم" : "لا يوجد شرح بعد")}</span></button>` : "";
+  el.innerHTML = `<div class="rings" aria-hidden="true">${"<i></i>".repeat(7)}</div>` + exBtn + p.html() +
     (p.cover ? "" : `<div class="nav"><button class="btn alt" data-go="${cur - 1}">→ السابقة</button><div class="dots">${PAGES.map((_, i) => `<i class="${i === cur ? "on" : ""}"></i>`).join("")}</div>${cur < PAGES.length - 1 ? `<button class="btn" data-go="${cur + 1}">التالية ←</button>` : `<span></span>`}</div>`);
   p.mount && p.mount();
+  const eb = $("#exBtn");
+  if (eb) eb.onclick = (e) => { e.stopPropagation(); if (recMode) toggleRec(ek, "شرح " + p.t, eb); else if (REMOTE[ek]) { try { speechSynthesis.cancel(); } catch {} if (clip) clip.pause(); clip = new Audio(REMOTE[ek]); clip.play().catch(() => {}); } };
+  document.body.classList.toggle("recmode", recMode);
 }
 function go(i) {
   if (turning || i < 0 || i >= PAGES.length || i === cur) return;
@@ -368,11 +437,20 @@ function build() {
 }
 
 document.addEventListener("click", (e) => {
+  if (!recMode) return;
+  const say = e.target.closest("[data-say]"), w = e.target.closest("[data-w]"), ch = e.target.closest("#charBtn");
+  let text = null, el = null;
+  if (say) { text = say.dataset.say; el = say; } else if (w) { text = Lt.words[+w.dataset.w][0]; el = w; } else if (ch) { text = Lt.name; el = ch; }
+  if (!text) return;
+  e.preventDefault(); e.stopImmediatePropagation(); toggleRec(keyFor(text), text, el);
+}, true);
+document.addEventListener("click", (e) => {
   const t = e.target.closest("[data-go],[data-say]"); if (!t) return;
   if (t.dataset.go !== undefined) go(+t.dataset.go); else { sfx("tap"); speak(t.dataset.say); }
 });
 document.addEventListener("keydown", (e) => { if (e.target.closest("input,textarea")) return; if (e.key === "ArrowLeft") go(cur + 1); if (e.key === "ArrowRight") go(cur - 1); });
 $("#mute").onclick = () => { muted = !muted; $("#mute").textContent = muted ? "🔇" : "🔊"; $("#mute").setAttribute("aria-pressed", String(muted)); try { speechSynthesis.cancel(); } catch {} };
+if (isTeacher) { const b = $("#recToggle"); b.hidden = false; b.onclick = () => { if (rec) rec.stop(); recMode = !recMode; b.setAttribute("aria-pressed", String(recMode)); b.textContent = recMode ? "✓ إنهاء التسجيل" : "🎙 وضع التسجيل"; recBanner(recMode ? "وضع التسجيل: اضغط على أي حرف أو بطاقة أو كلمة أو 🎧 لتسجّل صوتك، ثم اضغط مرة أخرى للإيقاف." : "", "info"); if (!recMode && recStream) { recStream.getTracks().forEach((t) => t.stop()); recStream = null; } render(); }; }
 paintStars(); render();
 }
 </script>
