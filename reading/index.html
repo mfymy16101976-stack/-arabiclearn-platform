@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رحلة الحروف</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@600;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;color:#1f2a44;font:20px/1.6 "Baloo Bhaijaan 2",system-ui,sans-serif;background:#ffd84d}
+header{text-align:center;padding:22px 14px 8px}h1{margin:0;font-size:clamp(32px,6vw,52px);line-height:1.15}header p{margin:4px 0 0;font-size:19px}
+.top{display:flex;justify-content:space-between;max-width:1100px;margin:0 auto;padding:10px 14px}.top a,.top span{color:#1f2a44;text-decoration:none;font-weight:800;background:#fff;border-radius:999px;padding:6px 16px;box-shadow:0 4px 0 #f0c63a}
+.shelf{max-width:1100px;margin:0 auto;padding:10px 14px 40px;display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:16px}
+.bk{position:relative;display:grid;justify-items:center;align-content:center;gap:2px;aspect-ratio:3/4;border-radius:10px 22px 22px 10px;color:#fff;text-decoration:none;box-shadow:6px 6px 0 rgba(0,0,0,.12),inset 10px 0 0 rgba(0,0,0,.12);transition:transform .15s}
+.bk:hover{transform:translateY(-4px) rotate(-1deg)}.bk:focus-visible{outline:4px solid #1f2a44;outline-offset:3px}
+.bk b{font-size:74px;line-height:1.1}.bk small{font-size:17px;font-weight:800;background:#fff;color:#1f2a44;border-radius:999px;padding:0 12px}
+.bk .st{position:absolute;top:6px;left:10px;font-size:14px;font-weight:800}
+</style></head><body>
+<div class="top"><a href="/">← المنصة</a><span>⭐ <span id="tot">0</span></span></div>
+<header><h1>رحلة الحروف</h1><p>اختر دفتر الحرف الذي تريد أن تتعلّمه</p></header>
+<main class="shelf" id="shelf"></main>
+<script src="data.js"></script>
+<script>
+{const C=["#2f9bff","#22a85a","#ff8a1f","#7c5cff","#00a6a6","#e0a800"];let st={};try{st=JSON.parse(localStorage.getItem("atqan-letters-v1")||"{}")}catch{}
+let tot=0;document.getElementById("shelf").innerHTML=LETTERS.map((l,i)=>{const n=(st[l.id]&&st[l.id].done||[]).length;tot+=n*3;return `<a class="bk" href="book.html?l=${l.id}" style="background:${C[i%6]}">${n?`<span class="st">${"⭐".repeat(Math.min(5,n))}</span>`:""}<b>${l.ch}</b><small>${l.label}</small></a>`}).join("");
+document.getElementById("tot").textContent=tot;}
+</script></body></html>
