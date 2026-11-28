@@ -17,9 +17,9 @@ button:focus-visible,a:focus-visible{outline:4px solid var(--sky);outline-offset
 .pill{display:flex;align-items:center;gap:6px;background:#fff;border-radius:999px;padding:4px 14px;font-weight:800;box-shadow:0 4px 0 #f0c63a}
 .wrap{max-width:980px;margin:0 auto;padding:4px max(2vw,8px) 24px;perspective:2200px}
 .book{position:relative;min-height:640px}
-.page{position:relative;background:var(--paper);border-radius:12px 28px 28px 12px;min-height:640px;padding:26px 30px 26px 64px;box-shadow:0 2px 0 #e9e2cc,0 4px 0 #f4eedb,0 6px 0 #e9e2cc,0 30px 50px -30px rgba(0,0,0,.45);background-image:repeating-linear-gradient(transparent 0 47px,var(--line) 47px 49px);background-position:0 70px;transform-origin:left center;transform-style:preserve-3d}
-.page::before{content:"";position:absolute;left:38px;top:0;bottom:0;width:2px;background:#f3b0a8;opacity:.6}
-.rings{position:absolute;left:-14px;top:30px;bottom:30px;display:flex;flex-direction:column;justify-content:space-around;pointer-events:none}
+.page{position:relative;background:var(--paper);border-radius:28px 12px 12px 28px;min-height:640px;padding:26px 64px 26px 30px;box-shadow:0 2px 0 #e9e2cc,0 4px 0 #f4eedb,0 6px 0 #e9e2cc,0 30px 50px -30px rgba(0,0,0,.45);background-image:repeating-linear-gradient(transparent 0 47px,var(--line) 47px 49px);background-position:0 70px;transform-origin:right center;transform-style:preserve-3d}
+.page::before{content:"";position:absolute;right:38px;top:0;bottom:0;width:2px;background:#f3b0a8;opacity:.6}
+.rings{position:absolute;right:-14px;top:30px;bottom:30px;display:flex;flex-direction:column;justify-content:space-around;pointer-events:none}
 .rings i{display:block;width:40px;height:16px;border-radius:10px;border:4px solid #9aa6b8;background:linear-gradient(#fff,#c8d0dc)}
 .cover{background:var(--c);background-image:radial-gradient(circle at 80% 20%,rgba(255,255,255,.25) 0 90px,transparent 91px),radial-gradient(circle at 15% 85%,rgba(255,255,255,.18) 0 140px,transparent 141px);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
 .cover::before{display:none}
@@ -28,8 +28,8 @@ button:focus-visible,a:focus-visible{outline:4px solid var(--sky);outline-offset
 .cover .label b{font-size:clamp(30px,5vw,44px)}
 .bigl{font-size:clamp(150px,26vw,240px);line-height:1.15;font-weight:800;text-shadow:0 10px 0 rgba(0,0,0,.15)}
 .turnL{animation:turnL .55s ease-in forwards}.turnR{animation:turnR .55s ease-out}
-@keyframes turnL{to{transform:rotateY(-100deg);opacity:.2}}
-@keyframes turnR{from{transform:rotateY(-100deg);opacity:.2}to{transform:none;opacity:1}}
+@keyframes turnL{to{transform:rotateY(100deg);opacity:.2}}
+@keyframes turnR{from{transform:rotateY(100deg);opacity:.2}to{transform:none;opacity:1}}
 h2{margin:0 0 4px;font-size:clamp(28px,4vw,40px);line-height:1.2;text-align:center}
 .hint{text-align:center;margin:0 0 12px;font-size:19px;color:#4b5873}
 .tag{display:inline-block;background:var(--c);color:#fff;border-radius:999px;padding:2px 14px;font-size:16px;font-weight:800;margin-bottom:6px}
@@ -80,7 +80,7 @@ h2{margin:0 0 4px;font-size:clamp(28px,4vw,40px);line-height:1.2;text-align:cent
 @keyframes pop{to{transform:scale(1.5);opacity:0}}@keyframes shake{25%{translate:-10px 0}75%{translate:10px 0}}@keyframes fall{to{transform:translateY(105vh) rotate(540deg)}}
 @keyframes bob{50%{transform:translateY(-10px)}}.bob{animation:bob 2.4s ease-in-out infinite}
 @media(prefers-reduced-motion:reduce){.bob,.turnL,.turnR,.confetti i{animation:none}}
-@media(max-width:700px){.page{padding:20px 16px 20px 46px;min-height:560px}.page::before{left:30px}.rings{left:-12px}.rings i{width:32px}.hero,.trace{grid-template-columns:1fr}.tools{grid-template-columns:1fr 1fr}.words{gap:10px}.word .pic{font-size:56px}.slots span{width:70px;height:84px;font-size:50px}.tiles button{width:72px;height:72px;font-size:48px}.sky{height:360px}}
+@media(max-width:700px){.page{padding:20px 46px 20px 16px;min-height:560px}.page::before{right:30px}.rings{right:-12px}.rings i{width:32px}.hero,.trace{grid-template-columns:1fr}.tools{grid-template-columns:1fr 1fr}.words{gap:10px}.word .pic{font-size:56px}.slots span{width:70px;height:84px;font-size:50px}.tiles button{width:72px;height:72px;font-size:48px}.sky{height:360px}}
 </style>
 </head>
 <body>
