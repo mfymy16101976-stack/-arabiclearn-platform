@@ -104,6 +104,7 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 18px 30px}
 </section>
 </main>
 <footer>خصائص النصوص · اللغة العربية للبكالوريا · إعداد المعلم: محمد السيد محمد</footer>
+<script>/* خلط عشوائي للاختيارات */document.querySelectorAll('.quiz .q[data-a]').forEach(function(q){var bs=[].slice.call(q.querySelectorAll('.opt'));if(bs.length<3)return;var a=+q.dataset.a,c=bs.map(function(b){return [].slice.call(b.childNodes).filter(function(x){return !(x.classList&&x.classList.contains('l'))})}),P=/(مما سبق|ما سبق|كلاهما|جميع ما|لا شيء)/,f=[],p=[];c.forEach(function(x,i){(P.test(x.map(function(y){return y.textContent}).join(''))?p:f).push(i)});for(var i=f.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=f[i];f[i]=f[j];f[j]=t}var ord=f.concat(p);c.forEach(function(x){x.forEach(function(y){y.remove()})});bs.forEach(function(b,k){c[ord[k]].forEach(function(y){b.appendChild(y)})});q.dataset.a=ord.indexOf(a)});</script>
 <script>
 const L=['أ','ب','ج','د'];
 document.querySelectorAll('.quiz').forEach(qz=>{

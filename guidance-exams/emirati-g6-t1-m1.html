@@ -752,9 +752,10 @@ const story=[
  {n:'32',m:3,sk:['يحدّد نوع النص السردي'],q:'ما نوع النص السردي «قارب جدّي»؟',o:['سيرة ذاتية','حكاية خرافية على لسان الحيوان','قصة قصيرة','رسالة شخصية'],a:2},
  {n:'33',m:3,sk:['يستنتج الدرس المستفاد من النص السردي'],q:'ما الدرس المستفاد من القصة؟',o:['الهدوء والحكمة عند الشدائد، والاستفادة من خبرة الكبار','الصيد هواية ممتعة','يجب ألّا نركب البحر أبدًا','السفر في الصباح أفضل من المساء'],a:0}
 ];
+function __mix(it,ak){ak=ak||'a';if(!it||it.tf||!Array.isArray(it.o)||it.o.length<3||it.__m)return;it.__m=1;var P=/(مما سبق|ما سبق|كلاهما|جميع ما|لا شيء)/,n=it.o.length,f=[],p=[];for(var i=0;i<n;i++)(P.test(it.o[i])?p:f).push(i);for(var i=f.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=f[i];f[i]=f[j];f[j]=t}var ord=f.concat(p),o=it.o.slice();it.o=ord.map(function(k){return o[k]});if(typeof it[ak]==='number')it[ak]=ord.indexOf(it[ak]);}
 function render(list,el,pre){
   const box=document.getElementById(el);
-  list.forEach((it,i)=>{
+  list.forEach((it,i)=>{ __mix(it);
     const id=pre+i, d=document.createElement('div'); d.className='q'; d.dataset.key=it.a; d.dataset.qid=id; d.dataset.m=it.m;
     const opts=it.tf?TF:it.o;
     let h='<div class="q-top"><div class="badge">'+it.n+'</div><div class="q-body"><div class="skill">'+it.sk.map(s=>'<span>'+s+'</span>').join('')+'<span>'+(it.tf?'صح وخطأ':'اختيار من متعدد')+'</span></div><p class="stem">'+(it.tf?'ضع علامة (✓) أو (✗): ':'')+it.q+'</p><div class="opts'+(it.tf?' tf':'')+'" role="radiogroup">';

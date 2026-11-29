@@ -767,9 +767,10 @@ const info=[
  {n:'28',sk:['مفهوم مصطلح علمي','المصطلحات العلمية'],q:'ما العبارة التي تصف مفهوم مصطلح «وسيط المعلومات»؟',o:['يقدّم للعميل موقعًا تقف عنده مرّة واحدة كلّ المعلومات المطلوبة','يصمّم موقعًا لاجتماع العملاء يتبادلون فيه الأفكار','يحدّد العرض الجديد للقيمة المضافة في السوق','يقدّم عملية موحّدة للمقارنة والاختيار والشراء'],a:0},
  {n:'29',sk:['تاريخ حدث','فلسفة الكاتب ومسلّماته'],q:'متى أضحى الإنسان يمارس نشاطًا تجاريًّا وهو في منزله وبيده هاتفه المحمول، كما ورد في النص؟',o:['في القرن الثامن عشر','في القرن التاسع عشر','في القرن العشرين','في القرن الحادي والعشرين'],a:3}
 ];
+function __mix(it,ak){ak=ak||'a';if(!it||it.tf||!Array.isArray(it.o)||it.o.length<3||it.__m)return;it.__m=1;var P=/(مما سبق|ما سبق|كلاهما|جميع ما|لا شيء)/,n=it.o.length,f=[],p=[];for(var i=0;i<n;i++)(P.test(it.o[i])?p:f).push(i);for(var i=f.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=f[i];f[i]=f[j];f[j]=t}var ord=f.concat(p),o=it.o.slice();it.o=ord.map(function(k){return o[k]});if(typeof it[ak]==='number')it[ak]=ord.indexOf(it[ak]);}
 function render(list,el,pre){
   const box=document.getElementById(el);
-  list.forEach((it,i)=>{
+  list.forEach((it,i)=>{ __mix(it);
     const id=pre+i, d=document.createElement('div'); d.className='q'; d.dataset.key=it.a; d.dataset.qid=id;
     let h='<div class="q-top"><div class="badge">'+it.n+'</div><div class="q-body"><div class="skill">'+it.sk.map(s=>'<span>'+s+'</span>').join('')+'<span>اختيار من متعدد</span></div><p class="stem">'+it.q+'</p><div class="opts" role="radiogroup">';
     it.o.forEach((t,j)=>{h+='<label class="opt'+(j===it.a?' is-key':'')+'"><input type="radio" name="'+id+'" id="'+id+'_'+j+'" value="'+j+'"><span class="l">'+L[j]+'</span><span>'+t+'</span></label>';});
