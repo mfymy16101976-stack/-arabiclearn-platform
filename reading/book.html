@@ -96,6 +96,20 @@ h2{margin:0 0 4px;font-size:clamp(28px,4vw,40px);line-height:1.2;text-align:cent
 .recmode [data-say],.recmode [data-w],.recmode #charBtn,.recmode .explain{outline:3px dashed #e11d48;outline-offset:3px}
 .recording{outline:5px solid #e11d48!important;animation:recp 1s infinite}
 @keyframes recp{50%{outline-color:#fca5a5}}
+.ra-back{position:fixed;inset:0;z-index:90;background:rgba(15,23,42,.55);display:grid;place-items:center;padding:12px}
+.ra{width:min(680px,100%);max-height:96vh;overflow:auto;background:#fffdf6;border-radius:26px;box-shadow:0 30px 60px -20px rgba(0,0,0,.5)}
+.ra-h{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;background:#2f9bff;color:#fff;font-size:19px}
+.ra-x{width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.25);color:#fff;font-size:20px}
+.ra-tabs{display:flex;gap:8px;padding:12px 16px 0}.ra-tabs button{flex:1;min-height:44px;border-radius:14px;background:#eef2f7;font-weight:800}.ra-tabs button.on{background:#1f2a44;color:#fff}
+.ra-bar{height:10px;margin:12px 16px 0;border-radius:99px;background:#e5e7eb;overflow:hidden}.ra-bar i{display:block;height:100%;background:linear-gradient(90deg,#22a85a,#7ed957)}
+.ra-lbl{margin:10px 16px 0;color:#64748b;font-weight:700;text-align:center}.ra-ok{color:#16a34a}
+.ra-text{margin:6px 16px;padding:18px;border-radius:20px;background:#fff;box-shadow:inset 0 0 0 3px #ffd34d;text-align:center;font-size:clamp(40px,9vw,74px);font-weight:800;line-height:1.5;color:#1f2a44}
+.ra-tip{margin:0 16px;text-align:center;color:#7a5b12;font-weight:700}
+.ra-ctl{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;padding:14px 16px}
+.ra-rec{min-width:170px;min-height:60px;border-radius:999px;background:#22a85a;color:#fff;font-size:20px;font-weight:900;box-shadow:0 6px 0 #15803d}.ra-rec.live{background:#e11d48;box-shadow:0 6px 0 #9f1239;animation:raP 1s infinite}
+@keyframes raP{50%{transform:scale(1.05)}}
+.ra-nav{min-height:46px;padding:0 14px;border-radius:14px;background:#eef2f7;font-weight:800}.ra-nav:disabled{opacity:.4}
+.ra-list{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 16px}.ra-list button{padding:4px 10px;border-radius:999px;background:#f1f5f9;font-size:15px;font-weight:700}.ra-list button.ok{background:#dcfce7;color:#166534}.ra-list button.cur{box-shadow:0 0 0 2px #2f9bff}
 #recbar{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:80;max-width:92vw;border-radius:18px;padding:10px 20px;font-weight:800;font-size:17px;color:#fff;background:#1f2a44;box-shadow:0 12px 24px -10px rgba(0,0,0,.5);text-align:center}
 #recbar.live{background:#e11d48}#recbar.ok{background:#16a34a}#recbar.err{background:#b45309}#recbar.busy{background:#475569}
 
@@ -125,7 +139,7 @@ h2{margin:0 0 4px;font-size:clamp(28px,4vw,40px);line-height:1.2;text-align:cent
 <body>
 <header class="top">
   <div style="display:flex;gap:8px"><a class="pill" href="#" onclick="event.preventDefault();(history.length>1&&document.referrer?history.back():location.assign('./'))">→ رجوع</a><a class="pill" href="./">🔤 كل الحروف</a></div>
-  <div style="display:flex;gap:8px"><button class="pill" id="recToggle" hidden aria-pressed="false">🎙 وضع التسجيل</button><button class="pill" id="mute" aria-pressed="false" aria-label="كتم الصوت">🔊</button><span class="pill" aria-live="polite">⭐ <span id="starN">0</span></span></div>
+  <div style="display:flex;gap:8px"><button class="pill" id="recAll" hidden>🎙 سجّل الحرف كاملًا</button><button class="pill" id="recToggle" hidden aria-pressed="false">🎙 وضع التسجيل</button><button class="pill" id="music" aria-pressed="false" aria-label="موسيقى حماسية">🎵</button><button class="pill" id="mute" aria-pressed="false" aria-label="كتم الصوت">🔊</button><span class="pill" aria-live="polite">⭐ <span id="starN">0</span></span></div>
 </header>
 <main class="wrap"><div class="book"><section class="page" id="page" aria-live="polite"></section></div></main>
 <div class="confetti" id="conf" aria-hidden="true"></div>
@@ -182,10 +196,13 @@ async function loadRemote(prefix) {
 }
 const remoteFor = (t) => REMOTE[Lt.id + "/" + hashT(t)] || REMOTE["common/" + hashT(t)];
 const voicesReady = Promise.all([loadRemote(Lt.id + "/"), loadRemote("common/")]).then(() => { try { render(); } catch {} });
-const PRAISE = ["أَحْسَنْتَ يَا بَطَلُ!", "رَائِعٌ جِدًّا!", "مُمْتَازٌ! أَنْتَ نَجْمٌ!", "بُورِكْتَ!"];
+const PRAISE = ["أَحْسَنْتَ يَا بَطَلُ!", "رَائِعٌ جِدًّا!", "مُمْتَازٌ! أَنْتَ نَجْمٌ!", "بُورِكْتَ!", "أَنْتَ بَطَلُ الْحُرُوفِ!", "عَمَلٌ رَائِعٌ، وَاصِلْ!", "مَا شَاءَ اللَّهُ، أَحْسَنْتَ!"];
+const CHEER = ["هَيَّا، اِسْتَمِرَّ!", "أَنْتَ تَتَقَدَّمُ بِسُرْعَةٍ!", "رَائِعٌ! بَقِيَ الْقَلِيلُ!"];
+const TRY = ["حَاوِلْ مَرَّةً أُخْرَى، أَنْتَ قَادِرٌ!", "لَا بَأْسَ، جَرِّبْ مِنْ جَدِيدٍ!"];
+const pick = (a) => a[Math.floor(Math.random() * a.length)];
 function pickVoice() {
   const vs = (window.speechSynthesis && speechSynthesis.getVoices()) || [];
-  const rank = (v) => (/natural|neural|online/i.test(v.name) ? 6 : 0) + (/google/i.test(v.name) ? 2 : 0) + (/sa|ae/i.test(v.lang) ? 1 : 0);
+  const rank = (v) => (/natural|neural|online|premium|enhanced/i.test(v.name) ? 6 : 0) + (/google|hamed|zariyah|maged|laila|tarik|samsung/i.test(v.name) ? 3 : 0) + (/sa|ae|eg/i.test(v.lang) ? 1 : 0) + (v.localService ? 0 : 1);
   voice = vs.filter((v) => (v.lang || "").toLowerCase().startsWith("ar")).sort((a, b) => rank(b) - rank(a))[0] || null;
 }
 try { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; } catch {}
@@ -198,7 +215,7 @@ function speak(t, cheer, done) {
   try {
     if (!voice) pickVoice();
     const u = new SpeechSynthesisUtterance(t); u.lang = voice ? voice.lang : "ar-SA"; if (voice) u.voice = voice;
-    u.rate = cheer ? .95 : .72; u.pitch = cheer ? 1.3 : 1.1; u.onend = () => done && done();
+    u.rate = cheer ? .92 : [...t.replace(/[\u064B-\u0652\u0670]/g, "")].length <= 2 ? .6 : .75; u.pitch = cheer ? 1.25 : 1.05; u.volume = 1; u.onend = () => done && done();
     speechSynthesis.speak(u);
   } catch { done && done(); }
 }
@@ -212,9 +229,22 @@ function sfx(k) {
     else if (k === "tap") tone(660, 0, .09, "sine", .12);
     else if (k === "no") { tone(220, 0, .15, "sawtooth", .07); tone(180, .12, .2, "sawtooth", .06); }
     else if (k === "good") [523, 659, 784].forEach((f, i) => tone(f, i * .09, .18));
-    else if (k === "win") { [523, 659, 784, 1047].forEach((f, i) => tone(f, i * .12, .25, "square", .09)); tone(1568, .6, .6); }
+    else if (k === "win") { [523, 659, 784, 1047].forEach((f, i) => tone(f, i * .12, .25, "square", .09)); tone(1568, .6, .6); [1047, 1319, 1568, 2093].forEach((f, i) => tone(f, .75 + i * .07, .3, "triangle", .06)); }
     else if (k === "page") tone(300, 0, .12, "sine", .06);
   } catch {}
+}
+/* موسيقى خلفية مرحة خفيفة (تُولَّد بالمتصفح) */
+let musicOn = false, musicT = null;
+function musicLoop() {
+  if (!musicOn || muted) return;
+  try {
+    ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === "suspended") ac.resume();
+    const mel = [523, 659, 784, 659, 587, 698, 880, 698, 523, 659, 784, 1047, 988, 784, 659, 587], bass = [131, 175, 131, 196];
+    mel.forEach((f, i) => tone(f, i * .22, .2, "triangle", .045));
+    bass.forEach((f, i) => tone(f, i * .88, .8, "sine", .05));
+    [0, .44, .88, 1.32, 1.76, 2.2, 2.64, 3.08].forEach((t) => tone(2400, t, .03, "square", .012));
+  } catch {}
+  musicT = setTimeout(musicLoop, 3520);
 }
 function confetti() {
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -312,6 +342,74 @@ async function startRec(key, label, el) {
     rec = null; recTarget = null;
   };
   rec.start(); el && el.classList.add("recording"); recBanner("🔴 يسجّل الآن: «" + label + "» — اضغط مرة أخرى للإيقاف", "live");
+}
+
+/* ——— جلسة تسجيل متتابعة: يسجّل المعلم كل أصوات الحرف والعبارات التشجيعية واحدًا تلو الآخر ——— */
+function recItems() {
+  const L = [], C = [], seen = new Set();
+  const add = (arr, t, label, common) => { if (!t || seen.has(t)) return; seen.add(t); arr.push({ t, label, key: (common ? "common/" : Lt.id + "/") + hashT(t) }); };
+  add(L, Lt.name, "اسم الحرف");
+  HARAKAT.forEach(([h, n, sx]) => add(L, sx, `الحركات: ${h} (${n})`));
+  FORMS.forEach(([f, l, sx]) => add(L, sx, `الأشكال: ${f} (${l})`));
+  Lt.words.forEach(([w]) => add(L, w, "كلمة"));
+  if (Lt.build) add(L, Lt.build[0], "كلمة التركيب");
+  [...PRAISE].forEach((t) => add(C, t, "عبارة تشجيع عند الفوز", true));
+  [...CHEER].forEach((t) => add(C, t, "عبارة تحفيز أثناء اللعب", true));
+  [...TRY].forEach((t) => add(C, t, "عبارة عند الخطأ", true));
+  add(C, "اِسْمَعْ وَاخْتَرْ", "تعليمات اللعبة", true);
+  add(C, "رَتِّبِ الْحُرُوفَ لِتُكَوِّنَ الْكَلِمَةَ", "تعليمات التركيب", true);
+  return { L, C };
+}
+function openRecAll() {
+  const { L, C } = recItems(); let list = L, i = 0, busy = false, mr = null;
+  const box = document.createElement("div"); box.className = "ra-back"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true"); box.setAttribute("aria-label", "تسجيل الحرف كاملًا");
+  document.body.appendChild(box);
+  const has = (it) => !!REMOTE[it.key];
+  const draw = () => {
+    const it = list[i], done = list.filter(has).length;
+    box.innerHTML = `<div class="ra">
+      <div class="ra-h"><b>🎙 تسجيل صوتك · ${Lt.label}</b><button class="ra-x" aria-label="إغلاق">✕</button></div>
+      <div class="ra-tabs"><button class="${list === L ? "on" : ""}" data-l="L">أصوات الحرف (${L.filter(has).length}/${L.length})</button><button class="${list === C ? "on" : ""}" data-l="C">العبارات التشجيعية (${C.filter(has).length}/${C.length})</button></div>
+      <div class="ra-bar"><i style="width:${(done / list.length) * 100}%"></i></div>
+      <p class="ra-lbl">${i + 1} من ${list.length} · ${it.label} ${has(it) ? '<span class="ra-ok">✓ مسجَّل</span>' : ""}</p>
+      <div class="ra-text">${it.t}</div>
+      <p class="ra-tip">${list === C ? "قلها بنبرة حماسية مبهجة 🎉 — تُستعمل في كل دفاتر الحروف." : "انطقها بوضوح وتمهّل، بالحركة الصحيحة."}</p>
+      <div class="ra-ctl">
+        <button class="ra-nav" data-k="prev" ${i ? "" : "disabled"}>→ السابق</button>
+        <button class="ra-rec ${mr ? "live" : ""}" data-k="rec">${mr ? "⏹ أوقف واحفظ" : busy ? "…جارٍ الحفظ" : has(it) ? "🎙 أعد التسجيل" : "🎙 سجّل"}</button>
+        <button class="ra-nav" data-k="play" ${has(it) ? "" : "disabled"}>▶ استمع</button>
+        <button class="ra-nav" data-k="next" ${i < list.length - 1 ? "" : "disabled"}>التالي ←</button>
+      </div>
+      <div class="ra-list">${list.map((x, k) => `<button data-i="${k}" class="${k === i ? "cur" : ""} ${has(x) ? "ok" : ""}">${has(x) ? "✓" : "○"} ${x.t}</button>`).join("")}</div>
+    </div>`;
+    box.querySelector(".ra-x").onclick = () => { if (mr) mr.stop(); box.remove(); render(); };
+    box.querySelectorAll("[data-l]").forEach((b) => (b.onclick = () => { if (mr) return; list = b.dataset.l === "L" ? L : C; i = Math.max(0, list.findIndex((x) => !has(x))); draw(); }));
+    box.querySelectorAll("[data-i]").forEach((b) => (b.onclick = () => { if (mr) return; i = +b.dataset.i; draw(); }));
+    const K = (k) => box.querySelector(`[data-k="${k}"]`);
+    K("prev").onclick = () => { if (!mr) { i--; draw(); } };
+    K("next").onclick = () => { if (!mr) { i++; draw(); } };
+    K("play").onclick = () => { if (REMOTE[it.key]) new Audio(REMOTE[it.key]).play().catch(() => {}); };
+    K("rec").onclick = async () => {
+      if (busy) return;
+      if (mr) { mr.stop(); return; }
+      try { if (!recStream) recStream = await navigator.mediaDevices.getUserMedia(MIC); } catch { recBanner("اسمح للمتصفح باستخدام الميكروفون", "err"); setTimeout(() => recBanner(""), 3500); return; }
+      const chunks = []; mr = new MediaRecorder(recStream, REC_OPT());
+      mr.ondataavailable = (e) => e.data.size && chunks.push(e.data);
+      mr.onstop = async () => {
+        const type = mr.mimeType || "audio/webm", ext = /mp4|aac/.test(type) ? "m4a" : /ogg/.test(type) ? "ogg" : "webm", blob = new Blob(chunks, { type });
+        mr = null; busy = true; draw();
+        try {
+          const tk = await token(); if (!tk) throw new Error("سجّل الدخول من المنصة أولًا");
+          const r = await fetch(`${SB}/storage/v1/object/voices/${it.key}.${ext}`, { method: "POST", headers: { apikey: SBK, Authorization: "Bearer " + tk, "x-upsert": "true", "Content-Type": type }, body: blob });
+          if (!r.ok) throw new Error((await r.json().catch(() => ({}))).message || "تعذّر الحفظ");
+          REMOTE[it.key] = URL.createObjectURL(blob); busy = false;
+          if (i < list.length - 1) i++; draw();
+        } catch (x) { busy = false; draw(); recBanner("✖ " + x.message, "err"); setTimeout(() => recBanner(""), 4000); }
+      };
+      mr.start(); draw();
+    };
+  };
+  i = Math.max(0, list.findIndex((x) => !has(x))); draw();
 }
 async function toggleRec(key, label, el) {
   if (rec) { rec.stop(); return; }
@@ -606,7 +704,7 @@ function trace() {
     const c = cov / Math.max(1, L), acc = inn / Math.max(1, ink), m = $("#m");
     if (!strokes.length) { m.className = "msg no"; m.textContent = "ابدأ بالكتابة فوق النقاط"; return; }
     if (c > .45 && acc > .5) { m.className = "msg ok"; m.textContent = "خطّك جميل! ⭐"; finish(4); }
-    else { m.className = "msg no"; m.textContent = c <= .45 ? "أكمل الحرف كله" : "حاول أن تبقى فوق النقاط"; sfx("no"); speak("حَاوِلْ مَرَّةً أُخْرَى، أَنْتَ قَادِرٌ!", true); }
+    else { m.className = "msg no"; m.textContent = c <= .45 ? "أكمل الحرف كله" : "حاول أن تبقى فوق النقاط"; sfx("no"); speak(pick(TRY), true); }
   };
   if (document.fonts) document.fonts.load(font()).then(size); size();
   new ResizeObserver(size).observe(pad); setTimeout(size, 600);
@@ -630,7 +728,7 @@ function game() {
     el.onclick = () => {
       if (b.gone) return; const m = $("#m");
       if (good) { b.gone = true; el.classList.add("pop"); hits++; sfx("pop"); $("#bar").style.width = (hits / GOAL) * 100 + "%"; setTimeout(() => el.remove(), 300);
-        if (hits % 3 === 0 && hits < GOAL) speak("هَيَّا، اِسْتَمِرَّ!", true);
+        if (hits % 3 === 0 && hits < GOAL) speak(pick(CHEER), true);
         if (hits >= GOAL) { stopGame(); m.className = "msg ok"; m.textContent = "اصطدتَ كل البالونات! ⭐"; finish(5); } }
       else { el.classList.remove("bad"); void el.offsetWidth; el.classList.add("bad"); sfx("no"); m.className = "msg no"; m.textContent = "هذا حرف " + ch + "، ابحث عن " + goods.join(" أو "); }
     };
@@ -676,8 +774,9 @@ document.addEventListener("click", (e) => {
   if (t.dataset.go !== undefined) go(+t.dataset.go); else { sfx("tap"); speak(t.dataset.say); }
 });
 document.addEventListener("keydown", (e) => { if (e.target.closest("input,textarea")) return; if (e.key === "ArrowLeft") go(cur + 1); if (e.key === "ArrowRight") go(cur - 1); });
+$("#music").onclick = () => { musicOn = !musicOn; $("#music").setAttribute("aria-pressed", String(musicOn)); $("#music").style.background = musicOn ? "#ffe08a" : ""; clearTimeout(musicT); if (musicOn) musicLoop(); };
 $("#mute").onclick = () => { muted = !muted; $("#mute").textContent = muted ? "🔇" : "🔊"; $("#mute").setAttribute("aria-pressed", String(muted)); try { speechSynthesis.cancel(); } catch {} };
-if (isTeacher) { const b = $("#recToggle"); b.hidden = false; b.onclick = () => { if (rec) rec.stop(); recMode = !recMode; b.setAttribute("aria-pressed", String(recMode)); b.textContent = recMode ? "✓ إنهاء التسجيل" : "🎙 وضع التسجيل"; recBanner(recMode ? "وضع التسجيل: اضغط على أي حرف أو بطاقة أو كلمة أو 🎧 لتسجّل صوتك، ثم اضغط مرة أخرى للإيقاف." : "", "info"); if (!recMode && recStream) { recStream.getTracks().forEach((t) => t.stop()); recStream = null; } render(); }; }
+if (isTeacher) { $("#recAll").hidden = false; $("#recAll").onclick = openRecAll; } if (isTeacher) { const b = $("#recToggle"); b.hidden = false; b.onclick = () => { if (rec) rec.stop(); recMode = !recMode; b.setAttribute("aria-pressed", String(recMode)); b.textContent = recMode ? "✓ إنهاء التسجيل" : "🎙 وضع التسجيل"; recBanner(recMode ? "وضع التسجيل: اضغط على أي حرف أو بطاقة أو كلمة أو 🎧 لتسجّل صوتك، ثم اضغط مرة أخرى للإيقاف." : "", "info"); if (!recMode && recStream) { recStream.getTracks().forEach((t) => t.stop()); recStream = null; } render(); }; }
 paintStars(); render();
 }
 </script>
