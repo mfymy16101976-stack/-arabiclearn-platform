@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>دفتر الحروف</title>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+Bhaijaan+2:wght@500;700;800&family=Noto+Naskh+Arabic:wght@700&display=swap" rel="stylesheet">
 <style>
 /* دفتر حرف: غلاف ملوّن، وصفحات مسطّرة بحلقات، تُقلب كصفحات الدفتر */
 :root{--ink:#1f2a44;--sky:#2f9bff;--grass:#22a85a;--sun:#ff8a1f;--gold:#ffb800;--paper:#fffdf5;--line:#d9e7f5;--c:#2f9bff;--c2:#1b6fc0}
@@ -110,6 +110,7 @@ h2{margin:0 0 4px;font-size:clamp(28px,4vw,40px);line-height:1.2;text-align:cent
 @keyframes raP{50%{transform:scale(1.05)}}
 .ra-nav{min-height:46px;padding:0 14px;border-radius:14px;background:#eef2f7;font-weight:800}.ra-nav:disabled{opacity:.4}
 .ra-list{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 16px}.ra-list button{padding:4px 10px;border-radius:999px;background:#f1f5f9;font-size:15px;font-weight:700}.ra-list button.ok{background:#dcfce7;color:#166534}.ra-list button.cur{box-shadow:0 0 0 2px #2f9bff}
+.tforms{display:grid;gap:8px;width:100%}.tform{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 14px;border-radius:16px;background:#fff;box-shadow:0 0 0 2px #e2e8f0;cursor:pointer}.tform b{font-family:"Noto Naskh Arabic",serif;font-size:34px;line-height:1.2;color:var(--ink)}.tform small{font-weight:800;color:#64748b}.tform.on{box-shadow:0 0 0 3px var(--c);background:#f0f8ff}.tform.done small::after{content:" ✓";color:#16a34a}
 #recbar{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:80;max-width:92vw;border-radius:18px;padding:10px 20px;font-weight:800;font-size:17px;color:#fff;background:#1f2a44;box-shadow:0 12px 24px -10px rgba(0,0,0,.5);text-align:center}
 #recbar.live{background:#e11d48}#recbar.ok{background:#16a34a}#recbar.err{background:#b45309}#recbar.busy{background:#475569}
 
@@ -167,7 +168,10 @@ const FORMS = Lt.hamza
   : Lt.join
   ? [[Lt.ch,"وحدها",Lt.name+" وَحْدَهَا"],[Lt.ch+"ـ","في أول الكلمة",NAME_FORM("فِي أَوَّلِ الْكَلِمَةْ")],["ـ"+Lt.ch+"ـ","في وسط الكلمة",NAME_FORM("فِي وَسَطِ الْكَلِمَةْ")],["ـ"+Lt.ch,"في آخر الكلمة",NAME_FORM("فِي آخِرِ الْكَلِمَةْ")]]
   : [[Lt.ch,"وحدها أو في أول الكلمة",Lt.name+" وَحْدَهَا"],["ـ"+Lt.ch,"متصلة بما قبلها",NAME_FORM("فِي آخِرِ الْكَلِمَةْ")]];
-const TRACE = Lt.hamza ? ["ا", "أ", "إ"] : Lt.join ? [Lt.ch, Lt.ch + "ـ", "ـ" + Lt.ch] : [Lt.ch, "ـ" + Lt.ch];
+/* أشكال كتابة الحرف: في أول الكلمة، وفي وسطها، وفي آخرها */
+const TRACE = Lt.join
+  ? [[Lt.ch + "ـ", "في أول الكلمة"], ["ـ" + Lt.ch + "ـ", "في وسط الكلمة"], ["ـ" + Lt.ch, "في آخر الكلمة"]]
+  : [[Lt.hamza ? "أ" : Lt.ch, "في أول الكلمة"], ["ـ" + Lt.ch, "في وسط الكلمة"], ["ـ" + Lt.ch, "في آخر الكلمة"]];
 
 /* ——— الحفظ والنجوم ——— */
 const KEY = "atqan-letters-v1";
@@ -292,7 +296,7 @@ const PAGES = [
   { t: "أكتب الحرف", html: () => `
     <span class="tag">الصفحة ٤ · أكتب</span><h2>أكتب حرف ${Lt.label}</h2><p class="hint">مرّر إصبعك فوق النقاط${!Lt.dots || Lt.dots.startsWith("لا") ? "" : "، ولا تنسَ النقاط"}!</p>
     <div class="trace"><div class="pad" id="pad"><canvas id="cv"></canvas></div>
-    <div class="tools"><button class="btn" id="check">تحقّق ✓</button><button class="btn alt" id="clear">امسح</button><button class="btn sun" id="nextF">شكل آخر</button></div></div><p class="msg" id="m"></p>`, mount: trace },
+    <div class="tools"><div class="tforms" role="tablist" aria-label="أشكال الحرف">${TRACE.map(([g, l], i) => `<button role="tab" class="tform${i ? "" : " on"}" data-f="${i}"><b>${g}</b><small>${l}</small></button>`).join("")}</div><button class="btn" id="check">تحقّق ✓</button><button class="btn alt" id="clear">امسح</button></div></div><p class="msg" id="m"></p>`, mount: trace },
   { t: "أتدرّب: البالونات", html: () => `
     <span class="tag">الصفحة ٥ · أتدرّب</span><h2>اصطد بالونات ${Lt.label}</h2><p class="hint">اضغط على كل بالون فيه ${(Lt.game || [Lt.ch]).map((c) => `<b style="color:var(--c);font-size:30px;margin:0 4px">${c}</b>`).join(Lt.game ? " أو " : "")}${Lt.game ? "" : " فقط"}</p>
     <div class="meter"><i id="bar"></i></div><div class="sky" id="sky"><div class="ground"></div></div><p class="msg" id="m"></p>`, mount: game },
@@ -675,15 +679,16 @@ function words() {
 }
 /* الكتابة */
 function trace() {
-  let form = 0, strokes = [], drawing = false;
+  let form = 0, strokes = [], drawing = false; const okF = new Set();
   const cv = $("#cv"), pad = $("#pad"), ctx = cv.getContext("2d");
-  const font = () => `800 ${cv.height * .6}px "Baloo Bhaijaan 2", sans-serif`;
+  const G = () => TRACE[form][0];
+  const font = () => { const base = cv.height * (G().includes("ـ") ? .82 : .6); ctx.font = `700 ${base}px "Noto Naskh Arabic", serif`; const w = ctx.measureText(G()).width || 1; return `700 ${Math.min(base, base * (cv.width * .86) / w)}px "Noto Naskh Arabic", serif`; };
   const setup = (c) => { c.font = font(); c.textAlign = "center"; c.textBaseline = "middle"; c.direction = "rtl"; };
   function paint() {
     ctx.clearRect(0, 0, cv.width, cv.height); setup(ctx);
-    ctx.fillStyle = "rgba(47,155,255,.10)"; ctx.fillText(TRACE[form], cv.width / 2, cv.height * .45);
+    ctx.fillStyle = "rgba(47,155,255,.10)"; ctx.fillText(G(), cv.width / 2, cv.height * .45);
     ctx.setLineDash([4 * devicePixelRatio, 10 * devicePixelRatio]); ctx.lineWidth = 4 * devicePixelRatio; ctx.strokeStyle = C1;
-    ctx.strokeText(TRACE[form], cv.width / 2, cv.height * .45); ctx.setLineDash([]);
+    ctx.strokeText(G(), cv.width / 2, cv.height * .45); ctx.setLineDash([]);
     ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = "#ff8a1f"; ctx.lineWidth = cv.width * .035;
     for (const s of strokes) { ctx.beginPath(); s.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.stroke(); }
   }
@@ -693,17 +698,22 @@ function trace() {
   cv.onpointermove = (e) => { if (drawing) { strokes[strokes.length - 1].push(pos(e)); paint(); } };
   cv.onpointerup = cv.onpointercancel = () => (drawing = false);
   $("#clear").onclick = () => { strokes = []; paint(); $("#m").textContent = ""; };
-  $("#nextF").onclick = () => { form = (form + 1) % TRACE.length; strokes = []; paint(); };
+  const setForm = (f) => { form = f; strokes = []; document.querySelectorAll(".tform").forEach((b, i) => { b.classList.toggle("on", i === f); b.setAttribute("aria-selected", String(i === f)); }); $("#m").textContent = ""; paint(); };
+  document.querySelectorAll(".tform").forEach((b) => (b.onclick = () => { sfx("tap"); setForm(+b.dataset.f); }));
   $("#check").onclick = () => {
     const W = cv.width, Hh = cv.height, m1 = document.createElement("canvas"), m2 = document.createElement("canvas"); m1.width = m2.width = W; m1.height = m2.height = Hh;
-    const a = m1.getContext("2d"); setup(a); a.fillText(TRACE[form], W / 2, Hh * .45);
+    const a = m1.getContext("2d"); setup(a); a.fillText(G(), W / 2, Hh * .45);
     const k = m2.getContext("2d"); k.lineCap = "round"; k.lineJoin = "round"; k.lineWidth = W * .05;
     for (const s of strokes) { k.beginPath(); s.forEach(([x, y], i) => (i ? k.lineTo(x, y) : k.moveTo(x, y))); k.stroke(); }
     const A = a.getImageData(0, 0, W, Hh).data, B = k.getImageData(0, 0, W, Hh).data; let L = 0, cov = 0, ink = 0, inn = 0;
     for (let i = 3; i < A.length; i += 16) { const l = A[i] > 100, s = B[i] > 100; if (l) { L++; if (s) cov++; } if (s) { ink++; if (l) inn++; } }
     const c = cov / Math.max(1, L), acc = inn / Math.max(1, ink), m = $("#m");
     if (!strokes.length) { m.className = "msg no"; m.textContent = "ابدأ بالكتابة فوق النقاط"; return; }
-    if (c > .45 && acc > .5) { m.className = "msg ok"; m.textContent = "خطّك جميل! ⭐"; finish(4); }
+    if (c > .45 && acc > .5) {
+      okF.add(form); document.querySelectorAll(".tform")[form].classList.add("done");
+      if (okF.size === TRACE.length) { m.className = "msg ok"; m.textContent = "كتبتَ الأشكال الثلاثة! ⭐"; finish(4); }
+      else { const nx = TRACE.findIndex((_, i) => !okF.has(i)); m.className = "msg ok"; m.textContent = `خطّك جميل! الآن اكتبه ${TRACE[nx][1]}`; sfx("good"); speak(pick(CHEER), true); setTimeout(() => setForm(nx), 1300); }
+    }
     else { m.className = "msg no"; m.textContent = c <= .45 ? "أكمل الحرف كله" : "حاول أن تبقى فوق النقاط"; sfx("no"); speak(pick(TRY), true); }
   };
   if (document.fonts) document.fonts.load(font()).then(size); size();
