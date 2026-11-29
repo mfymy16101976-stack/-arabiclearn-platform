@@ -140,7 +140,7 @@ footer b{color:var(--gold2)}
   .q{break-inside:avoid}
   body{background:#fff}
 }
-</style>
+.imgmiss{padding:40px 16px;text-align:center;border:2px dashed #c9a24a;border-radius:14px;color:#7a5410;background:#fbf6e8;font-weight:700}</style>
 </head>
 <body>
 <header class="hero"><div class="in">
@@ -262,7 +262,7 @@ function renderPage(){
  h+=`<div class="grid"><section class="panel"><div class="ttl"><span class="g">✦</span> الإجابات النموذجية <span style="opacity:.75;font-weight:500;font-size:13px">(${list.filter(x=>x.n).length} سؤالًا)</span></div><div class="ans">`;
  list.forEach((it,i)=>{h+=it.h?`<div class="sec">${esc(it.h)}</div>`:qHTML(p,i,it)});
  h+=`</div></section><aside class="imgwrap"><div class="panel imgbox" id="imgbox"><div class="ttl"><span class="g">▣</span> صفحة الكتاب الأصلية</div>
-   <img class="page-img" id="pimg" src="pages/p-${p}.jpg" alt="صفحة ${+p} من كتاب الأداءات والتقييمات"><div class="imgnote"><span>اضغط على الصفحة لتكبيرها</span><span>ص ${+p}</span></div></div></aside></div>`;
+   <img class="page-img" id="pimg" onerror="this.outerHTML='<div class=&quot;imgmiss&quot;>صورة الصفحة ستُضاف قريبًا</div>'" src="pages/p-${p}.jpg" alt="صفحة ${+p} من كتاب الأداءات والتقييمات"><div class="imgnote"><span>اضغط على الصفحة لتكبيرها</span><span>ص ${+p}</span></div></div></aside></div>`;
  const k=PAGES.indexOf(p);
  h+=`<div class="pager"><button class="btn" id="prev2"${k===0?' disabled':''}>→ الصفحة السابقة</button><button class="btn gold" id="next2"${k===PAGES.length-1?' disabled':''}>الصفحة التالية ←</button></div>`;
  $('#main').innerHTML=h;
