@@ -32307,6 +32307,24 @@ html.gold-frame-on #atqan-print-date-control {
 .lgn-page {
   padding-bottom: 120px !important;
 }
+.tch-grant .tch-grant__row .lgn-btn {
+  flex: 0 0 auto !important;
+  width: auto !important;
+  max-width: 45%;
+  display: inline-flex !important;
+  text-align: center;
+}
+.tch-grant .tch-grant__row .lsr__txt {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.tch-grant .tch-grant__row .lsr__txt b {
+  white-space: normal;
+  overflow: visible;
+}
+.tch-grant .lsr__list li {
+  display: block;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
