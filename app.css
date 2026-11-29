@@ -33728,6 +33728,14 @@ blockquote,[class*="verse"],[class*="quran"],[class*="ayah"],[class*="poem"],[cl
 .lib-card--grade .lib-row b {
   white-space: nowrap;
 }
+.qb-card .lib-row b {
+  white-space: normal;
+  font-size: .88rem;
+  line-height: 1.35;
+}
+.qb-card .lib-row {
+  min-height: 48px !important;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
