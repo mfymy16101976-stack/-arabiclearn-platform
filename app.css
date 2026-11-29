@@ -34303,6 +34303,29 @@ header.platform-header .lib-nav__link {
 header.platform-header .lib-curriculum {
   padding: 2px 0 10px !important;
 }
+.lib-pagehead__inner #top-tools-host,.lib-lessonhead__inner #top-tools-host {
+  display: block;
+  margin-top: 12px;
+}
+.lib-pagehead__inner #top-tools-host .top-tools,.lib-lessonhead__inner #top-tools-host .top-tools {
+  margin: 0 !important;
+  justify-content: flex-start;
+  width: max-content;
+  max-width: 100%;
+  padding: 5px !important;
+  border-radius: 999px;
+  background: rgba(0,0,0,.18) !important;
+  box-shadow: inset 0 0 0 1px rgba(246,210,122,.45) !important;
+}
+.lib-pagehead__inner .top-tools .back-nav,.lib-pagehead__inner .top-tools .pb-fab,.lib-pagehead__inner .top-tools .ss-fab,.lib-lessonhead__inner .top-tools .back-nav,.lib-lessonhead__inner .top-tools .pb-fab,.lib-lessonhead__inner .top-tools .ss-fab {
+  height: 36px !important;
+  padding: 0 14px !important;
+  font-size: 13.5px !important;
+}
+.bac-lib-page .lib-lessonhead__inner #top-tools-host {
+  grid-column: 1/-1;
+  margin-top: 4px;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
