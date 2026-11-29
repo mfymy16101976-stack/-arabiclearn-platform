@@ -34326,6 +34326,12 @@ header.platform-header .lib-curriculum {
   grid-column: 1/-1;
   margin-top: 4px;
 }
+.qbh {
+  padding-top: 0 !important;
+}
+.qbh .lib-card-rail {
+  margin-top: 0;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
