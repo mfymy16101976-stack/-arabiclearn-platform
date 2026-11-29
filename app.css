@@ -33246,6 +33246,52 @@ html.gold-frame-on #atqan-print-date-control {
   text-decoration: underline;
   cursor: pointer;
 }
+.ufy-fab {
+  position: fixed;
+  left: 16px;
+  bottom: 86px;
+  z-index: 61;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 46px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 0;
+  background: linear-gradient(135deg,#fde68a,#f59e0b);
+  color: #3a2a05;
+  font-family: 'Cairo',sans-serif;
+  font-weight: 900;
+  box-shadow: 0 10px 22px -10px rgba(180,83,9,.7);
+  cursor: pointer;
+  animation: ufyPulse 2.4s ease-in-out 3;
+}
+.ufy-fab span {
+  min-width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  font-size: .85rem;
+}
+.ufy-fab:focus-visible {
+  outline: 3px solid #0b6b68;
+  outline-offset: 2px;
+}
+@keyframes ufyPulse {
+  50% {
+    transform: scale(1.07);
+  }
+}
+@media print {
+  .ufy-fab {
+    display: none;
+  }
+}
+.pb-fab {
+  bottom: 142px;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
