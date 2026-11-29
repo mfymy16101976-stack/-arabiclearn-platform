@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اختبار التربية الإسلامية – الصف العاشر</title>
+<style>
+:root{--ground:#eaf0ee;--paper:#fff;--ink:#13283a;--muted:#566871;--line:#d3ddda;--accent:#0d6656;--accent-soft:#e1f0ec;--gold-soft:#f1f2ef;--ok:#1d7a3b;--ok-soft:#e3f4e8;--bad:#55595d;--bad-soft:#ececec;--f:Arial,"Arial Unicode MS",Tahoma,sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--f);font-size:17px;line-height:1.9;font-weight:700;padding:0 16px 48px}
+h1,h2,h3{margin:0;line-height:1.4}p{margin:0}
+.bar{position:sticky;top:0;z-index:9;background:var(--paper);border-bottom:1px solid var(--line);margin-inline:-16px;padding:10px 16px}
+.bar-in{max-width:880px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs a{font-size:14px;text-decoration:none;color:var(--ink);padding:4px 12px;border-radius:999px;border:1px solid var(--line)}
+.tabs a:hover{border-color:var(--accent);color:var(--accent)}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+button{font-family:var(--f);font-weight:700;font-size:14px;cursor:pointer;border-radius:8px;padding:6px 14px;border:1px solid var(--accent);background:var(--paper);color:var(--accent)}
+button.primary{background:var(--accent);color:var(--paper)}
+button[aria-pressed="true"]{background:var(--gold-soft)}
+.sheet{max-width:880px;margin:24px auto 0;background:var(--paper);border:2px solid var(--accent);box-shadow:0 0 0 5px var(--paper),0 0 0 6px var(--line);border-radius:6px;padding:40px 44px}
+@media (max-width:640px){.sheet{padding:24px 18px}}
+.sheet-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:18px}
+.qnum{font-size:13px;color:var(--accent);display:block}
+.qtitle h2{font-size:26px}
+.part-tag{font-size:13px;padding:4px 12px;border-radius:4px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.lead{color:var(--muted);font-size:15.5px;margin-bottom:8px}
+.cover{text-align:center}
+.crest{font-size:14px;color:var(--muted);line-height:1.7}.crest b{display:block;color:var(--ink);font-size:16px}
+.cover h1{font-size:34px;margin-top:28px;color:var(--accent)}
+.cover .sub{font-size:18px;margin-top:6px}
+.meta{display:grid;grid-template-columns:1fr 1fr;margin:28px 0 0;border:1px solid var(--ink);text-align:right}
+.meta div{padding:10px 14px;border-bottom:1px solid var(--line);border-left:1px solid var(--line);display:flex;gap:8px;align-items:center;min-width:0}
+.meta div:nth-child(2n){border-left:none}.meta div:nth-last-child(-n+2){border-bottom:none}
+.meta span{color:var(--muted);font-size:15px;white-space:nowrap}
+.meta input{flex:1;min-width:40px;border:none;border-bottom:1px dotted var(--muted);background:transparent;font:inherit;color:var(--ink)}
+.meta input:focus{outline:none;border-bottom-color:var(--accent)}
+@media (max-width:560px){.meta{grid-template-columns:1fr}.meta div{border-left:none}.meta div:nth-last-child(2){border-bottom:1px solid var(--line)}}
+.tbl-wrap{overflow-x:auto;margin-top:26px}
+table{border-collapse:collapse;width:100%;font-size:15.5px;border:1.5px solid var(--ink)}
+th,td{border:1px solid #8a959c;padding:7px 10px;text-align:center;vertical-align:middle;font-weight:600}
+td:nth-child(2){text-align:right}
+thead th{background:var(--accent);color:#fff;font-weight:700;border-color:var(--accent)}
+tbody tr:nth-child(even) td{background:#f1f8f6}
+tfoot td{background:var(--gold-soft);font-weight:700;border-top:1.5px solid var(--ink)}
+.rules{margin-top:24px;text-align:right;border-inline-start:3px solid var(--accent);padding:4px 16px}
+.rules h3{font-size:17px;color:var(--accent);margin-bottom:4px}
+.rules ul{margin:0;padding-inline-start:20px;font-weight:600}
+.q{border-top:1px solid var(--line);padding:18px 0 6px;break-inside:avoid}
+.q-top{display:flex;gap:12px;align-items:flex-start}
+.badge{flex:0 0 auto;min-width:38px;height:38px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:15px;padding:0 6px}
+.q-body{flex:1;min-width:0}
+.marks{flex:0 0 auto;font-size:13px;color:var(--accent);border:1px solid var(--accent);border-radius:4px;padding:2px 8px;white-space:nowrap}
+.stem{font-weight:700}
+.quote{color:var(--accent);font-size:19px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+@media (max-width:680px){.opts{grid-template-columns:1fr}}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:6px;padding:8px 12px;cursor:pointer;min-width:0;font-size:16px;line-height:1.75;font-weight:600}
+.opt:hover{border-color:var(--accent)}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt .l{flex:0 0 auto;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--muted);display:grid;place-items:center;font-size:13px;margin-top:2px}
+.opt input:checked + .l{background:var(--accent);border-color:var(--accent);color:#fff}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.key{display:none;margin-top:10px;background:var(--ok-soft);border-inline-start:3px solid var(--ok);padding:8px 14px;border-radius:3px;font-size:15.5px;font-weight:600}
+.key b{color:var(--ok)}
+body.show-key .key{display:block}
+body.show-key .opt.is-key{border-color:var(--ok);background:var(--ok-soft)}
+.keysheet{display:none}
+body.show-key .keysheet{display:block}
+.kgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:6px}
+.kgrid div{border:1.5px solid var(--line);border-radius:6px;text-align:center;padding:4px 0}
+.kgrid small{display:block;font-size:12px;color:var(--muted)}.kgrid span{font-size:20px;color:var(--accent)}
+.kgrid .sec{grid-column:1/-1;border:none;text-align:right;color:var(--accent);padding:8px 0 0}
+@media (max-width:600px){.kgrid{grid-template-columns:repeat(5,1fr)}}
+.score{max-width:880px;margin:24px auto 0;background:var(--ink);color:#fff;border-radius:6px;padding:20px 26px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.score .big{font-size:34px;display:block}.score small{display:block;font-size:14px;opacity:.85}
+.score button{border-color:#fff;background:transparent;color:#fff}.score button.primary{background:#fff;color:var(--ink)}
+.brk{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;opacity:.9;margin-top:4px}
+.foot{max-width:880px;margin:18px auto 0;color:var(--muted);font-size:14px;text-align:center;font-weight:600}
+.sheet::after{content:"إعداد المعلم: محمد السيد محمد";display:block;margin-top:28px;padding-top:10px;border-top:1px solid var(--line);text-align:center;font-weight:700;font-size:14px;color:var(--muted)}
+@page{size:A4;margin:15mm 13mm 18mm;@bottom-center{content:"إعداد المعلم: محمد السيد محمد";font-family:Arial,Tahoma,sans-serif;font-weight:700;font-size:11pt;color:#13283a}@bottom-left{content:"صفحة " counter(page) " من " counter(pages);font-family:Arial;font-size:9pt}}
+@media print{
+  body{background:#fff;padding:0;font-size:15pt}
+  .bar,.score,.no-print{display:none!important}
+  .sheet{border:none;box-shadow:none;margin:0;max-width:none;padding:0 2mm;page-break-before:always}
+  .sheet::after{display:none}
+  .sheet:first-of-type{page-break-before:auto}
+  .q,.opt,tr{break-inside:avoid}.stem,.sheet-head{break-after:avoid}
+  .opt{border:0.6pt solid #b9c6c2;padding:2pt 7pt;font-size:15pt}
+  .meta input{border-bottom:1px dotted #444}
+  thead th,tbody tr:nth-child(even) td,tfoot td,.key,.opt.is-key{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style></head><body>
+<header class="bar no-print"><div class="bar-in">
+  <nav class="tabs"><a href="#cover">الغلاف</a><a href="#kahf">الأول: سورة الكهف (1)</a><a href="#fiqh">الثاني: المدارس الفقهية</a><a href="#jam">الثالث: مراحل جمع القرآن الكريم</a><a href="#madd">الرابع: أحكام المدّ الأصلي والفرعي</a></nav>
+  <div class="tools"><button type="button" id="keyBtn" aria-pressed="false">إظهار نموذج الإجابة</button><button type="button" class="primary" id="gradeBtn">تصحيح الاختبار</button></div>
+</div></header>
+
+<section class="sheet cover" id="cover">
+  <div class="crest"><b>دولة الإمارات العربية المتحدة</b>وزارة التربية والتعليم<br>مدرسة الأمير للتعليم الثانوي – الحلقة الثالثة بنين</div>
+  <h1>اختبار التربية الإسلامية</h1>
+  <p class="sub">الصف العاشر · اختبار إلكتروني (اختيار من متعدد)</p>
+  <p class="crest" style="margin-top:6px">الفصل الدراسي الأول · العام الدراسي 2026 – 2027</p>
+  <div class="meta">
+    <div><span>اسم الطالب:</span><input aria-label="اسم الطالب"></div>
+    <div><span>الصف والشعبة:</span><input aria-label="الصف والشعبة"></div>
+    <div><span>التاريخ:</span><input aria-label="التاريخ"></div>
+    <div><span>الدرجة:</span><input id="gradeField" aria-label="الدرجة" readonly><span>/ 100</span></div>
+  </div>
+  <div class="tbl-wrap"><table>
+    <thead><tr><th>السؤال</th><th>الدرس</th><th>أرقام البنود</th><th>نوع الأسئلة</th><th>الدرجة</th></tr></thead>
+    <tbody><tr><td>الأول</td><td>سورة الكهف (1)</td><td>1 – 14</td><td>اختيار من متعدد</td><td>28</td></tr><tr><td>الثاني</td><td>المدارس الفقهية</td><td>15 – 26</td><td>اختيار من متعدد</td><td>24</td></tr><tr><td>الثالث</td><td>مراحل جمع القرآن الكريم</td><td>27 – 38</td><td>اختيار من متعدد</td><td>24</td></tr><tr><td>الرابع</td><td>أحكام المدّ الأصلي والفرعي</td><td>39 – 50</td><td>اختيار من متعدد</td><td>24</td></tr></tbody>
+    <tfoot><tr><td colspan="4">50 بندًا · لكل بند درجتان · الزمن: 60 دقيقة</td><td>100</td></tr></tfoot>
+  </table></div>
+  <div class="rules"><h3>تعليمات للطالب</h3><ul>
+    <li>اكتب اسمك وصفك وشعبتك في الأماكن المخصصة.</li>
+    <li>اقرأ كل بند قراءة متأنية، ثم اختر إجابة واحدة صحيحة.</li>
+    <li>أجب عن جميع البنود، ولا تترك بندًا دون إجابة.</li>
+    <li>راجع إجاباتك قبل التسليم.</li>
+  </ul></div>
+</section>
+
+<section class="sheet" id="kahf">
+  <div class="sheet-head">
+    <div class="qtitle"><div><span class="qnum">السؤال الأول · البنود 1 – 14</span><h2>سورة الكهف (1)</h2></div></div>
+    <span class="part-tag">14 بندًا · 28 درجة</span>
+  </div>
+  <p class="lead">اختر الإجابة الصحيحة في كل بند من البنود الآتية.</p>
+  <div id="mcq-kahf"></div>
+</section>
+<section class="sheet" id="fiqh">
+  <div class="sheet-head">
+    <div class="qtitle"><div><span class="qnum">السؤال الثاني · البنود 15 – 26</span><h2>المدارس الفقهية</h2></div></div>
+    <span class="part-tag">12 بندًا · 24 درجة</span>
+  </div>
+  <p class="lead">اختر الإجابة الصحيحة في كل بند من البنود الآتية.</p>
+  <div id="mcq-fiqh"></div>
+</section>
+<section class="sheet" id="jam">
+  <div class="sheet-head">
+    <div class="qtitle"><div><span class="qnum">السؤال الثالث · البنود 27 – 38</span><h2>مراحل جمع القرآن الكريم</h2></div></div>
+    <span class="part-tag">12 بندًا · 24 درجة</span>
+  </div>
+  <p class="lead">اختر الإجابة الصحيحة في كل بند من البنود الآتية.</p>
+  <div id="mcq-jam"></div>
+</section>
+<section class="sheet" id="madd">
+  <div class="sheet-head">
+    <div class="qtitle"><div><span class="qnum">السؤال الرابع · البنود 39 – 50</span><h2>أحكام المدّ الأصلي والفرعي</h2></div></div>
+    <span class="part-tag">12 بندًا · 24 درجة</span>
+  </div>
+  <p class="lead">اختر الإجابة الصحيحة في كل بند من البنود الآتية.</p>
+  <div id="mcq-madd"></div>
+</section>
+
+<section class="sheet keysheet" id="keysheet">
+  <div class="sheet-head"><div class="qtitle"><div><span class="qnum">للمعلم</span><h2>نموذج الإجابة</h2></div></div><span class="part-tag">50 بندًا · 100 درجة</span></div>
+  <div class="kgrid" id="kgrid"></div>
+</section>
+
+<div class="score no-print" id="scoreBox">
+  <div><small>نتيجة الاختبار</small><span class="big" id="scoreTxt">— / 100</span><small id="scoreNote">اختر إجاباتك ثم اضغط «تصحيح».</small><div class="brk" id="brk"></div></div>
+  <div class="tools"><button type="button" class="primary" id="gradeBtn2">تصحيح الآن</button><button type="button" id="resetBtn">مسح الإجابات</button></div>
+</div>
+<p class="foot no-print">للطباعة: افتح الملف في نافذة كاملة ثم اضغط Ctrl + P (أو ⌘ + P). يُطبع الاختبار بدون الإجابات، وإذا كان «نموذج الإجابة» ظاهرًا طُبع معه.</p>
+
+<script>
+const L=["أ","ب","ج","د"], ORD=["الأول","الثاني","الثالث","الرابع"], TITLES=["سورة الكهف (1)","المدارس الفقهية","مراحل جمع القرآن الكريم","أحكام المدّ الأصلي والفرعي"];
+const DATA=[{"id": "kahf", "items": [{"q": "سبب نزول سورة الكهف أن قريشًا أرسلت إلى أحبار اليهود في المدينة:", "o": ["أبا جهل وأبا لهب", "النضر بن الحارث وعقبة بن أبي معيط", "الوليد بن المغيرة وأمية بن خلف", "أبا سفيان وعتبة بن ربيعة"], "a": 1, "e": "أرسلت قريش النضر بن الحارث وعقبة بن أبي معيط إلى أحبار اليهود يسألونهم عن النبي ﷺ.", "n": 1}, {"q": "نزلت سورة الكهف تردّ على أسئلة قريش الثلاثة، وهي أسئلة عن:", "o": ["آدم ونوح وإبراهيم عليهم السلام", "موعد الساعة، والجنة، والنار", "الفتية أصحاب الكهف، والرجل الطوّاف، والروح", "الصلاة، والزكاة، والصيام"], "a": 2, "e": "أشار أحبار اليهود بسؤال النبي ﷺ عن الفتية أصحاب الكهف، والرجل الطوّاف (ذي القرنين)، والروح.", "n": 2}, {"q": "علّل: بدأت السورة الكريمة بحمد الله تعالى <span class='quote'>﴿الْحَمْدُ لِلَّهِ الَّذِي أَنْزَلَ عَلَى عَبْدِهِ الْكِتَابَ﴾</span>:", "o": ["تعليمًا للناس الثناء على ربهم بما يليق بجلاله", "لأن السورة نزلت في المدينة", "لبيان عدد آيات السورة", "لأن السورة تتحدث عن الأحكام الفقهية"], "a": 0, "e": "بدأت السورة بالحمد تعليمًا للناس كيف يُثنون على ربهم بما يليق بجلاله.", "n": 3}, {"q": "الفرق بين الحمد والشكر:", "o": ["الشكر يكون على كل إنعام منه سبحانه، والحمد على نعمة خاصة بالعبد", "لا فرق بينهما في المعنى", "الحمد يكون بالقلب فقط، والشكر باللسان فقط", "الحمد يكون على كل إنعام منه سبحانه، والشكر على نعمة خاصة بالعبد"], "a": 3, "e": "الحمد أعمّ؛ يكون على كل إنعام من الله سبحانه، أما الشكر فيكون على نعمة خاصة بالعبد.", "n": 4}, {"q": "من أعظم نعم الله عزّ وجلّ علينا الواردة في النص القرآني:", "o": ["نعمة المال والولد", "نعمة إرسال محمد ﷺ ونعمة تنزيل القرآن الكريم", "نعمة الصحة والعافية", "نعمة الأمن والاستقرار"], "a": 1, "e": "قوله تعالى: ﴿أَنْزَلَ عَلَى عَبْدِهِ الْكِتَابَ﴾ يتضمن نعمتين عظيمتين: إرسال محمد ﷺ وتنزيل القرآن الكريم.", "n": 5}, {"q": "جميع ما يأتي من صفات القرآن الكريم الواردة في النص القرآني <b>ما عدا</b>:", "o": ["كتاب لا عوج فيه", "لا تناقض فيه ولا اختلاف", "يقبل التبديل والتغيير بمرور الزمن", "سبب لهداية الخلق إلى الحق"], "a": 2, "e": "من صفاته في الآيات: لا عوج فيه، لا تناقض ولا اختلاف، مستقيم في تفاصيله، مكمّل لغيره، سبب لهداية الخلق إلى الحق.", "n": 6}, {"q": "علّل: قدّمت الآيات نفي صفة النقص عن القرآن في قوله تعالى: <span class='quote'>﴿وَلَمْ يَجْعَلْ لَهُ عِوَجًا﴾</span>:", "o": ["لنفي ما تبادر إلى أذهانهم أولًا من أن القرآن من كلام البشر، وأنه سحر، وأنه شعر", "لأن العرب لم يكونوا يعرفون القرآن", "لبيان أن القرآن نزل جملة واحدة", "لأن القرآن خاص بالمؤمنين"], "a": 0, "e": "نفت الآيات العوج أولًا ردًّا على ما تبادر إلى أذهان المشركين من أن القرآن كلام بشر أو سحر أو شعر.", "n": 7}, {"q": "معنى <span class='quote'>(قَيِّمًا)</span> في وصف القرآن الكريم:", "o": ["قديمًا في نزوله", "كثير الآيات والسور", "غاليًا في ثمنه", "معتدلًا وصراطًا مستقيمًا يبيّن الحق من الباطل"], "a": 3, "e": "قيّمًا: معتدلًا مستقيمًا، يبيّن الحق من الباطل.", "n": 8}, {"q": "علّل: حذّر الله سبحانه وتعالى من العذاب الشديد لمن يكفر برسالة الإسلام:", "o": ["ليعطي الكافر الفرصة لعلّه يثوب إلى رشده بعد أن تتّضح له العاقبة فيتجنّب العقاب", "لأن الله يريد تعذيب الناس", "لأن الكافرين آمنوا بالرسالة", "لبيان أن التوبة غير مقبولة"], "a": 0, "e": "الإنذار فرصة للكافر ليرجع إلى رشده بعدما تتضح له العاقبة، فيتجنّب العقاب.", "n": 9}, {"q": "علّل: قدّمت الآيات التحذير من العذاب على البشارة بالثواب:", "o": ["لأن البشارة أقل أهمية من التحذير", "لأن المؤمنين قليلون", "لبيان أن إنقاذ البشرية هو الأولوية وليس عذابهم", "لأن الثواب في الدنيا فقط"], "a": 2, "e": "تقديم الإنذار يبيّن أن الغاية إنقاذ البشرية من العذاب لا تعذيبهم. الإنذار: تحذير من الشر يدعو إلى تركه، والبشارة: ترغيب في الخير يدعو إلى الإيمان والعمل الصالح.", "n": 10}, {"q": "نستنتج من قوله تعالى: <span class='quote'>﴿وَيُبَشِّرَ الْمُؤْمِنِينَ الَّذِينَ يَعْمَلُونَ الصَّالِحَاتِ﴾</span>:", "o": ["أن الإيمان يكفي دون عمل", "أن العمل الصالح لا يُقبل بدون الإيمان والإخلاص لله تعالى", "أن العمل الصالح خاص بالأنبياء", "أن البشارة للكافرين أيضًا"], "a": 1, "e": "قرن الله الإيمان بالعمل الصالح؛ فالعمل لا يُقبل إلا بالإيمان والإخلاص لله تعالى.", "n": 11}, {"q": "علّل: كرّرت الآيات التحذير والإنذار في قوله تعالى: <span class='quote'>﴿وَيُنْذِرَ الَّذِينَ قَالُوا اتَّخَذَ اللَّهُ وَلَدًا﴾</span>:", "o": ["لأن المؤمنين لم يفهموا الإنذار الأول", "لبيان عِظم ما يقوله الكافرون من اتخاذ الله ولدًا، وخطورة ما يختارونه لأنفسهم من الكفر", "لأن الآيات تتحدث عن الأمم السابقة فقط", "للتخفيف عن الكافرين"], "a": 1, "e": "تكرار الإنذار لبيان شناعة قولهم اتخذ الله ولدًا، وخطورة ما اختاروه من الكفر.", "n": 12}, {"q": "يشير قوله تعالى: <span class='quote'>﴿فَلَعَلَّكَ بَاخِعٌ نَفْسَكَ عَلَى آثَارِهِمْ إِنْ لَمْ يُؤْمِنُوا بِهَذَا الْحَدِيثِ أَسَفًا﴾</span> إلى:", "o": ["أهمية الجانب النفسي في الإنسان، فلا يترك الحزن أو الغضب يسيطر عليه", "وجوب ترك الدعوة إلى الله", "أن النبي ﷺ لم يحزن على قومه", "أن الحزن عبادة مطلوبة"], "a": 0, "e": "باخع نفسك: مهلكها حزنًا. والآية تبيّن أهمية الجانب النفسي، فلا يدع المسلم الحزن أو الغضب يسيطر عليه.", "n": 13}, {"q": "يدلّ قوله تعالى: <span class='quote'>﴿إِنَّا جَعَلْنَا مَا عَلَى الْأَرْضِ زِينَةً لَهَا لِنَبْلُوَهُمْ أَيُّهُمْ أَحْسَنُ عَمَلًا﴾</span> على أن الدنيا:", "o": ["دار خلود وبقاء", "دار ابتلاء واختبار يظهر فيها أيّهم أحسن توكّلًا وطاعة لله", "دار لهو ولعب فقط", "دار جزاء وحساب"], "a": 1, "e": "الدنيا دار اختبار، والابتلاء يُظهر أيّ الناس أحسن توكّلًا وطاعة لله فيما خلق لهم فيها.", "n": 14}]}, {"id": "fiqh", "items": [{"q": "المقصود بالمدارس الفقهية:", "o": ["أماكن تعليم القرآن الكريم للأطفال", "اجتهادات علمية لفقهاء المسلمين في استنباط الأحكام الشرعية من أدلتها وفق منهج معيّن", "كتب الحديث النبوي الشريف", "المساجد التي يُدرَّس فيها الفقه"], "a": 1, "e": "المدارس الفقهية: اجتهادات علمية لفقهاء المسلمين في استنباط الأحكام الشرعية من أدلتها وفق منهج معيّن.", "n": 15}, {"q": "ظهر الفقه في زمن النبي ﷺ:", "o": ["مدوّنًا في كتاب واحد", "ولم يُعرف إلا في عصر التابعين", "ولم يكن مدوّنًا، ثم قام الصحابة بعد وفاته ﷺ بجمعه وتدوينه في كتب صغيرة وكبيرة", "مدوّنًا على يد كتّاب الوحي"], "a": 2, "e": "ظهر الفقه في زمن النبي ﷺ دون تدوين، ثم جمعه الصحابة رضي الله عنهم ودوّنوه بعد وفاته.", "n": 16}, {"q": "بدأ ظهور القضايا الجديدة والحوادث التي لم تكن في زمن النبي ﷺ:", "o": ["مع مرور الوقت وتزايد أعداد الناس واتساع البلاد الإسلامية", "في السنة الأولى من الهجرة", "قبل البعثة النبوية", "في عهد النبي ﷺ في مكة"], "a": 0, "e": "لم تكن هذه القضايا في زمن النبي ﷺ، وظهرت مع مرور الوقت وتزايد الناس واتساع البلاد.", "n": 17}, {"q": "نتج عن ظهور قضايا جديدة في المجتمع المسلم:", "o": ["ترك الصحابة للفتوى", "ظهور الاجتهاد للحاجة إلى معرفة الحكم الشرعي لهذه القضايا", "توقّف تدوين الفقه", "انتهاء عصر الصحابة"], "a": 1, "e": "دعت الحاجة إلى معرفة حكم المستجدات، فظهر الاجتهاد.", "n": 18}, {"q": "المقصود بـ (الرأي):", "o": ["الأخذ بأقوال الناس دون دليل", "الاعتماد على الحديث وحده", "تقليد العلماء السابقين", "إعمال العقل بعد تفكّر وتأمّل وطلب الحق في المستجدات"], "a": 3, "e": "الرأي: إعمال العقل بعد تفكّر وتأمل وطلب الحق في المسائل المستجدة.", "n": 19}, {"q": "من أبرز فقهاء الصحابة المكثرين من الرأي:", "o": ["خالد بن الوليد", "عبد الله بن مسعود", "سعد بن أبي وقاص", "الزبير بن العوام"], "a": 1, "e": "من أبرز فقهاء الصحابة المكثرين من الرأي: عبد الله بن مسعود، وعبد الله بن عباس، وعبد الله بن عمر، وأبو موسى الأشعري.", "n": 20}, {"q": "ترتّب على اختلاف الصحابة في الرأي والاتساع فيه:", "o": ["ظهور مدارس فقهية للمدينة والعراق", "توقّف الاجتهاد", "ترك العمل بالسنة", "اختفاء الفقه"], "a": 0, "e": "ترتّب على اختلافهم في الرأي والاتساع فيه ظهور مدرستين فقهيتين: مدرسة المدينة ومدرسة العراق.", "n": 21}, {"q": "من أسباب ظهور المدارس الفقهية:", "o": ["إغلاق باب الاجتهاد", "بقاء جميع الصحابة في المدينة", "هجرة جمع من الصحابة من المدينة إلى العراق، وانتقال الخلافة إليها، وظهور مجتهدين من الصحابة فيها", "انتشار الكتب المطبوعة"], "a": 2, "e": "أسباب ظهور المدارس: هجرة مجموعة من الصحابة إلى العراق، وانتقال الخلافة إليها، وظهور مجتهدين من الصحابة في العراق.", "n": 22}, {"q": "من أسباب اعتماد مدرسة المدينة على الحديث:", "o": ["قلة السنن والآثار فيها", "كثرة الفتن وظهور الفرق", "كثرة الحوادث والوقائع المستجدة", "كثرة السنن والآثار، وقلة الحوادث، وبقاء أكثر الصحابة فيها"], "a": 3, "e": "اعتمدت مدرسة المدينة على الحديث لكثرة السنن والآثار، وقلة الحوادث، وبقاء أكثر الصحابة فيها.", "n": 23}, {"q": "تُعدّ أول مدرسة فقهية:", "o": ["مدرسة المدينة", "مدرسة العراق", "مدرسة الشام", "مدرسة مصر"], "a": 0, "e": "مدرسة المدينة أول مدرسة فقهية، ومن أبرز فقهائها من الصحابة: عمر بن الخطاب، وزيد بن ثابت، وعبد الله بن عمر، وعائشة رضي الله عنهم.", "n": 24}, {"q": "من أبرز فقهاء مدرسة المدينة من التابعين:", "o": ["مسروق", "شريح القاضي", "سعيد بن المسيّب", "الأسود النخعي"], "a": 2, "e": "من أبرز تابعي مدرسة المدينة: سعيد بن المسيّب وعروة بن الزبير. أما مسروق والأسود النخعي وشريح القاضي فمن مدرسة العراق.", "n": 25}, {"q": "من أسباب قلة اعتماد مدرسة العراق على الحديث واعتمادها على الرأي والتأمل:", "o": ["كثرة السنن والأحاديث عندهم", "قلة السنن والأحاديث، وكثرة الوقائع والحوادث، وكثرة الفتن وظهور الفرق", "بقاء أكثر الصحابة في العراق", "قلة عدد السكان"], "a": 1, "e": "قلّت السنن والأحاديث في العراق، وكثرت الوقائع والفتن والفرق، فاعتمدت مدرستها على الرأي والفقه الافتراضي، ومن أعلامها الإمام أبو حنيفة.", "n": 26}]}, {"id": "jam", "items": [{"q": "من مظاهر عناية الرسول ﷺ بالقرآن الكريم:", "o": ["كان جبريل عليه السلام يدارس الرسول ﷺ القرآن الكريم في رمضان من كل عام", "كان يكتب القرآن بيده الشريفة", "جمع القرآن في مصحف واحد في حياته", "أمر بحرق المصاحف المختلفة"], "a": 0, "e": "كان جبريل عليه السلام يدارس النبي ﷺ القرآن في رمضان من كل عام، وتنافس الصحابة في تعلّمه وتعليمه والعمل به.", "n": 27}, {"q": "المقصود بجمع القرآن الكريم في عهد النبي ﷺ:", "o": ["نسخه في مصاحف متعددة", "الجمع بمعنى الحفظ في الصدور، والجمع بمعنى الكتابة", "جمعه في مصحف واحد مرتّب السور", "طباعته وتوزيعه على الأمصار"], "a": 1, "e": "للجمع في العهد النبوي معنيان: الحفظ في الصدور، والكتابة على الأدوات المتوفرة.", "n": 28}, {"q": "كُتب القرآن الكريم في عهد النبي ﷺ على الأدوات المتوفرة في ذلك الوقت، ومنها:", "o": ["الورق المطبوع والأقلام الحديثة", "ألواح الزجاج", "الرقاع واللِّخاف والأكتاف والعُسُب", "القماش الحريري"], "a": 2, "e": "كُتب القرآن على الرقاع (الجلود)، واللِّخاف (الحجارة الرقيقة)، والأكتاف (عظام الكتف)، والعُسُب (جريد النخل).", "n": 29}, {"q": "يُردّ على من يدّعي أن الجمع في العهد النبوي كان مقتصرًا على الحفظ في الصدور فقط بأن:", "o": ["الصحابة لم يكونوا يعرفون الكتابة", "النبي ﷺ أمر بعض الصحابة بكتابة الوحي، ونهى عن السفر بالقرآن إلى أرض العدو", "القرآن جُمع كاملًا في عهد عثمان فقط", "النبي ﷺ نهى عن كتابة القرآن"], "a": 1, "e": "أمره ﷺ بكتابة الوحي، ونهيه عن السفر بالمكتوب إلى أرض العدو خشية ضياعه، دليلان على وجود الكتابة.", "n": 30}, {"q": "المقصود من النهي في قول النبي ﷺ: «لا تكتبوا عني، ومن كتب عني غير القرآن فليمحه»:", "o": ["النهي عن كتابة القرآن الكريم", "النهي عن تعلّم الكتابة", "النهي عن حفظ الحديث", "النهي عن كتابة الحديث الشريف في ذلك الوقت كي لا يختلط القرآن الكريم بالسنة"], "a": 3, "e": "كان النهي عن كتابة الحديث حينها حتى لا يختلط القرآن الكريم بالسنة.", "n": 31}, {"q": "من أسباب عدم جمع القرآن الكريم في مصحف واحد في عهد النبي ﷺ:", "o": ["قلة عدد كتّاب الوحي", "عدم اهتمام الصحابة بالقرآن", "استمرار نزول الوحي، والأمن من وقوع خلاف بين الصحابة لوجوده ﷺ بينهم", "عدم توفر أدوات الكتابة"], "a": 2, "e": "لم يُجمع في مصحف واحد لاستمرار نزول الوحي، وللأمن من الخلاف لوجود النبي ﷺ بين الصحابة.", "n": 32}, {"q": "سبب جمع القرآن الكريم في عهد أبي بكر الصديق رضي الله عنه:", "o": ["استشهاد سبعين حافظًا للقرآن والخوف من ضياعه", "اختلاف الناس في قراءة القرآن في الأمصار", "اتساع الفتوحات الإسلامية", "طلب الصحابة نسخًا متعددة"], "a": 0, "e": "استُشهد سبعون من الحفّاظ (في معركة اليمامة)، فخُشي على القرآن من الضياع، فجُمع المتفرّق في مصحف واحد.", "n": 33}, {"q": "الصحابي الذي أشار على أبي بكر الصديق بجمع القرآن الكريم:", "o": ["علي بن أبي طالب", "عثمان بن عفان", "عبد الله بن مسعود", "عمر بن الخطاب"], "a": 3, "e": "أشار عمر بن الخطاب رضي الله عنه على أبي بكر بالجمع، وكلّف أبو بكر عمرَ وزيدَ بن ثابت بذلك.", "n": 34}, {"q": "من أسباب اختيار زيد بن ثابت رضي الله عنه لجمع القرآن الكريم:", "o": ["أنه شهد العرضة الأخيرة للقرآن، وكان أحد كتبة الوحي للنبي ﷺ", "أنه أكبر الصحابة سنًّا", "أنه كان خليفة المسلمين", "أنه كان قائد الجيوش"], "a": 0, "e": "اختير زيد لأنه شهد العرضة الأخيرة، ومن كتبة الوحي، وغير متّهم في دينه، مع شبابه ونشاطه وحماسه.", "n": 35}, {"q": "استغرق جمع القرآن الكريم في عهد أبي بكر الصديق رضي الله عنه:", "o": ["ستة أشهر", "خمسة عشر شهرًا", "ثلاث سنوات", "عشر سنوات"], "a": 1, "e": "استغرق الجمع خمسة عشر شهرًا، وسُمّي المجموع بـ «المصحف».", "n": 36}, {"q": "من سمات الجمع في عهد أبي بكر الصديق رضي الله عنه:", "o": ["كُتب في مصاحف متعددة وأُرسل إلى الأمصار", "اقتصر على الحفظ في الصدور", "جُمع في مصحف واحد مرتّب الآيات والسور، وأجمع الصحابة على صحته ودقته", "لم يشتمل على العرضة الأخيرة"], "a": 2, "e": "من سماته: مصحف واحد مرتّب الآيات والسور، موافق للعرضة الأخيرة، مشتمل على الأحرف السبعة، مُجمَع على صحته.", "n": 37}, {"q": "سبب نسخ المصحف بمصاحف متعددة في عهد عثمان بن عفان رضي الله عنه:", "o": ["استشهاد الحفّاظ في معركة اليمامة", "ضياع صحف أبي بكر", "رغبة الخليفة في تزيين المصاحف", "اتساع الفتوحات واختلاف الناس في قراءة القرآن الكريم"], "a": 3, "e": "اتسعت الفتوحات واختلف الناس في القراءة، فنسخ عثمان المصحف بمصاحف متعددة، فاجتمعت الأمة على مصحف واحد وانتهى الخلاف.", "n": 38}]}, {"id": "madd", "items": [{"q": "المدّ الأصلي (الطبيعي) هو المدّ:", "o": ["الذي يأتي بعده همز في كلمة واحدة", "الذي يأتي بعده سكون أصلي", "الذي لا تقوم ذات الحرف إلا به، ولا يتوقف على سبب من همز أو سكون", "الذي يمدّ ست حركات دائمًا"], "a": 2, "e": "المد الطبيعي لا يتوقف على سبب، ولا تقوم ذات حرف المد إلا به.", "n": 39}, {"q": "مقدار المدّ الطبيعي:", "o": ["حركتان", "أربع حركات", "خمس حركات", "ست حركات"], "a": 0, "e": "يُمدّ المد الطبيعي بمقدار حركتين.", "n": 40}, {"q": "تكون الواو حرفَ مدّ إذا كانت:", "o": ["متحركة مفتوحًا ما قبلها", "ساكنة مفتوحًا ما قبلها", "مشدّدة", "ساكنة مضمومًا ما قبلها"], "a": 3, "e": "شروط حروف المد: الألف الساكنة المفتوح ما قبلها، والواو الساكنة المضموم ما قبلها، والياء الساكنة المكسور ما قبلها.", "n": 41}, {"q": "سبب المدّ الفرعي:", "o": ["الإدغام أو الإخفاء", "الهمز أو السكون", "التنوين أو الغنة", "التفخيم أو الترقيق"], "a": 1, "e": "المد الفرعي زيادة على المد الطبيعي بسبب همزٍ أو سكون.", "n": 42}, {"q": "نوع المدّ في كلمة <span class=\"quote\">(جَعَلْنَا)</span> من قوله تعالى: <span class=\"quote\">﴿إِنَّا جَعَلْنَا مَا عَلَى الْأَرْضِ﴾</span>:", "o": ["مدّ متصل", "مدّ منفصل", "مدّ طبيعي", "مدّ لازم"], "a": 2, "e": "ألف ساكنة بعد مفتوح، ولم يأتِ بعدها همز ولا سكون، فهو مدّ طبيعي يمدّ حركتين.", "n": 43}, {"q": "نوع المدّ في كلمة <span class=\"quote\">(السَّمَاءِ)</span>:", "o": ["مدّ متصل", "مدّ منفصل", "مدّ بدل", "مدّ عارض للسكون"], "a": 0, "e": "جاء الهمز بعد حرف المد في كلمة واحدة، فهو مد متصل.", "n": 44}, {"q": "حكم المدّ المتّصل ومقداره:", "o": ["جائز، ويمدّ حركتين", "واجب، ويمدّ أربع أو خمس حركات", "لازم، ويمدّ ست حركات", "جائز، ويمدّ ست حركات"], "a": 1, "e": "المد المتصل واجب المدّ أربع أو خمس حركات (عند حفص من طريق الشاطبية).", "n": 45}, {"q": "نوع المدّ في <span class=\"quote\">(بِمَا أُنْزِلَ)</span>:", "o": ["مدّ متصل", "مدّ بدل", "مدّ لازم", "مدّ منفصل"], "a": 3, "e": "حرف المد في آخر كلمة والهمز في أول الكلمة التالية، فهو مدّ منفصل جائز.", "n": 46}, {"q": "نوع المدّ في كلمة <span class=\"quote\">(آمَنُوا)</span>:", "o": ["مدّ بدل", "مدّ متصل", "مدّ عارض للسكون", "مدّ لازم"], "a": 0, "e": "تقدّم الهمز على حرف المد في كلمة واحدة، فهو مد بدل يمدّ حركتين.", "n": 47}, {"q": "نوع المدّ في كلمة <span class=\"quote\">(نَسْتَعِينُ)</span> عند الوقف عليها:", "o": ["مدّ لازم", "مدّ عارض للسكون", "مدّ منفصل", "مدّ بدل"], "a": 1, "e": "جاء بعد حرف المد حرف سُكّن لأجل الوقف، فهو مد عارض للسكون.", "n": 48}, {"q": "يجوز في المدّ العارض للسكون أن يُمدّ:", "o": ["حركتين فقط", "خمس حركات فقط", "حركتين أو أربعًا أو ستًّا", "ست حركات فقط"], "a": 2, "e": "المد العارض للسكون جائز فيه القصر (2) والتوسط (4) والإشباع (6).", "n": 49}, {"q": "نوع المدّ في كلمة <span class=\"quote\">(الضَّالِّينَ)</span> في موضع المدّ على الألف، ومقداره:", "o": ["مدّ متصل يمدّ أربع حركات", "مدّ طبيعي يمدّ حركتين", "مدّ عارض للسكون يمدّ حركتين", "مدّ لازم يمدّ ست حركات"], "a": 3, "e": "جاء بعد الألف حرف ساكن سكونًا أصليًا (اللام المشدّدة) في كلمة واحدة، فهو مد لازم كلمي مثقّل يمدّ ست حركات.", "n": 50}]}];
+DATA.forEach(sec=>{
+  const box=document.getElementById("mcq-"+sec.id);
+  sec.items.forEach(it=>{
+    const d=document.createElement("div"); d.className="q"; d.dataset.key=it.a; d.dataset.sec=sec.id;
+    let h="<div class=\"q-top\"><div class=\"badge\">"+it.n+"</div><div class=\"q-body\"><p class=\"stem\">"+it.q+"</p><div class=\"opts\" role=\"radiogroup\">";
+    it.o.forEach((t,j)=>{h+="<label class=\"opt"+(j===it.a?" is-key":"")+"\"><input type=\"radio\" name=\"q"+it.n+"\" value=\""+j+"\"><span class=\"l\">"+L[j]+"</span><span>"+t+"</span></label>";});
+    h+="</div><div class=\"key\"><b>نموذج الإجابة: ("+L[it.a]+") "+it.o[it.a]+"</b> — "+it.e+"</div></div><span class=\"marks\">درجتان</span></div>";
+    d.innerHTML=h; box.appendChild(d);
+  });
+});
+const kg=document.getElementById("kgrid");
+DATA.forEach((sec,i)=>{kg.insertAdjacentHTML("beforeend","<div class=\"sec\">السؤال "+ORD[i]+": "+TITLES[i]+"</div>");sec.items.forEach(it=>kg.insertAdjacentHTML("beforeend","<div><small>"+it.n+"</small><span>"+L[it.a]+"</span></div>"));});
+function grade(){
+  let s=0,ans=0;const per={};
+  document.querySelectorAll(".q").forEach(q=>{
+    const k=+q.dataset.key,c=q.querySelector("input:checked"),sec=q.dataset.sec;per[sec]=per[sec]||[0,0];per[sec][1]+=2;
+    q.querySelectorAll(".opt").forEach(o=>o.classList.remove("right","wrong"));
+    if(c){ans++;if(+c.value===k){s+=2;per[sec][0]+=2;c.closest(".opt").classList.add("right")}else{c.closest(".opt").classList.add("wrong");q.querySelectorAll(".opt")[k].classList.add("right")}}
+  });
+  document.getElementById("scoreTxt").textContent=s+" / 100";
+  document.getElementById("gradeField").value=s;
+  document.getElementById("scoreNote").textContent="أجبت عن "+ans+" من 50 بندًا · الإجابات الصحيحة بالأخضر";
+  document.getElementById("brk").innerHTML=DATA.map((x,i)=>"<span>"+TITLES[i]+": "+per[x.id][0]+" / "+per[x.id][1]+"</span>").join("");
+  document.getElementById("scoreBox").scrollIntoView({behavior:"smooth",block:"center"});
+}
+document.getElementById("gradeBtn").onclick=grade;
+document.getElementById("gradeBtn2").onclick=grade;
+document.getElementById("resetBtn").onclick=()=>{
+  document.querySelectorAll(".q input").forEach(i=>i.checked=false);
+  document.querySelectorAll(".opt").forEach(o=>o.classList.remove("right","wrong"));
+  document.getElementById("scoreTxt").textContent="— / 100";document.getElementById("gradeField").value="";
+  document.getElementById("scoreNote").textContent="اختر إجاباتك ثم اضغط «تصحيح».";document.getElementById("brk").innerHTML="";
+};
+const kb=document.getElementById("keyBtn");
+kb.onclick=()=>{const on=document.body.classList.toggle("show-key");kb.setAttribute("aria-pressed",on);kb.textContent=on?"إخفاء نموذج الإجابة":"إظهار نموذج الإجابة";};
+</script>
+</body></html>

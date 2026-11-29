@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مراجعة الدروس — التربية الإسلامية — الصف السادس</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#0b2a24;--ink:#1b2b28;--mut:#5b6b67;--line:#e4ddc9;--bg:#faf7ef;--gold:#c9a227;--goldsoft:#f6edcc;--c:#0f6b55;--cs:#e4f2ec}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",sans-serif;font-size:16.5px;line-height:1.95}
+.kufi{font-family:"Noto Kufi Arabic",sans-serif}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+/* hero */
+.hero{background:radial-gradient(1200px 400px at 85% -10%,#1d5a4b 0,transparent 60%),linear-gradient(135deg,#0b2a24,#123f36 60%,#0e3530);color:#fff;padding:40px 0 34px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:auto 0 0 0;height:5px;background:linear-gradient(90deg,var(--gold),#e6c65c,var(--gold))}
+.hero .tagline{display:inline-block;border:1px solid rgba(230,198,92,.55);color:#f2dc8f;border-radius:30px;padding:2px 14px;font-size:13.5px}
+.hero h1{font-family:"Noto Kufi Arabic";font-size:38px;margin:12px 0 6px;line-height:1.5}
+.hero p{margin:0;color:#d9e8e3;max-width:640px}
+.hero .credit{margin-top:14px;display:inline-block;background:rgba(201,162,39,.16);border:1px solid rgba(201,162,39,.5);color:#f6e7b4;border-radius:10px;padding:4px 14px;font-size:14px}
+.lcards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+.lcard{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:14px 16px;color:#fff;text-decoration:none;transition:.2s;min-height:84px}
+.lcard:hover{background:rgba(255,255,255,.13);transform:translateY(-2px)}
+.lcard .n{flex:0 0 46px;height:46px;border-radius:13px;display:grid;place-items:center;font-family:"Noto Kufi Arabic";font-weight:800;font-size:20px;color:#0b2a24;background:linear-gradient(135deg,#e6c65c,#c9a227)}
+.lcard b{display:block;font-family:"Noto Kufi Arabic";font-size:15.5px}
+.lcard small{color:#cfe0da;font-size:13px}
+/* bar */
+.bar{position:sticky;top:0;z-index:20;background:rgba(250,247,239,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;gap:8px;align-items:center;padding-top:9px;padding-bottom:9px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:30px;padding:5px 14px;font:600 14px "IBM Plex Sans Arabic";color:var(--ink);text-decoration:none;cursor:pointer}
+.chip.on,.chip:hover{border-color:var(--cc);color:var(--cc);box-shadow:inset 0 -3px 0 var(--cc)}
+.bar .sp{flex:1}
+.btn{border:1px solid #d8cfb4;background:#fff;border-radius:10px;padding:6px 14px;font:600 14px "IBM Plex Sans Arabic";cursor:pointer;color:var(--ink)}
+.btn.gold{background:var(--goldsoft);border-color:#e6d59b}
+.prog{height:3px;background:var(--gold);width:0;position:absolute;bottom:-1px;right:0;transition:width .1s}
+/* lesson */
+.lesson{--c:#0f6b55;--cs:#e4f2ec;padding:34px 0 10px}
+.lhead{display:flex;gap:16px;align-items:center;margin-bottom:18px}
+.lhead .n{flex:0 0 62px;height:62px;border-radius:18px;background:var(--c);color:#fff;display:grid;place-items:center;font:800 26px "Noto Kufi Arabic";box-shadow:0 8px 20px color-mix(in srgb,var(--c) 35%,transparent)}
+.lhead h2{margin:0;font:800 28px/1.4 "Noto Kufi Arabic";color:var(--c)}
+.lhead .sub{color:var(--mut);font-size:14.5px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.fact{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;border-top:4px solid var(--c)}
+.fact i{font-style:normal;display:block;font-size:12.5px;color:var(--mut)}
+.fact b{font-family:"Noto Kufi Arabic";font-size:14.5px;color:var(--deep);line-height:1.6;display:block}
+.box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 22px;margin:16px 0;box-shadow:0 8px 22px rgba(11,42,36,.05)}
+.bt{display:flex;align-items:center;gap:10px;margin:0 0 10px;font:700 18px "Noto Kufi Arabic";color:var(--c)}
+.bt:before{content:"";width:8px;height:22px;border-radius:4px;background:var(--gold)}
+.text{border-top:5px solid var(--c)}
+.quran{font-family:"Amiri",serif;font-size:24px;line-height:2.25;text-align:justify;color:#0b2a22}
+.ay{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:50%;border:1.5px solid var(--gold);font:600 12px "IBM Plex Sans Arabic";color:#8a6d12;margin:0 3px;vertical-align:middle}
+.hadith{font-family:"Amiri",serif;font-size:22px;line-height:2.1;text-align:justify}
+.hadith q{color:var(--c);font-weight:700}
+.hadith q:before,.hadith q:after{content:""}
+.src{font:500 14px "IBM Plex Sans Arabic";color:var(--mut)}
+.vocab{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.vw{display:flex;align-items:stretch;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.vw b{flex:0 0 38%;background:var(--cs);color:var(--c);font:700 17px "Amiri",serif;display:flex;align-items:center;justify-content:center;padding:6px 8px;text-align:center}
+.vw span{padding:7px 12px;font-size:15px;display:flex;align-items:center}
+/* story */
+.story{position:relative;margin:8px 0 0;padding:0;list-style:none}
+.story:before{content:"";position:absolute;top:8px;bottom:8px;right:25px;width:3px;background:linear-gradient(var(--c),color-mix(in srgb,var(--c) 25%,#fff));border-radius:3px}
+.step{position:relative;padding-right:66px;margin-bottom:16px}
+.step .dot{position:absolute;right:6px;top:10px;width:42px;height:42px;border-radius:50%;background:#fff;border:3px solid var(--c);display:grid;place-items:center;font:800 17px "Noto Kufi Arabic";color:var(--c);z-index:1}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px;box-shadow:0 6px 16px rgba(11,42,36,.04)}
+.card h3{margin:0 0 4px;font:700 17.5px/1.6 "Noto Kufi Arabic";color:var(--deep)}
+.card h3 small{font:600 12.5px "IBM Plex Sans Arabic";color:#fff;background:var(--c);border-radius:20px;padding:1px 10px;margin-inline-start:6px;vertical-align:middle}
+.card p{margin:4px 0}
+.card ul{margin:4px 0;padding-inline-start:20px}
+.card li{margin:2px 0}
+.card li::marker{color:var(--gold)}
+.ayah{font-family:"Amiri",serif;font-size:19.5px;color:var(--c);background:var(--cs);border-radius:10px;padding:4px 12px;display:inline-block;margin:4px 0;line-height:1.9}
+.hl{background:linear-gradient(transparent 58%,#f3e2a3 58%);font-weight:600}
+.key{display:flex;gap:10px;align-items:flex-start;background:var(--goldsoft);border:1px dashed #d9c27a;border-radius:12px;padding:8px 12px;margin-top:8px;font-size:15px}
+.key:before{content:"💡";font-size:17px;line-height:1.7}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+.mini{border:1px solid var(--line);border-radius:12px;padding:9px 12px;background:#fffdf7}
+.mini b{display:block;font-family:"Noto Kufi Arabic";color:var(--c);font-size:14.5px}
+.mini.ok{border-color:#9fd1b7;background:#f0f9f3}.mini.ok b{color:#1d7a3b}
+.mini.no{border-color:#e2b8a3;background:#fdf5ef}.mini.no b{color:#a84a1f}
+table.t{width:100%;border-collapse:separate;border-spacing:0;margin-top:8px;font-size:15px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.t th{background:var(--c);color:#fff;font:600 14.5px "Noto Kufi Arabic";padding:8px 10px;text-align:right}
+.t td{padding:7px 10px;border-top:1px solid var(--line);background:#fff;vertical-align:top}
+.t tr:nth-child(even) td{background:#fcfaf3}
+.t td:first-child{font-weight:600;color:var(--deep)}
+.tagok{color:#1d7a3b;font-weight:700}.tagno{color:#a84a1f;font-weight:700}.tagmid{color:#8a6d12;font-weight:700}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.pill{background:var(--cs);color:var(--c);border:1px solid color-mix(in srgb,var(--c) 25%,#fff);border-radius:30px;padding:3px 13px;font-weight:600;font-size:14.5px}
+.pill .num{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--c);color:#fff;font-size:11.5px;margin-inline-end:6px}
+/* summary */
+.sum{background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 70%,#000));color:#fff;border-radius:20px;padding:20px 22px;margin:18px 0}
+.sum .bt{color:#fff}
+.sumgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.sg{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:10px 12px}
+.sg b{display:block;color:#f3dc8c;font:700 14px "Noto Kufi Arabic";margin-bottom:2px}
+.sg span{font-size:14.5px;line-height:1.8}
+/* flip */
+.flips{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.flip{border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px 14px;cursor:pointer;text-align:right;font:inherit;color:inherit;position:relative;min-height:104px}
+.flip .q{font-weight:700;color:var(--deep)}
+.flip .q:before{content:"؟";display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--c);color:#fff;font-size:13px;margin-inline-end:6px}
+.flip .a{display:none;margin-top:6px;color:var(--c);font-weight:600;border-top:1px dashed var(--line);padding-top:6px}
+.flip .hint{display:block;font-size:12px;color:var(--mut);margin-top:4px}
+.flip.open .a{display:block}.flip.open .hint{display:none}
+.flip.open{border-color:var(--c);background:var(--cs)}
+footer{background:var(--deep);color:#cfe0da;text-align:center;padding:18px;margin-top:30px;font-size:14px}
+footer b{color:#f3dc8c}
+.sep{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:26px 0 0}
+@media screen and (max-width:820px){
+ .hero h1{font-size:28px}.lcards,.facts,.sumgrid,.flips,.grid3{grid-template-columns:1fr 1fr}.vocab,.grid2{grid-template-columns:1fr}
+}
+@media screen and (max-width:520px){.lcards,.facts,.sumgrid,.flips,.grid3{grid-template-columns:1fr}}
+@page{size:A4;margin:11mm 10mm}
+@media print{
+ body{background:#fff;font-size:13.5px;line-height:1.8;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .bar,.hero .lcards{display:none!important}
+ .hero{padding:18px 0 16px}.hero h1{font-size:26px}
+ .wrap{max-width:none;padding:0}
+ .lesson{break-before:page;padding-top:0}#l1{break-before:auto;padding-top:14px}
+ .box,.card,.sum,table.t,.flip,.mini,.vw{break-inside:avoid;box-shadow:none}
+ .bt,.lhead{break-after:avoid}
+ .flip .a{display:block!important}.flip .hint{display:none!important}
+ .quran{font-size:19px}.hadith{font-size:18px}
+ .step{margin-bottom:10px}
+ footer{background:none;color:#333;border-top:1px solid #ccc;margin-top:10px;padding:8px}footer b{color:#000}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+ <div class="wrap">
+  <span class="tagline">✦ التربية الإسلامية · الصف السادس · الفصل الدراسي الأول</span>
+  <h1>مراجعة الدروس</h1>
+  <p>مراجعة مختصرة تحكي لك كل درس خطوة بخطوة: الفكرة، والدليل، والمعنى، والفائدة؛ لتفهم وتتذكّر بسهولة.</p>
+  <span class="credit">إعداد المعلم: محمد السيد محمد</span>
+  <nav class="lcards">
+   <a class="lcard" href="#l1"><span class="n">1</span><span><b>سورة السجدة (1)</b><small>الكتاب الحق · الآيات 1 – 12</small></span></a>
+   <a class="lcard" href="#l2"><span class="n">2</span><span><b>من وصايا الرسول صلّى الله عليه وسلّم</b><small>حديث «احفظِ اللهَ يحفظْك»</small></span></a>
+   <a class="lcard" href="#l3"><span class="n">3</span><span><b>فرائض الصلاة وسننها ومكروهاتها</b><small>الأركان · السنن · المكروهات · المبطلات</small></span></a>
+  </nav>
+ </div>
+</header>
+
+<div class="bar"><div class="wrap">
+ <a class="chip" href="#l1" style="--cc:#0f6b55">1. سورة السجدة</a>
+ <a class="chip" href="#l2" style="--cc:#1d4477">2. وصايا الرسول</a>
+ <a class="chip" href="#l3" style="--cc:#9a5b14">3. فرائض الصلاة</a>
+ <span class="sp"></span>
+ <button class="btn" id="openAll">إظهار كل الإجابات</button>
+ <button class="btn gold" onclick="window.print()">🖨 طباعة المراجعة</button>
+</div><div class="prog" id="prog"></div></div>
+
+<main class="wrap">
+
+<!-- ===================== الدرس الأول ===================== -->
+<section class="lesson" id="l1" style="--c:#0f6b55;--cs:#e4f2ec">
+ <div class="lhead"><span class="n">1</span><div><h2>الكتاب الحق — سورة السجدة (1)</h2><div class="sub">الآيات 1 – 12 · تفسير وتأمّل</div></div></div>
+
+ <div class="facts">
+  <div class="fact"><i>نوع السورة</i><b>مكّيّة</b></div>
+  <div class="fact"><i>سبب التسمية</i><b>لذكر صفات المؤمنين الذين إذا سمعوا آيات الله خرّوا سُجّدًا وسبّحوا بحمد ربهم</b></div>
+  <div class="fact"><i>موضوعها</i><b>أصول العقيدة: الإيمان بالله واليوم الآخر والكتب والرسل والبعث والجزاء</b></div>
+  <div class="fact"><i>فضلها</i><b>كان النبي صلّى الله عليه وسلّم يقرؤها في صلاة الفجر يوم الجمعة مع سورة الإنسان (الصحيحان)</b></div>
+ </div>
+
+ <div class="box text">
+  <div class="bt">أتلو الآيات</div>
+  <div class="quran">الم <span class="ay">1</span> تَنْزِيلُ الْكِتَابِ لَا رَيْبَ فِيهِ مِنْ رَبِّ الْعَالَمِينَ <span class="ay">2</span> أَمْ يَقُولُونَ افْتَرَاهُ بَلْ هُوَ الْحَقُّ مِنْ رَبِّكَ لِتُنْذِرَ قَوْمًا مَا أَتَاهُمْ مِنْ نَذِيرٍ مِنْ قَبْلِكَ لَعَلَّهُمْ يَهْتَدُونَ <span class="ay">3</span> اللَّهُ الَّذِي خَلَقَ السَّمَاوَاتِ وَالْأَرْضَ وَمَا بَيْنَهُمَا فِي سِتَّةِ أَيَّامٍ ثُمَّ اسْتَوَى عَلَى الْعَرْشِ مَا لَكُمْ مِنْ دُونِهِ مِنْ وَلِيٍّ وَلَا شَفِيعٍ أَفَلَا تَتَذَكَّرُونَ <span class="ay">4</span> يُدَبِّرُ الْأَمْرَ مِنَ السَّمَاءِ إِلَى الْأَرْضِ ثُمَّ يَعْرُجُ إِلَيْهِ فِي يَوْمٍ كَانَ مِقْدَارُهُ أَلْفَ سَنَةٍ مِمَّا تَعُدُّونَ <span class="ay">5</span> ذَلِكَ عَالِمُ الْغَيْبِ وَالشَّهَادَةِ الْعَزِيزُ الرَّحِيمُ <span class="ay">6</span> الَّذِي أَحْسَنَ كُلَّ شَيْءٍ خَلَقَهُ وَبَدَأَ خَلْقَ الْإِنْسَانِ مِنْ طِينٍ <span class="ay">7</span> ثُمَّ جَعَلَ نَسْلَهُ مِنْ سُلَالَةٍ مِنْ مَاءٍ مَهِينٍ <span class="ay">8</span> ثُمَّ سَوَّاهُ وَنَفَخَ فِيهِ مِنْ رُوحِهِ وَجَعَلَ لَكُمُ السَّمْعَ وَالْأَبْصَارَ وَالْأَفْئِدَةَ قَلِيلًا مَا تَشْكُرُونَ <span class="ay">9</span> وَقَالُوا أَإِذَا ضَلَلْنَا فِي الْأَرْضِ أَإِنَّا لَفِي خَلْقٍ جَدِيدٍ بَلْ هُمْ بِلِقَاءِ رَبِّهِمْ كَافِرُونَ <span class="ay">10</span> قُلْ يَتَوَفَّاكُمْ مَلَكُ الْمَوْتِ الَّذِي وُكِّلَ بِكُمْ ثُمَّ إِلَى رَبِّكُمْ تُرْجَعُونَ <span class="ay">11</span> وَلَوْ تَرَى إِذِ الْمُجْرِمُونَ نَاكِسُو رُءُوسِهِمْ عِنْدَ رَبِّهِمْ رَبَّنَا أَبْصَرْنَا وَسَمِعْنَا فَارْجِعْنَا نَعْمَلْ صَالِحًا إِنَّا مُوقِنُونَ <span class="ay">12</span></div>
+ </div>
+
+ <div class="box">
+  <div class="bt">قاموس الدرس</div>
+  <div class="vocab">
+   <div class="vw"><b>افْتَرَاهُ</b><span>اختلقه من تلقاء نفسه.</span></div>
+   <div class="vw"><b>يَعْرُجُ إِلَيْهِ</b><span>يرتفع الأمر إليه.</span></div>
+   <div class="vw"><b>أَحْسَنَ كُلَّ شَيْءٍ خَلَقَهُ</b><span>أتقن خلق جميع المخلوقات.</span></div>
+   <div class="vw"><b>سُلَالَةٍ</b><span>خلاصة النسل.</span></div>
+   <div class="vw"><b>سَوَّاهُ</b><span>قوّمه بتصوير أعضائه وتكميلها.</span></div>
+   <div class="vw"><b>مَاءٍ مَهِينٍ</b><span>ماء ضعيف (النطفة).</span></div>
+   <div class="vw"><b>ضَلَلْنَا فِي الْأَرْضِ</b><span>ضِعنا فيها وصِرنا ترابًا.</span></div>
+   <div class="vw"><b>نَاكِسُو رُءُوسِهِمْ</b><span>مُطرِقوها حياءً وندمًا.</span></div>
+  </div>
+ </div>
+
+ <div class="box">
+  <div class="bt">حكاية الآيات خطوة بخطوة</div>
+  <ol class="story">
+   <li class="step"><span class="dot">1</span><div class="card">
+    <h3>القرآن معجزة وكتاب حق <small>الآيات 1 – 3</small></h3>
+    <ul>
+     <li>افتُتحت السورة بالحروف المقطّعة <span class="ayah">الم</span> للدلالة على <span class="hl">إعجاز القرآن</span> وتحدّي العرب أن يأتوا بمثله، مع أنه مكوَّن من حروفهم نفسها.</li>
+     <li>القرآن نزل من رب العالمين، <b>لا شكّ فيه</b>.</li>
+     <li>ادّعى المشركون أن القرآن <b>مختلَق ومؤلَّف من قِبَل محمد صلّى الله عليه وسلّم</b>، فردّ الله عليهم بأنه <b>حقّ من عنده وكتاب هداية</b>.</li>
+     <li>أُرسل النبي صلّى الله عليه وسلّم لينذر قومًا لم يأتهم رسول قبله؛ فمهمة الرسل هي <span class="hl">الهداية</span>: ﴿لَعَلَّهُمْ يَهْتَدُونَ﴾.</li>
+    </ul>
+    <div class="key">حتى الوليد بن المغيرة، وهو من كبار المشركين، شهد للقرآن بالحلاوة والعلوّ حين سمعه.</div>
+   </div></li>
+
+   <li class="step"><span class="dot">2</span><div class="card">
+    <h3>دلائل وحدانية الله <small>الآية 4</small></h3>
+    <ul>
+     <li>الله وحده خلق <b>السماوات والأرض وما بينهما</b> وأبدع خلقها بلا عَمَد، وهذا دليل على وحدانيته وقدرته.</li>
+     <li>خلقها في <b>ستة أيام</b> مع قدرته على خلقها بكلمة «كن»؛ ليعلّمنا قيمًا نطبّقها في حياتنا:</li>
+    </ul>
+    <div class="grid2">
+     <div class="mini"><b>الصبر</b>كيفية تطبيقه: الصبر على الابتلاءات.</div>
+     <div class="mini"><b>التدرّج والنظام</b>كيفية تطبيقه: التدرّج في التخطيط لكل عمل.</div>
+    </div>
+    <ul>
+     <li>﴿ثُمَّ اسْتَوَى عَلَى الْعَرْشِ﴾ استواءً يليق بجلاله، ولا وليّ ولا شفيع لنا من دونه.</li>
+    </ul>
+   </div></li>
+
+   <li class="step"><span class="dot">3</span><div class="card">
+    <h3>التدبير والتقدير <small>الآيات 5 – 6</small></h3>
+    <ul>
+     <li>الله <b>يدبّر أمر جميع المخلوقات</b> في السماوات والأرض، فهو الذي يرزق ويُطعم ويسقي.</li>
+     <li>تصعد الملائكة بأعمال الناس إلى الله <b>في يوم مقداره ألف سنة</b> مما نعدّ.</li>
+     <li>الله <span class="hl">عالِم الغيب والشهادة</span>: يعلم ما غاب عنّا وما نشاهده، وهو الذي خلق الأشياء وأتقنها.</li>
+    </ul>
+    <table class="t"><tr><th>علم الله تعالى</th><th>علم العباد</th></tr>
+     <tr><td>لا حدود له</td><td>محدود</td></tr>
+     <tr><td>الكمال المطلق</td><td>فيه نقص</td></tr>
+     <tr><td>شامل لكل شيء</td><td>غير شامل</td></tr>
+     <tr><td>لا يحتاج إلى من يعلّمه</td><td>يحتاج إلى من يعلّمه</td></tr>
+    </table>
+   </div></li>
+
+   <li class="step"><span class="dot">4</span><div class="card">
+    <h3>رحلة خلق الإنسان <small>الآيات 7 – 9</small></h3>
+    <div class="pills">
+     <span class="pill"><span class="num">1</span>بدأ خلق آدم من طين</span>
+     <span class="pill"><span class="num">2</span>جعل نسله من ماء</span>
+     <span class="pill"><span class="num">3</span>ماء مهين</span>
+     <span class="pill"><span class="num">4</span>من نطفة</span>
+     <span class="pill"><span class="num">5</span>سوّاه ونفخ فيه من روحه</span>
+    </div>
+    <ul>
+     <li>نَسَب الله الروح التي نُفخت في آدم إليه سبحانه؛ <span class="hl">تكريمًا لسيدنا آدم عليه السلام</span>.</li>
+     <li>منحنا الله نِعَم <b>السمع والأبصار والأفئدة</b>، ومن نعمه أيضًا: العلم، والنطق، والإيمان، والأمن، والصحة.</li>
+     <li>ومع ذلك ﴿قَلِيلًا مَا تَشْكُرُونَ﴾؛ فشكر النعمة يكون <b>بالمحافظة عليها وعدم إهدارها والإسراف فيها، وحُسن استغلالها</b>.</li>
+    </ul>
+   </div></li>
+
+   <li class="step"><span class="dot">5</span><div class="card">
+    <h3>إنكار البعث والردّ عليه <small>الآيات 10 – 12</small></h3>
+    <div class="grid2">
+     <div class="mini no"><b>شبهة المشركين</b>قالوا: إذا متنا وصِرنا ترابًا، فكيف يقدر الله على بعثنا من جديد؟!</div>
+     <div class="mini ok"><b>الردّ عليهم</b>رأيهم بعيد عن الصواب؛ لأن الذي خلق الإنسان أول مرة قادر على إعادة خلقه: ﴿وَهُوَ أَهْوَنُ عَلَيْهِ﴾.</div>
+    </div>
+    <ul>
+     <li><b>ملك الموت</b> موكَّل بقبض أرواح الناس، ثم يرجعون إلى ربهم للحساب.</li>
+     <li>مشهد يوم القيامة: المجرمون <b>مُطرِقو رؤوسهم ندمًا</b>، يطلبون الرجوع إلى الدنيا ليعملوا صالحًا، ولكن لا رجوع.</li>
+    </ul>
+    <div class="key">أستعدّ ليوم الحساب من الآن: الصلاة، الصوم، برّ الوالدين، قيام الليل، مساعدة الفقراء، طلب العلم.</div>
+   </div></li>
+  </ol>
+ </div>
+
+ <div class="sum">
+  <div class="bt">الدرس في دقيقة</div>
+  <div class="sumgrid">
+   <div class="sg"><b>فائدة الحروف المقطّعة</b><span>إثبات التحدّي والإعجاز.</span></div>
+   <div class="sg"><b>أدلة وحدانية الله</b><span>خلق السماوات والأرض، وخلق الإنسان.</span></div>
+   <div class="sg"><b>الحكمة من البعث</b><span>إظهار عدل الله تعالى، وجزاء المحسن والمسيء.</span></div>
+   <div class="sg"><b>الدليل على البعث</b><span>الذي خلق الإنسان أول مرة قادر على بعثه ثانية.</span></div>
+  </div>
+ </div>
+
+ <div class="box">
+  <div class="bt">أختبر فهمي (اضغط على البطاقة)</div>
+  <div class="flips">
+   <button class="flip"><div class="q">ما فائدة التأمّل في خلق السماوات والأرض؟</div><span class="hint">اضغط لإظهار الإجابة</span><div class="a">يزيد الوازع الديني، وهو عامل مهم للإبداع والابتكار.</div></button>
+   <button class="flip"><div class="q">ما الآية الدالّة على أن الله عالم الغيب والشهادة؟</div><span class="hint">اضغط لإظهار الإجابة</span><div class="a">﴿ذَلِكَ عَالِمُ الْغَيْبِ وَالشَّهَادَةِ الْعَزِيزُ الرَّحِيمُ﴾</div></button>
+   <button class="flip"><div class="q">ما الآية الدالّة على حقيقة اليوم في الآخرة؟</div><span class="hint">اضغط لإظهار الإجابة</span><div class="a">﴿فِي يَوْمٍ كَانَ مِقْدَارُهُ أَلْفَ سَنَةٍ مِمَّا تَعُدُّونَ﴾</div></button>
+   <button class="flip"><div class="q">ما مهمة الرسل كما تُفهم من الآية الثالثة؟</div><span class="hint">اضغط لإظهار الإجابة</span><div class="a">الهداية: ﴿لَعَلَّهُمْ يَهْتَدُونَ﴾.</div></button>
+   <button class="flip"><div class="q">لماذا نسب الله الروح إلى نفسه في خلق آدم؟</div><span class="hint">اضغط لإظهار الإجابة</span><div class="a">تكريمًا لسيدنا آدم عليه السلام.</div></button>
+   <button class="flip"><div class="q">كيف أشكر الله على نعمه؟</div><span class="hint">اضغط لإظهار الإجابة</span><div class="a">بالمحافظة عليها، وعدم الإسراف فيها، وحُسن استغلالها في خدمة وطني وأسرتي.</div></button>
+  </div>
+ </div>
+ <div class="sep"></div>
+</section>
+
+<!-- ===================== الدرس الثاني ===================== -->
+<section class="lesson" id="l2" style="--c:#1d4477;--cs:#e6edf7">
+ <div class="lhead"><span class="n">2</span><div><h2>من وصايا الرسول صلّى الله عليه وسلّم</h2><div class="sub">حديث شريف · خمس وصايا عظيمة</div></div></div>
+
+ <div class="facts">
+  <div class="fact"><i>راوي الحديث</i><b>عبد الله بن عباس رضي الله عنهما</b></div>
+  <div class="fact"><i>المناسبة</i><b>كان غلامًا يركب خلف النبي صلّى الله عليه وسلّم، فعلّمه وصايا تنفعه</b></div>
+  <div class="fact"><i>مصدر الحديث</i><b>رواه الترمذي</b></div>
+  <div class="fact"><i>عدد الوصايا</i><b>خمس وصايا تُعدّ منهجًا لكل مسلم</b></div>
+ </div>
+
+ <div class="box text">
+  <div class="bt">أقرأ الحديث</div>
+  <div class="hadith">عن ابن عباس رضي الله عنهما قال: كنتُ خلفَ رسولِ الله صلّى الله عليه وسلّم يومًا فقال: <q>«يا غلامُ، إني أُعلِّمك كلماتٍ: احفظِ اللهَ يحفظْك، احفظِ اللهَ تجدْه تُجاهَك، إذا سألتَ فاسألِ اللهَ، وإذا استعنتَ فاستعنْ بالله، واعلمْ أنّ الأمةَ لو اجتمعت على أن ينفعوك بشيءٍ لم ينفعوك إلا بشيءٍ قد كتبه اللهُ لك، ولو اجتمعوا على أن يضرّوك بشيءٍ لم يضرّوك إلا بشيءٍ قد كتبه اللهُ عليك، رُفِعتِ الأقلامُ وجفّتِ الصحفُ»</q> <span class="src">(رواه الترمذي)</span></div>
+ </div>
+
+ <div class="box">
+  <div class="bt">قاموس الدرس</div>
+  <div class="vocab">
+   <div class="vw"><b>غُلام</b><span>الولد بين الطفولة وسنّ البلوغ.</span></div>
+   <div class="vw"><b>احفظِ الله</b><span>احفظ حقّ الله باتّباع أوامره واجتناب نواهيه.</span></div>
+   <div class="vw"><b>يحفظْك</b><span>يصونك ويحميك من كل مكروه.</span></div>
+   <div class="vw"><b>فاسألِ الله</b><span>أفرِدِ الله عزّ وجلّ بالطلب والدعاء.</span></div>
+   <div class="vw"><b>فاستعنْ بالله</b><span>اطلب المعونة والتيسير من الله عزّ وجلّ.</span></div>
+   <div class="vw"><b>رُفعت الأقلام وجفّت الصحف</b><span>لا قول بعد هذا، فأحكام الله ثابتة لن يغيّرها أحد.</span></div>
+  </div>
+ </div>
+
+ <div class="box">
+  <div class="bt">قبل الوصايا: النبي صلّى الله عليه وسلّم معلّمًا</div>
+  <div class="grid3">
+   <div class="mini"><b>ماذا نتعلّم من الموقف؟</b>الرسول صلّى الله عليه وسلّم علّم طفلًا صغيرًا، واهتمّ بتعليم الأطفال.</div>
+   <div class="mini"><b>«العلم في الصغر كالنقش على الحجر»</b>فائدته: ترسيخ العلم وثباته في النفس.</div>
+   <div class="mini"><b>واجبي تجاه معلّميّ</b>الاحترام، والسمع، والطاعة، والتطبيق.</div>
+  </div>
+ </div>
+
+ <div class="box">
+  <div class="bt">الوصايا الخمس خطوة بخطوة</div>
+  <ol class="story">
+   <li class="step"><span class="dot">1</span><div class="card">
+    <h3>احفظِ اللهَ يحفظْك</h3>
+    <p>يأمرنا صلّى الله عليه وسلّم أن <b>نطيع الله في حياتنا</b> كما أمرنا، و<b>نجتنب ما نهانا عنه</b> في كل شؤوننا، فيحفظنا الله.</p>
+    <table class="t"><tr><th>الجانب</th><th>أفعل</th><th>أترك</th></tr>
+     <tr><td>عقيدتي</td><td>أُحسن ظني بالله في كل أمري</td><td>أبتعد عن كل منجّم وساحر</td></tr>
+     <tr><td>عباداتي</td><td>أُخلص في عبادتي لله تعالى</td><td>أبتعد عن الشرك والكفر</td></tr>
+     <tr><td>معاملاتي</td><td>أَصدُق في معاملتي مع غيري</td><td>أبتعد عن الغش والخيانة</td></tr>
+     <tr><td>أخلاقي</td><td>أعامل جميع الناس باحترام</td><td>أبتعد عن الأخلاق السيئة</td></tr>
+    </table>
+    <div class="grid2" style="margin-top:10px">
+     <div class="mini"><b>أحفظ جوارحي</b>بصري: أغضّه عن الحرام · لساني: لا أغتاب أحدًا · يدي: أفعل بها الخير ولا أعتدي · قدمي: أمشي بها إلى طاعة الله.</div>
+     <div class="mini ok"><b>ثمرة حفظ الجوارح</b>في الدنيا: أصون نفسي عن المعاصي والزلل. في الآخرة: يحفظني الله من عذاب جهنم، وأفوز بالجنة.</div>
+    </div>
+   </div></li>
+
+   <li class="step"><span class="dot">2</span><div class="card">
+    <h3>احفظِ اللهَ تجدْه تُجاهَك</h3>
+    <div class="grid2">
+     <div class="mini"><b>الطلب</b>أن تحفظ الله في حياتك: تطيعه وتتقرّب إليه بما يرضاه.</div>
+     <div class="mini ok"><b>الجواب (النتيجة)</b>سرعة إغاثة الله للعبد ونصرته في شدّته وعُسرته.</div>
+    </div>
+    <div class="key">مثال: قصة الثلاثة الذين أغلقت الصخرة عليهم الغار، فدعوا الله بصالح أعمالهم ففرّج عنهم.</div>
+   </div></li>
+
+   <li class="step"><span class="dot">3</span><div class="card">
+    <h3>إذا سألتَ فاسألِ الله</h3>
+    <p>سؤال الله وحده دليل على <b>شدّة الثقة به وقوة الإيمان</b>؛ فهو الخالق الرازق القادر الواهب المعطي المعزّ الجبار، وهو قريب يجيب الدعاء:</p>
+    <span class="ayah">﴿وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ أُجِيبُ دَعْوَةَ الدَّاعِ إِذَا دَعَانِ﴾ [البقرة: 186]</span>
+   </div></li>
+
+   <li class="step"><span class="dot">4</span><div class="card">
+    <h3>وإذا استعنتَ فاستعنْ بالله</h3>
+    <ul>
+     <li>الإنسان ضعيف مهما بلغ من قوة، ولا بدّ أن يستعين بغيره؛ لذلك <b>سخّر الله الناس بعضهم لبعض</b>: المريض يحتاج الطبيب، والطالب يحتاج المعلّم.</li>
+     <li>الاستعانة بالله <span class="hl">مع الأخذ بالأسباب</span>؛ قال صلّى الله عليه وسلّم للرجل صاحب الناقة: <b>«اعقِلْها وتوكّلْ»</b> (رواه الترمذي).</li>
+     <li>نردّد في كل ركعة: ﴿إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ﴾، ومن كنوز الجنة: <b>«لا حول ولا قوة إلا بالله»</b>.</li>
+    </ul>
+    <table class="t"><tr><th>الموقف</th><th>كيف يستعين بالله؟</th></tr>
+     <tr><td>طالب لديه امتحان</td><td>يذاكر، ويدعو الله بالنجاح.</td></tr>
+     <tr><td>مريض يحتاج الدواء</td><td>يشرب الدواء، ويدعو الله بالشفاء.</td></tr>
+     <tr><td>شرطي يواجه الجريمة</td><td>يواجهها، ويدعو الله بالتوفيق والحماية.</td></tr>
+     <tr><td>رجل إطفاء</td><td>يخمد الحريق، ويستعين بالله ويدعوه بالسلامة.</td></tr>
+    </table>
+    <div class="grid3">
+     <div class="mini ok"><b>✓ تصرّف صحيح</b>فتاة صلّت الاستخارة قبل التقدّم لوظيفة؛ فقد أخذت بالأسباب وسألت الله التوفيق.</div>
+     <div class="mini no"><b>✗ تصرّف غير صحيح</b>مريض رفض الذهاب إلى الطبيب متوكّلًا على الله؛ عليه الأخذ بالأسباب وهو العلاج.</div>
+     <div class="mini no"><b>✗ تصرّف غير صحيح</b>شابّ يرفض حزام الأمان متفاخرًا بمهارته؛ فالتهوّر مرفوض شرعًا.</div>
+    </div>
+   </div></li>
+
+   <li class="step"><span class="dot">5</span><div class="card">
+    <h3>واعلمْ أنّ الأمّة لو اجتمعت…</h3>
+    <p>دليل على قوة إيمان المسلم بأن <b>النافع والضارّ هو الله وحده</b>، وأن ما قضاه الله واقع لا محالة:</p>
+    <span class="ayah">﴿قُلْ لَنْ يُصِيبَنَا إِلَّا مَا كَتَبَ اللَّهُ لَنَا هُوَ مَوْلَانَا وَعَلَى اللَّهِ فَلْيَتَوَكَّلِ الْمُؤْمِنُونَ﴾ [التوبة: 51]</span>
+    <div class="grid2">
+     <div class="mini no"><b>✗ من يترك الحذر بحجة القدر</b>تصرّف غير صحيح؛ فالمسلم يكون حذرًا ويأخذ بالأسباب، ولا يُلقي بنفسه إلى التهلكة.</div>
+     <div class="mini no"><b>✗ من يقول: «لو لم أفعل لما أصابني»</b>تصرّف غير صحيح؛ فلا يعلم الغيب إلا الله، وما قدّره الله لا يستطيع أحد الفرار منه.</div>
+    </div>
+   </div></li>
+
+   <li class="step"><span class="dot">★</span><div class="card">
+    <h3>الخاتمة: رُفعت الأقلام وجفّت الصحف</h3>
+    <p>يختم صلّى الله عليه وسلّم وصاياه بأن <b>كل ما كتبه الله وقدّره ثابت لا يتغيّر إلى يوم القيامة</b>، وهذا جوهر الإيمان بالركن السادس من أركان الإيمان: <span class="hl">القضاء والقدر</span>.</p>
+   </div></li>
+  </ol>
+ </div>
+
+ <div class="sum">
+  <div class="bt">الدرس في دقيقة</div>
+  <div class="sumgrid">
+   <div class="sg"><b>احفظ الله يحفظك</b><span>طاعة واجتناب ← حفظ ورعاية.</span></div>
+   <div class="sg"><b>احفظ الله تجده تجاهك</b><span>طاعة ← نصرة وإغاثة في الشدائد.</span></div>
+   <div class="sg"><b>اسأل الله واستعن به</b><span>ثقة بالله وأخذ بالأسباب.</span></div>
+   <div class="sg"><b>ما كتبه الله ثابت</b><span>النافع والضار هو الله · الإيمان بالقضاء والقدر.</span></div>
+  </div>
+ </div>
+
+ <div class="box">
+  <div class="bt">أختبر فهمي (اضغط على البطاقة)</div>
+  <div class="flips">
+   <button class="flip"><div class="q">ما معنى «احفظِ الله»؟</div><span class="hint">اضغط لإظهار الإجابة</span><div class="a">احفظ حقّ الله باتّباع أوامره واجتناب نواهيه.</div></button>
+   <button class="flip"><div class="q">ما الطلب والجواب في «احفظ الله تجده تجاهك»؟</div><span class="hint">اضغط لإظهار الإجابة</span><div class="a">الطلب: أن تطيع الله وتتقرّب إليه. الجواب: سرعة إغاثة الله لك في شدّتك.</div></button>
+   <button class="flip"><div class="q">ما الدليل على الجمع بين التوكّل والأخذ بالأسباب؟</div><span class="hint">اضغط لإظهار الإجابة</span><div class="a">قوله صلّى الله عليه وسلّم: «اعقِلْها وتوكّلْ».</div></button>
+   <button class="flip"><div class="q">ما الآية التي نردّدها في كل ركعة للاستعانة بالله؟</div><span class="hint">اضغط لإظهار الإجابة</span><div class="a">﴿إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ﴾</div></button>
+   <button class="flip"><div class="q">ما الركن الذي تدلّ عليه «رفعت الأقلام وجفّت الصحف»؟</div><span class="hint">اضغط لإظهار الإجابة</span><div class="a">الإيمان بالقضاء والقدر، وهو الركن السادس من أركان الإيمان.</div></button>
+   <button class="flip"><div class="q">ما فائدة حفظ الجوارح في الآخرة؟</div><span class="hint">اضغط لإظهار الإجابة</span><div class="a">يحفظني الله من عذاب جهنم، وأفوز بالجنة.</div></button>
+  </div>
+ </div>
+ <div class="sep"></div>
+</section>
+
+<!-- ===================== الدرس الثالث ===================== -->
+<section class="lesson" id="l3" style="--c:#9a5b14;--cs:#f8ecdb">
+ <div class="lhead"><span class="n">3</span><div><h2>فرائض الصلاة وسننها ومكروهاتها</h2><div class="sub">فقه العبادات · كيف تكون صلاتي صحيحة وكاملة؟</div></div></div>
+
+ <div class="facts">
+  <div class="fact"><i>الفرائض (الأركان)</i><b>إذا تُركت بطلت الصلاة، ولا تُجبر بسجود السهو</b></div>
+  <div class="fact"><i>السنن</i><b>تركها لا يُبطل الصلاة لكن يُنقص الأجر</b></div>
+  <div class="fact"><i>المكروهات</i><b>تُنقص الأجر ولا تُبطل الصلاة</b></div>
+  <div class="fact"><i>المبطلات</i><b>تُفسد الصلاة وتوجب إعادتها</b></div>
+ </div>
+
+ <div class="box">
+  <div class="bt">موقف يفتح الدرس</div>
+  <div class="grid3">
+   <div class="mini"><b>الموقف</b>زميل أسرع في صلاة الظهر بمسجد المدرسة، فسجد سجدة واحدة ليلحق بالحصة.</div>
+   <div class="mini no"><b>حكم صلاته</b>باطلة وغير صحيحة؛ لأنه ترك فرضًا من فرائض الصلاة.</div>
+   <div class="mini ok"><b>واجبي تجاهه</b>أن أعلّمه أداء الصلاة بالشكل الصحيح.</div>
+  </div>
+ </div>
+
+ <div class="box">
+  <div class="bt">حكاية الدرس خطوة بخطوة</div>
+  <ol class="story">
+   <li class="step"><span class="dot">1</span><div class="card">
+    <h3>الصلاة أقوال وأفعال</h3>
+    <div class="grid2">
+     <div class="mini"><b>الأفعال</b>كلّها <b>فرائض</b> إلا ثلاثة: رفع اليدين عند تكبيرة الإحرام، والجلوس للتشهّد، والتيامن بالسلام.</div>
+     <div class="mini"><b>الأقوال</b>كلّها <b>سنّة</b> إلا ثلاثة: تكبيرة الإحرام، والفاتحة، والسلام.</div>
+    </div>
+    <div class="key">الفرائض (يسمّيها بعض الفقهاء: الأركان) إن نسيها المصلّي لا تُجبر بالسجود، بل لا بدّ من الإتيان بها. أما السنن المؤكّدة فيُسجد لها سجود السهو.</div>
+   </div></li>
+
+   <li class="step"><span class="dot">2</span><div class="card">
+    <h3>فرائض الصلاة</h3>
+    <p>هي التي <b>إذا لم يفعلها المصلّي بطلت صلاته</b>، ومنها:</p>
+    <div class="pills">
+     <span class="pill"><span class="num">1</span>نيّة الصلاة</span><span class="pill"><span class="num">2</span>تكبيرة الإحرام</span><span class="pill"><span class="num">3</span>القيام لها</span><span class="pill"><span class="num">4</span>الفاتحة</span><span class="pill"><span class="num">5</span>القيام للفاتحة</span><span class="pill"><span class="num">6</span>الركوع</span><span class="pill"><span class="num">7</span>الرفع منه</span><span class="pill"><span class="num">8</span>الجلوس بين السجدتين</span><span class="pill"><span class="num">9</span>الاعتدال في كل هيئة</span><span class="pill"><span class="num">10</span>الطمأنينة</span><span class="pill"><span class="num">11</span>السجود على الجبهة</span><span class="pill"><span class="num">12</span>الرفع منه</span><span class="pill"><span class="num">13</span>السلام</span>
+    </div>
+    <table class="t"><tr><th>فرائض قولية</th><th>فرائض فعلية</th></tr>
+     <tr><td>تكبيرة الإحرام · قراءة الفاتحة · التسليم</td><td>القيام للفاتحة · الركوع · الرفع منه والاعتدال · السجود على الجبهة · الجلوس بين السجدتين · الطمأنينة</td></tr>
+    </table>
+    <div class="key">في حديث «المسيء صلاتَه» قال له النبي صلّى الله عليه وسلّم: «ارجعْ فصلِّ فإنك لم تُصلِّ»، ثم علّمه: التكبير، والقراءة، والركوع حتى يطمئنّ، والرفع حتى يعتدل، والسجود حتى يطمئنّ… (رواه البخاري).</div>
+    <div class="mini no" style="margin-top:8px"><b>حالة للنقاش</b>من صلّى العصر سريعًا دون طمأنينة ونسي الرفع من الركوع: صلاته باطلة؛ لأنه ترك فرضًا ولم يطمئنّ في صلاته.</div>
+   </div></li>
+
+   <li class="step"><span class="dot">3</span><div class="card">
+    <h3>سنن الصلاة</h3>
+    <p>سنن الصلاة أربع عشرة سنّة، منها:</p>
+    <ul>
+     <li>قراءة السورة بعد الفاتحة، والقيام للسورة.</li>
+     <li>قول «سمع الله لمن حمده».</li>
+     <li>التكبير عند الانتقال، ما عدا تكبيرة الإحرام.</li>
+     <li>الجهر في الصلاة الجهرية (المغرب والعشاء والصبح)، والسرّ في الصلاة النهارية (الظهر والعصر).</li>
+     <li>الصلاة على النبي صلّى الله عليه وسلّم بعد التشهّد.</li>
+    </ul>
+    <div class="key">كان النبي صلّى الله عليه وسلّم يقرأ في الركعتين الأوليين من الظهر والعصر بالفاتحة وسورة معها؛ فمن السنّة: قراءة سورة بعد الفاتحة في الركعتين الأوليين.</div>
+    <table class="t"><tr><th>أثر ترك الفرض</th><th>أثر ترك السنّة</th></tr>
+     <tr><td>تركه متعمّدًا يُبطل الصلاة، وإن نسيه لا يُجبر بالسجود بل لا بدّ من الإتيان به.</td><td>تركها لا يُبطل الصلاة لكن يُنقص الأجر، وإن نسيها المصلّي فإنها تُجبر بسجود السهو.</td></tr>
+    </table>
+   </div></li>
+
+   <li class="step"><span class="dot">4</span><div class="card">
+    <h3>مكروهات الصلاة</h3>
+    <p>أشياء <b>يُكره فعلها في الصلاة لكنها لا تُبطلها</b>، منها: الالتفات، وعدم الخشوع، والسجود على الحمدانية، والنظر في الهاتف أثناء الصلاة، والتشويش على المصلّين بقراءة أو رفع صوت، وفرقعة الأصابع.</p>
+    <div class="key">سُئل النبي صلّى الله عليه وسلّم عن الالتفات في الصلاة فقال: «هو اختلاسٌ يختلسه الشيطان من صلاة أحدكم» (رواه البخاري). حكمه: مكروه، يُنقص الأجر ولا يُبطل الصلاة؛ لأنه يشغل المصلّي فلا يطمئنّ في صلاته.</div>
+   </div></li>
+
+   <li class="step"><span class="dot">5</span><div class="card">
+    <h3>أصنّف: يُنقص الأجر أم يُبطل الصلاة؟</h3>
+    <table class="t"><tr><th>الفعل في الصلاة</th><th>الحكم</th></tr>
+     <tr><td>الحركة غير الكثيرة أثناء الصلاة</td><td class="tagmid">يُنقص الأجر · لا يُبطل</td></tr>
+     <tr><td>مسابقة الإمام أو التأخّر عنه</td><td class="tagmid">يُنقص الأجر · لا يُبطل</td></tr>
+     <tr><td>فرقعة الأصابع</td><td class="tagmid">يُنقص الأجر · لا يُبطل</td></tr>
+     <tr><td>عدم السجود على الجبهة</td><td class="tagno">يُبطل الصلاة</td></tr>
+     <tr><td>الصلاة من غير وضوء أو بوضوء فاسد</td><td class="tagno">يُبطل الصلاة</td></tr>
+     <tr><td>الإسراع في الصلاة وعدم الطمأنينة</td><td class="tagno">يُبطل الصلاة</td></tr>
+     <tr><td>الصلاة في ثوب نجس أو مكان نجس، أو مستدبر القبلة</td><td class="tagno">يُبطل الصلاة</td></tr>
+     <tr><td>الصلاة قاعدًا على كرسي أو غيره لغير العاجز</td><td class="tagno">يُبطل الصلاة</td></tr>
+     <tr><td>الأكل أو الشرب أو الضحك</td><td class="tagno">يُبطل الصلاة</td></tr>
+     <tr><td>الخطأ في قراءة الفاتحة</td><td class="tagno">يُبطل الصلاة</td></tr>
+    </table>
+   </div></li>
+
+   <li class="step"><span class="dot">★</span><div class="card">
+    <h3>الإسلام دين يُسر وعلم</h3>
+    <div class="grid3">
+     <div class="mini"><b>«صلّوا كما رأيتموني أصلّي»</b>تعلّم صفة الصلاة الصحيحة واجب على كل مسلم (رواه البخاري).</div>
+     <div class="mini ok"><b>صلاة المريض</b>«صلِّ قائمًا، فإن لم تستطع فقاعدًا، فإن لم تستطع فعلى جنب» (رواه البخاري): تيسير للمريض حتى لا يُضيّع صلاته.</div>
+     <div class="mini"><b>لماذا أرغب أن أكون إمامًا؟</b>لكسب الأجر، ومعرفة الأحكام الشرعية، والفوز برضا الله، ونفع الآخرين بعلمي.</div>
+    </div>
+   </div></li>
+  </ol>
+ </div>
+
+ <div class="sum">
+  <div class="bt">الدرس في دقيقة</div>
+  <div class="sumgrid">
+   <div class="sg"><b>الفرائض</b><span>النية، تكبيرة الإحرام، الفاتحة، الركوع، السجود، الطمأنينة، السلام…</span></div>
+   <div class="sg"><b>السنن</b><span>سورة بعد الفاتحة، تكبير الانتقال، «سمع الله لمن حمده»…</span></div>
+   <div class="sg"><b>المكروهات</b><span>الالتفات، عدم الخشوع، فرقعة الأصابع، النظر في الهاتف…</span></div>
+   <div class="sg"><b>القاعدة الذهبية</b><span>ترك الفرض يُبطل · ترك السنّة يُنقص الأجر · المكروه يُنقص الأجر.</span></div>
+  </div>
+ </div>
+
+ <div class="box">
+  <div class="bt">أختبر فهمي (اضغط على البطاقة)</div>
+  <div class="flips">
+   <button class="flip"><div class="q">ما تعريف فرائض الصلاة؟</div><span class="hint">اضغط لإظهار الإجابة</span><div class="a">هي التي إذا لم يفعلها المصلّي بطلت صلاته.</div></button>
+   <button class="flip"><div class="q">ما الأقوال التي هي فرائض في الصلاة؟</div><span class="hint">اضغط لإظهار الإجابة</span><div class="a">تكبيرة الإحرام، والفاتحة، والسلام.</div></button>
+   <button class="flip"><div class="q">ما حكم من نسي سنّة مؤكّدة في صلاته؟</div><span class="hint">اضغط لإظهار الإجابة</span><div class="a">لا تبطل صلاته، ويجبرها بسجود السهو.</div></button>
+   <button class="flip"><div class="q">ما حكم الالتفات في الصلاة؟</div><span class="hint">اضغط لإظهار الإجابة</span><div class="a">مكروه؛ يُنقص الأجر ولا يُبطل الصلاة.</div></button>
+   <button class="flip"><div class="q">اذكر سنّة من حديث صلاة الظهر والعصر.</div><span class="hint">اضغط لإظهار الإجابة</span><div class="a">قراءة سورة بعد الفاتحة في الركعتين الأوليين.</div></button>
+   <button class="flip"><div class="q">علامَ يدلّ حديث صلاة المريض؟</div><span class="hint">اضغط لإظهار الإجابة</span><div class="a">على التيسير في الإسلام للمريض حتى يتمكّن من أداء صلاته ولا يضيّعها.</div></button>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<footer>مراجعة الدروس — التربية الإسلامية — الصف السادس · إعداد المعلم: <b>محمد السيد محمد</b> · العام الدراسي 2026 – 2027</footer>
+
+<script>
+document.querySelectorAll('.flip').forEach(f=>f.addEventListener('click',()=>f.classList.toggle('open')));
+const oa=document.getElementById('openAll');let all=false;
+oa.onclick=()=>{all=!all;document.querySelectorAll('.flip').forEach(f=>f.classList.toggle('open',all));oa.textContent=all?'إخفاء الإجابات':'إظهار كل الإجابات'};
+const chips=[...document.querySelectorAll('.bar .chip')],secs=[...document.querySelectorAll('.lesson')],prog=document.getElementById('prog');
+function onS(){const y=scrollY+120;let k=0;secs.forEach((s,i)=>{if(s.offsetTop<=y)k=i});chips.forEach((c,i)=>c.classList.toggle('on',i===k));
+ const h=document.documentElement.scrollHeight-innerHeight;prog.style.width=(h>0?scrollY/h*100:0)+'%'}
+addEventListener('scroll',onS,{passive:true});onS();
+</script>
+</body>
+</html>

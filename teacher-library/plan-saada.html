@@ -1,0 +1,414 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>تخطيط درس عالم السعادة</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: ruled planning sheet — sticky stage rail on the right, sheet sections flowing left; one gold "today" stamp */
+:root{
+  --bg:#f3f5f2; --sheet:#ffffff; --ink:#18241f; --muted:#5b6b63; --line:#d5ddd7;
+  --green:#1d5c45; --green-soft:#e3efe8; --gold:#b8862b; --gold-soft:#f7eedb;
+  --red:#a83a32; --red-soft:#f8e6e3; --blue:#245a8c; --blue-soft:#e4edf6;
+  --display:"Reem Kufi","IBM Plex Sans Arabic",Tahoma,sans-serif;
+  --body:"IBM Plex Sans Arabic",Tahoma,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1513; --sheet:#17201c; --ink:#e6ece8; --muted:#9db0a6; --line:#2c3a33;
+  --green:#6cc19b; --green-soft:#1d3329; --gold:#e0b25a; --gold-soft:#33291a;
+  --red:#ee8a7f; --red-soft:#3a201d; --blue:#86b6e6; --blue-soft:#1b2a3a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1513; --sheet:#17201c; --ink:#e6ece8; --muted:#9db0a6; --line:#2c3a33;
+  --green:#6cc19b; --green-soft:#1d3329; --gold:#e0b25a; --gold-soft:#33291a;
+  --red:#ee8a7f; --red-soft:#3a201d; --blue:#86b6e6; --blue-soft:#1b2a3a; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15.5px;line-height:1.75;direction:rtl}
+.wrap{max-width:1120px;margin:0 auto;padding-block:28px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.35}
+button{font-family:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+/* header */
+.mast{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:12px}
+.mast b{color:var(--ink);font-weight:600}
+.hero{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:end;padding-block:22px 18px}
+.eyebrow{font-size:12.5px;letter-spacing:.04em;color:var(--green);font-weight:600}
+.hero h1{font-size:clamp(30px,5vw,48px);color:var(--ink)}
+.hero h1 span{color:var(--green)}
+.hero p{margin:6px 0 0;color:var(--muted);max-width:62ch}
+.stamp{border:2px solid var(--gold);color:var(--gold);border-radius:10px;padding:10px 16px;text-align:center;transform:rotate(-3deg);font-family:var(--display);min-width:150px}
+.stamp small{display:block;font-family:var(--body);font-size:12px}
+.stamp strong{font-size:22px;display:block}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.facts div{background:var(--sheet);padding:12px 14px}
+.facts span{display:block;font-size:12.5px;color:var(--muted)}
+.facts b{font-size:17px;font-variant-numeric:tabular-nums}
+
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-block:18px;font-size:13px;color:var(--muted)}
+.btn{border:1px solid var(--line);background:var(--sheet);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13.5px}
+.btn:hover{border-color:var(--green)}
+.btn.primary{background:var(--green);color:var(--sheet);border-color:var(--green)}
+
+/* sections */
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:18px 20px;min-width:0}
+.card.wide{grid-column:1/-1}
+.card h2{font-size:19px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.card h2 .tag{font-family:var(--body);font-size:11.5px;font-weight:600;background:var(--green-soft);color:var(--green);border-radius:20px;padding:1px 9px}
+.obj{font-size:18px;font-weight:600;color:var(--red);background:var(--red-soft);border-radius:8px;padding:10px 14px;margin:0}
+.q{border-right:3px solid var(--gold);padding:4px 12px;margin:6px 0;background:var(--gold-soft);border-radius:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--green);color:var(--green);border-radius:20px;padding:3px 12px;font-size:14px;background:transparent;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--green);color:var(--sheet)}
+.def{margin-top:10px;font-size:14.5px;color:var(--ink);min-height:1.7em}
+.levels{display:flex;flex-direction:column;gap:6px}
+.lv{display:grid;grid-template-columns:1fr 70px;gap:10px;align-items:center}
+.lv label{font-size:14.5px}
+.lv input{width:70px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:3px 6px;text-align:center;font-variant-numeric:tabular-nums}
+.lv.a label{color:var(--green)}.lv.b label{color:var(--gold)}.lv.c label{color:var(--red)}
+.sum{font-size:12.5px;color:var(--muted);margin-top:4px}
+
+/* checklists */
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px 14px;list-style:none;margin:0;padding:0}
+.checks li button{all:unset;display:flex;gap:8px;align-items:flex-start;cursor:pointer;font-size:14.5px;line-height:1.55;padding:3px 0;color:var(--muted)}
+.checks li button:focus-visible{outline:2px solid var(--gold)}
+.checks .box{flex:none;width:17px;height:17px;border:1.5px solid var(--muted);border-radius:4px;margin-top:3px;display:grid;place-items:center;font-size:12px;line-height:1}
+.checks button[aria-pressed="true"]{color:var(--blue);font-weight:500}
+.checks button[aria-pressed="true"] .box{background:var(--blue);border-color:var(--blue);color:var(--sheet)}
+.checks button[aria-pressed="true"] .box::after{content:"✓"}
+.count{font-family:var(--body);font-size:12px;color:var(--muted);font-weight:400;margin-inline-start:auto}
+
+/* timeline */
+.flow{display:flex;flex-direction:column;gap:0;margin-top:6px}
+.stage{display:grid;grid-template-columns:86px minmax(0,1fr);gap:16px;position:relative;padding-bottom:16px}
+.stage::before{content:"";position:absolute;right:42px;top:44px;bottom:0;width:2px;background:var(--line)}
+.stage:last-child::before{display:none}
+.time{text-align:center}
+.time .dot{width:58px;height:58px;margin:0 auto;border-radius:50%;background:var(--green-soft);color:var(--green);display:grid;place-items:center;font-family:var(--display);font-size:19px;border:2px solid var(--green);font-variant-numeric:tabular-nums;position:relative;z-index:1}
+.time small{display:block;font-size:11.5px;color:var(--muted);margin-top:4px}
+.stage.active .dot{background:var(--green);color:var(--sheet)}
+.stage-body{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--sheet)}
+.stage-head{all:unset;box-sizing:border-box;display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;cursor:pointer}
+.stage-head:focus-visible{outline:2px solid var(--gold)}
+.stage-head h3{font-size:17px}
+.stage-head .kind{font-size:12px;color:var(--muted)}
+.stage-head .arrow{transition:transform .2s;color:var(--muted)}
+.stage.open .arrow{transform:rotate(180deg)}
+.stage-detail{padding:0 16px 14px;display:none}
+.stage.open .stage-detail{display:block}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cols h4{margin:0 0 4px;font-size:13px;color:var(--green)}
+.cols ul{margin:0;padding-inline-start:18px;font-size:14.5px}
+.cols > div{min-width:0}
+.note{font-size:13.5px;background:var(--blue-soft);color:var(--ink);border-radius:8px;padding:8px 12px;margin-top:10px}
+.note b{color:var(--blue)}
+.bar{display:flex;height:10px;border-radius:6px;overflow:hidden;margin-top:12px}
+.bar span{display:block}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--muted);margin-top:6px}
+
+/* stations */
+.stations{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:10px}
+.st{border:1px dashed var(--green);border-radius:10px;padding:10px 12px;font-size:14px;min-width:0}
+.st b{display:block;color:var(--green);font-family:var(--display);font-size:15px}
+
+/* evidence game */
+.game{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+.claim{font-size:15px;background:var(--bg);border-radius:8px;padding:10px 12px;margin:8px 0}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:1px solid var(--line);background:var(--sheet);color:var(--ink);border-radius:8px;padding:5px 12px;cursor:pointer;font-size:14px}
+.opt.ok{border-color:var(--green);background:var(--green-soft);color:var(--green)}
+.opt.no{border-color:var(--red);background:var(--red-soft);color:var(--red)}
+.fb{font-size:13.5px;min-height:1.6em;margin-top:6px;color:var(--muted)}
+
+/* differentiation tabs */
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tab{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:20px;padding:4px 14px;cursor:pointer;font-size:14px}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+.panel ul{margin:0;padding-inline-start:18px}
+
+[contenteditable]{border-radius:4px;outline:1px dashed transparent;transition:outline-color .15s}
+body.editing [contenteditable]{outline-color:var(--gold);background:var(--gold-soft)}
+.edit-hint{display:none;font-size:12.5px;color:var(--gold)}
+body.editing .edit-hint{display:inline}
+
+.reflect ol{margin:0;padding-inline-start:20px}
+.reflect li{margin-bottom:8px}
+.reflect li b{display:block;font-weight:600}
+.reflect li span{color:var(--blue)}
+.sign{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:22px;font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+.sign b{color:var(--ink)}
+
+@media (max-width:820px){
+  .facts{grid-template-columns:repeat(2,1fr)}
+  .grid{grid-template-columns:minmax(0,1fr)}
+  .stations{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:520px){
+  .hero{grid-template-columns:1fr}
+  .stamp{justify-self:start}
+  .cols{grid-template-columns:1fr}
+  .stage{grid-template-columns:62px minmax(0,1fr);gap:10px}
+  .time .dot{width:48px;height:48px;font-size:16px}
+  .stage::before{right:30px}
+  .stations{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <div class="mast">
+    <span>وزارة التربية والتعليم — <b>نطاق 3-6</b></span>
+    <span><b>مدرسة الأمير للتعليم الثانوي ح3 بنين</b></span>
+    <span>المعلم: <b contenteditable="true" data-k="teacher">محمد السيد محمد</b></span>
+  </div>
+
+  <div class="hero">
+    <div>
+      <div class="eyebrow">التخطيط اليومي · اللغة العربية · الصف التاسع</div>
+      <h1>نصوص حولنا: <span>عالم السعادة</span></h1>
+      <p>نص معلوماتي نقرؤه لنحدّد فكرته الرئيسة، ونقيّم أدلته، ونتأمّل أسلوب جمله، ثم نحوّله إلى نص إرشادي.</p>
+    </div>
+    <div class="stamp" aria-label="تاريخ الحصة">
+      <small>يوم التنفيذ</small>
+      <strong>الإثنين</strong>
+      <small>9 نوفمبر 2026</small>
+    </div>
+  </div>
+
+  <div class="facts">
+    <div><span>الأسبوع</span><b>9 – 11 نوفمبر 2026</b></div>
+    <div><span>الطلاب المسجلون</span><b>31</b></div>
+    <div><span>ذوو الاحتياجات الخاصة</span><b>4</b></div>
+    <div><span>زمن الحصة</span><b>45 دقيقة</b></div>
+  </div>
+
+  <div class="toolbar">
+    <button class="btn primary" id="editBtn" type="button">تعديل النصوص</button>
+    <button class="btn" id="expandBtn" type="button">فتح كل المراحل</button>
+    <button class="btn" id="resetBtn" type="button">استعادة الأصل</button>
+    <span class="edit-hint">انقر أي نص مظلّل لتعديله، ويُحفظ في متصفحك.</span>
+  </div>
+
+  <div class="grid">
+    <section class="card">
+      <h2>نواتج التعلّم <span class="tag">الهدف</span></h2>
+      <p class="obj" contenteditable="true" data-k="obj">يحدّد الفكرة الرئيسة للنص، مقيّمًا دقة الأدلة وصحتها، وأسلوب الجمل وفاعليتها في النص.</p>
+      <h2 style="margin-top:16px;font-size:16px">السؤال الأساسي</h2>
+      <p class="q" contenteditable="true" data-k="q1">عندما ندخل مكتبة: ما أنواع النصوص التي نقرؤها؟</p>
+      <p class="q" contenteditable="true" data-k="q2">حدّد نوع النص — حوّل نصًّا معلوماتيًّا إلى نص إرشادي.</p>
+    </section>
+
+    <section class="card">
+      <h2>المفردات الجديدة <span class="tag">انقر للتعريف</span></h2>
+      <div class="chips" id="vocab"></div>
+      <p class="def" id="vdef">اختر مصطلحًا لعرض تعريفه المبسّط للطلاب.</p>
+      <h2 style="margin-top:14px;font-size:16px">مستويات الإتقان لنواتج التعلّم</h2>
+      <div class="levels">
+        <div class="lv a"><label for="lvA">فوق مستوى الإتقان</label><input id="lvA" type="number" min="0" max="31" inputmode="numeric"></div>
+        <div class="lv b"><label for="lvB">ضمن مستوى الإتقان</label><input id="lvB" type="number" min="0" max="31" inputmode="numeric"></div>
+        <div class="lv c"><label for="lvC">دون مستوى الإتقان</label><input id="lvC" type="number" min="0" max="31" inputmode="numeric"></div>
+      </div>
+      <div class="sum" id="lvSum">تُعبّأ بعد تذكرة الخروج.</div>
+    </section>
+
+    <!-- lesson flow -->
+    <section class="card wide">
+      <h2>سير الحصة <span class="tag">45 دقيقة</span></h2>
+      <div class="flow" id="flow"></div>
+      <div class="bar" id="bar" aria-hidden="true"></div>
+      <div class="legend" id="legend"></div>
+    </section>
+
+    <section class="card wide">
+      <h2>الطلبة المستهدفون والدعم</h2>
+      <div class="tabs" role="tablist">
+        <button class="tab" role="tab" aria-selected="true" data-p="p1" id="t1">أصحاب الهمم (4)</button>
+        <button class="tab" role="tab" aria-selected="false" data-p="p2" id="t2">الطلاب الموهوبون</button>
+        <button class="tab" role="tab" aria-selected="false" data-p="p3" id="t3">الدعم الإضافي</button>
+      </div>
+      <div class="panel" id="p1" role="tabpanel"><ul contenteditable="true" data-k="p1">
+        <li><b>ورقة عمل مبسّطة:</b> فقرة قصيرة من النص مع خيارات جاهزة للفكرة الرئيسة.</li>
+        <li>بطاقات ملوّنة لأنواع الأدلة (إحصاء — رأي خبير — مثال — دراسة) للمطابقة.</li>
+        <li>جلوس قريب من المعلم وشريك داعم داخل مجموعة ألف.</li>
+        <li>تذكرة خروج بسؤالين بدل ثلاثة.</li>
+      </ul></div>
+      <div class="panel" id="p2" role="tabpanel" hidden><ul contenteditable="true" data-k="p2">
+        <li><b>ورقة عمل إثرائية:</b> تقييم دليل ضعيف في النص واقتراح دليل أقوى بديل.</li>
+        <li>كتابة نص إرشادي كامل «خمس عادات يومية لحياة أسعد» بأسلوب الأمر والنهي.</li>
+        <li>قيادة محطة الأدلة وعرض نتائجها على الصف.</li>
+      </ul></div>
+      <div class="panel" id="p3" role="tabpanel" hidden><ul contenteditable="true" data-k="p3">
+        <li>نموذج «أنا أفعل / نحن نفعل / أنت تفعل» للمطالبين بإعادة شرح تحديد الفكرة الرئيسة.</li>
+        <li>منظم بصري: الفكرة الرئيسة في المركز والأفكار الداعمة حولها.</li>
+        <li>متابعة فردية عبر منصة ألف بعد الحصة.</li>
+      </ul></div>
+    </section>
+
+    <section class="card wide"><h2>مهارات التعلّم المستهدفة <span class="count" data-c="skills"></span></h2><ul class="checks" data-list="skills"></ul></section>
+    <section class="card wide"><h2>استراتيجيات التدريس <span class="count" data-c="strat"></span></h2><ul class="checks" data-list="strat"></ul></section>
+    <section class="card"><h2>أساليب التقييم التكويني <span class="count" data-c="assess"></span></h2><ul class="checks" data-list="assess"></ul></section>
+    <section class="card"><h2>مهارات التفكير العليا <span class="count" data-c="hots"></span></h2><ul class="checks" data-list="hots"></ul></section>
+    <section class="card wide"><h2>الابتكار / مهارات القرن 21 / الكفاءات العالمية <span class="count" data-c="c21"></span></h2><ul class="checks" data-list="c21"></ul></section>
+
+    <section class="card wide">
+      <h2>الاستراتيجيات التربوية الرقمية وتكامل الأدوات</h2>
+      <p style="margin:0 0 8px">الأداة الرقمية مطلوبة: <b>نعم</b> — التأقلم مع التعليم الافتراضي والتعلّم المستمر. الغرض: <span contenteditable="true" data-k="dpurpose">استمرارية التعلّم وتقديم تغذية راجعة فورية.</span></p>
+      <ul class="checks" data-list="digital"></ul>
+    </section>
+
+    <section class="card">
+      <h2>المصادر والوسائل</h2>
+      <div class="chips" style="gap:6px">
+        <span class="chip" style="cursor:default">Teams</span><span class="chip" style="cursor:default">الكتاب المدرسي</span><span class="chip" style="cursor:default">منصة ألف</span><span class="chip" style="cursor:default">بوابة التعلّم الذكي</span><span class="chip" style="cursor:default">المنهاج</span><span class="chip" style="cursor:default">Microsoft Forms</span>
+      </div>
+      <h2 style="margin-top:16px;font-size:16px">روابط بين المناهج</h2>
+      <p style="margin:0" contenteditable="true" data-k="links">نعم — <b>التربية الأخلاقية</b> (السعادة والإيجابية)، و<b>العلوم</b> (الدراسات والإحصاءات بوصفها أدلة)، و<b>الدراسات الاجتماعية</b> (الهوية الثقافية الإماراتية ومبادرات السعادة).</p>
+    </section>
+
+    <section class="card"><h2>استراتيجيات التعلّم (الترتيب الصفي) <span class="count" data-c="arr"></span></h2><ul class="checks" data-list="arr"></ul></section>
+
+    <section class="card wide reflect">
+      <h2>التأمّل الذاتي</h2>
+      <ol contenteditable="true" data-k="reflect">
+        <li><b>كيف ساهمت بيانات التقييم التكويني من الدروس السابقة في تخطيط هذا الدرس؟</b><span>التأكد من فهم الطلبة واستيعابهم لخصائص النص المعلوماتي قبل الانتقال إلى تقييم الأدلة.</span></li>
+        <li><b>كيف ستوجّه تحليلات منصة ألف لهذا الدرس عملية تخطيط الدروس القادمة؟</b><span>معرفة الفروق الفردية وتحديد مسارات التعلّم.</span></li>
+        <li><b>ما نوع التدخل أو التسريع المطلوب تقديمه للطلبة استنادًا إلى البيانات التكوينية المتوفرة؟</b><span>الدعم المباشر من خلال إنشاء وحدة الدعم الأكاديمي.</span></li>
+      </ol>
+    </section>
+  </div>
+
+  <div class="sign">
+    <span>توقيع مديرة المدرسة: <b>أ / مريم عبيد عيسى الغربي</b></span>
+    <span>توقيع المعلم: <b>محمد السيد محمد</b></span>
+  </div>
+</div>
+
+<script>
+const VOCAB={
+  "نوع النص":"تصنيف النص حسب وظيفته: معلوماتي، إرشادي، سردي، إقناعي، وصفي.",
+  "الغرض من النص":"ما يريده الكاتب من القارئ: أن يعرف، أو يقتنع، أو ينفّذ، أو يستمتع.",
+  "أفكار النص":"الفكرة الرئيسة التي يدور حولها النص، والأفكار الفرعية التي تشرحها وتدعمها.",
+  "خصائص النص":"السمات التي تميّز النوع: في المعلوماتي حقائق وأرقام وأدلة ولغة موضوعية؛ وفي الإرشادي خطوات وأفعال أمر ونهي."
+};
+const LISTS={
+  skills:[["المسؤولية عن التعلّم الذاتي",1],["الاستقصاء والبحث",1],["التفاعل والتعاون ومهارات التواصل",1],["التفكير النقدي",1],["تطبيق التعلّم في سياقات حياتية واقعية",1],["حل المشكلات",1],["إجراء روابط تكاملية بين مجالات التعلّم",1],["استخدام تقنيات التعلّم",1],["تحديد الأهداف والمتابعة الذاتية",1],["ما وراء المعرفة",1]],
+  strat:[["الدعامات التعليمية",0],["تعليم الأقران",1],["الممارسة الموجهة (أنا أفعل / نحن نفعل / أنت تفعل)",0],["التعلّم المتمايز",1],["التعلّم التجريبي",0],["التعلّم الاستكشافي",1],["العمل الجماعي (العصف الذهني، تبادل الأدوار، تمثيل الأدوار)",1],["التعلّم القائم على اللعب",1],["التعليم القائم على الاستفسار",1],["فكّر – زاوج – شارك",0],["المقاعد المرنة",0],["النمذجة",0],["التعلّم النشط (الاستجواب المتبادل، إجراء التوقعات)",1],["عرض الطالب",1],["التدريس الذي يقوده الطالب",0]],
+  assess:[["فكّر – زاوج – شارك",0],["التغذية الراجعة الكتابية",1],["تذاكر الخروج",1],["التقييم الذاتي للطالب",1],["الاختبار",1],["بطاقات إشارات المرور",0],["تقييم الأقران",0],["دفاتر التعلّم",1],["الملاحظات",1],["التغذية الراجعة الشفهية",1],["سجلات التأمل",0]],
+  hots:[["التحليل",1],["استنباط القيم",1],["التقييم",1],["تجميع المعلومات",1],["التفكير المنطقي",1],["بناء الحجج",1],["الربط بين المفاهيم",1]],
+  c21:[["الإبداع والابتكار",0],["المسؤولية المدنية",0],["الاستخدام الأخلاقي للأدوات الرقمية",1],["استخدام تقنيات التعلّم",1],["المهارات الإعلامية والمعلوماتية",0],["التعاون الرقمي",1],["الكفاءات العالمية",1],["القدرة على التكيف والمرونة",1],["المرونة والتنظيم العاطفي",0],["الهوية الثقافية لدولة الإمارات العربية المتحدة",1],["المبادرة والتوجيه الذاتي",1],["الذكاء الاصطناعي",1],["القيم الإسلامية",1]],
+  digital:[["دعم التعلّم المخصص أو التكيفي (تلبية مستويات القدرات المختلفة)",1],["تقديم تغذية راجعة فورية أو تتبّع تقدم الطلاب",1],["زيادة التفاعل والمشاركة النشطة",1],["التعلّم المستمر خلال الأزمات",0],["تطوير مهارات رقمية محددة (التعاون، التواصل، الثقافة الرقمية، الإبداع)",1],["مرتبط بوضوح بهدف الدرس",1],["محدد بوقت وموجّه لتجنب التشتت",1],["متوافق مع احتياجات الطلاب ومستواهم وأسلوب تعلّمهم",1],["يفهم الطلاب «لماذا» يتم استخدام الأداة",1],["مدمج ضمن النشاط (ليس إضافة منفصلة)",1]],
+  arr:[["فردي",1],["محطات عمل (تناوب بين الأنشطة وتحليل الأداء)",1],["أزواج",1],["مرنة",0],["مجموعات ألف",1],["غرف فرعية داخل اجتماع (التميز)",0]]
+};
+const STAGES=[
+  {t:5,name:"التهيئة والتقويم القبلي",kind:"إثارة الدافعية",color:"var(--gold)",open:true,
+   teacher:["يعرض صور رفوف مكتبة فيها: كتيّب تعليمات، قصة، مقال علمي، إعلان.","يطرح السؤال الأساسي: عندما ندخل مكتبة، ما أنواع النصوص التي نقرؤها؟","يطلق مسابقة سريعة: «ما خصائص النص المعلوماتي؟»."],
+   student:["يصنّفون الصور حسب نوع النص والغرض منه.","يجيبون عن المسابقة عبر Forms أو بطاقات الإجابة."],
+   note:"<b>تقويم قبلي:</b> 4 أسئلة عن خصائص النص المعلوماتي؛ النتيجة تحدّد توزيع المجموعات."},
+  {t:10,name:"القراءة وتحديد الفكرة الرئيسة",kind:"عرض ونمذجة",color:"var(--green)",
+   teacher:["يقرأ الفقرة الأولى من «عالم السعادة» قراءة نموذجية.","يُنمذج بصوت مسموع: كيف أصل إلى الفكرة الرئيسة من العنوان والجمل المفتاحية؟"],
+   student:["قراءة صامتة للنص مع تظليل الجمل المفتاحية.","فكّر – زاوج: صياغة الفكرة الرئيسة في جملة واحدة، ثم مقارنتها مع الزميل."],
+   note:"<b>سؤال تحليلي:</b> لماذا اختار الكاتب عنوان «عالم السعادة» وليس «السعادة»؟"},
+  {t:15,name:"محطات العمل",kind:"مجموعات · تعلّم نشط",color:"var(--blue)",stations:true,
+   teacher:["يوزّع المجموعات وفق نتيجة التقويم القبلي.","يتجوّل ويسجّل ملاحظاته على بطاقة المتابعة."],
+   student:["تتناوب كل مجموعة على محطتين (7 دقائق لكل محطة).","تسجّل المجموعة إجاباتها على ورقة المحطة."],
+   note:"<b>تقويم بنائي:</b> «أنواع الأدلة في النص المعلوماتي» — النشاط التفاعلي أدناه يُعرض على الشاشة."},
+  {t:8,name:"عرض الطلاب والمناقشة",kind:"عرض الطالب",color:"var(--red)",
+   teacher:["يدير النقاش ويصحّح المفاهيم الخاطئة.","يقارن بين النص المعلوماتي الأصلي والنص الإرشادي المحوَّل."],
+   student:["تعرض كل مجموعة ناتج محطتها في دقيقة واحدة.","تقييم ذاتي: هل حقّق نصّنا الإرشادي خصائصه؟"],
+   note:"<b>قيمة مستنبطة:</b> السعادة ممارسة يومية ومسؤولية فردية، وهي من أولويات دولة الإمارات."},
+  {t:7,name:"الختام وتذكرة الخروج",kind:"تقويم ختامي",color:"var(--muted)",
+   teacher:["يلخّص مع الطلاب «أهم ما جاء في الدرس».","يكلّف بنشاط منصة ألف للمتابعة."],
+   student:["تذكرة خروج: الفكرة الرئيسة للنص — دليل واحد مع تقييم دقته — جملة إرشادية من إنشائه.","يحدّد كل طالب مستواه بإشارة مرور."],
+   note:"<b>تقويم ختامي:</b> تُستخدم نتائج التذكرة لتعبئة مستويات الإتقان أعلاه."}
+];
+const STATIONS=[
+  ["محطة الأفكار","الفكرة الرئيسة وثلاث أفكار فرعية في منظم بصري."],
+  ["محطة الأدلة","استخراج الأدلة وتصنيفها، والحكم على دقتها وصحة مصدرها."],
+  ["محطة الأسلوب","الجمل الخبرية والإنشائية وأدوات الربط، وأثرها في وضوح النص."],
+  ["محطة التحويل","تحويل فقرة معلوماتية إلى نص إرشادي بأفعال الأمر والنهي."]
+];
+const EVID=[
+  {c:"تابعت دراسة طويلة في جامعة هارفارد مشاركين لأكثر من 75 عامًا، وخلصت إلى أن العلاقات الجيدة أهم ما يجعل الإنسان سعيدًا.",a:"دراسة علمية",w:"دليل قوي: جهة بحثية موثوقة ومدة متابعة طويلة."},
+  {c:"يقول أحد أساتذة علم النفس الإيجابي إن الامتنان اليومي يرفع مستوى الرضا عن الحياة.",a:"رأي خبير",w:"يحتاج إلى ذكر اسم الخبير وجهته حتى نحكم على دقته."},
+  {c:"أنشأت دولة الإمارات وزارة دولة للسعادة عام 2016.",a:"حقيقة / إحصاء",w:"معلومة يمكن التحقق منها من مصدر رسمي."},
+  {c:"عندما ساعد سالم جاره المسنّ في حمل أغراضه، شعر بسعادة استمرت طوال يومه.",a:"مثال",w:"يوضّح الفكرة لكنه حالة فردية لا تكفي وحدها للتعميم."}
+];
+const TYPES=["دراسة علمية","رأي خبير","حقيقة / إحصاء","مثال"];
+
+const store={get(k){try{return JSON.parse(localStorage.getItem("hp9_"+k))}catch(e){return null}},set(k,v){try{localStorage.setItem("hp9_"+k,JSON.stringify(v))}catch(e){}},clear(){try{Object.keys(localStorage).filter(k=>k.startsWith("hp9_")).forEach(k=>localStorage.removeItem(k))}catch(e){}}};
+
+/* vocab */
+const vb=document.getElementById("vocab"),vd=document.getElementById("vdef");
+Object.keys(VOCAB).forEach(w=>{const b=document.createElement("button");b.className="chip";b.type="button";b.textContent=w;b.setAttribute("aria-pressed","false");
+  b.onclick=()=>{vb.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");vd.innerHTML="<b>"+w+":</b> "+VOCAB[w];};vb.appendChild(b);});
+
+/* checklists */
+const saved=store.get("checks")||{};
+function renderLists(){
+  document.querySelectorAll("[data-list]").forEach(ul=>{
+    const key=ul.dataset.list;ul.innerHTML="";
+    LISTS[key].forEach(([label,on],i)=>{
+      const id=key+i;const state=saved[id]!==undefined?saved[id]:!!on;
+      const li=document.createElement("li");const b=document.createElement("button");b.type="button";
+      b.setAttribute("aria-pressed",state);b.innerHTML='<span class="box"></span><span>'+label+'</span>';
+      b.onclick=()=>{const v=b.getAttribute("aria-pressed")!=="true";b.setAttribute("aria-pressed",v);saved[id]=v;store.set("checks",saved);count();};
+      li.appendChild(b);ul.appendChild(li);});
+  });count();
+}
+function count(){document.querySelectorAll("[data-c]").forEach(s=>{const ul=document.querySelector('[data-list="'+s.dataset.c+'"]');const n=ul.querySelectorAll('[aria-pressed="true"]').length;s.textContent=n+" / "+ul.children.length+" محدّد";});}
+renderLists();
+
+/* timeline */
+const flow=document.getElementById("flow");let start=0;
+STAGES.forEach((s,i)=>{
+  const from=start,to=start+s.t;start=to;
+  const d=document.createElement("div");d.className="stage"+(s.open?" open active":"");
+  let det='<div class="cols"><div><h4>دور المعلم</h4><ul>'+s.teacher.map(x=>"<li>"+x+"</li>").join("")+'</ul></div><div><h4>دور الطالب</h4><ul>'+s.student.map(x=>"<li>"+x+"</li>").join("")+'</ul></div></div>';
+  if(s.stations){det+='<div class="stations">'+STATIONS.map(x=>'<div class="st"><b>'+x[0]+'</b>'+x[1]+'</div>').join("")+'</div>';}
+  det+='<div class="note">'+s.note+'</div>';
+  if(s.stations){det+='<div class="game"><h4 style="margin:0;font-size:14px;color:var(--green)">نشاط: ما نوع هذا الدليل؟ <span style="color:var(--muted);font-weight:400">(أمثلة للتدريب)</span></h4><div id="game"></div></div>';}
+  d.innerHTML='<div class="time"><div class="dot">'+s.t+'</div><small>د '+from+'–'+to+'</small></div><div class="stage-body"><button class="stage-head" type="button" aria-expanded="'+(!!s.open)+'"><div><h3>'+s.name+'</h3><span class="kind">'+s.kind+'</span></div><span class="arrow">▾</span></button><div class="stage-detail">'+det+'</div></div>';
+  const head=d.querySelector(".stage-head");
+  head.onclick=()=>{const o=d.classList.toggle("open");d.classList.toggle("active",o);head.setAttribute("aria-expanded",o);};
+  flow.appendChild(d);
+});
+document.getElementById("bar").innerHTML=STAGES.map(s=>'<span style="width:'+(s.t/45*100)+'%;background:'+s.color+'"></span>').join("");
+document.getElementById("legend").innerHTML=STAGES.map(s=>'<span><span style="display:inline-block;width:9px;height:9px;border-radius:2px;background:'+s.color+';margin-inline-end:4px"></span>'+s.name+' ('+s.t+'د)</span>').join("");
+
+/* evidence game */
+let gi=0,score=0;
+function game(){
+  const g=document.getElementById("game");if(!g)return;
+  if(gi>=EVID.length){g.innerHTML='<p class="fb" style="color:var(--green);font-weight:600">أحسنتم! '+score+' من '+EVID.length+' إجابات صحيحة من المحاولة الأولى.</p><button class="btn" type="button" id="again">إعادة النشاط</button>';document.getElementById("again").onclick=()=>{gi=0;score=0;game();};return;}
+  const e=EVID[gi];let first=true;
+  g.innerHTML='<div class="claim">«'+e.c+'»</div><div class="opts">'+TYPES.map(t=>'<button class="opt" type="button">'+t+'</button>').join("")+'</div><div class="fb" aria-live="polite">العبارة '+(gi+1)+' من '+EVID.length+'</div>';
+  g.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    const fb=g.querySelector(".fb");
+    if(b.textContent===e.a){b.classList.add("ok");if(first)score++;fb.innerHTML='<b style="color:var(--green)">صحيح.</b> '+e.w;setTimeout(()=>{gi++;game();},2200);}
+    else{b.classList.add("no");first=false;fb.textContent="ليس هذا النوع، فكّر في مصدر المعلومة.";}
+  });
+}
+game();
+
+/* tabs */
+document.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected","false"));t.setAttribute("aria-selected","true");document.querySelectorAll(".panel").forEach(p=>p.hidden=p.id!==t.dataset.p);});
+
+/* mastery levels */
+const lv=["lvA","lvB","lvC"].map(id=>document.getElementById(id));
+const lvs=store.get("lv")||{};
+lv.forEach(i=>{if(lvs[i.id]!=null)i.value=lvs[i.id];i.oninput=()=>{lvs[i.id]=i.value;store.set("lv",lvs);sum();};});
+function sum(){const t=lv.reduce((a,i)=>a+(+i.value||0),0);document.getElementById("lvSum").textContent=t?("المجموع: "+t+" من 31 طالبًا"+(t!==31?" — تحقّق من العدد":"")):"تُعبّأ بعد تذكرة الخروج.";}
+sum();
+
+/* editing */
+const edits=store.get("edits")||{};
+const editable=[...document.querySelectorAll("[contenteditable][data-k]")];
+editable.forEach(el=>{if(edits[el.dataset.k])el.innerHTML=edits[el.dataset.k];el.setAttribute("contenteditable","false");el.oninput=()=>{edits[el.dataset.k]=el.innerHTML;store.set("edits",edits);};});
+const eb=document.getElementById("editBtn");
+eb.onclick=()=>{const on=document.body.classList.toggle("editing");editable.forEach(el=>el.setAttribute("contenteditable",on));eb.textContent=on?"إنهاء التعديل":"تعديل النصوص";};
+document.getElementById("expandBtn").onclick=function(){const all=[...document.querySelectorAll(".stage")];const open=!all.every(s=>s.classList.contains("open"));all.forEach(s=>{s.classList.toggle("open",open);s.classList.toggle("active",open);s.querySelector(".stage-head").setAttribute("aria-expanded",open);});this.textContent=open?"طيّ كل المراحل":"فتح كل المراحل";};
+let armed=false;const rb=document.getElementById("resetBtn");
+rb.onclick=()=>{if(!armed){armed=true;rb.textContent="اضغط مرة أخرى للتأكيد";setTimeout(()=>{armed=false;rb.textContent="استعادة الأصل";},3000);return;}store.clear();location.reload();};
+</script>
+
+</body></html>

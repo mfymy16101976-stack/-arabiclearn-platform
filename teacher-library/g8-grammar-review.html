@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مراجعة مهارات النحو والبلاغة — الصف الثامن</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@500;700;800&family=Amiri+Quran&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--em:#13315c;--em2:#1d4477;--deep:#0b1f3a;--gold:#c9a227;--gold2:#e8c860;--goldsoft:#f8f0d4;--cream:#f4f6fa;
+--ink:#13261f;--muted:#5d6b66;--line:#dfe6e2;--ok:#1f7a4d;--oks:#e3f3ea;--bad:#b3261e;--bads:#fbe7e5;
+--l1:#b91c1c;--l2:#6d28d9;--l3:#c2410c;--l4:#15803d;--l5:#1d4ed8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--cream);color:var(--ink);line-height:1.9;font-size:17px}
+h1,h2,h3,.kufi{font-family:"Noto Kufi Arabic",sans-serif;line-height:1.5}
+button{font-family:inherit;cursor:pointer}
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(900px 380px at 85% -10%,rgba(201,162,39,.3),transparent 60%),linear-gradient(135deg,var(--deep),var(--em) 60%,var(--em2))}
+.hero::after{content:"";position:absolute;inset:0;opacity:.1;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='84' viewBox='0 0 84 84'%3E%3Cg fill='none' stroke='%23e8c860' stroke-width='1.2'%3E%3Crect x='22' y='22' width='40' height='40'/%3E%3Crect x='22' y='22' width='40' height='40' transform='rotate(45 42 42)'/%3E%3Ccircle cx='42' cy='42' r='8'/%3E%3C/g%3E%3C/svg%3E")}
+.hero .in{position:relative;z-index:1;max-width:1100px;margin:auto;padding:36px 22px 32px;display:grid;grid-template-columns:1fr 360px;gap:26px;align-items:center}
+.eyebrow{display:inline-block;background:rgba(201,162,39,.18);border:1px solid rgba(232,200,96,.5);color:var(--gold2);padding:3px 14px;border-radius:99px;font-size:13.5px;font-weight:600}
+.hero h1{margin:10px 0 6px;font-size:clamp(30px,5vw,48px);background:linear-gradient(180deg,#fff 35%,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:0;color:#d9ece5;max-width:640px}
+.credit{margin-top:14px;display:inline-block;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);padding:5px 14px;border-radius:10px;font-size:14.5px}
+.credit b{color:var(--gold2)}
+.lcards{display:grid;gap:10px}
+.lc{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.08);border:1px solid rgba(232,200,96,.4);border-radius:14px;padding:10px 14px;color:#fff;text-decoration:none;text-align:right;width:100%}
+.lc:hover{background:rgba(255,255,255,.14)}
+.lc .ic{width:40px;height:40px;flex:none;border-radius:12px;background:var(--gold);color:var(--deep);display:flex;align-items:center;justify-content:center;font-family:"Noto Kufi Arabic";font-weight:800}
+.lc b{display:block;font-family:"Noto Kufi Arabic";font-size:15.5px}
+.lc small{color:#cfe5dc;font-size:13px}
+.goldline{height:4px;background:linear-gradient(90deg,transparent,var(--gold),var(--gold2),var(--gold),transparent)}
+.bar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);box-shadow:0 6px 18px rgba(6,47,39,.07)}
+.bar .in{max-width:1100px;margin:auto;padding:9px 16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.tab{border:1.5px solid var(--line);background:#fff;color:var(--c);padding:7px 15px;border-radius:12px;font-weight:700;font-size:15px}
+.tab.on{background:var(--c);border-color:var(--c);color:#fff;box-shadow:inset 0 -3px 0 var(--gold)}
+.sp{flex:1}
+.btn{border:1px solid var(--line);background:#fff;color:var(--em);padding:7px 13px;border-radius:10px;font-weight:600;font-size:14px}
+.btn:hover{border-color:var(--gold);background:var(--goldsoft)}
+.btn.on{background:var(--em);color:#fff;border-color:var(--em)}
+.score{font-size:13.5px;background:var(--goldsoft);border:1px solid #ead9a0;border-radius:10px;padding:6px 12px}
+.score b{color:var(--em)}
+main{max-width:1100px;margin:0 auto;padding:14px 18px 60px}
+.lhead{display:flex;align-items:center;gap:14px;margin:18px 0 12px}
+.lhead .n{width:52px;height:52px;border-radius:15px;background:linear-gradient(160deg,var(--c),color-mix(in srgb,var(--c) 55%,#000));color:#fff;display:flex;align-items:center;justify-content:center;font-family:"Noto Kufi Arabic";font-weight:800;font-size:22px;box-shadow:inset 0 -3px 0 var(--gold)}
+.lhead h2{margin:0;font-size:26px;color:var(--c)}
+.lhead small{display:block;color:var(--muted);font-size:14px;font-family:"IBM Plex Sans Arabic";font-weight:500}
+.text{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 22px;position:relative;box-shadow:0 10px 26px rgba(6,47,39,.06);border-top:5px solid var(--c)}
+.text .lbl{position:absolute;top:-14px;right:18px;background:var(--c);color:#fff;border-radius:99px;padding:1px 14px;font-size:13px;font-weight:700}
+.quran{font-family:"Amiri",serif;font-size:25px;line-height:2.3;text-align:justify;color:#0b2a22}
+.quran .ay{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border:1.5px solid var(--gold);border-radius:50%;font-family:"IBM Plex Sans Arabic";font-size:13px;color:#8a6a00;margin:0 3px;vertical-align:middle}
+.hadith{font-family:Amiri,serif;font-size:22px;line-height:2.1;color:#0b2a22}
+.hadith .src{font-family:"IBM Plex Sans Arabic";font-size:14px;color:var(--muted)}
+.hadith q{quotes:"«" "»";color:var(--c);font-weight:700}
+.sec{margin:26px 0 10px;display:flex;align-items:center;gap:10px}
+.sec h3{margin:0;font-size:19px;color:var(--ink)}
+.sec .tag{font-size:12.5px;font-weight:700;color:#fff;background:var(--c);border-radius:99px;padding:1px 10px}
+.q{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-bottom:12px;border-inline-start:5px solid var(--c)}
+.q .qt{font-weight:600;margin-bottom:6px}
+.q .qt .num{display:inline-flex;min-width:28px;height:28px;align-items:center;justify-content:center;border-radius:8px;background:var(--c);color:#fff;font-size:14px;margin-inline-end:8px;padding:0 6px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opts button,.chips button,.pick button{text-align:right;border:1.5px solid #cfdad5;background:#fff;border-radius:12px;padding:8px 12px;font-size:16px;color:var(--ink)}
+.opts button:hover:not(:disabled),.chips button:hover:not(:disabled),.pick button:hover:not(:disabled){border-color:var(--gold);background:var(--goldsoft)}
+.opts .L{display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:8px;background:var(--c);color:#fff;font-weight:700;margin-inline-end:8px;font-size:14px}
+.ok{border-color:var(--ok)!important;background:var(--oks)!important}
+.bad{border-color:var(--bad)!important;background:var(--bads)!important}
+.opts .ok .L{background:var(--ok)}.opts .bad .L{background:var(--bad)}
+.fb{display:none;margin-top:8px;border-radius:10px;padding:8px 12px;font-size:15px;background:#f2f7f5;border:1px solid #d5e4dd}
+.fb.show{display:block}
+.show-btn{margin-top:6px;border:1px dashed #b9cbc3;background:#f7faf9;color:var(--em);padding:6px 14px;border-radius:10px;font-weight:600;font-size:14px}
+.ans{display:none;margin-top:8px;background:#f5faf8;border:1px solid #d5e4dd;border-inline-start:4px solid var(--gold);border-radius:10px;padding:10px 13px}
+.ans.show{display:block}
+.ans p{margin:0 0 4px}.ans p:last-child{margin:0}
+.vocab{display:grid;grid-template-columns:1fr 1.6fr;gap:10px}
+.vocab .col{display:flex;flex-direction:column;gap:8px}
+.vocab button{border:1.5px solid #cfdad5;background:#fff;border-radius:12px;padding:8px 12px;font-size:16px;text-align:right;color:var(--ink)}
+.vocab .w{font-family:Amiri,serif;font-size:21px;color:var(--c);font-weight:700}
+.vocab button.sel{border-color:var(--gold);background:var(--goldsoft)}
+.vocab button.done{opacity:.55;cursor:default}
+.hint{font-size:13.5px;color:var(--muted)}
+.tbl{display:grid;gap:8px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:#fff}
+.row .t{flex:1 1 260px}
+.pick{display:flex;gap:6px;flex-wrap:wrap}
+.pick button{padding:5px 14px;font-weight:700;font-size:14.5px}
+.row .why{flex-basis:100%;display:none;font-size:14px;color:var(--muted)}
+.row.done .why{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button.sel{border-color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff)}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.cols3 div{border-radius:12px;padding:8px 12px;font-weight:700;text-align:center;color:#fff}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mini div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fafcfb}
+.mini b{color:var(--c)}
+.result{margin-top:22px;background:linear-gradient(135deg,var(--deep),var(--em));color:#fff;border-radius:18px;padding:18px 22px;display:flex;align-items:center;gap:18px;flex-wrap:wrap;border:1px solid var(--gold)}
+.result .big{font-family:"Noto Kufi Arabic";font-size:34px;color:var(--gold2)}
+.result .meter{flex:1 1 220px;height:10px;background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden}
+.result .meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .3s}
+.pager{display:flex;justify-content:space-between;margin-top:18px}
+.rules{display:grid;gap:8px}
+.rule{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:start;border-bottom:1px dashed var(--line);padding:6px 0}
+.rule:last-child{border-bottom:0}
+.rule b{font-family:"Noto Kufi Arabic";color:var(--c);font-size:15px;background:color-mix(in srgb,var(--c) 9%,#fff);border-radius:10px;padding:3px 10px;text-align:center}
+.rule u,.row u,.qt u{text-decoration:none;border-bottom:2.5px solid var(--gold);font-weight:700}
+.para{font-family:Amiri,serif;font-size:22px;line-height:2.1;margin:0;text-align:justify}
+@media screen and (max-width:860px){.rule{grid-template-columns:1fr;gap:4px}.rule b{justify-self:start}}
+#pk{display:none}
+@media print{body.pk>*:not(#pk){display:none!important}body.pk #pk{display:block}}
+#pk{font-family:"IBM Plex Sans Arabic",sans-serif;color:#000;font-size:13.5px;line-height:1.75}
+#pk .ph{border:2px solid #0b1f3a;border-radius:10px;padding:10px 14px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:flex-end}
+#pk .ph h1{margin:0;font-size:20px;font-family:"Noto Kufi Arabic";color:#0b1f3a}
+#pk .ph div{font-size:12px;color:#333}
+#pk .tag2{display:inline-block;background:#0b1f3a;color:#fff;border-radius:6px;padding:0 10px;font-size:13px;margin-top:4px}
+#pk h2{font-family:"Noto Kufi Arabic";font-size:16px;margin:14px 0 6px;padding:4px 10px;border-inline-start:5px solid #c9a227;background:#f6f1e0;break-after:avoid}
+#pk h3{font-size:14px;margin:8px 0 4px;color:#13315c;break-after:avoid}
+#pk .it{display:grid;grid-template-columns:26px 1fr;gap:6px;padding:4px 0;border-bottom:1px dotted #bbb;break-inside:avoid}
+#pk .it .nn{font-weight:700;color:#13315c}
+#pk .qq{font-weight:600}
+#pk .aa{margin-top:2px}
+#pk .aa b{color:#0b6b3a}
+#pk .why{color:#555;font-size:12.5px}
+#pk table{border-collapse:collapse;width:100%;margin-top:3px;font-size:13px}
+#pk td{border:1px solid #bbb;padding:2px 8px}
+#pk td:last-child{font-weight:700;color:#0b6b3a;width:38%}
+#pk .ft{margin-top:14px;text-align:center;font-size:12px;border-top:1px solid #999;padding-top:6px}
+@page{size:A4;margin:12mm}
+footer{background:var(--deep);color:#cfe5dc;text-align:center;padding:20px;font-size:14px;border-top:4px solid var(--gold)}
+footer b{color:var(--gold2)}
+@media screen and (max-width:860px){.hero .in{grid-template-columns:1fr}.opts,.vocab,.cols3,.mini{grid-template-columns:1fr}.quran{font-size:22px}}
+@media print{.bar,.pager,.result,.show-btn,.hero .lcards{display:none!important}.ans,.fb{display:block!important}.q{break-inside:avoid}body{background:#fff}.lesson{display:block!important}}
+
+#full{display:none}
+@media print{
+ body.full>*:not(#full){display:none!important}
+ body.full #full{display:block}
+ body.full{-webkit-print-color-adjust:exact;print-color-adjust:exact;background:#fff}
+ #full .lesson{display:block!important;break-before:page}
+ #full .hero+.lesson{break-before:auto}
+ #full .q{break-inside:avoid}
+ #full .lhead,#full .sec{break-after:avoid}
+ #full .result,#full .pager,#full .show-btn,#full .hero .lcards{display:none!important}
+ #full .hero{break-after:avoid;margin-bottom:10px}#full .hero .in{grid-template-columns:1fr!important;max-width:none!important;margin:0!important;padding:18px 22px!important}
+ #full .keytag{display:block;text-align:center;font-family:"Noto Kufi Arabic";font-weight:700;font-size:18px;border:2px solid #0b1f3a;color:#0b1f3a;border-radius:8px;padding:4px 0;margin:0 0 10px}
+ body.full.stu #full .fb{display:none!important}
+ body.full.stu #full .ans{display:block!important;min-height:58px;background:repeating-linear-gradient(to bottom,transparent 0 27px,#9aa3b2 27px 28px)!important;border:none!important;box-shadow:none!important}
+ body.full.stu #full .ans *{color:transparent!important;background:none!important;border-color:transparent!important}
+ body.full.key #full .ans,body.full.key #full .fb{display:block!important}
+ body.full #full .ftr{text-align:center;font-size:12px;color:#333;margin-top:14px}
+}
+</style>
+</head>
+<body>
+<header class="hero"><div class="in">
+ <div>
+  <span class="eyebrow">✦ اللغة العربية · الصف الثامن · الفصل الدراسي الأول</span>
+  <h1>مراجعة مهارات النحو والبلاغة</h1>
+  <p>الحال · التمييز · نصب الفعل المضارع · التشبيه المرسل والمؤكّد — وفق أسئلة الهيكل (6 – 12 و28): قاعدة مختصرة، ثم تدريبات تُصحَّح فورًا، ثم اختبار تجريبي.</p>
+  <span class="credit">إعداد المعلم: <b>محمد السيد محمد</b></span>
+ </div>
+ <div class="lcards" id="lcards"></div>
+</div></header>
+<div class="goldline"></div>
+<div class="bar"><div class="in">
+ <div id="tabs" style="display:flex;gap:6px;flex-wrap:wrap"></div>
+ <span class="sp"></span>
+ <button class="btn" id="stubtn">🖨 طباعة المراجعة كاملة</button>
+ <button class="btn" id="pkbtn" style="background:var(--goldsoft);border-color:#ead9a0">🖨 طباعة نموذج الإجابة</button>
+ <button class="btn" id="teach">إظهار كل الإجابات</button>
+ <span class="score" id="score"></span>
+</div></div>
+<main id="main"></main>
+<div id="pk"></div><div id="full"></div>
+<footer>إعداد المعلم: <b>محمد السيد محمد</b> — مراجعة مهارات النحو والبلاغة للصف الثامن (الفصل الدراسي الأول)</footer>
+
+<script>
+const AY=n=>`<span class="ay">${n}</span>`;
+const RULE=(rows)=>`<div class="rules">${rows.map(r=>`<div class="rule"><b>${r[0]}</b><span>${r[1]}</span></div>`).join('')}</div>`;
+const L=[
+{id:'hal',c:'var(--l1)',t:'الحال',s:'السؤال 7 · مفردة · جملة · شبه جملة',lbl:'القاعدة باختصار',
+ text:RULE([
+  ['تعريفها','اسم منصوب يبيّن هيئة الفاعل أو المفعول به وقت حدوث الفعل، ويُسأل عنه بـ«كيف؟». مثال: عاد الجندُ <u>منتصرين</u>.'],
+  ['صاحب الحال','الاسم الذي تبيّن الحالُ هيئته (فاعل أو مفعول به)، ويكون غالبًا معرفة.'],
+  ['أنواعها','① مفردة: كلمة واحدة (شربتُ الماءَ <u>باردًا</u>). ② جملة فعلية أو اسمية (أقبل الصغيرُ <u>يضحك</u> / مشى <u>وهو يغنّي</u>). ③ شبه جملة: جار ومجرور أو ظرف (رأيتُ الهلالَ <u>بين السحاب</u>).'],
+  ['إعرابها','حال منصوبة وعلامة نصبها الفتحة، أو الياء في جمع المذكر السالم والمثنى (منتصرِين)، والكسرة في جمع المؤنث السالم (مبتسماتٍ). والجملة وشبه الجملة: في محل نصب حال.'],
+  ['انتبه','النعت يتبع المنعوت (جاء الطالبُ المجتهدُ)، أما الحال فمنصوبة دائمًا وتبيّن الهيئة (جاء الطالبُ مجتهدًا).']]),
+ secs:[
+ {h:'نموذج سؤال الهيكل (7)',tag:'نموذج محلول',q:[
+  {t:'open',q:'«في صباح يوم العيد خرج الأطفال إلى الساحة فرحين، يرتدون ملابسهم الجديدة، وجلس الأجداد في الظل يراقبونهم بحبّ». استخرج من الفقرة حالًا مفردة.',a:'«فرحين»: كلمة واحدة منصوبة بالياء (جمع مذكر سالم) تبيّن هيئة الفاعل «الأطفال»؛ تُجيب عن: كيف خرج الأطفال؟ // أما «يرتدون» و«يراقبونهم» فحال جملة، و«بحبّ» حال شبه جملة.'}]},
+ {h:'تدريب (1): استخرج الحال المفردة',tag:'استخراج',q:[
+  {t:'mc',q:'«وقف الطلاب في الطابور منتظمين، ثم دخلوا فصولهم بهدوء». الحال المفردة:',o:['الطابور','منتظمين','فصولهم','بهدوء'],k:1,w:'«منتظمين» كلمة واحدة تبيّن هيئة الطلاب. (و«بهدوء» حال شبه جملة لا مفردة)'},
+  {t:'mc',q:'«أشرقت الشمس ساطعةً على الصحراء، فبدت الرمال تلمع كالذهب». الحال المفردة:',o:['ساطعةً','الصحراء','تلمع','كالذهب'],k:0,w:'تبيّن هيئة الشمس وقت الشروق.'},
+  {t:'mc',q:'«عاد الصياد إلى بيته مسرورًا بعد يوم طويل في البحر». الحال المفردة:',o:['بيته','طويل','مسرورًا','البحر'],k:2,w:'«طويل» نعت لـ«يوم»، أما «مسرورًا» فتبيّن هيئة الصياد.'}]},
+ {h:'تدريب (2): حدّد نوع الحال',tag:'تصنيف',q:[
+  {t:'pick',q:'حدّد نوع الحال فيما تحته خط:',opts:['مفردة','جملة فعلية','جملة اسمية','شبه جملة'],rows:[
+   ['رأيتُ الطائرَ <u>يحلّق</u> في السماء.',1,'«يحلّق» فعل مضارع وفاعله: جملة فعلية في محل نصب حال.'],
+   ['ركض اللاعبُ <u>مسرعًا</u> نحو المرمى.',0,'كلمة واحدة منصوبة.'],
+   ['استمع الطلابُ إلى المعلم <u>باهتمامٍ</u>.',3,'جار ومجرور في محل نصب حال.'],
+   ['دخل أخي البيتَ <u>وهو مبتسمٌ</u>.',2,'الواو واو الحال، و«هو مبتسم» مبتدأ وخبر.']]}]},
+ {h:'تدريب (3): أعرب ما تحته خط',tag:'إعراب',q:[
+  {t:'mc',q:'إعراب «سالمين» في: «رجع المسافرون سالمين»:',o:['نعت منصوب بالياء','حال منصوبة وعلامة نصبها الياء لأنها جمع مذكر سالم','مفعول به منصوب بالياء','تمييز منصوب بالياء'],k:1,w:'تبيّن هيئة الفاعل «المسافرون».'},
+  {t:'mc',q:'إعراب «دافئةً» في: «تُشرق الشمسُ دافئةً في الشتاء»:',o:['حال منصوبة وعلامة نصبها الفتحة الظاهرة','خبر منصوب','تمييز منصوب','مفعول به منصوب'],k:0,w:'تبيّن هيئة الشمس.'}]},
+ {h:'تدريب (4): وظّف',tag:'إنتاج',q:[
+  {t:'open',q:'اكتب جملة فيها حال مفردة تصف لاعبًا بعد فوز فريقه.',a:'نموذج: «رفع اللاعبُ الكأسَ <b>فخورًا</b> بفوز فريقه». // (فخورًا: حال مفردة منصوبة تبيّن هيئة اللاعب)'},
+  {t:'open',q:'اكتب جملة فيها حال مفردة تصف طالبًا يستعدّ للاختبار.',a:'نموذج: «جلس الطالبُ إلى مكتبه <b>مستعدًّا</b> للاختبار». // (مستعدًّا: حال مفردة منصوبة تبيّن هيئة الطالب)'}]}]},
+
+{id:'tamyeez',c:'var(--l2)',t:'التمييز',s:'السؤال 6 · اسم نكرة يُزيل الإبهام',lbl:'القاعدة باختصار',
+ text:RULE([
+  ['تعريفه','اسم نكرة منصوب يأتي لإزالة الإبهام (الغموض) عن كلمة أو جملة قبله، ويُسأل عنه بـ«ماذا؟» أو «من أيّ شيء؟».'],
+  ['مواضعه','① بعد الأعداد من 11 إلى 99: في الفصل خمسة عشر <u>طالبًا</u>. ② بعد الأوزان والمقاييس والمساحات: اشتريتُ كيلو <u>لحمًا</u>، مترًا <u>حريرًا</u>. ③ بعد اسم التفضيل (أفعل): محمدٌ أغزرُ <u>علمًا</u>. ④ بعد الفعل (ازداد) ونحوه: ازدادت <u>تواضعًا</u>. ⑤ بعد «كم» الاستفهامية: كم <u>صفحةً</u> قرأتَ؟ ⑥ أساليب مشهورة: لله درُّه <u>شجاعًا</u>!، طِبْ <u>نفسًا</u>.'],
+  ['إعرابه','تمييز منصوب وعلامة نصبه الفتحة الظاهرة.'],
+  ['التمييز أم الحال؟','الحال تُجيب عن «كيف؟» وتصف هيئة (عاد مسرورًا)، والتمييز يُجيب عن «ماذا؟/من أيّ جهة؟» ويُزيل إبهامًا (امتلأ سرورًا).'],
+  ['انتبه','الاسم المجرور بالإضافة بعد العدد ليس تمييزًا منصوبًا: «آلاف الكتب»، «ثلاث ساعات».']]),
+ secs:[
+ {h:'نموذج سؤال الهيكل (6)',tag:'نموذج محلول',q:[
+  {t:'open',q:'«زرنا مكتبة محمد بن راشد، فوجدنا فيها آلاف الكتب، وقضينا هناك ثلاث ساعات، وقرأ كل واحد منا خمس عشرة صفحةً، فازددنا حبًّا للقراءة». استخرج من الفقرة تمييزًا.',a:'«صفحةً»: «خمس عشرة» عدد مبهم، و«صفحة» نكرة منصوبة أزالت الإبهام. // أو «حبًّا»: تمييز بعد الفعل «ازداد». // انتبه: «الكتب» و«ساعات» مجرورتان بالإضافة، فليستا تمييزًا.'}]},
+ {h:'تدريب (1): استخرج التمييز',tag:'استخراج',q:[
+  {t:'mc',q:'«في حديقة المدرسة أربعون شجرةً، يسقيها العامل كل صباح». التمييز:',o:['حديقة','أربعون','شجرةً','صباح'],k:2,w:'تمييز بعد العدد «أربعون».'},
+  {t:'mc',q:'«كان جدّي أكثر أهل الحيّ كرمًا، فلا يردّ سائلًا أبدًا». التمييز:',o:['أكثر','كرمًا','سائلًا','أبدًا'],k:1,w:'تمييز بعد اسم التفضيل «أكثر».'},
+  {t:'mc',q:'«اشترت أمي كيلو عسلًا من سوق المزارعين». التمييز:',o:['أمي','كيلو','عسلًا','المزارعين'],k:2,w:'تمييز بعد الوزن «كيلو».'}]},
+ {h:'تدريب (2): أكمل بتمييز مناسب',tag:'إكمال',q:[
+  {t:'open',q:'أكمل بتمييز مناسب: ① في الحافلة ثلاثون ........ ② الفيل أضخم الحيوانات ........ ③ كم ........ قرأتَ هذا الشهر؟ ④ يزداد الطالب المجتهد ........',a:'① طالبًا ② جسمًا (حجمًا) ③ كتابًا ④ علمًا (تفوّقًا)'}]},
+ {h:'تدريب (3): ميّز الحال من التمييز',tag:'تمييز',q:[
+  {t:'pick',q:'حدّد نوع ما تحته خط:',opts:['حال','تمييز'],rows:[
+   ['عاد الفريقُ <u>فرحًا</u> بالكأس.',0,'كيف عاد؟ ← فرحًا: هيئة.'],
+   ['امتلأ الفريقُ <u>فرحًا</u> بالكأس.',1,'امتلأ بماذا؟ ← فرحًا: يزيل الإبهام.'],
+   ['شاهدتُ أحد عشر <u>لاعبًا</u> في الملعب.',1,'تمييز بعد العدد.']]}]},
+ {h:'تدريب (4): أعرب ما تحته خط',tag:'إعراب',q:[
+  {t:'mc',q:'إعراب «حجمًا» في: «القمرُ أصغرُ من الأرضِ حجمًا»:',o:['حال منصوبة','تمييز منصوب وعلامة نصبه الفتحة الظاهرة','مفعول به منصوب','خبر منصوب'],k:1,w:'تمييز بعد اسم التفضيل «أصغر».'}]},
+ {h:'تدريب (5): وظّف',tag:'إنتاج',q:[
+  {t:'open',q:'اكتب جملة عن وطنك فيها تمييز بعد اسم تفضيل.',a:'نموذج: «الإماراتُ من أكثرِ دولِ العالمِ <b>أمنًا</b>». // أو: «وطني أجملُ البلادِ <b>طبيعةً</b>».'}]}]},
+
+{id:'nasb',c:'var(--l3)',t:'نصب الفعل المضارع',s:'الأسئلة 8 · 9 · 10 · 28',lbl:'القاعدة باختصار',
+ text:RULE([
+  ['متى يُنصب؟','إذا دخل عليه حرف من حروف النصب: أنْ، لنْ، كي، لام التعليل، حتّى، فاء السببية.'],
+  ['معاني الأدوات','أنْ: مصدرية (أحبّ أن أقرأ) · لنْ: نفي المستقبل (لن أتأخر) · كي ولام التعليل: التعليل (ذاكرتُ كي أنجح / لأستعير) · حتّى: الغاية (ذاكر حتى تنجح) · فاء السببية: ما قبلها سبب لما بعدها (اجتهد فتنجحَ).'],
+  ['علامات النصب','① الفتحة الظاهرة: صحيح الآخر (لن يكتبَ) والمعتل بالواو أو الياء (أن يدعوَ، لن يرميَ). ② الفتحة المقدّرة للتعذّر: المعتل بالألف (لن يسعى، لن يرضى). ③ حذف النون: الأفعال الخمسة (لن يتأخروا، كي تتفوّقا، أن تفهمي).'],
+  ['انتبه','المضارع الذي لم تسبقه أداة نصب أو جزم مرفوع: يدرسُ، يدرسون (ثبوت النون). و«لم» و«لا» الناهية تجزمان ولا تنصبان.']]),
+ secs:[
+ {h:'نموذج أسئلة الهيكل (8 · 9 · 10)',tag:'نموذج محلول',q:[
+  {t:'compare',q:'«قرّر الطلاب أن يزرعوا حديقة المدرسة، وقال أحدهم: لن نتركها حتى تخضرَّ أرضها».',a:[['س8: استخرج مضارعًا منصوبًا','يزرعوا (أو: نتركَ / تخضرَّ).'],['س9: علامة إعراب «أن يزرعوا»','منصوب وعلامة نصبه حذف النون؛ لأنه من الأفعال الخمسة.'],['س10: علامة إعراب «لن نتركَها»','منصوب وعلامة نصبه الفتحة الظاهرة.']]}]},
+ {h:'تدريب (1): الفعل المنصوب وأداة نصبه',tag:'استخراج',q:[
+  {t:'pick',q:'اختر أداة النصب في كل جملة:',opts:['أنْ','لام التعليل','فاء السببية','حتّى'],rows:[
+   ['ذهب أبي إلى السوق <u>ليشتريَ</u> الفاكهة.',1,'الفعل: يشتريَ، منصوب بلام التعليل.'],
+   ['لا تُهملْ واجباتك <u>فتندمَ</u>.',2,'الفعل: تندمَ، منصوب بفاء السببية.'],
+   ['يجب على الطلاب أن <u>يحافظوا</u> على النظام.',0,'الفعل: يحافظوا، منصوب بـ«أن».']]}]},
+ {h:'تدريب (2): علامة إعراب المضارع',tag:'علامة الإعراب',q:[
+  {t:'pick',q:'بيّن علامة إعراب الفعل الذي تحته خط:',opts:['الفتحة الظاهرة','الفتحة المقدّرة','حذف النون','ثبوت النون (مرفوع)'],rows:[
+   ['لن <u>يرضى</u> المعلمُ بالغشّ.',1,'معتل الآخر بالألف: الفتحة مقدّرة للتعذّر.'],
+   ['اجتهدا كي <u>تتفوّقا</u>.',2,'من الأفعال الخمسة.'],
+   ['أحبّ أن <u>أدعوَ</u> أصدقائي.',0,'المعتل بالواو تظهر عليه الفتحة.'],
+   ['الطلابُ <u>يدرسون</u> بجدّ.',3,'لم تسبقه أداة نصب؛ فهو مرفوع بثبوت النون.']]}]},
+ {h:'تدريب (3): على نمط السؤال الإلكتروني (28)',tag:'اختيار من متعدد',q:[
+  {t:'mc',q:'«لن ........ في واجبي». الفعل المناسب:',o:['أقصّرُ','أقصّرَ','أقصّرْ','أقصّرٌ'],k:1,w:'منصوب بـ«لن» وعلامة نصبه الفتحة.'},
+  {t:'mc',q:'علامة نصب الفعل في: «يجب أن تحترموا الكبير»:',o:['الفتحة','الضمة','ثبوت النون','حذف النون'],k:3,w:'«تحترموا» من الأفعال الخمسة.'},
+  {t:'mc',q:'الأداة التي تفيد نفي المستقبل:',o:['أنْ','لنْ','كي','حتّى'],k:1,w:'«لن أتأخرَ» = لن يحدث في المستقبل.'},
+  {t:'mc',q:'الجملة التي فيها فعل مضارع منصوب:',o:['الطالب يكتبُ','لم يكتبْ','جاء ليكتبَ','لا تكتبْ'],k:2,w:'«ليكتبَ» منصوب بلام التعليل. (لم ولا الناهية تجزمان)'},
+  {t:'mc',q:'«ذاكرْ جيدًا ........ تنجحَ». الأداة المناسبة للمعنى (الغاية):',o:['لن','لم','حتّى','لا'],k:2,w:'«حتّى» تفيد الغاية وتنصب المضارع.'},
+  {t:'mc',q:'معنى «كي» في: «خرج الصيادون قبل الفجر كي يصلوا مبكرين»:',o:['نفي المستقبل','التعليل','الشرط','الاستفهام'],k:1,w:'تبيّن سبب الخروج.'}]}]},
+
+{id:'tashbih',c:'var(--l4)',t:'التشبيه المرسل والمؤكّد',s:'السؤالان 11 · 12',lbl:'القاعدة باختصار',
+ text:RULE([
+  ['التشبيه','عقد مقارنة بين شيئين يشتركان في صفة، بأداة ظاهرة أو محذوفة.'],
+  ['أركانه','المشبّه (العلمُ) · أداة التشبيه (كـ) · المشبّه به (النورِ) · وجه الشبه (في الهداية). وأدواته: الكاف، كأنّ، مثل، شِبه، يشبه، يماثل…'],
+  ['المرسل','ما ذُكرت فيه الأداة: المعلمُ <u>كـ</u>الشمعة يضيء للآخرين · الجنودُ <u>مثلُ</u> الأسود في الشجاعة.'],
+  ['المؤكَّد','ما حُذفت منه الأداة: المعلمُ شمعةٌ يضيء للآخرين · الجنودُ أسودٌ في الشجاعة. وجماله: حذف الأداة يجعل المشبّه والمشبّه به كأنهما شيء واحد؛ فيقوى المعنى ويتأكد.'],
+  ['طريقة الإنشاء','اختر شيئًا (مشبّه) + شيئًا مشهورًا بصفة (مشبّه به) + الصفة المشتركة ← ثم اذكر الأداة للمرسل، أو احذفها للمؤكَّد.']]),
+ secs:[
+ {h:'نموذج سؤالي الهيكل (11 · 12)',tag:'نموذج محلول',q:[
+  {t:'compare',q:'أنشئ جملتين: الأولى تتضمن تشبيهًا مرسلًا، والثانية تشبيهًا مؤكّدًا.',a:[['س11: مرسل','الأمُّ كالشجرةِ الوارفةِ تُظلّلُ أبناءها بحنانها.'],['س12: مؤكّد','الأمُّ شجرةٌ وارفةٌ تُظلّلُ أبناءها بحنانها.']]}]},
+ {h:'تدريب (1): حدّد نوع التشبيه',tag:'تمييز',q:[
+  {t:'pick',q:'حدّد نوع التشبيه:',opts:['مرسل','مؤكّد'],rows:[
+   ['الكتابُ صديقٌ وفيٌّ لا يخون.',1,'حُذفت الأداة.'],
+   ['كأنّ النجومَ مصابيحُ معلّقةٌ في السماء.',0,'الأداة: كأنّ.'],
+   ['العلمُ نورٌ يضيء العقول.',1,'حُذفت الأداة.'],
+   ['الطفلُ مثلُ الزهرة في رقّتها.',0,'الأداة: مثل.']]}]},
+ {h:'اختر الإجابة الصحيحة',tag:'اختيار من متعدد',q:[
+  {t:'mc',q:'المشبّه به في: «العلمُ كالنورِ في الهداية»:',o:['العلم','الكاف','النور','الهداية'],k:2,w:'النور هو المشهور بصفة الهداية.'},
+  {t:'mc',q:'وجه الشبه في: «الجنودُ مثلُ الأسودِ في الشجاعة»:',o:['الجنود','مثل','الأسود','الشجاعة'],k:3,w:'الصفة المشتركة بين الطرفين.'},
+  {t:'mc',q:'سرّ جمال التشبيه المؤكّد:',o:['ذكر الأداة','جعل المشبّه والمشبّه به كأنهما شيء واحد','ذكر وجه الشبه','طول الجملة'],k:1,w:'حذف الأداة يقوّي المعنى ويؤكده.'}]},
+ {h:'تدريب (2) و(3): حوّل وأنشئ',tag:'إنتاج',q:[
+  {t:'open',q:'حوّل التشبيه المرسل إلى مؤكّد: «الوطنُ مثلُ البيتِ الكبيرِ يجمعُنا».',a:'«الوطنُ بيتٌ كبيرٌ يجمعُنا». // (حذفنا الأداة «مثل»، فصار المشبّه به خبرًا مرفوعًا)'},
+  {t:'open',q:'أنشئ تشبيهًا مرسلًا عن الصديق الوفيّ.',a:'نموذج: «الصديقُ الوفيُّ كالظلِّ لا يفارقُك في الشدّة». (الأداة: الكاف)'},
+  {t:'open',q:'أنشئ تشبيهًا مؤكّدًا عن العلم.',a:'نموذج: «العلمُ كنزٌ لا يفنى». (حُذفت الأداة)'}]}]},
+
+{id:'test',c:'var(--l5)',t:'اختبار تجريبي',s:'الأسئلة 6 – 12 و28 على نمط الهيكل',lbl:'اقرأ الفقرة ثم أجب',
+ text:`<p class="para">خرج سعيدٌ إلى الشاطئ مبتهجًا، فرأى الصيادين قد عادوا بقواربهم، وفي كلّ قاربٍ عشرون سمكةً. اقترب منهم ليسألَهم عن رحلتهم، فقال أكبرُهم: نخرج قبل الفجر كي نصلَ إلى الأعماق مبكّرين، ولن يرضى الصيّادُ الحقيقيّ أن يعودوا بلا صيد. فازداد سعيدٌ إعجابًا بهم.</p>`,
+ secs:[
+ {h:'الجزء الورقي (6 – 12)',tag:'مقالي',q:[
+  {t:'open',q:'6. استخرج من الفقرة تمييزًا.',a:'«سمكةً» (تمييز بعد العدد عشرون)، أو «إعجابًا» (تمييز بعد الفعل ازداد).'},
+  {t:'open',q:'7. استخرج من الفقرة حالًا مفردة.',a:'«مبتهجًا» (تبيّن هيئة سعيد)، أو «مبكّرين».'},
+  {t:'open',q:'8. استخرج من الفقرة فعلًا مضارعًا منصوبًا.',a:'«يسألَهم» (لام التعليل)، أو «نصلَ» (كي)، أو «يرضى» (لن)، أو «يعودوا» (أن).'},
+  {t:'open',q:'9. بيّن علامة إعراب الفعل المضارع في: «ولن يرضى الصيّاد».',a:'منصوب بـ«لن» وعلامة نصبه الفتحة المقدّرة على الألف منع من ظهورها التعذّر.'},
+  {t:'open',q:'10. بيّن علامة إعراب الفعل المضارع في: «أن يعودوا بلا صيد».',a:'منصوب بـ«أن» وعلامة نصبه حذف النون؛ لأنه من الأفعال الخمسة.'},
+  {t:'open',q:'11. أنشئ جملة تتضمّن تشبيهًا مرسلًا عن البحر.',a:'نموذج: «البحرُ كالأمِّ الكريمةِ يعطي أبناءه بلا حساب».'},
+  {t:'open',q:'12. أنشئ جملة تتضمّن تشبيهًا مؤكّدًا عن الصيّاد.',a:'نموذج: «الصيّادُ أسدٌ يواجه الأمواجَ بلا خوف».'}]},
+ {h:'الجزء الإلكتروني (28)',tag:'اختيار',q:[
+  {t:'mc',q:'28. «خرج الصيادون قبل الفجر كي يصلوا مبكّرين». معنى الأداة «كي»:',o:['نفي المستقبل','التعليل','الشرط','الاستفهام'],k:1,w:'تبيّن سبب الخروج قبل الفجر.'}]},
+ {h:'اختبر نفسك: أسئلة شاملة',tag:'مراجعة سريعة',q:[
+  {t:'mc',q:'«أقبل الضيفُ مبتسمًا». نوع الحال:',o:['مفردة','جملة فعلية','جملة اسمية','شبه جملة'],k:0,w:'كلمة واحدة.'},
+  {t:'mc',q:'«شاهدتُ في الحديقة خمسةَ عشرَ ........». التمييز المناسب:',o:['عصفورٍ','عصفورًا','عصافيرُ','العصافيرَ'],k:1,w:'تمييز العدد 11–99 مفرد منصوب.'},
+  {t:'mc',q:'«الزرافةُ أطولُ الحيوانات ........». التمييز المناسب:',o:['عنقًا','عنقٌ','العنقُ','عنقٍ'],k:0,w:'تمييز منصوب بعد اسم التفضيل.'},
+  {t:'mc',q:'الجملة التي فيها حال لا تمييز:',o:['امتلأ القلبُ فرحًا','ازداد العاملُ نشاطًا','عاد الطفلُ فرحًا','محمدٌ أكثرُ أخوته علمًا'],k:2,w:'كيف عاد؟ ← فرحًا (هيئة).'},
+  {t:'mc',q:'«المعلماتُ دخلن الفصلَ ........». الحال المناسبة:',o:['مبتسماتٌ','مبتسماتٍ','المبتسماتُ','مبتسماتِ'],k:1,w:'حال منصوبة بالكسرة لأنها جمع مؤنث سالم.'},
+  {t:'mc',q:'«لن ........ عن الحقّ». الفعل الصحيح:',o:['نتخلّى','نتخلّ','نتخلّا','نتخلّيَ'],k:0,w:'معتل بالألف، منصوب بالفتحة المقدّرة، وتبقى ألفه.'},
+  {t:'mc',q:'«أيها الطلاب، احرصوا على أن ........ الوقت». الفعل الصحيح:',o:['تستثمرون','تستثمروا','تستثمرُ','تستثمرْ'],k:1,w:'منصوب بـ«أن» وعلامة نصبه حذف النون.'},
+  {t:'mc',q:'«الكتابُ كنزٌ». نوع التشبيه:',o:['مرسل','مؤكّد','ليس تشبيهًا','ضمني'],k:1,w:'حُذفت الأداة.'},
+  {t:'mc',q:'أداة التشبيه في: «كأنّ الرمالَ ذهبٌ تحت الشمس»:',o:['الرمال','كأنّ','ذهب','الشمس'],k:1,w:'«كأنّ» من أدوات التشبيه، فهو تشبيه مرسل.'},
+  {t:'mc',q:'«سافرتُ لأزورَ جدّي». الأداة الناصبة ومعناها:',o:['اللام: التعليل','أن: المصدرية','لن: النفي','حتى: الغاية'],k:0,w:'لام التعليل تبيّن سبب السفر.'}]}]}];
+
+const st={l:0,teacher:false,done:{},ok:{}};
+const $=s=>document.querySelector(s);
+const fmt=s=>s.split(' // ').map(x=>`<p>${x}</p>`).join('');
+let gid=0;const REG={};
+function countable(q){return q.t==='mc'||q.t==='tf'?1:q.t==='multi'?1:q.t==='vocab'?q.pairs.length:q.t==='pick'?q.rows.length:0}
+const TOT=L.map(l=>l.secs.reduce((a,s)=>a+s.q.reduce((b,q)=>b+countable(q),0),0));
+function mark(key,ok){if(st.done[key])return;st.done[key]=1;if(ok)st.ok[key]=1;score()}
+function score(){const li=L[st.l].id;const d=Object.keys(st.done).filter(k=>k.startsWith(li)).length,o=Object.keys(st.ok).filter(k=>k.startsWith(li)).length;
+ $('#score').innerHTML=`نتيجتك في الدرس: <b>${o}</b> صحيحة من ${d} · المجموع ${TOT[st.l]}`;const r=$('#res');if(r){r.querySelector('.big').textContent=o+' / '+TOT[st.l];r.querySelector('i').style.width=(o/TOT[st.l]*100)+'%'}}
+function render(){
+ const l=L[st.l];document.documentElement.style.setProperty('--c',l.c);
+ $('#tabs').innerHTML=L.map((x,i)=>`<button class="tab${i===st.l?' on':''}" style="--c:${x.c}" data-l="${i}">${i+1}. ${x.t}</button>`).join('');
+ $('#lcards').innerHTML=L.map((x,i)=>`<button class="lc" data-l="${i}"><span class="ic">${i+1}</span><span><b>${x.t}</b><small>${x.s}</small></span></button>`).join('');
+ document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{st.l=+b.dataset.l;render();window.scrollTo({top:$('.bar').offsetTop,behavior:'smooth'})});
+ let h=`<div class="lesson" style="--c:${l.c}"><div class="lhead"><span class="n">${st.l+1}</span><h2>${l.t}<small>${l.s}</small></h2></div><div class="text"><span class="lbl">${l.lbl}</span>${l.text}</div>`;
+ let n=0;
+ l.secs.forEach((s,si)=>{h+=`<div class="sec"><h3>${s.h}</h3><span class="tag">${s.tag}</span></div>`;
+  s.q.forEach((q,qi)=>{n++;const key=`${l.id}-${si}-${qi}`;h+=`<div class="q" id="q-${key}"><div class="qt"><span class="num">${n}</span>${q.q}</div>${body(q,key)}</div>`})});
+ h+=`<div class="result" id="res"><div><div class="kufi">نتيجتك في «${l.t}»</div><div class="big">0 / ${TOT[st.l]}</div></div><div class="meter"><i></i></div></div>`;
+ h+=`<div class="pager">${st.l>0?`<button class="btn" data-l="${st.l-1}">→ الدرس السابق</button>`:'<span></span>'}${st.l<L.length-1?`<button class="btn on" data-l="${st.l+1}">الدرس التالي ←</button>`:'<span></span>'}</div></div>`;
+ $('#main').innerHTML=h;
+ document.querySelectorAll('.pager [data-l]').forEach(b=>b.onclick=()=>{st.l=+b.dataset.l;render();window.scrollTo({top:$('.bar').offsetTop,behavior:'smooth'})});
+ bind();score();
+ $('#teach').classList.toggle('on',st.teacher);$('#teach').textContent=st.teacher?'إخفاء الإجابات':'إظهار كل الإجابات';
+ if(st.teacher)reveal();
+}
+function body(q,key){
+ if(q.t==='mc')return `<div class="opts">${q.o.map((o,j)=>`<button data-mc="${key}" data-j="${j}"><span class="L">${'أبجد'[j]}</span>${o}</button>`).join('')}</div><div class="fb" id="fb-${key}"></div>`;
+ if(q.t==='tf')return `<div class="pick"><button data-tf="${key}" data-v="1">✓ صواب</button><button data-tf="${key}" data-v="0">× خطأ</button></div><div class="fb" id="fb-${key}"></div>`;
+ if(q.t==='open')return `<button class="show-btn" data-sh="${key}">أظهر الإجابة</button><div class="ans" id="a-${key}">${fmt(q.a)}</div>`;
+ if(q.t==='compare')return `<button class="show-btn" data-sh="${key}">أظهر الإجابة</button><div class="ans" id="a-${key}"><div class="mini">${q.a.map(r=>`<div><b>${r[0]}</b><br>${r[1]}</div>`).join('')}</div></div>`;
+ if(q.t==='multi')return `<div class="chips">${q.o.map((o,j)=>`<button data-mu="${key}" data-j="${j}">${o[0]}</button>`).join('')}</div><div style="margin-top:8px"><button class="btn on" data-mck="${key}">تحقّق</button></div><div class="fb" id="fb-${key}"></div>`;
+ if(q.t==='vocab'){const sh=q.pairs.map((p,i)=>i).sort((a,b)=>((a*7+3)%5)-((b*7+3)%5));
+  return `<div class="vocab"><div class="col">${q.pairs.map((p,i)=>`<button data-vw="${key}" data-i="${i}"><span class="w">${p[0]}</span></button>`).join('')}</div><div class="col">${sh.map(i=>`<button data-vm="${key}" data-i="${i}">${q.pairs[i][1]}</button>`).join('')}</div></div><div class="hint" id="fb-${key}">اختر مفردة من العمود الأيمن أولًا.</div>`}
+ if(q.t==='pick')return `<div class="tbl">${q.rows.map((r,i)=>`<div class="row" id="r-${key}-${i}"><span class="t">${r[0]}</span><span class="pick">${q.opts.map((o,j)=>`<button data-pk="${key}" data-i="${i}" data-j="${j}">${o}</button>`).join('')}</span><span class="why">${r[2]}</span></div>`).join('')}</div>`;
+}
+function __mix(it,ak){ak=ak||'a';if(!it||it.tf||!Array.isArray(it.o)||it.o.length<3||it.__m)return;it.__m=1;var P=/(مما سبق|ما سبق|كلاهما|جميع ما|لا شيء)/,n=it.o.length,f=[],p=[];for(var i=0;i<n;i++)(P.test(String(it.o[i]))?p:f).push(i);for(var i=f.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=f[i];f[i]=f[j];f[j]=t}var ord=f.concat(p),o=it.o.slice();it.o=ord.map(function(k){return o[k]});if(typeof it[ak]==='number')it[ak]=ord.indexOf(it[ak]);}
+L.forEach(function(l){(l.secs||[]).forEach(function(s){(s.q||[]).forEach(function(q){if(typeof q.k==='number'&&Array.isArray(q.o)&&!Array.isArray(q.o[0]))__mix(q,'k')})})});
+function Q(key){const [li,si,qi]=key.split('-');return L.find(x=>x.id===li).secs[+si].q[+qi]}
+function bind(){
+ document.querySelectorAll('[data-mc]').forEach(b=>b.onclick=()=>{const key=b.dataset.mc,q=Q(key),j=+b.dataset.j;if(st.done[key])return;
+  document.querySelectorAll(`[data-mc="${key}"]`).forEach(x=>{x.disabled=true;if(+x.dataset.j===q.k)x.classList.add('ok');else if(x===b)x.classList.add('bad')});
+  const f=$('#fb-'+key);f.classList.add('show');f.innerHTML=(j===q.k?'<b style="color:var(--ok)">✓ أحسنت!</b> ':`<b style="color:var(--bad)">✗ الصحيح: (${'أبجد'[q.k]})</b> `)+q.w;mark(key,j===q.k)});
+ document.querySelectorAll('[data-tf]').forEach(b=>b.onclick=()=>{const key=b.dataset.tf,q=Q(key),v=+b.dataset.v;if(st.done[key])return;
+  document.querySelectorAll(`[data-tf="${key}"]`).forEach(x=>{x.disabled=true;if(+x.dataset.v===q.k)x.classList.add('ok');else if(x===b)x.classList.add('bad')});
+  const f=$('#fb-'+key);f.classList.add('show');f.innerHTML=(v===q.k?'<b style="color:var(--ok)">✓ أحسنت!</b> ':`<b style="color:var(--bad)">✗ العبارة ${q.k?'صحيحة':'خاطئة'}.</b> `)+q.w;mark(key,v===q.k)});
+ document.querySelectorAll('[data-sh]').forEach(b=>b.onclick=()=>{const a=$('#a-'+b.dataset.sh);const o=a.classList.toggle('show');b.textContent=o?'إخفاء الإجابة':'أظهر الإجابة'});
+ document.querySelectorAll('[data-mu]').forEach(b=>b.onclick=()=>{if(st.done[b.dataset.mu])return;b.classList.toggle('sel')});
+ document.querySelectorAll('[data-mck]').forEach(b=>b.onclick=()=>{const key=b.dataset.mck,q=Q(key);if(st.done[key])return;let ok=true;
+  document.querySelectorAll(`[data-mu="${key}"]`).forEach(x=>{const j=+x.dataset.j,s=x.classList.contains('sel'),c=q.o[j][1]===1;x.disabled=true;if(c)x.classList.add('ok');else if(s)x.classList.add('bad');if(s!==c)ok=false});
+  const f=$('#fb-'+key);f.classList.add('show');f.innerHTML=ok?'<b style="color:var(--ok)">✓ أحسنت! اخترت كل الصفات الصحيحة.</b>':'<b style="color:var(--bad)">✗ راجع إجابتك:</b> الصفات الصحيحة باللون الأخضر؛ فعِلم الله لا حدود له، شامل، كامل، يعلم الغيب والشهادة.';mark(key,ok)});
+ let sel={};
+ document.querySelectorAll('[data-vw]').forEach(b=>b.onclick=()=>{if(b.classList.contains('done'))return;const key=b.dataset.vw;document.querySelectorAll(`[data-vw="${key}"]`).forEach(x=>x.classList.remove('sel'));b.classList.add('sel');sel[key]=+b.dataset.i;$('#fb-'+key).textContent='والآن اختر المعنى المناسب من العمود الأيسر.'});
+ document.querySelectorAll('[data-vm]').forEach(b=>b.onclick=()=>{const key=b.dataset.vm;if(b.classList.contains('done'))return;if(sel[key]===undefined){$('#fb-'+key).textContent='اختر المفردة أولًا.';return}
+  const i=sel[key],m=+b.dataset.i,w=document.querySelector(`[data-vw="${key}"][data-i="${i}"]`),q=Q(key);const ok=i===m;
+  if(ok){w.classList.remove('sel');w.classList.add('done','ok');b.classList.add('done','ok');$('#fb-'+key).innerHTML=`<b style="color:var(--ok)">✓ صحيح:</b> ${q.pairs[i][0]} ← ${q.pairs[i][1]}`;delete sel[key]}
+  else{b.classList.add('bad');setTimeout(()=>b.classList.remove('bad'),700);$('#fb-'+key).innerHTML='<b style="color:var(--bad)">✗ حاول مرة أخرى.</b>'}
+  mark(key+'-'+i,ok&&!st.done[key+'-'+i+'x']);if(!ok)st.done[key+'-'+i+'x']=1;});
+ document.querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{const key=b.dataset.pk,i=+b.dataset.i,j=+b.dataset.j,q=Q(key),k=key+'-'+i;if(st.done[k])return;
+  const r=$('#r-'+k);r.classList.add('done');r.querySelectorAll('button').forEach(x=>{x.disabled=true;if(+x.dataset.j===q.rows[i][1])x.classList.add('ok');else if(x===b)x.classList.add('bad')});mark(k,j===q.rows[i][1])});
+}
+function reveal(){document.querySelectorAll('.ans').forEach(a=>a.classList.add('show'));document.querySelectorAll('[data-sh]').forEach(b=>b.textContent='إخفاء الإجابة');
+ L[st.l].secs.forEach((s,si)=>s.q.forEach((q,qi)=>{const key=`${L[st.l].id}-${si}-${qi}`;
+  if(q.t==='mc')document.querySelectorAll(`[data-mc="${key}"]`).forEach(x=>{if(+x.dataset.j===q.k)x.classList.add('ok')});
+  if(q.t==='tf')document.querySelectorAll(`[data-tf="${key}"]`).forEach(x=>{if(+x.dataset.v===q.k)x.classList.add('ok')});
+  if(q.t==='multi')document.querySelectorAll(`[data-mu="${key}"]`).forEach(x=>{if(q.o[+x.dataset.j][1])x.classList.add('ok')});
+  if(q.t==='pick')q.rows.forEach((r,i)=>{const row=$(`#r-${key}-${i}`);row.classList.add('done');row.querySelectorAll('button').forEach(x=>{if(+x.dataset.j===r[1])x.classList.add('ok')})});
+  if(q.t==='vocab'){$('#fb-'+key).innerHTML=q.pairs.map(p=>`<b>${p[0]}</b>: ${p[1]}`).join(' — ')}
+ }))}
+
+function strip(h){return String(h).replace(/<u>(.*?)<\/u>/g,'«$1»').replace(/<[^>]+>/g,'')}
+function pkHTML(){
+ let h=`<div class="ph"><div><h1>مراجعة مهارات النحو والبلاغة — الصف الثامن</h1><span class="tag2">نموذج الإجابة</span></div><div>الفصل الدراسي الأول · 2026 – 2027</div></div>`;
+ L.forEach((l,li)=>{h+=`<h2>${li+1}. ${l.t} <span style="font-weight:500;font-size:12.5px;color:#555">(${l.s})</span></h2>`;
+  if(l.id==='test')h+=`<div style="border:1px solid #bbb;border-radius:6px;padding:6px 10px;font-family:Amiri,serif;font-size:15px">${strip(l.text)}</div>`;
+  let n=0;
+  l.secs.forEach(sec=>{h+=`<h3>${sec.h}</h3>`;
+   sec.q.forEach(q=>{n++;let a='';
+    if(q.t==='mc')a=`<b>(${'أبجد'[q.k]}) ${q.o[q.k]}</b>${q.w?` <span class="why">— ${strip(q.w)}</span>`:''}`;
+    else if(q.t==='tf')a=`<b>${q.k?'✓ صواب':'× خطأ'}</b> <span class="why">— ${strip(q.w)}</span>`;
+    else if(q.t==='open')a=q.a.split(' // ').map(x=>`<div>${x}</div>`).join('');
+    else if(q.t==='compare')a=`<table>${q.a.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('')}</table>`;
+    else if(q.t==='pick')a=`<table>${q.rows.map(r=>`<tr><td>${strip(r[0])} <span class="why">${strip(r[2])}</span></td><td>${q.opts[r[1]]}</td></tr>`).join('')}</table>`;
+    else if(q.t==='multi')a=`<b>${q.o.filter(o=>o[1]).map(o=>o[0]).join(' · ')}</b>`;
+    else if(q.t==='vocab')a=`<table>${q.pairs.map(p=>`<tr><td>${p[0]}</td><td>${p[1]}</td></tr>`).join('')}</table>`;
+    h+=`<div class="it"><span class="nn">${n}</span><div><div class="qq">${strip(q.q)}</div><div class="aa">${a}</div></div></div>`})})});
+ h+=`<div class="ft">إعداد المعلم: محمد السيد محمد</div>`;return h}
+
+
+let FULLON=false;
+function buildFull(key){
+ const keepL=st.l,keepT=st.teacher;let h='';
+ const hero=document.querySelector('.hero');
+ if(key)h+='<div class="keytag">نموذج الإجابة</div>';
+ if(hero)h+=hero.outerHTML;
+ L.forEach((l,i)=>{st.l=i;st.teacher=key;render();h+=$('#main').innerHTML});
+ st.l=keepL;st.teacher=keepT;render();
+ h+='<div class="ftr">إعداد المعلم: محمد السيد محمد</div>';
+ $('#full').innerHTML=h;
+ document.body.classList.remove('key','stu');document.body.classList.add('full',key?'key':'stu');FULLON=true}
+function printFull(key){buildFull(key);setTimeout(()=>window.print(),150)}
+$('#pkbtn').onclick=()=>printFull(true);
+$('#stubtn').onclick=()=>printFull(false);
+addEventListener('beforeprint',()=>{if(!FULLON)buildFull(!!st.teacher)});
+addEventListener('afterprint',()=>{FULLON=false;document.body.classList.remove('full','key','stu')});
+
+$('#teach').onclick=()=>{st.teacher=!st.teacher;render()};
+render();
+</script>
+</body>
+</html>

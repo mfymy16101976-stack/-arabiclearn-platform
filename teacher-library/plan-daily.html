@@ -1,0 +1,883 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>ملف التخطيط الدرسي</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: a teacher's binder — library of plan cards; each plan opens as the same ruled planning sheet as «عالم السعادة» */
+:root{
+  --bg:#f3f5f2; --sheet:#ffffff; --ink:#18241f; --muted:#5b6b63; --line:#d5ddd7;
+  --green:#1d5c45; --green-soft:#e3efe8; --gold:#b8862b; --gold-soft:#f7eedb;
+  --red:#9a3b1f; --red-soft:#f6ecd9; --blue:#245a8c; --blue-soft:#e4edf6;
+  --paper:#fcfdfb; --shadow:rgba(20,40,30,.35);
+  --cloth:#173f31; --cloth-2:#0f2b21; --cloth-3:#235241; --cloth-ink:#e9efe9; --foil:#d6b06a;
+  --display:"Reem Kufi","IBM Plex Sans Arabic",Tahoma,sans-serif;
+  --body:"IBM Plex Sans Arabic",Tahoma,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0f1513; --sheet:#17201c; --ink:#e6ece8; --muted:#9db0a6; --line:#2c3a33;
+  --green:#6cc19b; --green-soft:#1d3329; --gold:#e0b25a; --gold-soft:#33291a;
+  --red:#ee8a7f; --red-soft:#3a201d; --blue:#86b6e6; --blue-soft:#1b2a3a; --paper:#18221d; --shadow:rgba(0,0,0,.7); --cloth:#123326; --cloth-2:#0a1f17; --cloth-3:#1d4536; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1513; --sheet:#17201c; --ink:#e6ece8; --muted:#9db0a6; --line:#2c3a33;
+  --green:#6cc19b; --green-soft:#1d3329; --gold:#e0b25a; --gold-soft:#33291a;
+  --red:#ee8a7f; --red-soft:#3a201d; --blue:#86b6e6; --blue-soft:#1b2a3a; --paper:#18221d; --shadow:rgba(0,0,0,.7); --cloth:#123326; --cloth-2:#0a1f17; --cloth-3:#1d4536; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15.5px;line-height:1.75;direction:rtl}
+.wrap{max-width:1120px;margin:0 auto;padding-block:28px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.35}
+button,input,textarea,select{font-family:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.mast{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;font-size:13.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:12px}
+.mast b{color:var(--ink);font-weight:600}
+.hero{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:end;padding-block:22px 18px}
+.eyebrow{font-size:12.5px;letter-spacing:.04em;color:var(--green);font-weight:600}
+.hero h1{font-size:clamp(28px,5vw,46px);color:var(--ink)}
+.hero h1 span{color:var(--green)}
+.hero p{margin:6px 0 0;color:var(--muted);max-width:62ch}
+.stampwrap{display:flex;flex-direction:column;gap:10px;align-items:center}
+.datepanel{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px 12px;align-items:end;background:var(--gold-soft);border:1px solid var(--gold);border-radius:10px;padding:12px 14px;margin-bottom:16px}
+.datepanel .f input,.datepanel .f select{background:var(--sheet)}
+.dpact{display:flex;gap:8px}
+.stamp{border:2px solid var(--gold);color:var(--gold);border-radius:10px;padding:10px 16px;text-align:center;transform:rotate(-3deg);font-family:var(--display);min-width:150px}
+.stamp small{display:block;font-family:var(--body);font-size:12px}
+.stamp strong{font-size:22px;display:block}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.facts div{background:var(--sheet);padding:12px 14px;min-width:0}
+.facts span{display:block;font-size:12.5px;color:var(--muted)}
+.facts b{font-size:17px;font-variant-numeric:tabular-nums}
+
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-block:18px;font-size:13px;color:var(--muted)}
+.btn{border:1px solid var(--line);background:var(--sheet);color:var(--ink);border-radius:8px;padding:6px 12px;cursor:pointer;font-size:13.5px;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn:hover{border-color:var(--green)}
+.btn.primary{background:var(--green);color:var(--sheet);border-color:var(--green)}
+.btn.danger{color:var(--red)}
+.btn.danger.armed{background:var(--red);color:var(--sheet);border-color:var(--red)}
+.btn:disabled{opacity:.5;cursor:default}
+.spacer{flex:1}
+.status{font-size:13px;color:var(--muted)}
+
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:18px 20px;min-width:0}
+.card.wide{grid-column:1/-1}
+.card h2{font-size:19px;margin-bottom:10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.card h2 .tag{font-family:var(--body);font-size:11.5px;font-weight:600;background:var(--green-soft);color:var(--green);border-radius:20px;padding:1px 9px}
+.obj{font-size:18px;font-weight:600;color:var(--red);background:var(--red-soft);border-radius:8px;padding:10px 14px;margin:0}
+.q{border-right:3px solid var(--gold);padding:4px 12px;margin:6px 0;background:var(--gold-soft);border-radius:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--green);color:var(--green);border-radius:20px;padding:3px 12px;font-size:14px;background:transparent;cursor:pointer}
+.chip.static{cursor:default}
+.chip[aria-pressed="true"]{background:var(--green);color:var(--sheet)}
+.def{margin-top:10px;font-size:14.5px;min-height:1.7em}
+.levels{display:flex;flex-direction:column;gap:6px}
+.lv{display:grid;grid-template-columns:1fr 70px;gap:10px;align-items:center}
+.lv label{font-size:14.5px}
+.lv input{width:70px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:6px;padding:3px 6px;text-align:center;font-variant-numeric:tabular-nums}
+.lv.a label{color:var(--green)}.lv.b label{color:var(--gold)}.lv.c label{color:var(--red)}
+.sum{font-size:12.5px;color:var(--muted);margin-top:4px}
+
+.checks{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:6px 14px;list-style:none;margin:0;padding:0}
+.checks li button{all:unset;display:flex;gap:8px;align-items:flex-start;cursor:pointer;font-size:14.5px;line-height:1.55;padding:3px 0;color:var(--muted)}
+.checks li button:focus-visible{outline:2px solid var(--gold)}
+.checks .box{flex:none;width:17px;height:17px;border:1.5px solid var(--muted);border-radius:4px;margin-top:3px;display:grid;place-items:center;font-size:12px;line-height:1}
+.checks button[aria-pressed="true"]{color:var(--blue);font-weight:500}
+.checks button[aria-pressed="true"] .box{background:var(--blue);border-color:var(--blue);color:var(--sheet)}
+.checks button[aria-pressed="true"] .box::after{content:"✓"}
+.count{font-family:var(--body);font-size:12px;color:var(--muted);font-weight:400;margin-inline-start:auto}
+
+.flow{display:flex;flex-direction:column;margin-top:6px}
+.stage{display:grid;grid-template-columns:86px minmax(0,1fr);gap:16px;position:relative;padding-bottom:16px}
+.stage::before{content:"";position:absolute;right:42px;top:44px;bottom:0;width:2px;background:var(--line)}
+.stage:last-child::before{display:none}
+.time{text-align:center}
+.time .dot{width:58px;height:58px;margin:0 auto;border-radius:50%;background:var(--green-soft);color:var(--green);display:grid;place-items:center;font-family:var(--display);font-size:19px;border:2px solid var(--green);font-variant-numeric:tabular-nums;position:relative;z-index:1}
+.time small{display:block;font-size:11.5px;color:var(--muted);margin-top:4px}
+.stage.open .dot{background:var(--green);color:var(--sheet)}
+.stage-body{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--sheet);min-width:0}
+.stage-head{all:unset;box-sizing:border-box;display:flex;width:100%;justify-content:space-between;align-items:center;gap:10px;padding:12px 16px;cursor:pointer}
+.stage-head:focus-visible{outline:2px solid var(--gold)}
+.stage-head h3{font-size:17px}
+.stage-head .kind{font-size:12px;color:var(--muted)}
+.stage-head .arrow{transition:transform .2s;color:var(--muted)}
+.stage.open .arrow{transform:rotate(180deg)}
+.stage-detail{padding:0 16px 14px;display:none}
+.stage.open .stage-detail{display:block}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.cols h4{margin:0 0 4px;font-size:13px;color:var(--green)}
+.cols ul{margin:0;padding-inline-start:18px;font-size:14.5px}
+.cols > div{min-width:0}
+.note{font-size:13.5px;background:var(--blue-soft);border-radius:8px;padding:8px 12px;margin-top:10px}
+.note b{color:var(--blue)}
+.bar{display:flex;height:10px;border-radius:6px;overflow:hidden;margin-top:12px;background:var(--line)}
+.bar span{display:block}
+.legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:var(--muted);margin-top:6px}
+.sw{display:inline-block;width:9px;height:9px;border-radius:2px;margin-inline-end:4px}
+
+.stations{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:10px}
+.st{border:1px dashed var(--green);border-radius:10px;padding:10px 12px;font-size:14px;min-width:0}
+.st b{display:block;color:var(--green);font-family:var(--display);font-size:15px}
+
+.game{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+.game h4{margin:0;font-size:14px;color:var(--green)}
+.claim{font-size:15px;background:var(--bg);border-radius:8px;padding:10px 12px;margin:8px 0}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{border:1px solid var(--line);background:var(--sheet);color:var(--ink);border-radius:8px;padding:5px 12px;cursor:pointer;font-size:14px}
+.opt.ok{border-color:var(--green);background:var(--green-soft);color:var(--green)}
+.opt.no{border-color:var(--red);background:var(--red-soft);color:var(--red)}
+.fb{font-size:13.5px;min-height:1.6em;margin-top:6px;color:var(--muted)}
+
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.tab{border:1px solid var(--line);background:transparent;color:var(--muted);border-radius:20px;padding:4px 14px;cursor:pointer;font-size:14px}
+.tab[aria-selected="true"]{background:var(--ink);color:var(--sheet);border-color:var(--ink)}
+.panel ul{margin:0;padding-inline-start:18px}
+
+.reflect ol{margin:0;padding-inline-start:20px}
+.reflect li{margin-bottom:8px}
+.reflect li b{display:block;font-weight:600}
+.reflect li span{color:var(--blue)}
+.sign{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:22px;font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+.sign b{color:var(--ink)}
+
+/* library */
+.libbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-block:18px}
+.libbar input,.libbar select{border:1px solid var(--line);background:var(--sheet);color:var(--ink);border-radius:8px;padding:6px 10px;font-size:14px;min-width:0}
+.libbar input{flex:1 1 220px}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.plan{background:var(--sheet);border:1px solid var(--line);border-radius:12px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0;color:inherit;text-decoration:none}
+.plan:hover{border-color:var(--green)}
+.plan .meta{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12.5px;color:var(--muted)}
+.plan .meta b{color:var(--green);font-weight:600}
+.plan h3{font-size:19px}
+.plan h3 span{color:var(--green)}
+.plan p{margin:0;font-size:14px;color:var(--muted);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.plan .bar{margin-top:4px;height:7px}
+.plan .acts{display:flex;gap:8px;margin-top:4px}
+.empty{background:var(--sheet);border:1px dashed var(--line);border-radius:12px;padding:28px 20px;text-align:center;color:var(--muted)}
+.empty b{display:block;font-family:var(--display);font-size:20px;color:var(--ink);margin-bottom:4px}
+
+/* editor */
+.ed fieldset{border:1px solid var(--line);border-radius:12px;background:var(--sheet);padding:16px 18px;margin:0 0 16px;min-width:0}
+.ed legend{font-family:var(--display);font-size:18px;padding:0 6px;color:var(--green)}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.f{display:flex;flex-direction:column;gap:4px;min-width:0}
+.f label{font-size:13px;color:var(--muted);font-weight:500}
+.f input,.f textarea,.f select{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:7px 10px;font-size:14.5px;width:100%;line-height:1.6}
+.f textarea{min-height:84px;resize:vertical}
+.hint{font-size:12px;color:var(--muted)}
+.f + .f,.row + .f,.f + .row{margin-top:10px}
+.sted{border:1px solid var(--line);border-radius:10px;padding:12px;margin-top:10px;background:var(--bg)}
+.sted .f input,.sted .f textarea{background:var(--sheet)}
+.sted-head{display:flex;gap:8px;align-items:center;margin-bottom:8px;flex-wrap:wrap}
+.sted-head b{font-family:var(--display);color:var(--green)}
+.ckgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:4px 14px}
+.ckgrid label{display:flex;gap:8px;align-items:flex-start;font-size:14px;line-height:1.5;cursor:pointer}
+.ckgrid input{margin-top:4px;accent-color:var(--blue)}
+.ckh{font-weight:600;font-size:14.5px;margin:12px 0 6px}
+.ckh:first-child{margin-top:0}
+.inline{display:flex;gap:8px;align-items:center;font-size:14px;cursor:pointer}
+.err{color:var(--red);font-size:13.5px}
+.savebar{position:sticky;bottom:0;background:var(--bg);border-top:1px solid var(--line);padding-block:12px calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;align-items:center;flex-wrap:wrap;z-index:5}
+
+/* ---- the book ---- */
+.book{position:relative;background:var(--sheet);border:1px solid var(--line);border-radius:4px 14px 14px 4px;padding-block:34px 26px;padding-inline:clamp(18px,4vw,48px) clamp(30px,5vw,60px);margin-inline-start:8px;
+  box-shadow:-4px 4px 0 -1px var(--sheet),-4px 4px 0 0 var(--line),-8px 8px 0 -1px var(--sheet),-8px 8px 0 0 var(--line),0 18px 40px -24px var(--shadow)}
+.book::before{content:"";position:absolute;top:0;bottom:0;right:0;width:clamp(12px,2vw,20px);border-radius:0 14px 14px 0;background:linear-gradient(to left,var(--cloth-2),var(--cloth) 60%,var(--cloth-3));}
+.book.page-sheet{background:var(--paper);border:2px solid var(--gold)}
+.book.page-sheet::after{content:"";position:absolute;top:8px;bottom:8px;left:8px;right:calc(clamp(12px,2vw,20px) + 8px);border:1px solid var(--gold);border-radius:3px 8px 8px 3px;pointer-events:none;opacity:.7}
+.book.page-sheet > *{position:relative;z-index:1}
+.cover{border:2px solid var(--foil)}
+html{overflow-x:hidden}
+.tocfilt{display:flex;flex-wrap:wrap;gap:10px;margin-block:8px 4px}
+.seg{display:flex;flex-wrap:wrap;border:1px solid var(--gold);border-radius:20px;overflow:hidden}
+.segb{border:0;background:transparent;color:var(--ink);padding:5px 14px;font-size:13.5px;cursor:pointer;border-inline-start:1px solid var(--gold)}
+.segb:first-child{border-inline-start:0}
+.segb[aria-pressed="true"]{background:var(--gold);color:var(--sheet);font-weight:600}
+.thead{margin-top:20px;padding:8px 12px;border-bottom:2px solid var(--gold);font-family:var(--display);font-size:20px;color:var(--green)}
+.thead:first-child{margin-top:4px}
+.runhead{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;color:var(--muted);border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:6px;letter-spacing:.02em}
+.runhead b{color:var(--green);font-weight:600}
+.pager{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:22px;border-top:1px solid var(--line);padding-top:12px;font-size:13.5px;color:var(--muted)}
+.pager .pg{font-family:var(--display);color:var(--ink);font-variant-numeric:tabular-nums}
+.pager a{min-width:0}
+.pager .ghost{visibility:hidden}
+
+.cover{background:var(--cloth);color:var(--cloth-ink);border-color:var(--cloth-3);padding-block:clamp(36px,7vw,72px)}
+.cover .frame{border:1px solid var(--foil);outline:1px solid var(--foil);outline-offset:6px;border-radius:6px;padding:clamp(22px,5vw,48px) clamp(16px,4vw,40px);text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center;margin:8px}
+.cover .ministry{font-size:13px;letter-spacing:.06em;opacity:.85}
+.cover h1{font-size:clamp(34px,7vw,64px);color:var(--foil);line-height:1.25}
+.cover .orn{color:var(--foil);font-size:20px;letter-spacing:.6em;opacity:.9}
+.cover .sub{font-size:16px}
+.cover .who{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 22px;font-size:14px;opacity:.9}
+.cover .who b{color:var(--foil);font-weight:600}
+.cover .vol{border:1px solid var(--foil);color:var(--foil);border-radius:30px;padding:4px 16px;font-size:13.5px;font-variant-numeric:tabular-nums}
+.cover .open{background:var(--foil);color:var(--cloth);border-color:var(--foil);font-weight:600}
+
+.toc h2.ttl{font-size:clamp(26px,4vw,34px);margin:6px 0 4px}
+.toc .lede{color:var(--muted);margin:0 0 14px;font-size:14.5px}
+.toc ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.dhead{margin-top:16px;padding:6px 12px;background:var(--gold-soft);border-radius:6px;font-family:var(--display);color:var(--gold);font-size:16px}
+.dhead:first-child{margin-top:0}
+.trow{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:10px;align-items:center;padding-block:10px;border-bottom:1px solid var(--line)}
+.trow .num{font-family:var(--display);font-size:20px;color:var(--gold);text-align:center;font-variant-numeric:tabular-nums}
+.trow .mid{display:flex;align-items:baseline;gap:8px;min-width:0}
+.trow .t{color:var(--ink);text-decoration:none;font-family:var(--display);font-size:18px;min-width:0;overflow-wrap:anywhere}
+.trow .t:hover{color:var(--green)}
+.trow .t small{display:block;font-family:var(--body);font-size:12.5px;color:var(--muted)}
+.trow .lead{flex:1;border-bottom:2px dotted var(--line);min-width:16px;transform:translateY(-6px)}
+.trow .pg{font-variant-numeric:tabular-nums;color:var(--muted);font-size:14px}
+.trow .end{display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.pill{font-size:12px;font-weight:600;border-radius:20px;padding:2px 10px;white-space:nowrap}
+.pill.ready{background:var(--green-soft);color:var(--green)}
+.pill.pending{background:var(--gold-soft);color:var(--gold)}
+.pill.gen{background:var(--blue-soft);color:var(--blue)}
+.pill.err{background:var(--red-soft);color:var(--red)}
+.btn.sm{padding:3px 10px;font-size:12.5px}
+
+.adder{margin-top:22px;border:1px dashed var(--green);border-radius:12px;padding:16px 18px;background:var(--bg)}
+.adder h3{font-size:19px;color:var(--green);margin-bottom:4px}
+.adder p{margin:0 0 10px;font-size:13.5px;color:var(--muted)}
+.adder .f input,.adder .f textarea{background:var(--sheet)}
+.adder textarea#a_titles{min-height:110px}
+
+.pend{display:flex;flex-direction:column;gap:14px;align-items:flex-start;padding-block:18px}
+.pend .big{font-size:clamp(30px,6vw,48px)}
+.prog{width:100%;max-width:520px;height:8px;border-radius:6px;background:var(--line);overflow:hidden}
+.prog span{display:block;height:100%;background:var(--blue);transition:width .3s}
+.pend .f{width:100%;max-width:640px}
+
+@media (max-width:820px){
+  .facts{grid-template-columns:repeat(2,1fr)}
+  .grid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:520px){
+  .hero{grid-template-columns:1fr}
+  .stampwrap{align-items:flex-start}
+  .cols{grid-template-columns:1fr}
+  .stage{grid-template-columns:62px minmax(0,1fr);gap:10px}
+  .time .dot{width:48px;height:48px;font-size:16px}
+  .stage::before{right:30px}
+  .shelf{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <div class="mast">
+    <span>وزارة التربية والتعليم — <b>نطاق 3-6</b></span>
+    <span><b>مدرسة الأمير للتعليم الثانوي ح3 بنين</b></span>
+    <span>المعلم: <b id="mTeacher">محمد السيد محمد</b></span>
+  </div>
+
+  <!-- LIBRARY -->
+  <section id="vLib">
+    <div class="book cover" style="margin-top:22px">
+      <div class="frame">
+        <div class="ministry">وزارة التربية والتعليم · مدرسة الأمير للتعليم الثانوي ح3 بنين</div>
+        <div class="orn" aria-hidden="true">◆ ◆ ◆</div>
+        <h1>ملف التخطيط الدرسي</h1>
+        <div class="sub">اللغة العربية · العام الدراسي 2026 – 2027</div>
+        <div class="who"><span>إعداد المعلم: <b id="cTeacher">محمد السيد محمد</b></span><span>مديرة المدرسة: <b id="cPrincipal">أ / مريم عبيد عيسى الغربي</b></span></div>
+        <div class="vol" id="libCount" aria-live="polite">جارٍ فتح الكتاب…</div>
+        <a class="btn open" href="#toc">افتح الفهرس</a>
+      </div>
+    </div>
+
+    <div class="book page-sheet toc" id="toc" style="margin-top:28px">
+      <div class="runhead"><span><b>الفهرس</b></span><span>ملف التخطيط الدرسي</span></div>
+      <h2 class="ttl">الفهرس</h2>
+      <p class="lede">كل درس فصلٌ في الكتاب. أدرج عنوان الدرس، ويُصمَّم تخطيطه كاملًا بنمط «عالم السعادة»، ثم يُضاف صفحةً جديدة.</p>
+      <div class="tocfilt" id="tocFilt"></div>
+      <div class="toolbar" style="margin-top:0" id="tocBar"></div>
+      <ol id="shelf"></ol>
+
+      <form class="adder" id="adder" novalidate>
+        <h3>إدراج دروس جديدة</h3>
+        <p>اكتب عنوان كل درس في سطر مستقل. البيانات الأخرى اختيارية وتساعد على تصميم أدق.</p>
+        <div class="f"><label for="a_titles">عناوين الدروس *</label><textarea id="a_titles" placeholder="الوصفة الخضراء&#10;رسالة إلى صديق"></textarea></div>
+        <div class="row">
+          <div class="f"><label for="a_domain">المجال</label><select id="a_domain"><option>القراءة</option><option>الاستماع</option><option>المحادثة</option><option>الكتابة</option><option>النحو</option><option>البلاغة</option><option>المراجعة</option><option value="">أخرى</option></select></div>
+          <div class="f"><label for="a_genre">نوع النص</label><input id="a_genre" type="text" placeholder="مثل: قصة قصيرة"></div>
+          <div class="f"><label for="a_unit">الوحدة / المحور</label><input id="a_unit" type="text" placeholder="مثل: نصوص حولنا"></div>
+          <div class="f"><label for="a_grade">الصف</label><input id="a_grade" type="text"></div>
+          <div class="f"><label for="a_term">الفصل الدراسي</label><select id="a_term"><option value="1">الفصل الدراسي الأول</option><option value="2">الفصل الدراسي الثاني</option><option value="3">الفصل الدراسي الثالث</option></select></div>
+          <div class="f"><label for="a_date">تاريخ التنفيذ</label><input id="a_date" type="date"><span class="hint">للدرس الأول؛ عدّل الباقي لاحقًا</span></div>
+        </div>
+        <div class="f"><label for="a_notes">ملاحظات للتصميم</label><textarea id="a_notes" placeholder="مثل: نوع النص، المهارة المستهدفة، نواتج التعلّم من الدليل، أو فقرة من نص الدرس"></textarea></div>
+        <label class="inline" style="margin-top:10px"><input type="checkbox" id="a_auto" checked> صمّم التخطيطات فور الإدراج</label>
+        <div class="toolbar" style="margin-bottom:0"><button class="btn primary" type="submit" id="a_go">إدراج في الفهرس</button><span class="err" id="a_err" aria-live="polite"></span></div>
+      </form>
+      <div class="pager"><span class="ghost">.</span><span class="pg">صفحة 2</span><span class="ghost">.</span></div>
+    </div>
+  </section>
+
+  <!-- PLAN -->
+  <section id="vPlan" hidden></section>
+
+  <!-- EDITOR -->
+  <section id="vEdit" hidden></section>
+</div>
+
+<script>
+const LISTS={
+  skills:{t:"مهارات التعلّم المستهدفة",wide:1,items:["المسؤولية عن التعلّم الذاتي","الاستقصاء والبحث","التفاعل والتعاون ومهارات التواصل","التفكير النقدي","تطبيق التعلّم في سياقات حياتية واقعية","حل المشكلات","إجراء روابط تكاملية بين مجالات التعلّم","استخدام تقنيات التعلّم","تحديد الأهداف والمتابعة الذاتية","ما وراء المعرفة"]},
+  strat:{t:"استراتيجيات التدريس",wide:1,items:["الدعامات التعليمية","تعليم الأقران","الممارسة الموجهة (أنا أفعل / نحن نفعل / أنت تفعل)","التعلّم المتمايز","التعلّم التجريبي","التعلّم الاستكشافي","العمل الجماعي (العصف الذهني، تبادل الأدوار، تمثيل الأدوار)","التعلّم القائم على اللعب","التعليم القائم على الاستفسار","فكّر – زاوج – شارك","المقاعد المرنة","النمذجة","التعلّم النشط (الاستجواب المتبادل، إجراء التوقعات)","عرض الطالب","التدريس الذي يقوده الطالب"]},
+  assess:{t:"أساليب التقييم التكويني",items:["فكّر – زاوج – شارك","التغذية الراجعة الكتابية","تذاكر الخروج","التقييم الذاتي للطالب","الاختبار","بطاقات إشارات المرور","تقييم الأقران","دفاتر التعلّم","الملاحظات","التغذية الراجعة الشفهية","سجلات التأمل"]},
+  hots:{t:"مهارات التفكير العليا",items:["التحليل","استنباط القيم","التقييم","تجميع المعلومات","التفكير المنطقي","بناء الحجج","الربط بين المفاهيم"]},
+  c21:{t:"الابتكار / مهارات القرن 21 / الكفاءات العالمية",wide:1,items:["الإبداع والابتكار","المسؤولية المدنية","الاستخدام الأخلاقي للأدوات الرقمية","استخدام تقنيات التعلّم","المهارات الإعلامية والمعلوماتية","التعاون الرقمي","الكفاءات العالمية","القدرة على التكيف والمرونة","المرونة والتنظيم العاطفي","الهوية الثقافية لدولة الإمارات العربية المتحدة","المبادرة والتوجيه الذاتي","الذكاء الاصطناعي","القيم الإسلامية"]},
+  digital:{t:"الاستراتيجيات التربوية الرقمية وتكامل الأدوات",items:["دعم التعلّم المخصص أو التكيفي (تلبية مستويات القدرات المختلفة)","تقديم تغذية راجعة فورية أو تتبّع تقدم الطلاب","زيادة التفاعل والمشاركة النشطة","التعلّم المستمر خلال الأزمات","تطوير مهارات رقمية محددة (التعاون، التواصل، الثقافة الرقمية، الإبداع)","مرتبط بوضوح بهدف الدرس","محدد بوقت وموجّه لتجنب التشتت","متوافق مع احتياجات الطلاب ومستواهم وأسلوب تعلّمهم","يفهم الطلاب «لماذا» يتم استخدام الأداة","مدمج ضمن النشاط (ليس إضافة منفصلة)"]},
+  arr:{t:"استراتيجيات التعلّم (الترتيب الصفي)",items:["فردي","محطات عمل (تناوب بين الأنشطة وتحليل الأداء)","أزواج","مرنة","مجموعات ألف","غرف فرعية داخل اجتماع (التميز)"]}
+};
+const REFLECT_Q=["كيف ساهمت بيانات التقييم التكويني من الدروس السابقة في تخطيط هذا الدرس؟","كيف ستوجّه تحليلات منصة ألف لهذا الدرس عملية تخطيط الدروس القادمة؟","ما نوع التدخل أو التسريع المطلوب تقديمه للطلبة استنادًا إلى البيانات التكوينية المتوفرة؟"];
+const DIFF_T=["أصحاب الهمم","الطلاب الموهوبون","الدعم الإضافي"];
+const COLORS=["var(--gold)","var(--green)","var(--blue)","var(--red)","var(--muted)"];
+const MONTHS=["يناير","فبراير","مارس","أبريل","مايو","يونيو","يوليو","أغسطس","سبتمبر","أكتوبر","نوفمبر","ديسمبر"];
+const DAYS=["الأحد","الإثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+const SKELETON=[
+  {t:5,name:"التهيئة والتقويم القبلي",kind:"إثارة الدافعية"},
+  {t:10,name:"القراءة والعرض",kind:"عرض ونمذجة"},
+  {t:15,name:"محطات العمل",kind:"مجموعات · تعلّم نشط",stations:true},
+  {t:8,name:"عرض الطلاب والمناقشة",kind:"عرض الطالب"},
+  {t:7,name:"الختام وتذكرة الخروج",kind:"تقويم ختامي"}
+];
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rich=s=>{s=String(s??"");const i=s.indexOf(":");return (i>0&&i<34)?"<b>"+esc(s.slice(0,i+1))+"</b>"+esc(s.slice(i+1)):esc(s);};
+const parseD=iso=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(iso||"");return m?[+m[1],+m[2],+m[3]]:null;};
+const fmtDate=iso=>{const d=parseD(iso);return d?d[2]+" "+MONTHS[d[1]-1]+" "+d[0]:"—";};
+const dayName=iso=>{const d=parseD(iso);return d?DAYS[new Date(Date.UTC(d[0],d[1]-1,d[2])).getUTCDay()]:"—";};
+const dayOf=p=>(p&&p.day)||dayName(p&&p.date);
+const total=p=>(p.stages||[]).reduce((a,s)=>a+(+s.t||0),0);
+const barHTML=p=>{const T=total(p)||1;return (p.stages||[]).map((s,i)=>'<span style="width:'+((+s.t||0)/T*100)+'%;background:'+COLORS[i%5]+'"></span>').join("");};
+const lines=v=>String(v||"").split("\n").map(x=>x.trim()).filter(Boolean);
+const pairs=v=>lines(v).map(l=>{const i=l.indexOf(":");return i>0?[l.slice(0,i).trim(),l.slice(i+1).trim()]:[l,""];});
+
+let db=null,sample=null,canWrite=true,downloads=null,plans=new Map(),loaded=false,loadFailed=false,curView="",curId=null;
+let ui={open:new Set([0]),tab:0,gi:0,score:0};
+
+/* ---------- book & table of contents ---------- */
+const DOMAINS=["القراءة","الاستماع","المحادثة","الكتابة","النحو","البلاغة","المراجعة"];
+const timeLbl=T=>T>45&&T%45===0?(T/45)+" حصص · "+T+" دقيقة":T+" دقيقة";
+const gIdx=g=>{g=g||"";return /الثامن/.test(g)?8:/التاسع/.test(g)?9:/العاشر/.test(g)?10:/الحادي عشر/.test(g)?11:/الثاني عشر/.test(g)?12:99;};
+const tIdx=t=>(+t>=1&&+t<=3)?+t:9;
+const dIdx=d=>{const i=DOMAINS.indexOf(d||"");return i<0?DOMAINS.length:i;};
+const isReady=p=>p&&p.status!=="pending"&&(p.stages||[]).length>0;
+function sorted(){return [...plans.entries()].sort((a,b)=>(b[1].date||"").localeCompare(a[1].date||""));}
+function book(){return [...plans.entries()].sort((a,b)=>(gIdx(a[1].grade)-gIdx(b[1].grade))||(a[1].grade||"").localeCompare(b[1].grade||"")||(tIdx(a[1].term)-tIdx(b[1].term))||(dIdx(a[1].domain)-dIdx(b[1].domain))||((a[1].order??0)-(b[1].order??0))||(a[1].date||"").localeCompare(b[1].date||"")||a[0].localeCompare(b[0]));}
+const nextOrder=()=>Math.max(0,...[...plans.values()].map(p=>+p.order||0))+1;
+function latest(){return (sorted().find(([,p])=>isReady(p))||sorted()[0]||[])[1]||{};}
+function stateOf(id,p){const g=gen.get(id);if(g&&!g.err)return '<span class="pill gen">جارٍ التصميم…</span>';if(g&&g.err)return '<span class="pill err">تعذّر التصميم</span>';return isReady(p)?'<span class="pill ready">مكتمل</span>':'<span class="pill pending">بانتظار التصميم</span>';}
+let tocG=null,tocT=0;
+function renderLib(){
+  const all=book(),L=latest(),sh=$("#shelf");
+  $("#cTeacher").textContent=L.teacher||"محمد السيد محمد";$("#cPrincipal").textContent=L.principal||"أ / مريم عبيد عيسى الغربي";
+  const ready=all.filter(([,p])=>isReady(p)).length;
+  const gs=[...new Set(all.map(([,p])=>p.grade||"بلا صف"))];
+  if(!gs.includes(tocG)){const cnt=g=>all.filter(([,p])=>(p.grade||"بلا صف")===g).length;tocG=gs.slice().sort((a,b)=>cnt(b)-cnt(a))[0]||null;}
+  if(!$("#a_grade").value&&(tocG||L.grade))$("#a_grade").value=tocG&&tocG!=="بلا صف"?tocG:L.grade;
+  $("#libCount").textContent=!loaded?"جارٍ فتح الكتاب…":(all.length?("يضم "+all.length+" درسًا · "+ready+" تخطيطًا مكتملًا"):"كتاب جديد بلا دروس بعد");
+  const idx=new Map(all.map(([id],i)=>[id,i]));
+  const list=all.filter(([,p])=>(p.grade||"بلا صف")===tocG&&(!tocT||+p.term===tocT));
+  const pend=all.filter(([id,p])=>!isReady(p)&&!gen.has(id));
+  const exp=list.filter(([,p])=>isReady(p));
+  $("#tocFilt").innerHTML=gs.length?'<div class="seg" role="group" aria-label="الصف">'+gs.map(g=>'<button type="button" class="segb" data-g="'+esc(g)+'" aria-pressed="'+(g===tocG)+'">'+esc(g)+'</button>').join("")+'</div><div class="seg" role="group" aria-label="الفصل الدراسي">'+["كل الفصول","الفصل الأول","الفصل الثاني","الفصل الثالث"].map((t,i)=>'<button type="button" class="segb" data-t="'+i+'" aria-pressed="'+(i===tocT)+'">'+t+'</button>').join("")+'</div>':'';
+  $("#tocFilt").querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{tocG=b.dataset.g;renderLib();});
+  $("#tocFilt").querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{tocT=+b.dataset.t;renderLib();});
+  const scope=esc((tocG||"")+(tocT?" · "+TERMS[tocT-1]:""));
+  $("#tocBar").innerHTML=(downloads&&exp.length?'<button class="btn primary" type="button" id="pdfAll">تنزيل '+scope+' PDF ('+exp.length+')</button><button class="btn" type="button" id="htmlAll">نسخة HTML للطباعة</button>':'')+(canWrite?'<a class="btn" href="#new">+ تخطيط يدوي</a>':'')+(canWrite&&sample&&pend.length>1?'<button class="btn" type="button" id="allBtn">صمّم كل الدروس المنتظرة ('+pend.length+')</button>':'')+(canWrite&&!sample&&pend.length?'<span class="status">التصميم التلقائي غير متاح في هذا العرض؛ يمكنك كتابة التخطيط يدويًا.</span>':'')+'<span class="status" id="tocStatus" aria-live="polite"></span>';
+  const ab=$("#allBtn");if(ab)ab.onclick=()=>designAll(pend.map(x=>x[0]));
+  const sayT=t=>{const e=$("#tocStatus");if(e)e.textContent=t;};
+  const meta={grade:tocG||"",term:tocT?TERMS[tocT-1]:"الفصول الدراسية الثلاثة",teacher:L.teacher||"",principal:L.principal||""};
+  const fname="ملف التخطيط الدرسي - "+(tocG||"")+(tocT?" - "+TERMS[tocT-1]:"");
+  const pa=$("#pdfAll");if(pa)pa.onclick=()=>exportPlans(exp,fname,meta,"pdf",sayT);
+  const ha=$("#htmlAll");if(ha)ha.onclick=()=>exportPlans(exp,fname,meta,"html",sayT);
+  $("#adder").hidden=!canWrite||!db;
+  if(!db&&loadFailed){sh.innerHTML='<li class="empty">تعذّر فتح الكتاب هنا. افتح الصفحة من حسابك في Claude لعرض التخطيطات وحفظها.</li>';return;}
+  if(!loaded){sh.innerHTML='<li class="empty">جارٍ تحميل الفهرس…</li>';return;}
+  if(!all.length){sh.innerHTML='<li class="empty"><b>الفهرس فارغ</b>أدرج عناوين الدروس في النموذج أدناه.</li>';return;}
+  if(!list.length){sh.innerHTML='<li class="empty"><b>لا دروس في '+scope+'</b>اختر فصلًا آخر، أو أدرج دروسًا لهذا الفصل.</li>';return;}
+  let lastT=null,lastD=null,k=0;
+  sh.innerHTML=list.map(([id,p])=>{const tn=termName(p.term),d=DOMAINS.includes(p.domain)?p.domain:"دروس أخرى";let h="";
+    if(tn!==lastT){lastT=tn;lastD=null;h+='<li class="thead"><span>'+esc(tn)+'</span></li>';}
+    if(d!==lastD){lastD=d;k=0;h+='<li class="dhead"><span>'+esc(d)+'</span></li>';}k++;
+    const g=gen.get(id),busy=g&&!g.err;
+    return h+'<li class="trow"><span class="num">'+k+'</span><span class="mid"><a class="t" href="#plan-'+id+'">'+esc(p.lesson||"بلا عنوان")+'<small>'+esc([p.genre,p.bookPage?"ص "+p.bookPage+" في الكتاب المدرسي":"",(p.date||p.day)?(dayOf(p)+" "+(p.date?fmtDate(p.date):"")).trim():""].filter(Boolean).join(" · "))+'</small></a><span class="lead" aria-hidden="true"></span><span class="pg">'+(idx.get(id)+3)+'</span></span><span class="end">'+stateOf(id,p)+(canWrite&&sample&&!isReady(p)&&!busy?'<button class="btn sm primary" type="button" data-design="'+id+'">صمّم</button>':'')+'</span></li>';}).join("");
+  sh.querySelectorAll("[data-design]").forEach(b=>b.onclick=()=>design(b.dataset.design));
+}
+$("#adder").onsubmit=async e=>{
+  e.preventDefault();
+  const titles=lines($("#a_titles").value),err=$("#a_err"),btn=$("#a_go");
+  if(!titles.length){err.textContent="اكتب عنوان درس واحد على الأقل.";return;}
+  if(!db){err.textContent="لا يمكن الحفظ في هذا العرض.";return;}
+  const L=latest(),base=nextOrder(),stamp=Date.now().toString(36),ids=[];
+  btn.disabled=true;err.textContent="";
+  try{
+    for(let i=0;i<titles.length;i++){
+      const id="p"+stamp+i;
+      const d={status:"pending",order:base+i,lesson:titles[i],domain:$("#a_domain").value,genre:$("#a_genre").value.trim(),term:+$("#a_term").value||1,unit:$("#a_unit").value.trim(),grade:$("#a_grade").value.trim()||L.grade||"",subject:L.subject||"اللغة العربية",date:i===0?$("#a_date").value:"",week:"",students:L.students??null,sen:L.sen??null,teacher:L.teacher||"محمد السيد محمد",principal:L.principal||"أ / مريم عبيد عيسى الغربي",notes:$("#a_notes").value.trim(),levels:{},updatedAt:new Date().toISOString()};
+      await db.doc("plans/"+id).set(d);plans.set(id,d);ids.push(id);
+    }
+    $("#a_titles").value="";$("#a_notes").value="";$("#a_date").value="";
+    renderLib();
+    if($("#a_auto").checked&&sample)designAll(ids);
+    else if($("#a_auto").checked&&!sample)err.textContent="أُدرجت الدروس. التصميم التلقائي غير متاح في هذا العرض.";
+  }catch(x){err.textContent=x&&x.code==="quota_exceeded"?"امتلأت مساحة الكتاب. احذف دروسًا قديمة.":"لم يكتمل الإدراج. تحقّق من الاتصال وحاول مرة أخرى.";}
+  btn.disabled=false;
+};
+
+/* ---------- designing a plan with Claude ---------- */
+const gen=new Map();
+const CONTENT_KEYS=["intro","objective","questions","vocab","stages","stations","activity","diff","lists","dpurpose","resources","links","reflect"];
+function example(){
+  const e=plans.get("alam-alsaada")&&isReady(plans.get("alam-alsaada"))?plans.get("alam-alsaada"):latest();
+  const o={};CONTENT_KEYS.forEach(k=>o[k]=e[k]);return {meta:{lesson:e.lesson,unit:e.unit,grade:e.grade},plan:o};
+}
+function promptFor(p){
+  const ex=example(),allowed={};Object.keys(LISTS).forEach(k=>allowed[k]=LISTS[k].items);
+  return "أنت معلم لغة عربية خبير في منهج وزارة التربية والتعليم في الإمارات، تكتب تخطيطات يومية للحصص بدقة وعمق.\n\n"+
+  "اكتب تخطيطًا يوميًا كاملًا لحصة مدتها 45 دقيقة للدرس الآتي:\n- اسم الدرس: «"+p.lesson+"»\n- المجال: "+(p.domain||"القراءة")+(p.genre?"، نوع النص: "+p.genre:"")+(p.bookPage?"، صفحة "+p.bookPage+" في الكتاب المدرسي":"")+"\n- الوحدة/المحور: "+(p.unit||"غير محددة")+"\n- الصف: "+(p.grade||"الصف التاسع")+"\n- عدد الطلاب: "+(p.students??"غير محدد")+"، منهم "+(p.sen??"0")+" من أصحاب الهمم\n"+(p.notes?"- ملاحظات المعلم ونص الدرس: "+p.notes+"\n":"")+
+  "\nالتزم بنمط التخطيط النموذجي الآتي حرفيًا في البنية وعدد البنود وعمق التفاصيل ولغة الصياغة، لكن اجعل كل المحتوى خاصًا بالدرس الجديد ومناسبًا لنوع نصه ومهارته. لا تنسخ عبارات خاصة بدرس المثال.\n"+
+  "التخطيط النموذجي (درس «"+ex.meta.lesson+"»):\n"+JSON.stringify(ex.plan)+"\n\n"+
+  "قواعد:\n1. خمس مراحل في الغالب، ومجموع t يساوي 45 تمامًا. كيّف المراحل بحسب المجال: القراءة (تهيئة وتقويم قبلي، قراءة ونمذجة، محطات عمل، عرض ومناقشة، ختام)، الاستماع (ما قبل الاستماع، الاستماع الأول، الاستماع الثاني ومحطات الفهم، المناقشة، الختام)، المحادثة (التهيئة، النموذج والمعايير، التحضير في المجموعات، الأداء والتقييم بالأقران، الختام)، الكتابة (التهيئة وتحليل النموذج، التخطيط، كتابة المسودة، المراجعة والتحرير، المشاركة والختام)، النحو والبلاغة (التهيئة، استقراء الأمثلة، استنتاج القاعدة، التطبيق في محطات، الختام). وفي الشعر والحديث اعتنِ بالقراءة الجهرية المعبّرة وشرح المعاني والصور.\n2. كل مرحلة: name, kind, t, teacher (2-3 بنود), student (2 بنود), note تبدأ بتسمية مثل «تقويم قبلي:» أو «تقويم بنائي:» أو «تقويم ختامي:» أو «سؤال تحليلي:» أو «قيمة مستنبطة:»، و stations=true لمرحلة واحدة فقط هي مرحلة المحطات.\n3. vocab مصفوفة أزواج [المصطلح، تعريف مبسّط] من 4 مفردات. stations 4 أزواج [اسم المحطة، المهمة].\n4. activity نشاط تفاعلي تصنيفي: {title, types: 3-4 خيارات, items: 4 عناصر [العبارة، الإجابة الصحيحة من types، تعليق قصير]} مرتبط بمهارة الدرس.\n5. diff ثلاث مصفوفات بالترتيب: أصحاب الهمم، الموهوبون، الدعم الإضافي؛ يبدأ أول بند بتسمية قبل النقطتين حين يلزم.\n6. lists: لكل مفتاح اختر البنود المناسبة بنصها الحرفي من القوائم المسموحة فقط:\n"+JSON.stringify(allowed)+"\n7. reflect ثلاث إجابات قصيرة لأسئلة التأمل بالترتيب: "+REFLECT_Q.join(" / ")+"\n8. objective جملة واحدة بصيغة «يحدّد/يحلّل...» مثل المثال، و questions سؤالان.\n\n"+
+  "أعد JSON فقط، كائنًا واحدًا بالمفاتيح: "+CONTENT_KEYS.join(", ")+". لا تكتب أي نص خارج JSON.";
+}
+function normalize(o){
+  if(!o||typeof o!=="object")throw {code:"invalid_json"};
+  const A=x=>Array.isArray(x)?x:[],S=x=>typeof x==="string"?x.trim():(typeof x==="number"?String(x):"");
+  const pair=v=>Array.isArray(v)?[S(v[0]),S(v[1])]:[S(v&&(v.term||v.name||v.w||v[0])),S(v&&(v.def||v.desc||v.d||v[1]))];
+  const stages=A(o.stages).map(s=>({t:Math.max(1,Math.round(+s.t||5)),name:S(s.name),kind:S(s.kind),teacher:A(s.teacher).map(S).filter(Boolean),student:A(s.student).map(S).filter(Boolean),note:S(s.note),stations:!!s.stations})).filter(s=>s.name);
+  if(!stages.length)throw {code:"invalid_json"};
+  const act=o.activity||{},items=A(act.items).map(i=>Array.isArray(i)?i.map(S):[S(i.c||i.text),S(i.a||i.answer),S(i.w||i.why)]).filter(i=>i[0]&&i[1]);
+  const types=[...new Set([...A(act.types).map(S),...items.map(i=>i[1])].filter(Boolean))];
+  const lists={};Object.keys(LISTS).forEach(k=>{const got=new Set(A((o.lists||{})[k]).map(S));lists[k]=LISTS[k].items.filter(x=>got.has(x));});
+  const diff=[0,1,2].map(i=>A(A(o.diff)[i]).map(S).filter(Boolean));
+  return {intro:S(o.intro),objective:S(o.objective),questions:A(o.questions).map(S).filter(Boolean),vocab:A(o.vocab).map(pair).filter(v=>v[0]),stages,stations:A(o.stations).map(pair).filter(v=>v[0]),activity:{title:S(act.title),types,items},diff,lists,dpurpose:S(o.dpurpose),resources:A(o.resources).map(S).filter(Boolean),links:S(o.links),reflect:[0,1,2].map(i=>S(A(o.reflect)[i]))};
+}
+function errText(e){const c=e&&e.code;return c==="not_granted"?"لم يُسمح للصفحة بطلب التصميم. اسمح بذلك من نافذة الأذونات ثم أعد المحاولة.":c==="rate_limited"?"وصلت إلى حد الاستخدام مؤقتًا. أعد المحاولة بعد قليل.":c==="invalid_json"?"جاء التصميم ناقصًا. اضغط «صمّم» مرة أخرى.":"تعذّر التصميم الآن. اضغط «صمّم» مرة أخرى.";}
+function refreshGen(id){if(curView==="lib")renderLib();else if(curView==="plan"&&curId===id)renderPlan(id);}
+async function design(id){
+  const p=plans.get(id);if(!p||!sample||!db||(gen.get(id)&&!gen.get(id).err))return false;
+  gen.set(id,{n:0});refreshGen(id);
+  try{
+    const out=await sample.json(promptFor(p),{cache:false,onText:({text})=>{const g=gen.get(id);if(!g)return;g.n=text.length;const el=document.getElementById("prog-"+id);if(el){el.style.width=Math.min(96,g.n/110)+"%";}const t=document.getElementById("progt-"+id);if(t)t.textContent="يُكتب الآن… "+g.n.toLocaleString("ar-AE")+" حرفًا";}});
+    const clean=normalize(out);
+    const patch={...clean,status:"ready",updatedAt:new Date().toISOString()};if(!plans.get(id).term)patch.term=1;
+    await db.doc("plans/"+id).update(patch);
+    plans.set(id,{...plans.get(id),...patch});gen.delete(id);refreshGen(id);return true;
+  }catch(e){gen.set(id,{err:errText(e)});refreshGen(id);return false;}
+}
+async function designAll(ids){for(const id of ids){const ok=await design(id);if(!ok)break;}}
+
+/* ---------- plan view ---------- */
+function renderPlan(id){
+  const p=plans.get(id),v=$("#vPlan");
+  if(!p){v.innerHTML='<div class="toolbar"><a class="btn" href="#">← كل التخطيطات</a></div><div class="empty"><b>'+(loaded?"هذا التخطيط غير موجود":"جارٍ التحميل…")+'</b>'+(loaded?"ربما حُذف. ارجع إلى الفهرس.":"")+'</div>';return;}
+  if(!isReady(p))return renderPending(id,p);
+  const N=nav(id);
+  $("#mTeacher").textContent=p.teacher||"—";
+  const T=total(p),L=p.lists||{},D=p.diff||[[],[],[]];
+  let from=0;
+  const stagesHTML=(p.stages||[]).map((s,i)=>{
+    const a=from,b=from+(+s.t||0);from=b;
+    let det='<div class="cols"><div><h4>دور المعلم</h4><ul>'+(s.teacher||[]).map(x=>"<li>"+rich(x)+"</li>").join("")+'</ul></div><div><h4>دور الطالب</h4><ul>'+(s.student||[]).map(x=>"<li>"+rich(x)+"</li>").join("")+'</ul></div></div>';
+    if(s.stations&&(p.stations||[]).length)det+='<div class="stations">'+p.stations.map(x=>'<div class="st"><b>'+esc(x[0])+'</b>'+esc(x[1])+'</div>').join("")+'</div>';
+    if(s.note)det+='<div class="note">'+rich(s.note)+'</div>';
+    if(s.stations&&p.activity&&(p.activity.items||[]).length)det+='<div class="game"><h4>'+esc(p.activity.title||"نشاط تفاعلي")+' <span style="color:var(--muted);font-weight:400">(أمثلة للتدريب)</span></h4><div id="game"></div></div>';
+    const o=ui.open.has(i);
+    return '<div class="stage'+(o?" open":"")+'" data-i="'+i+'"><div class="time"><div class="dot">'+esc(s.t)+'</div><small>د '+a+'–'+b+'</small></div><div class="stage-body"><button class="stage-head" type="button" aria-expanded="'+o+'"><div><h3>'+esc(s.name)+'</h3><span class="kind">'+esc(s.kind||"")+'</span></div><span class="arrow">▾</span></button><div class="stage-detail">'+det+'</div></div></div>';
+  }).join("");
+  const listCard=k=>{const d=LISTS[k],sel=new Set(L[k]||[]);return '<section class="card'+(d.wide?" wide":"")+'"><h2>'+d.t+' <span class="count">'+d.items.filter(x=>sel.has(x)).length+' / '+d.items.length+' محدّد</span></h2><ul class="checks" data-list="'+k+'">'+d.items.map(x=>'<li><button type="button" aria-pressed="'+sel.has(x)+'"'+(canWrite?'':' disabled')+'><span class="box"></span><span>'+esc(x)+'</span></button></li>').join("")+'</ul></section>';};
+  const lv=p.levels||{};
+  v.innerHTML=
+  '<div class="toolbar"><a class="btn" href="#toc">← الفهرس</a><span class="spacer"></span>'+
+  (canWrite?'<a class="btn primary" href="#edit-'+id+'">تعديل التخطيط</a><a class="btn" href="#copy-'+id+'">نسخة لدرس جديد</a>':'')+
+  (canWrite&&sample?'<button class="btn" id="regenBtn" type="button">إعادة التصميم</button>':'')+
+  '<button class="btn" id="expandBtn" type="button">فتح كل المراحل</button>'+
+  (downloads?'<button class="btn primary" id="dlBtn" type="button">تنزيل PDF (A4 أفقي)</button><button class="btn" id="dlHtml" type="button">نسخة HTML للطباعة</button>':'')+
+  (canWrite?'<button class="btn danger" id="delBtn" type="button">حذف</button>':'')+
+  '<span class="status" id="pStatus" aria-live="polite"></span></div>'+
+  '<div class="book page-sheet">'+N.head+
+  '<div class="hero"><div><div class="eyebrow">التخطيط اليومي · '+esc(p.subject||"اللغة العربية")+' · '+esc(p.grade||"")+(p.term?' · '+esc(termName(p.term)):'')+(p.domain?' · '+esc(p.domain):'')+(p.genre?' · '+esc(p.genre):'')+'</div><h1>'+esc(p.unit?p.unit+": ":"")+'<span>'+esc(p.lesson)+'</span></h1>'+(p.intro?'<p>'+esc(p.intro)+'</p>':'')+'</div><div class="stampwrap"><div class="stamp" aria-label="تاريخ الحصة"><small>يوم التنفيذ</small><strong>'+dayOf(p)+'</strong><small>'+fmtDate(p.date)+'</small></div>'+(canWrite?'<button class="btn sm" type="button" id="dateBtn" aria-expanded="false">تعديل اليوم والتاريخ والفصل</button>':'')+'</div></div>'+
+  (canWrite?'<form class="datepanel" id="datePanel" hidden><div class="f"><label for="dp_date">التاريخ</label><input id="dp_date" type="date" value="'+esc(p.date||"")+'"></div><div class="f"><label for="dp_day">اليوم</label><select id="dp_day">'+dayOpts(p.day)+'</select></div><div class="f"><label for="dp_term">الفصل الدراسي</label><select id="dp_term">'+termOpts(p.term)+'</select></div><div class="f"><label for="dp_week">الأسبوع</label><input id="dp_week" type="text" value="'+esc(p.week||"")+'" placeholder="مثل: 9 – 11 نوفمبر 2026"></div><div class="dpact"><button class="btn primary" type="submit">حفظ</button><button class="btn" type="button" id="dpCancel">إلغاء</button></div></form>':'')+
+  '<div class="facts"><div><span>الأسبوع</span><b>'+esc(p.week||"—")+'</b></div><div><span>الطلاب المسجلون</span><b>'+esc(p.students??"—")+'</b></div><div><span>ذوو الاحتياجات الخاصة</span><b>'+esc(p.sen??"—")+'</b></div><div><span>زمن الحصة</span><b>'+timeLbl(T)+'</b></div></div>'+
+  '<div class="grid" style="margin-top:18px">'+
+  '<section class="card"><h2>نواتج التعلّم <span class="tag">الهدف</span></h2><p class="obj">'+esc(p.objective)+'</p>'+((p.questions||[]).length?'<h2 style="margin-top:16px;font-size:16px">السؤال الأساسي</h2>'+p.questions.map(x=>'<p class="q">'+esc(x)+'</p>').join(""):'')+'</section>'+
+  '<section class="card"><h2>المفردات الجديدة <span class="tag">انقر للتعريف</span></h2><div class="chips" id="vocab">'+(p.vocab||[]).map((x,i)=>'<button class="chip" type="button" aria-pressed="false" data-i="'+i+'">'+esc(x[0])+'</button>').join("")+'</div><p class="def" id="vdef">'+((p.vocab||[]).length?"اختر مصطلحًا لعرض تعريفه المبسّط للطلاب.":"لا مفردات مسجّلة.")+'</p>'+
+  '<h2 style="margin-top:14px;font-size:16px">مستويات الإتقان لنواتج التعلّم</h2><div class="levels">'+
+  [["a","فوق مستوى الإتقان"],["b","ضمن مستوى الإتقان"],["c","دون مستوى الإتقان"]].map(([k,t])=>'<div class="lv '+k+'"><label for="lv'+k+'">'+t+'</label><input id="lv'+k+'" data-k="'+k+'" type="number" min="0" max="'+esc(p.students||99)+'" inputmode="numeric" value="'+esc(lv[k]??"")+'"'+(canWrite?'':' disabled')+'></div>').join("")+
+  '</div><div class="sum" id="lvSum"></div></section>'+
+  '<section class="card wide"><h2>سير الحصة <span class="tag">'+T+' دقيقة</span></h2><div class="flow">'+stagesHTML+'</div><div class="bar" aria-hidden="true">'+barHTML(p)+'</div><div class="legend">'+(p.stages||[]).map((s,i)=>'<span><span class="sw" style="background:'+COLORS[i%5]+'"></span>'+esc(s.name)+' ('+esc(s.t)+'د)</span>').join("")+'</div></section>'+
+  '<section class="card wide"><h2>الطلبة المستهدفون والدعم</h2><div class="tabs" role="tablist">'+DIFF_T.map((t,i)=>'<button class="tab" role="tab" type="button" aria-selected="'+(ui.tab===i)+'" data-t="'+i+'">'+t+(i===0&&p.sen?" ("+esc(p.sen)+")":"")+'</button>').join("")+'</div>'+DIFF_T.map((t,i)=>'<div class="panel" role="tabpanel"'+(ui.tab===i?'':' hidden')+'><ul>'+((D[i]||[]).map(x=>"<li>"+rich(x)+"</li>").join("")||"<li>—</li>")+'</ul></div>').join("")+'</section>'+
+  ["skills","strat","assess","hots","c21"].map(listCard).join("")+
+  '<section class="card wide"><h2>الاستراتيجيات التربوية الرقمية وتكامل الأدوات</h2><p style="margin:0 0 8px">الأداة الرقمية مطلوبة: <b>'+((L.digital||[]).length?"نعم":"لا")+'</b>'+(p.dpurpose?' — الغرض: '+esc(p.dpurpose):'')+'</p><ul class="checks" data-list="digital">'+LISTS.digital.items.map(x=>'<li><button type="button" aria-pressed="'+(L.digital||[]).includes(x)+'"'+(canWrite?'':' disabled')+'><span class="box"></span><span>'+esc(x)+'</span></button></li>').join("")+'</ul></section>'+
+  '<section class="card"><h2>المصادر والوسائل</h2><div class="chips" style="gap:6px">'+(p.resources||[]).map(x=>'<span class="chip static">'+esc(x)+'</span>').join("")+'</div><h2 style="margin-top:16px;font-size:16px">روابط بين المناهج</h2><p style="margin:0">'+esc(p.links||"—")+'</p></section>'+
+  listCard("arr")+
+  '<section class="card wide reflect"><h2>التأمّل الذاتي</h2><ol>'+REFLECT_Q.map((q,i)=>'<li><b>'+q+'</b><span>'+esc((p.reflect||[])[i]||"—")+'</span></li>').join("")+'</ol></section>'+
+  '</div><div class="sign"><span>توقيع مديرة المدرسة: <b>'+esc(p.principal||"")+'</b></span><span>توقيع المعلم: <b>'+esc(p.teacher||"")+'</b></span></div>'+N.foot+'</div>';
+
+  // interactions
+  v.querySelectorAll(".stage-head").forEach(h=>h.onclick=()=>{const st=h.closest(".stage"),i=+st.dataset.i,o=st.classList.toggle("open");h.setAttribute("aria-expanded",o);o?ui.open.add(i):ui.open.delete(i);});
+  $("#expandBtn").onclick=function(){const all=[...v.querySelectorAll(".stage")],open=!all.every(s=>s.classList.contains("open"));all.forEach(s=>{s.classList.toggle("open",open);s.querySelector(".stage-head").setAttribute("aria-expanded",open);open?ui.open.add(+s.dataset.i):ui.open.delete(+s.dataset.i);});this.textContent=open?"طيّ كل المراحل":"فتح كل المراحل";};
+  v.querySelectorAll("#vocab .chip").forEach(b=>b.onclick=()=>{v.querySelectorAll("#vocab .chip").forEach(x=>x.setAttribute("aria-pressed","false"));b.setAttribute("aria-pressed","true");const w=p.vocab[+b.dataset.i];$("#vdef").innerHTML="<b>"+esc(w[0])+":</b> "+esc(w[1]);});
+  v.querySelectorAll(".tab").forEach(t=>t.onclick=()=>{ui.tab=+t.dataset.t;v.querySelectorAll(".tab").forEach(x=>x.setAttribute("aria-selected",x===t));v.querySelectorAll(".panel").forEach((pn,i)=>pn.hidden=i!==ui.tab);});
+  v.querySelectorAll("[data-list] button").forEach(b=>b.onclick=()=>{
+    const k=b.closest("[data-list]").dataset.list,label=b.querySelector("span:last-child").textContent,on=b.getAttribute("aria-pressed")!=="true";
+    b.setAttribute("aria-pressed",on);
+    const cur=new Set((plans.get(id).lists||{})[k]||[]);on?cur.add(label):cur.delete(label);
+    const lists={...(plans.get(id).lists||{}),[k]:LISTS[k].items.filter(x=>cur.has(x))};
+    const c=b.closest(".card").querySelector(".count");if(c)c.textContent=lists[k].length+" / "+LISTS[k].items.length+" محدّد";
+    save(id,{lists});
+  });
+  const lvIn=[...v.querySelectorAll(".lv input")],sum=()=>{const t=lvIn.reduce((a,i)=>a+(+i.value||0),0),n=+p.students||0;$("#lvSum").textContent=t?("المجموع: "+t+(n?" من "+n+" طالبًا"+(t!==n?" — تحقّق من العدد":""):"")):"تُعبّأ بعد تذكرة الخروج.";};
+  lvIn.forEach(i=>{i.oninput=sum;i.onchange=()=>{const levels={};lvIn.forEach(x=>levels[x.dataset.k]=x.value===""?null:+x.value);save(id,{levels});};});sum();
+  const del=$("#delBtn");if(del){let armed=false;del.onclick=async()=>{if(!armed){armed=true;del.classList.add("armed");del.textContent="اضغط مرة أخرى لتأكيد الحذف";setTimeout(()=>{armed=false;del.classList.remove("armed");del.textContent="حذف";},3500);return;}try{await db.doc("plans/"+id).delete();plans.delete(id);location.hash="toc";}catch(e){setStatus("تعذّر الحذف، حاول مرة أخرى.");}};}
+  const nm="تخطيط - "+(p.lesson||"درس");
+  const dl=$("#dlBtn");if(dl)dl.onclick=()=>exportPlans([[id,p]],nm,null,"pdf",t=>{const e=$("#pStatus");if(e)e.textContent=t;});
+  const dh=$("#dlHtml");if(dh)dh.onclick=()=>exportPlans([[id,p]],nm,null,"html",t=>{const e=$("#pStatus");if(e)e.textContent=t;});
+  wireDate(id);
+  const rg=$("#regenBtn");if(rg){let armed=false;rg.onclick=()=>{if(!armed){armed=true;rg.textContent="سيُستبدل التخطيط الحالي — اضغط للتأكيد";setTimeout(()=>{armed=false;rg.textContent="إعادة التصميم";},3500);return;}design(id);};}
+  if(gen.get(id))setStatus(gen.get(id).err||"جارٍ إعادة التصميم…");
+  game(p);
+}
+function termOpts(sel){return TERMS.map((t,i)=>'<option value="'+(i+1)+'"'+(+sel===i+1?" selected":"")+'>'+t+'</option>').join("");}
+function dayOpts(sel){return '<option value="">تلقائي من التاريخ</option>'+(sel&&!DAYS.includes(sel)?'<option selected>'+esc(sel)+'</option>':'')+DAYS.slice(0,5).map(d=>'<option'+(d===sel?' selected':'')+'>'+d+'</option>').join("");}
+function wireDate(id){
+  const b=$("#dateBtn"),f=$("#datePanel");if(!b||!f)return;
+  const auto=()=>{const o=$("#dp_day").options[0];o.textContent="تلقائي من التاريخ"+($("#dp_date").value?" ("+dayName($("#dp_date").value)+")":"");};
+  auto();$("#dp_date").oninput=auto;
+  b.onclick=()=>{f.hidden=!f.hidden;b.setAttribute("aria-expanded",!f.hidden);if(!f.hidden)$("#dp_date").focus();};
+  $("#dpCancel").onclick=()=>{f.hidden=true;b.setAttribute("aria-expanded","false");};
+  f.onsubmit=e=>{e.preventDefault();const patch={date:$("#dp_date").value,day:$("#dp_day").value,week:$("#dp_week").value.trim(),term:+$("#dp_term").value||null};save(id,patch);renderPlan(id);setStatus("حُفظ اليوم والتاريخ");};
+}
+function nav(id){
+  const list=book(),i=list.findIndex(x=>x[0]===id),prev=list[i-1],next=list[i+1],ttl=(plans.get(id)||{}).lesson||"";
+  return {i,
+    head:'<div class="runhead"><span><b>'+esc((plans.get(id)||{}).domain||"الدرس "+(i+1))+'</b> · '+esc(ttl)+'</span><span>'+esc([(plans.get(id)||{}).grade,(plans.get(id)||{}).term?termName((plans.get(id)||{}).term):""].filter(Boolean).join(" · "))+'</span></div>',
+    foot:'<div class="pager">'+(prev?'<a class="btn" href="#plan-'+prev[0]+'">→ '+esc(prev[1].lesson)+'</a>':'<a class="btn" href="#toc">→ الفهرس</a>')+'<span class="pg">صفحة '+(i+3)+' من '+(list.length+2)+'</span>'+(next?'<a class="btn" href="#plan-'+next[0]+'">'+esc(next[1].lesson)+' ←</a>':'<span class="ghost">.</span>')+'</div>',
+    prev:prev&&prev[0],next:next&&next[0]};
+}
+function renderPending(id,p){
+  const v=$("#vPlan"),N=nav(id),g=gen.get(id),busy=g&&!g.err;
+  v.innerHTML='<div class="toolbar"><a class="btn" href="#toc">← الفهرس</a><span class="spacer"></span>'+(canWrite?'<a class="btn" href="#edit-'+id+'">كتابة التخطيط يدويًا</a><button class="btn danger" id="delBtn" type="button">حذف الدرس</button>':'')+'<span class="status" id="pStatus" aria-live="polite"></span></div>'+
+  '<div class="book page-sheet">'+N.head+'<div class="pend"><div class="eyebrow">'+esc([p.subject,p.grade,p.term?termName(p.term):"",p.domain,p.genre,p.bookPage?"ص "+p.bookPage+" في الكتاب":""].filter(Boolean).join(" · "))+'</div><h1 class="big">'+esc(p.lesson)+'</h1>'+
+  (busy?'<p style="margin:0">يُصمَّم تخطيط هذا الدرس الآن بنمط «عالم السعادة». تبقى الصفحة كما هي حتى يكتمل، وقد يستغرق ذلك دقيقة أو اثنتين.</p><div class="prog" aria-hidden="true"><span id="prog-'+id+'" style="width:'+Math.min(96,(g.n||0)/110)+'%"></span></div><span class="status" id="progt-'+id+'" aria-live="polite">جارٍ البدء…</span>'
+  :'<p style="margin:0;color:var(--muted)">لم يُصمَّم تخطيط هذا الدرس بعد. أضف ملاحظات إن شئت، ثم اضغط «صمّم التخطيط».</p>'+(g&&g.err?'<p class="err" style="margin:0">'+esc(g.err)+'</p>':'')+
+   (canWrite?'<div class="f"><label for="pn_notes">ملاحظات للتصميم (اختياري)</label><textarea id="pn_notes" placeholder="نوع النص، المهارة، نواتج التعلّم من الدليل، أو فقرة من الدرس">'+esc(p.notes||"")+'</textarea></div><div class="row" style="width:100%;max-width:640px"><div class="f"><label for="pn_date">تاريخ التنفيذ</label><input id="pn_date" type="date" value="'+esc(p.date||"")+'"></div><div class="f"><label for="pn_day">اليوم</label><select id="pn_day">'+dayOpts(p.day)+'</select></div><div class="f"><label for="pn_unit">الوحدة / المحور</label><input id="pn_unit" type="text" value="'+esc(p.unit||"")+'"></div></div>'+
+   (sample?'<button class="btn primary" type="button" id="goDesign">صمّم التخطيط</button>':'<p class="status">التصميم التلقائي غير متاح في هذا العرض. اختر «كتابة التخطيط يدويًا».</p>'):''))+
+  '</div>'+N.foot+'</div>';
+  const go=$("#goDesign");if(go)go.onclick=async()=>{const patch={notes:$("#pn_notes").value.trim(),date:$("#pn_date").value,day:$("#pn_day").value,unit:$("#pn_unit").value.trim()};plans.set(id,{...p,...patch});try{await db.doc("plans/"+id).update(patch);}catch(e){}design(id);};
+  const del=$("#delBtn");if(del){let armed=false;del.onclick=async()=>{if(!armed){armed=true;del.classList.add("armed");del.textContent="اضغط مرة أخرى لتأكيد الحذف";setTimeout(()=>{armed=false;del.classList.remove("armed");del.textContent="حذف الدرس";},3500);return;}try{await db.doc("plans/"+id).delete();plans.delete(id);location.hash="toc";}catch(e){setStatus("تعذّر الحذف، حاول مرة أخرى.");}};}
+}
+document.addEventListener("keydown",e=>{if(curView!=="plan"||/INPUT|TEXTAREA|SELECT/.test((e.target||{}).tagName||""))return;const N=nav(curId);if(e.key==="ArrowLeft"&&N.next)location.hash="plan-"+N.next;else if(e.key==="ArrowRight")location.hash=N.prev?"plan-"+N.prev:"toc";});
+function setStatus(t){const s=$("#pStatus");if(s){s.textContent=t;clearTimeout(setStatus.t);setStatus.t=setTimeout(()=>{if(s)s.textContent="";},3000);}}
+let saving=Promise.resolve();
+function save(id,patch){
+  const p=plans.get(id);if(!p||!db)return;
+  plans.set(id,{...p,...patch});
+  saving=saving.then(()=>db.doc("plans/"+id).update({...patch,updatedAt:new Date().toISOString()})).then(()=>setStatus("حُفظ"),()=>setStatus("لم يُحفظ التغيير، حاول مرة أخرى."));
+}
+function game(p){
+  const g=$("#game");if(!g)return;const A=p.activity,E=A.items,TY=A.types&&A.types.length?A.types:[...new Set(E.map(x=>x[1]))];
+  if(ui.gi>=E.length){g.innerHTML='<p class="fb" style="color:var(--green);font-weight:600">أحسنتم! '+ui.score+' من '+E.length+' إجابات صحيحة من المحاولة الأولى.</p><button class="btn" type="button" id="again">إعادة النشاط</button>';$("#again").onclick=()=>{ui.gi=0;ui.score=0;game(p);};return;}
+  const e=E[ui.gi];let first=true;
+  g.innerHTML='<div class="claim">«'+esc(e[0])+'»</div><div class="opts">'+TY.map(t=>'<button class="opt" type="button">'+esc(t)+'</button>').join("")+'</div><div class="fb" aria-live="polite">العبارة '+(ui.gi+1)+' من '+E.length+'</div>';
+  g.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{const fb=g.querySelector(".fb");
+    if(b.textContent===e[1]){b.classList.add("ok");if(first)ui.score++;fb.innerHTML='<b style="color:var(--green)">صحيح.</b> '+esc(e[2]||"");setTimeout(()=>{ui.gi++;game(p);},2200);}
+    else{b.classList.add("no");first=false;fb.textContent="ليست هذه الإجابة، فكّر مرة أخرى.";}});
+}
+
+/* ---------- A4 landscape PDF with gold frame ---------- */
+const PZCSS=`
+.pzroot{position:absolute;top:0;left:-30000px;width:1123px}
+.pz{--pi:#17231d;--pm:#5a6a62;--pg:#1d5c45;--pgs:#e8f1ec;--pgo:#b08326;--pgl:#e3cf9c;--pgw:#fbf6ea;--pr:#9a3b1f;--prs:#f6ecd9;--pb:#245a8c;--pbs:#e8eff7;
+  width:1123px;height:794px;background:#ffffff;color:var(--pi);font-family:"IBM Plex Sans Arabic",Tahoma,sans-serif;font-size:12px;line-height:1.6;direction:rtl;position:relative;overflow:hidden;box-sizing:border-box;letter-spacing:0}
+.pz *{box-sizing:border-box;letter-spacing:0}
+.pz .fr{position:absolute;inset:14px;border:3px solid var(--pgo);border-radius:8px}
+.pz .fr::after{content:"";position:absolute;inset:5px;border:1px solid var(--pgo);border-radius:4px}
+.pz .cn{position:absolute;width:14px;height:14px;transform:rotate(45deg);background:#ffffff;border:2px solid var(--pgo)}
+.pz .cn::after{content:"";position:absolute;inset:3px;background:var(--pgo)}
+.pz .c1{top:9px;right:9px}.pz .c2{top:9px;left:9px}.pz .c3{bottom:9px;right:9px}.pz .c4{bottom:9px;left:9px}
+.pz .in{position:absolute;top:30px;bottom:28px;left:38px;right:38px;display:flex;flex-direction:column}
+.pz .hd{display:flex;justify-content:space-between;align-items:center;gap:12px;border-bottom:1px solid var(--pgl);padding-bottom:5px;font-size:11px;color:var(--pm);height:28px;flex:none}
+.pz .hd b{font-family:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;color:var(--pg);font-size:14px;font-weight:700}
+.pz .body{flex:1;display:flex;flex-direction:column;gap:8px;padding-top:9px;overflow:hidden;min-height:0}
+.pz .ft{display:flex;justify-content:space-between;align-items:center;font-size:10.5px;color:var(--pm);border-top:1px solid var(--pgl);padding-top:5px;height:24px;flex:none}
+.pz .pn{color:var(--pgo);font-weight:700}
+.pz h1,.pz h3,.pz h4{margin:0;font-family:"Reem Kufi","IBM Plex Sans Arabic",sans-serif;line-height:1.35}
+.pz p{margin:0}
+.pz ul,.pz ol{margin:0;padding-right:16px}
+.pz li{margin:1px 0}
+.pz .mut{color:var(--pm)}
+.pz .mut2{color:var(--pm);font-size:11px;margin-top:4px}
+.pz .ttl{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}
+.pz .eb{font-size:11.5px;color:var(--pgo);font-weight:600}
+.pz .ttl h1{font-size:28px;color:var(--pi)}
+.pz .ttl h1 .u{color:var(--pg)}
+.pz .ttl p{color:var(--pm);font-size:12px;margin-top:2px}
+.pz .seal{width:112px;height:112px;margin:6px 6px 6px 8px;border-radius:50%;border:2px solid var(--pgo);outline:1px solid var(--pgo);outline-offset:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--pgo);background:var(--pgw)}
+.pz .seal b{font-family:"Reem Kufi",sans-serif;font-size:20px;line-height:1.3}
+.pz .seal small{font-size:10.5px}
+.pz .facts{display:grid;grid-template-columns:repeat(5,1fr);border:1px solid var(--pgl);border-radius:8px;overflow:hidden;margin-top:10px}
+.pz .facts div{padding:6px 10px;border-left:1px solid var(--pgl);background:var(--pgw)}
+.pz .facts div:last-child{border-left:0}
+.pz .facts span{display:block;font-size:10.5px;color:var(--pm)}
+.pz .facts b{font-size:13px}
+.pz .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pz .three{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.pz .box{border:1px solid var(--pgl);border-radius:8px;padding:7px 11px;background:#ffffff}
+.pz .box h4{font-size:13.5px;color:var(--pg);margin-bottom:4px;padding-bottom:2px;border-bottom:2px solid var(--pgl);display:inline-block}
+.pz .box h4 small{font-family:"IBM Plex Sans Arabic",sans-serif;font-size:10.5px;color:var(--pm);font-weight:400}
+.pz .box h4 + h4,.pz .box p + h4,.pz .box .ch + h4,.pz .box span + h4{margin-top:6px}
+.pz .obj{color:var(--pr);background:var(--prs);border-radius:6px;padding:6px 10px;font-weight:600;font-size:13px}
+.pz .q{border-right:3px solid var(--pgo);background:var(--pgw);padding:3px 9px;margin-top:4px;border-radius:3px}
+.pz .vc{margin:2px 0}
+.pz .vc b{color:var(--pg)}
+.pz .sec{font-size:16px;color:var(--pg);display:flex;align-items:center;gap:8px;margin-bottom:5px}
+.pz .sec::before{content:"";width:8px;height:8px;transform:rotate(45deg);background:var(--pgo)}
+.pz .srow{display:grid;grid-template-columns:150px 1fr 1fr 230px;border:1px solid var(--pgl);border-radius:8px;overflow:hidden;background:#ffffff}
+.pz .srow > div{padding:6px 9px;border-left:1px solid var(--pgl);min-width:0}
+.pz .srow > div:last-child{border-left:0}
+.pz .sh{background:var(--pg);color:#ffffff;font-weight:600;border-color:var(--pg);margin-bottom:6px}
+.pz .sh > div{border-left-color:rgba(255,255,255,.3);padding:5px 9px}
+.pz .sn{background:var(--pgs)}
+.pz .sn b{display:block;font-family:"Reem Kufi",sans-serif;font-size:13.5px;color:var(--pg);line-height:1.35}
+.pz .sn small{display:block;color:var(--pm);font-size:10.5px}
+.pz .tm{display:inline-block;margin-top:4px;background:var(--pgo);color:#ffffff;border-radius:10px;padding:0 8px;font-size:10.5px;font-weight:600}
+.pz .nt{background:var(--pbs);border-radius:6px;padding:4px 8px}
+.pz .nt b{color:var(--pb)}
+.pz .sts{margin-top:4px}
+.pz .ch{display:inline-block;border:1px solid var(--pgl);background:var(--pgw);border-radius:12px;padding:0 8px;margin:2px 0 2px 4px;font-size:11px}
+.pz .ch b{color:var(--pg)}
+.pz .act li b{color:var(--pg)}
+.pz .rf li b{display:block;font-weight:600}
+.pz .rf li span{color:var(--pb)}
+.pz .lvl{display:flex;gap:6px;margin-bottom:8px}
+.pz .lvl span{flex:1;border-radius:6px;padding:4px 8px;font-size:11px;text-align:center}
+.pz .lvl b{display:block;font-size:16px}
+.pz .lvl .g{background:var(--pgs);color:var(--pg)}.pz .lvl .o{background:var(--pgw);color:var(--pgo)}.pz .lvl .rr{background:var(--prs);color:var(--pr)}
+.pz .sig{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pz .sig span{border-top:1px dashed var(--pgo);padding-top:4px;font-size:11px;color:var(--pm);margin-top:22px}
+.pz .sig b{display:block;color:var(--pi);font-size:12px}
+.pz.pzc{background:#173f31;color:#efe9d8}
+.pz.pzc .fr,.pz.pzc .fr::after{border-color:#d6b06a}
+.pz.pzc .cn{background:#173f31;border-color:#d6b06a}.pz.pzc .cn::after{background:#d6b06a}
+.pz .cv{position:absolute;inset:60px 90px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px}
+.pz .cv .m{font-size:14px;opacity:.9}
+.pz .cv .dm{display:flex;gap:14px}.pz .cv .dm i{width:10px;height:10px;transform:rotate(45deg);background:#d6b06a;display:block}
+.pz .cv h1{font-size:64px;color:#d6b06a;line-height:1.25}
+.pz .cv .g{font-family:"Reem Kufi",sans-serif;font-size:26px;color:#ffffff}
+.pz .cv .y{font-size:15px}
+.pz .cv .who{display:flex;gap:40px;font-size:13px;margin-top:6px}
+.pz .cv .who b{display:block;color:#d6b06a;font-size:15px}
+.pz .cv .cnt{border:1px solid #d6b06a;color:#d6b06a;border-radius:20px;padding:3px 18px;font-size:13px}
+.pz .tdh{font-family:"Reem Kufi",sans-serif;font-size:15px;color:var(--pgo);background:var(--pgw);border-radius:6px;padding:3px 10px}
+.pz .tr{display:flex;align-items:baseline;gap:10px;padding:3px 6px;border-bottom:1px solid #f0e6cc}
+.pz .tr .n{font-family:"Reem Kufi",sans-serif;color:var(--pgo);width:22px;text-align:center;flex:none}
+.pz .tr .t{font-size:13px;font-weight:600}
+.pz .tr .t small{font-weight:400;color:var(--pm);font-size:10.5px;margin-right:8px}
+.pz .tr .ld{flex:1;border-bottom:2px dotted var(--pgl);transform:translateY(-4px)}
+.pz .tr .pg{color:var(--pg);font-weight:700;width:34px;text-align:left;flex:none}
+.pz .tocttl{font-size:26px;color:var(--pg);margin-bottom:4px}
+`;
+const TERMS=["الفصل الدراسي الأول","الفصل الدراسي الثاني","الفصل الدراسي الثالث"];
+const termName=t=>TERMS[(+t||0)-1]||"لم يُحدَّد الفصل";
+function pzRoot(){
+  if(!document.getElementById("pzcss")){const st=document.createElement("style");st.id="pzcss";st.textContent=PZCSS;document.head.appendChild(st);}
+  let r=document.getElementById("pzroot");if(!r){r=document.createElement("div");r.id="pzroot";r.className="pzroot";r.setAttribute("aria-hidden","true");document.body.appendChild(r);}
+  return r;
+}
+let libsP=null;
+function loadLibs(){return libsP||(libsP=Promise.all(["https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js","https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"].map(src=>new Promise((res,rej)=>{const s=document.createElement("script");s.src=src;s.onload=res;s.onerror=()=>rej(new Error("lib"));document.head.appendChild(s);}))).catch(e=>{libsP=null;throw e;}));}
+async function pzFonts(){try{await Promise.all(['700 30px "Reem Kufi"','500 14px "Reem Kufi"','400 12px "IBM Plex Sans Arabic"','600 12px "IBM Plex Sans Arabic"','700 12px "IBM Plex Sans Arabic"'].map(f=>document.fonts.load(f)));await document.fonts.ready;}catch(e){}}
+const blk=(html,kind,extra)=>{const d=document.createElement("div");d.innerHTML=html;return Object.assign({el:d,kind},extra||{});};
+const SHEAD='<div class="srow sh"><div>المرحلة والزمن</div><div>دور المعلم</div><div>دور الطالب</div><div>التقويم والملاحظات</div></div>';
+function pzBlocks(p){
+  const L=p.lists||{},T=total(p),B=[];
+  const chips=a=>(a&&a.length)?a.map(x=>'<span class="ch">'+esc(x)+'</span>').join(""):'<span class="mut">—</span>';
+  const ul=a=>(a&&a.length)?'<ul>'+a.map(x=>'<li>'+rich(x)+'</li>').join("")+'</ul>':'<span class="mut">—</span>';
+  B.push(blk('<div class="ttl"><div><div class="eb">التخطيط اليومي · '+esc(p.subject||"اللغة العربية")+' · '+esc(p.grade||"")+(p.domain?' · '+esc(p.domain):'')+(p.genre?' · '+esc(p.genre):'')+'</div><h1>'+(p.unit?'<span class="u">'+esc(p.unit)+':</span> ':'')+esc(p.lesson)+'</h1>'+(p.intro?'<p>'+esc(p.intro)+'</p>':'')+'</div><div class="seal"><small>يوم التنفيذ</small><b>'+esc(dayOf(p))+'</b><small>'+fmtDate(p.date)+'</small></div></div><div class="facts"><div><span>الفصل الدراسي</span><b>'+esc(termName(p.term))+'</b></div><div><span>الأسبوع</span><b>'+esc(p.week||"—")+'</b></div><div><span>الطلاب المسجلون</span><b>'+esc(p.students??"—")+'</b></div><div><span>ذوو الاحتياجات الخاصة</span><b>'+esc(p.sen??"—")+'</b></div><div><span>زمن الحصة</span><b>'+timeLbl(T)+'</b></div></div>',"head"));
+  B.push(blk('<div class="two"><div class="box"><h4>نواتج التعلّم</h4><p class="obj">'+esc(p.objective)+'</p>'+((p.questions||[]).length?'<h4>السؤال الأساسي</h4>'+p.questions.map(q=>'<p class="q">'+esc(q)+'</p>').join(""):'')+'</div><div class="box"><h4>المفردات الجديدة</h4>'+(((p.vocab||[]).map(v=>'<p class="vc"><b>'+esc(v[0])+':</b> '+esc(v[1])+'</p>').join(""))||'<span class="mut">—</span>')+'</div></div>',"obj"));
+  let from=0;
+  (p.stages||[]).forEach((s,i)=>{const a=from,b=from+(+s.t||0);from=b;
+    const st=s.stations&&(p.stations||[]).length?'<div class="sts">'+p.stations.map(x=>'<span class="ch"><b>'+esc(x[0])+':</b> '+esc(x[1])+'</span>').join("")+'</div>':'';
+    B.push(blk((i===0?'<h3 class="sec">سير الحصة · '+T+' دقيقة</h3>'+SHEAD:'')+'<div class="srow"><div class="sn"><b>'+esc(s.name)+'</b><small>'+esc(s.kind||"")+'</small><span class="tm">'+esc(s.t)+' د · '+a+'–'+b+'</span></div><div>'+ul(s.teacher)+'</div><div>'+ul(s.student)+st+'</div><div>'+(s.note?'<p class="nt">'+rich(s.note)+'</p>':'<span class="mut">—</span>')+'</div></div>',"stage",{head:i===0}));
+  });
+  const A=p.activity||{};
+  if((A.items||[]).length)B.push(blk('<div class="box"><h4>'+esc(A.title||"النشاط التفاعلي")+' <small>· الخيارات: '+esc((A.types||[]).join("، "))+'</small></h4><ol class="act">'+A.items.map(x=>'<li>'+esc(x[0])+' <b>← '+esc(x[1])+'</b></li>').join("")+'</ol></div>',"act"));
+  B.push(blk('<h3 class="sec">الطلبة المستهدفون والدعم</h3><div class="three">'+DIFF_T.map((t,i)=>'<div class="box"><h4>'+t+(i===0&&p.sen?' ('+esc(p.sen)+')':'')+'</h4>'+ul((p.diff||[])[i])+'</div>').join("")+'</div>',"diff"));
+  const lc=k=>'<div class="box"><h4>'+LISTS[k].t+'</h4><div>'+chips(L[k])+'</div>'+(k==="digital"&&p.dpurpose?'<p class="mut2">الغرض: '+esc(p.dpurpose)+'</p>':'')+'</div>';
+  [["skills","strat"],["assess","hots"],["c21","digital"]].forEach(pr=>B.push(blk('<div class="two">'+lc(pr[0])+lc(pr[1])+'</div>',"list")));
+  B.push(blk('<div class="two">'+lc("arr")+'<div class="box"><h4>المصادر والوسائل</h4><div>'+chips(p.resources)+'</div><h4>روابط بين المناهج</h4><p>'+esc(p.links||"—")+'</p></div></div>',"list"));
+  const lv=p.levels||{};
+  B.push(blk('<div class="two"><div class="box"><h4>التأمّل الذاتي</h4><ol class="rf">'+REFLECT_Q.map((q,i)=>'<li><b>'+q+'</b><span>'+esc((p.reflect||[])[i]||"—")+'</span></li>').join("")+'</ol></div><div class="box"><h4>مستويات الإتقان لنواتج التعلّم</h4><div class="lvl"><span class="g">فوق مستوى الإتقان<b>'+esc(lv.a??"—")+'</b></span><span class="o">ضمن مستوى الإتقان<b>'+esc(lv.b??"—")+'</b></span><span class="rr">دون مستوى الإتقان<b>'+esc(lv.c??"—")+'</b></span></div><div class="sig"><span>توقيع المعلم<b>'+esc(p.teacher||"")+'</b></span><span>توقيع مديرة المدرسة<b>'+esc(p.principal||"")+'</b></span></div></div></div>',"end"));
+  return B;
+}
+function pzShell(hd,ft,cls){const d=document.createElement("div");d.className="pz"+(cls?" "+cls:"");d.innerHTML='<div class="fr"></div><span class="cn c1"></span><span class="cn c2"></span><span class="cn c3"></span><span class="cn c4"></span>'+(hd?'<div class="in"><div class="hd"><span>'+hd[0]+'</span><b>'+hd[1]+'</b><span>'+hd[2]+'</span></div><div class="body"></div><div class="ft"><span class="pn"></span><span>ملف التخطيط الدرسي · مدرسة الأمير للتعليم الثانوي ح3 بنين</span><span>'+(ft||"")+'</span></div></div>':'');return d;}
+/* pack blocks into pages of the measured body height */
+function pzPack(groups){ // groups: [{hd,ft,blocks}] -> pages [{hd,ft,els,g}]
+  const root=pzRoot(),probe=pzShell(["","",""],"");root.appendChild(probe);
+  const pb=probe.querySelector(".body"),H=pb.clientHeight,GAP=8,pages=[];
+  const measure=el=>{pb.appendChild(el);const h=el.offsetHeight;pb.removeChild(el);return h;};
+  groups.forEach((g,gi)=>{
+    g.start=pages.length;let cur,used;
+    const np=()=>{cur={hd:g.hd,ft:g.ft,els:[],g:gi};pages.push(cur);used=0;};np();
+    g.blocks.forEach(b=>{
+      const h=measure(b.el);
+      if(cur.els.length&&used+GAP+h>H){np();if(b.kind==="stage"&&!b.head){const c=blk('<h3 class="sec">سير الحصة (تابع)</h3>'+SHEAD,"shead");used=measure(c.el);cur.els.push(c.el);}}
+      used+=(cur.els.length?GAP:0)+h;cur.els.push(b.el);
+    });
+    g.end=pages.length;
+  });
+  root.removeChild(probe);return pages;
+}
+function pzMakePage(pg){const d=pzShell(pg.hd,pg.ft);const body=d.querySelector(".body");pg.els.forEach(e=>body.appendChild(e));return d;}
+/* builds every page (as element factories) for a list of plans; with meta → cover + contents */
+async function pzDoc(list,meta){
+  pzRoot();await pzFonts();
+  const groups=list.map(([id,p])=>({hd:['وزارة التربية والتعليم — نطاق 3-6',esc(p.lesson),esc([p.grade,termName(p.term),p.domain].filter(Boolean).join(" · "))],ft:"المعلم: "+esc(p.teacher||""),blocks:pzBlocks(p)}));
+  const planPages=pzPack(groups);
+  const out=[];
+  if(meta){
+    const pgRefs=[];let lastD=null,k=0;
+    const rows=[blk('<h1 class="tocttl">الفهرس</h1>',"t")];
+    list.forEach(([id,p],i)=>{const d=p.domain||"دروس أخرى";if(d!==lastD){lastD=d;k=0;rows.push(blk('<div class="tdh">'+esc(d)+'</div>',"t"));}k++;
+      const r=blk('<div class="tr"><span class="n">'+k+'</span><span class="t">'+esc(p.lesson)+'<small>'+esc([p.genre,p.bookPage?"ص "+p.bookPage+" في الكتاب المدرسي":""].filter(Boolean).join(" · "))+'</small></span><span class="ld"></span><span class="pg"></span></div>',"t");pgRefs.push([r.el,i]);rows.push(r);});
+    const tocGroup={hd:['وزارة التربية والتعليم — نطاق 3-6','الفهرس',esc(meta.grade+" · "+meta.term)],ft:"المعلم: "+esc(meta.teacher),blocks:rows};
+    const tocPages=pzPack([tocGroup]);
+    const offset=1+tocPages.length;
+    pgRefs.forEach(([el,i])=>{el.querySelector(".pg").textContent=groups[i].start+offset+1;});
+    out.push(()=>{const c=pzShell(null,null,"pzc");c.insertAdjacentHTML("beforeend",'<div class="cv"><div class="m">وزارة التربية والتعليم · مدرسة الأمير للتعليم الثانوي – الحلقة الثالثة بنين</div><div class="dm"><i></i><i></i><i></i></div><h1>ملف التخطيط الدرسي</h1><div class="g">'+esc(meta.grade)+' · '+esc(meta.term)+'</div><div class="y">اللغة العربية · العام الدراسي 2026 – 2027</div><div class="who"><span>إعداد المعلم<b>'+esc(meta.teacher)+'</b></span><span>مديرة المدرسة<b>'+esc(meta.principal)+'</b></span></div><div class="cnt">يضم '+list.length+' تخطيطًا · '+(offset+planPages.length)+' صفحة</div><div class="dm"><i></i><i></i><i></i></div></div>');return c;});
+    tocPages.forEach(pg=>out.push(()=>pzMakePage(pg)));
+  }
+  planPages.forEach(pg=>out.push(()=>pzMakePage(pg)));
+  return out;
+}
+function pzNumber(el,i,n){const s=el.querySelector(".pn");if(s)s.textContent="صفحة "+(i+1)+" من "+n;}
+async function pzPDF(factories,prog){
+  await loadLibs();
+  const {jsPDF}=window.jspdf;const pdf=new jsPDF({orientation:"landscape",unit:"mm",format:"a4",compress:true});
+  const root=pzRoot(),n=factories.length;
+  for(let i=0;i<n;i++){
+    const el=factories[i]();pzNumber(el,i,n);root.appendChild(el);
+    const c=await window.html2canvas(el,{scale:1.7,backgroundColor:"#ffffff",logging:false,useCORS:true});
+    root.removeChild(el);
+    if(i)pdf.addPage();
+    pdf.addImage(c.toDataURL("image/jpeg",0.9),"JPEG",0,0,297,210,undefined,"FAST");
+    prog&&prog(i+1,n);await new Promise(r=>setTimeout(r,0));
+  }
+  return pdf.output("blob");
+}
+function pzHTML(factories,title){
+  const n=factories.length;
+  const pages=factories.map((f,i)=>{const el=f();pzNumber(el,i,n);return el.outerHTML;}).join("");
+  return '<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>'+esc(title)+'</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap"><style>@page{size:A4 landscape;margin:0}html,body{margin:0;background:#d9d4c7}'+PZCSS+'.pz{margin:12px auto;box-shadow:0 4px 18px rgba(0,0,0,.18)}@media print{html,body{background:#ffffff}.pz{margin:0;box-shadow:none;page-break-after:always;break-after:page}}</style></head><body>'+pages+'</body></html>';
+}
+let exporting=false;
+async function exportPlans(list,name,meta,fmt,say){
+  if(exporting||!downloads)return;exporting=true;
+  try{
+    say("جارٍ تجهيز الصفحات…");
+    const f=await pzDoc(list,meta);
+    if(fmt==="html"){await downloads.save({filename:name+".html",data:pzHTML(f,name)});say("تم حفظ نسخة الطباعة.");}
+    else{const blob=await pzPDF(f,(i,n)=>say("جارٍ إعداد صفحة "+i+" من "+n+"…"));say("الملف جاهز للحفظ…");await downloads.save({filename:name+".pdf",data:blob});say("تم حفظ ملف PDF.");}
+  }catch(e){
+    say(e&&e.code==="declined"?"أُلغي الحفظ.":(e&&e.message==="lib")?"تعذّر تحميل أداة إنشاء PDF. جرّب «نسخة HTML للطباعة» ثم اطبعها PDF.":"تعذّر إنشاء الملف. حاول مرة أخرى.");
+  }finally{exporting=false;}
+}
+
+/* ---------- editor ---------- */
+function blank(){
+  const last=latest();
+  return {subject:last.subject||"اللغة العربية",grade:last.grade||"الصف التاسع",unit:last.unit||"",lesson:"",intro:"",date:"",week:"",students:last.students??"",sen:last.sen??"",teacher:last.teacher||"محمد السيد محمد",principal:last.principal||"أ / مريم عبيد عيسى الغربي",
+    objective:"",questions:[],vocab:[],stages:SKELETON.map(s=>({...s,teacher:[],student:[],note:""})),stations:[],activity:{title:"",types:[],items:[]},diff:[[],[],[]],lists:JSON.parse(JSON.stringify(last.lists||{})),dpurpose:last.dpurpose||"",resources:last.resources||["Teams","الكتاب المدرسي","منصة ألف","بوابة التعلّم الذكي"],links:"",reflect:["","",""],levels:{}};
+}
+let edStages=[];
+function f(id,label,val,type,hint){return '<div class="f"><label for="'+id+'">'+label+'</label>'+(type==="ta"?'<textarea id="'+id+'">'+esc(val)+'</textarea>':'<input id="'+id+'" type="'+(type||"text")+'" value="'+esc(val)+'">')+(hint?'<span class="hint">'+hint+'</span>':'')+'</div>';}
+function renderEditor(id,src){
+  const p=src||blank(),v=$("#vEdit"),isNew=!id;
+  edStages=JSON.parse(JSON.stringify(p.stages||[]));
+  if(!canWrite){v.innerHTML='<div class="toolbar"><a class="btn" href="#">← كل التخطيطات</a></div><div class="empty"><b>لا تملك صلاحية التعديل</b>يمكنك عرض التخطيطات فقط.</div>';return;}
+  v.innerHTML='<div class="toolbar"><a class="btn" href="'+(isNew?"#toc":"#plan-"+id)+'">← رجوع دون حفظ</a></div>'+
+  '<div class="hero" style="grid-template-columns:1fr"><div><div class="eyebrow">'+(isNew?"تخطيط جديد":"تعديل التخطيط")+'</div><h1>'+(isNew?'درس <span>جديد</span>':esc(p.lesson))+'</h1><p>اكتب كل بند في سطر مستقل. ما يأتي قبل النقطتين «:» في أول السطر يظهر بخط عريض.</p></div></div>'+
+  '<form class="ed" id="edForm" novalidate>'+
+  '<fieldset><legend>بيانات الحصة</legend><div class="row">'+f("e_lesson","اسم الدرس *",p.lesson)+f("e_unit","الوحدة / المحور",p.unit,"","مثل: نصوص حولنا")+f("e_grade","الصف",p.grade)+f("e_subject","المادة",p.subject)+'</div><div class="row">'+f("e_date","تاريخ التنفيذ",p.date,"date")+'<div class="f"><label for="e_day">اليوم</label><select id="e_day">'+dayOpts(p.day)+'</select><span class="hint">اتركه «تلقائي» ليُستخرج من التاريخ</span></div><div class="f"><label for="e_term">الفصل الدراسي</label><select id="e_term">'+termOpts(p.term||1)+'</select></div>'+f("e_week","الأسبوع",p.week,"","مثل: 9 – 11 نوفمبر 2026")+f("e_students","الطلاب المسجلون",p.students,"number")+f("e_sen","ذوو الاحتياجات الخاصة",p.sen,"number")+'</div>'+f("e_intro","نبذة عن الدرس",p.intro,"ta")+'<div class="row">'+f("e_teacher","اسم المعلم",p.teacher)+f("e_principal","اسم مديرة المدرسة",p.principal)+'</div></fieldset>'+
+  '<fieldset><legend>نواتج التعلّم والمفردات</legend>'+f("e_obj","نواتج التعلّم (الهدف) *",p.objective,"ta")+f("e_q","السؤال الأساسي",(p.questions||[]).join("\n"),"ta","سؤال في كل سطر")+f("e_vocab","المفردات الجديدة",(p.vocab||[]).map(x=>x[0]+": "+x[1]).join("\n"),"ta","المصطلح: التعريف المبسّط")+'</fieldset>'+
+  '<fieldset><legend>سير الحصة</legend><div id="edSt"></div><div class="toolbar" style="margin-bottom:0"><button class="btn" type="button" id="addSt">+ إضافة مرحلة</button><span class="status" id="stTotal"></span></div></fieldset>'+
+  '<fieldset><legend>محطات العمل والنشاط التفاعلي</legend>'+f("e_stations","محطات العمل",(p.stations||[]).map(x=>x[0]+": "+x[1]).join("\n"),"ta","اسم المحطة: المهمة — تظهر داخل المرحلة المعلَّمة «تتضمن المحطات»")+'<div class="row">'+f("e_atitle","عنوان النشاط التفاعلي",(p.activity||{}).title)+f("e_atypes","خيارات الإجابة",((p.activity||{}).types||[]).join("، "),"","افصل بينها بفاصلة")+'</div>'+f("e_aitems","عبارات النشاط",((p.activity||{}).items||[]).map(x=>x.join(" | ")).join("\n"),"ta","العبارة | الإجابة الصحيحة | تعليق يظهر بعد الإجابة")+'</fieldset>'+
+  '<fieldset><legend>الطلبة المستهدفون والدعم</legend>'+DIFF_T.map((t,i)=>f("e_d"+i,t,((p.diff||[])[i]||[]).join("\n"),"ta")).join("")+'</fieldset>'+
+  '<fieldset><legend>المهارات والاستراتيجيات</legend>'+Object.keys(LISTS).map(k=>{const sel=new Set((p.lists||{})[k]||[]);return '<div class="ckh">'+LISTS[k].t+'</div><div class="ckgrid">'+LISTS[k].items.map((x,i)=>'<label><input type="checkbox" id="ck_'+k+'_'+i+'" data-k="'+k+'" value="'+esc(x)+'"'+(sel.has(x)?" checked":"")+'><span>'+esc(x)+'</span></label>').join("")+'</div>';}).join("")+f("e_dp","الغرض من الأداة الرقمية",p.dpurpose)+'</fieldset>'+
+  '<fieldset><legend>المصادر والروابط</legend>'+f("e_res","المصادر والوسائل",(p.resources||[]).join("، "),"","افصل بينها بفاصلة")+f("e_links","روابط بين المناهج",p.links,"ta")+'</fieldset>'+
+  '<fieldset><legend>التأمّل الذاتي</legend>'+REFLECT_Q.map((q,i)=>f("e_r"+i,q,(p.reflect||[])[i]||"","ta")).join("")+'</fieldset>'+
+  '<div class="savebar"><button class="btn primary" type="submit" id="saveBtn">حفظ التخطيط</button><a class="btn" href="'+(isNew?"#toc":"#plan-"+id)+'">إلغاء</a><span class="err" id="edErr" aria-live="polite"></span></div></form>';
+  drawStages();
+  $("#addSt").onclick=()=>{readStages();edStages.push({t:5,name:"",kind:"",teacher:[],student:[],note:""});drawStages();};
+  $("#edForm").onsubmit=async e=>{e.preventDefault();await submit(id,p);};
+}
+function drawStages(){
+  const box=$("#edSt");
+  box.innerHTML=edStages.map((s,i)=>'<div class="sted" data-i="'+i+'"><div class="sted-head"><b>المرحلة '+(i+1)+'</b><span class="spacer"></span>'+(i?'<button class="btn" type="button" data-up="'+i+'">↑ أعلى</button>':'')+'<button class="btn danger" type="button" data-rm="'+i+'">حذف المرحلة</button></div>'+
+  '<div class="row">'+f("s_name_"+i,"اسم المرحلة",s.name)+f("s_kind_"+i,"نوعها",s.kind,"","مثل: إثارة الدافعية")+f("s_t_"+i,"الزمن (دقيقة)",s.t,"number")+'</div><div class="row">'+f("s_te_"+i,"دور المعلم",(s.teacher||[]).join("\n"),"ta")+f("s_stu_"+i,"دور الطالب",(s.student||[]).join("\n"),"ta")+'</div>'+f("s_note_"+i,"ملاحظة التقويم / القيمة",s.note,"","مثل: تقويم قبلي: ...")+
+  '<label class="inline" style="margin-top:8px"><input type="checkbox" id="s_st_'+i+'"'+(s.stations?" checked":"")+'> تتضمن محطات العمل والنشاط التفاعلي</label></div>').join("");
+  box.querySelectorAll("[data-rm]").forEach(b=>b.onclick=()=>{readStages();edStages.splice(+b.dataset.rm,1);drawStages();});
+  box.querySelectorAll("[data-up]").forEach(b=>b.onclick=()=>{readStages();const i=+b.dataset.up;[edStages[i-1],edStages[i]]=[edStages[i],edStages[i-1]];drawStages();});
+  box.querySelectorAll("input[id^=s_t_]").forEach(x=>x.oninput=tot);tot();
+}
+function tot(){const t=[...document.querySelectorAll("input[id^=s_t_]")].reduce((a,x)=>a+(+x.value||0),0);$("#stTotal").textContent="مجموع الزمن: "+t+" دقيقة";}
+function readStages(){edStages=edStages.map((s,i)=>({t:+$("#s_t_"+i).value||0,name:$("#s_name_"+i).value.trim(),kind:$("#s_kind_"+i).value.trim(),teacher:lines($("#s_te_"+i).value),student:lines($("#s_stu_"+i).value),note:$("#s_note_"+i).value.trim(),stations:$("#s_st_"+i).checked}));}
+async function submit(id,orig){
+  readStages();
+  const val=x=>$(x).value.trim(),num=x=>{const n=$(x).value;return n===""?null:+n;};
+  const lists={};Object.keys(LISTS).forEach(k=>lists[k]=[...document.querySelectorAll('input[data-k="'+k+'"]:checked')].map(x=>x.value));
+  const data={subject:val("#e_subject"),grade:val("#e_grade"),unit:val("#e_unit"),lesson:val("#e_lesson"),intro:val("#e_intro"),date:val("#e_date"),day:$("#e_day").value,term:+$("#e_term").value||1,week:val("#e_week"),students:num("#e_students"),sen:num("#e_sen"),teacher:val("#e_teacher"),principal:val("#e_principal"),
+    objective:val("#e_obj"),questions:lines($("#e_q").value),vocab:pairs($("#e_vocab").value),stages:edStages.filter(s=>s.name),stations:pairs($("#e_stations").value),
+    activity:{title:val("#e_atitle"),types:val("#e_atypes").split(/[،,]/).map(x=>x.trim()).filter(Boolean),items:lines($("#e_aitems").value).map(l=>l.split("|").map(x=>x.trim())).filter(x=>x.length>=2)},
+    diff:[0,1,2].map(i=>lines($("#e_d"+i).value)),lists,dpurpose:val("#e_dp"),resources:val("#e_res").split(/[،,]/).map(x=>x.trim()).filter(Boolean),links:val("#e_links"),reflect:[0,1,2].map(i=>val("#e_r"+i)),levels:orig.levels||{},updatedAt:new Date().toISOString()};
+  const err=$("#edErr");
+  if(!data.lesson||!data.objective){err.textContent="أكمل اسم الدرس ونواتج التعلّم قبل الحفظ.";return;}
+  data.status="ready";data.order=(id&&plans.get(id)&&plans.get(id).order!=null)?plans.get(id).order:nextOrder();data.notes=orig.notes||"";data.domain=orig.domain||"";data.genre=orig.genre||"";data.bookPage=orig.bookPage??null;
+  if(!data.stages.length){err.textContent="أضف مرحلة واحدة على الأقل لسير الحصة، مع اسمها.";return;}
+  if(!db){err.textContent="لا يمكن الحفظ في هذا العرض. افتح الملف من حسابك في Claude.";return;}
+  const nid=id||("p"+Date.now().toString(36));
+  const btn=$("#saveBtn");btn.disabled=true;btn.textContent="جارٍ الحفظ…";err.textContent="";
+  try{await db.doc("plans/"+nid).set(data);plans.set(nid,data);ui={open:new Set([0]),tab:0,gi:0,score:0};location.hash="plan-"+nid;}
+  catch(e){btn.disabled=false;btn.textContent="حفظ التخطيط";err.textContent=e&&e.code==="quota_exceeded"?"امتلأت مساحة الملف. احذف تخطيطًا قديمًا ثم احفظ.":"لم يُحفظ التخطيط. تحقّق من الاتصال ثم اضغط حفظ مرة أخرى.";}
+}
+
+/* ---------- router ---------- */
+function show(view){["vLib","vPlan","vEdit"].forEach(x=>$("#"+x).hidden=x!==view);}
+function route(){
+  const h=location.hash.slice(1);
+  if(h.startsWith("plan-")){const id=h.slice(5);if(curId!==id){ui={open:new Set([0]),tab:0,gi:0,score:0};}curView="plan";curId=id;show("vPlan");renderPlan(id);}
+  else if(h.startsWith("edit-")){curView="edit";curId=h.slice(5);show("vEdit");if(plans.has(curId)||loaded)renderEditor(curId,plans.get(curId)?JSON.parse(JSON.stringify(plans.get(curId))):null);}
+  else if(h.startsWith("copy-")){curView="edit";const src=plans.get(h.slice(5));curId=null;show("vEdit");if(src){const c=JSON.parse(JSON.stringify(src));c.date="";c.week="";c.levels={};c.reflect=["","",""];renderEditor(null,c);}else renderEditor(null,null);}
+  else if(h==="new"){curView="edit";curId=null;show("vEdit");renderEditor(null,null);}
+  else{curView="lib";curId=null;show("vLib");$("#mTeacher").textContent=latest().teacher||"محمد السيد محمد";renderLib();if(h==="toc"){const t=$("#toc");if(t){t.scrollIntoView();return;}}}
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);
+route();
+
+/* ---------- data ---------- */
+(async()=>{
+  const c=window.claude;
+  if(!c||!c.use){loadFailed=true;renderLib();return;}
+  const [d,u,dl,sm]=await Promise.all([c.use("db"),c.use("user").catch(()=>null),c.use("downloads").catch(()=>null),c.use("sample").catch(()=>null)]);
+  db=d;downloads=dl;sample=sm;
+  if(u){try{const w=await u.can("data.write");if(w===false)canWrite=false;}catch(e){}}
+  if(!db){loadFailed=true;canWrite=false;renderLib();return;}
+  if(curView==="lib")renderLib();
+  const timer=setTimeout(()=>{if(!loaded){loaded=true;if(curView==="lib")renderLib();}},10000);
+  db.collection("plans").onSnapshot(snap=>{
+    const firstReal=!loaded&&!snap.metadata.fromCache;
+    plans=new Map(snap.docs.map(x=>[x.id,x.data()]));
+    if(!snap.metadata.fromCache){loaded=true;clearTimeout(timer);}
+    if(curView==="lib")renderLib();
+    else if(curView==="plan"){if(!snap.metadata.hasPendingWrites||firstReal)renderPlan(curId);}
+    else if(curView==="edit"&&!$("#edForm"))route();
+  },err=>{clearTimeout(timer);loaded=true;loadFailed=true;renderLib();});
+})();
+</script>
+
+</body></html>

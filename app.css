@@ -1745,6 +1745,9 @@
   .flex-shrink-0 {
     flex-shrink: 0;
   }
+  .shrink {
+    flex-shrink: 1;
+  }
   .shrink-0 {
     flex-shrink: 0;
   }
@@ -33291,6 +33294,61 @@ html.gold-frame-on #atqan-print-date-control {
 }
 .pb-fab {
   bottom: 142px;
+}
+.tl-extra {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 0 14px 14px;
+}
+.tl-extra a {
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 10px;
+  background: var(--c,#0b5d5b);
+  @supports (color: color-mix(in lab, red, red)) {
+    background: color-mix(in srgb,var(--c,#0b5d5b) 10%,#fff);
+  }
+  color: var(--c,#0b5d5b);
+  border: 1px solid var(--c,#0b5d5b);
+  @supports (color: color-mix(in lab, red, red)) {
+    border: 1px solid color-mix(in srgb,var(--c,#0b5d5b) 30%,transparent);
+  }
+  text-decoration: none;
+}
+.tl-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin: 8px 0 14px;
+}
+.tl-bar b {
+  font-size: 20px;
+  color: #0b3b3a;
+}
+.tl-bar small {
+  color: #5a6d72;
+  font-weight: 700;
+}
+.mp-card:has(.tl-extra) {
+  display: flex;
+  flex-direction: column;
+  border-radius: 18px;
+  background: #fbfaf6;
+  border: 2px solid #eee6d2;
+}
+.mp-card:has(.tl-extra) .mp-open {
+  height: auto;
+  flex: 1;
+  border: 0;
+  background: transparent;
+}
+.tl-bar .mp-btn {
+  color: #0b3b3a !important;
+  background: #e6f2f0;
+  box-shadow: none;
 }
 @property --tw-border-spacing-x {
   syntax: "<length>";

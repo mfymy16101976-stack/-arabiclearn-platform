@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مراجعة اللغة العربية – الصف الحادي عشر</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f5ef;--card:#fff;--tx:#1f2a2e;--mu:#6a767b;--pr:#0f6b5c;--pr2:#e1f1ed;--bd:#e3dfd3;--ok:#1a7f4b;--bad:#c0392b;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14191b;--card:#1d2528;--tx:#e9eeee;--mu:#93a1a5;--pr:#4fc3ad;--pr2:#1f3a35;--bd:#2d393c;--ok:#4cc38a;--bad:#ff7b6b}}
+:root[data-theme="dark"]{--bg:#14191b;--card:#1d2528;--tx:#e9eeee;--mu:#93a1a5;--pr:#4fc3ad;--pr2:#1f3a35;--bd:#2d393c;--ok:#4cc38a;--bad:#ff7b6b}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Tajawal,Tahoma,Arial,sans-serif;line-height:1.7}
+main{max-width:760px;margin:0 auto;padding:16px}
+h1{font-size:22px;margin:8px 0 2px}.sub{color:var(--mu);margin:0 0 14px;font-size:14px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:8px}
+.tab,button,.btn{font:inherit;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:999px;padding:6px 14px;cursor:pointer;white-space:nowrap}
+.tab.on,.pri{background:var(--pr);color:#fff;border-color:var(--pr)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px 14px;margin:10px 0}
+.card h3{margin:0;font-size:16px}.meta{color:var(--mu);font-size:13px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.badge{background:var(--pr2);color:var(--pr);border-radius:8px;padding:1px 8px;font-size:12px}
+video{width:100%;border-radius:10px;margin-top:8px;background:#000}
+input,select,textarea{font:inherit;width:100%;padding:8px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);margin:4px 0 8px}
+textarea{min-height:160px}
+label{font-size:13px;color:var(--mu)}
+.opt{display:block;width:100%;text-align:right;border-radius:12px;margin:6px 0;white-space:normal}
+.opt.sel{border-color:var(--pr);background:var(--pr2)}.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,transparent)}.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,transparent)}
+.bar{height:6px;background:var(--bd);border-radius:6px;overflow:hidden}.bar i{display:block;height:100%;background:var(--pr)}
+.hide{display:none}.empty{text-align:center;color:var(--mu);padding:30px 0}
+.score{font-size:34px;font-weight:700;color:var(--pr);text-align:center}
+.sec{color:var(--pr);font-weight:700;margin-top:6px}
+.del{color:var(--bad);border-color:var(--bad);padding:2px 10px;font-size:12px}
+</style>
+</head>
+<body>
+<main>
+<h1>📚 مراجعة اللغة العربية</h1>
+<p class="sub">الصف الحادي عشر · ملفات · فيديوهات · اختبارات · نماذج امتحانات</p>
+<div id="view"></div>
+<details id="admin" class="card hide"><summary><b>⚙️ لوحة المعلّم (إضافة محتوى)</b></summary>
+<label>النوع</label>
+<select id="type"><option value="file">ملف (PDF / صورة / نص)</option><option value="video">فيديو</option><option value="quiz">اختبار تفاعلي</option><option value="exam">نموذج امتحان</option></select>
+<label>العنوان</label><input id="title" placeholder="مثال: الوحدة الأولى – النحو">
+<label>الوحدة / المحور</label><input id="unit" placeholder="مثال: القراءة، النصوص، القواعد، التعبير">
+<div id="fileBox"><label>رفع ملف (PDF أو صورة أو فيديو MP4 أو نص CSV/TXT/MD — حتى 20 ميغابايت). ملفات Word وPowerPoint وExcel غير مدعومة: حوّلها إلى PDF أو ضع رابطًا (مثل Google Drive).</label><input id="file" type="file" accept=".pdf,.png,.jpg,.jpeg,.gif,.webp,.mp4,.webm,.txt,.md,.csv,.json"><label>أو رابط خارجي</label><input id="link" placeholder="https://"></div>
+<div id="qBox" class="hide">
+<label>النص المرافق للأسئلة (اختياري)</label><textarea id="passage" style="min-height:90px"></textarea>
+<label>مدة الامتحان بالدقائق (للامتحان فقط)</label><input id="mins" type="number" value="60">
+<label>الأسئلة: اكتب كل سؤال في فقرة، ثم الخيارات، وضع * قبل الإجابة الصحيحة. سطر يبدأ بـ # يحدد قسمًا (مثل: # القسم الأول – القراءة · 20 درجة). سؤال مقالي: ابدأ سطره بـ @ وأضف إجابته النموذجية في سطر يبدأ بـ =</label>
+<textarea id="qs" placeholder="# القسم الأول – القواعد&#10;ما إعراب كلمة «المجتهدُ» في: جاء المجتهدُ؟&#10;*فاعل مرفوع&#10;مفعول به منصوب&#10;مبتدأ مرفوع&#10;&#10;من هو صاحب المعلقة؟&#10;*امرؤ القيس&#10;المتنبي"></textarea></div>
+<button class="pri" id="add">إضافة</button> <span id="msg" class="meta"></span>
+</details>
+</main>
+<script>/* بيانات ثابتة منقولة من «مكتبة المعلم» */window.claude={use:function(k){if(k!=="db")return Promise.reject(new Error("off"));return Promise.resolve({collection:function(){return{onSnapshot:function(cb){fetch("review-g11.json").then(function(r){return r.json()}).then(function(a){cb({docs:a.map(function(d){return{id:d.id,data:function(){return d}}})})})},doc:function(){return{delete:function(){return Promise.reject()}}}}}})}};</script>
+<script>
+const $=id=>document.getElementById(id);
+const T={file:"ملفات",video:"فيديوهات",quiz:"اختبارات",exam:"امتحانات"};
+const IC={file:"📄",video:"🎬",quiz:"✅",exam:"📝"};
+let db,assets,items=[],tab="all",run=null,timer=null;
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function parse(txt){
+  const qs=[];let sec="",blocks=txt.split(/\n\s*\n/);
+  for(const b of blocks){
+    const lines=b.split("\n").map(l=>l.trim()).filter(Boolean);
+    while(lines.length&&lines[0].startsWith("#")){sec=lines.shift().replace(/^#+\s*/,"")}
+    if(lines[0]&&lines[0].startsWith("@")){const q0=lines.shift().slice(1).trim();const m0=lines.filter(l=>l.startsWith("=")).map(l=>l.slice(1).trim()).join("\n");qs.push({q:q0,t:"e",m:m0,s:sec});continue}
+    if(lines.length<3)continue;
+    const q=lines.shift();let ans=-1;
+    const o=lines.map((l,i)=>{if(l.startsWith("*")){ans=i;return l.slice(1).trim()}return l});
+    if(ans<0)continue;
+    qs.push({q,o,a:ans,s:sec});
+  }
+  return qs;
+}
+
+function render(){
+  const v=$("view");
+  if(run)return renderRun(v);
+  const tabs=`<div class="tabs">${["all",...Object.keys(T)].map(k=>`<button class="tab ${tab===k?"on":""}" data-t="${k}">${k==="all"?"الكل":T[k]}</button>`).join("")}</div>`;
+  const list=items.filter(i=>tab==="all"||i.type===tab);
+  v.innerHTML=tabs+(list.length?list.map(card).join(""):`<div class="empty">لا يوجد محتوى بعد.</div>`);
+  v.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{tab=b.dataset.t;render()});
+  v.querySelectorAll("[data-start]").forEach(b=>b.onclick=()=>start(b.dataset.start));
+  v.querySelectorAll("[data-del]").forEach(b=>b.onclick=async()=>{if(confirm("حذف هذا العنصر؟")){try{await db.collection("items").doc(b.dataset.del).delete()}catch(e){alert("تعذّر الحذف")}}});
+}
+function card(i){
+  let body="";
+  if(i.type==="video"&&i.url&&i.isAsset)body=`<video controls preload="metadata" src="${esc(i.url)}"></video>`;
+  else if(i.type==="video"&&i.url)body=`<a class="btn" href="${esc(i.url)}" target="_blank" rel="noopener">▶ فتح الفيديو</a>`;
+  else if(i.type==="file"&&i.url)body=`<a class="btn" href="${esc(i.url)}" target="_blank" rel="noopener">⬇ فتح / تنزيل الملف</a>`;
+  else if(i.qs)body=`<button class="pri" data-start="${i.id}">${i.type==="exam"?"ابدأ الامتحان":"ابدأ الاختبار"}</button>`;
+  const info=i.qs?` · ${i.qs.length} سؤال`+(i.type==="exam"&&i.mins?` · ${i.mins} دقيقة`:""):"";
+  return `<div class="card"><div class="row"><h3>${IC[i.type]} ${esc(i.title)}</h3>${window.isAdm?`<button class="del" data-del="${i.id}">حذف</button>`:""}</div><div class="meta">${i.unit?`<span class="badge">${esc(i.unit)}</span> `:""}${T[i.type]}${info}</div><div style="margin-top:8px">${body}</div></div>`;
+}
+
+function start(id){
+  const it=items.find(x=>x.id===id);if(!it)return;
+  run={it,qs:/*mixed*/true?it.qs.map(q=>{if(q.t==="e")return q;const ix=q.o.map((_,i)=>i).sort(()=>Math.random()-.5);return{...q,o:ix.map(i=>q.o[i]),a:ix.indexOf(q.a)}}):it.qs,i:0,ans:[],done:false,left:it.type==="exam"&&it.mins?it.mins*60:0};
+  if(run.left){timer=setInterval(()=>{run.left--;if(run.left<=0)finish();else tick()},1000)}
+  render();window.scrollTo(0,0);
+}
+function tick(){const t=$("tm");if(t){const m=Math.floor(run.left/60),s=run.left%60;t.textContent=`⏱ ${m}:${String(s).padStart(2,"0")}`}}
+function finish(){clearInterval(timer);run.done=true;render()}
+function exit(){clearInterval(timer);run=null;render()}
+
+function renderRun(v){
+  const {it}=run,qs=run.qs;
+  if(run.done){
+    const mc=qs.filter(q=>q.t!=="e"),sc=qs.filter((q,k)=>q.t!=="e"&&run.ans[k]===q.a).length,pct=Math.round(sc/(mc.length||1)*100);
+    let rev="",last="";
+    qs.forEach((q,k)=>{
+      if(q.s&&q.s!==last){rev+=`<div class="sec">${esc(q.s)}</div>`;last=q.s}
+      if(q.t==="e"){rev+=`<div class="card"><b>${k+1}. ${esc(q.q)}</b><div class="meta">إجابتك:</div><div>${esc(run.ans[k]||"— لم تكتب إجابة —").replace(/\n/g,"<br>")}</div>${q.m?`<div class="meta" style="margin-top:8px">إجابة نموذجية مقترحة (قارن بها إجابتك):</div><div class="opt ok">${esc(q.m).replace(/\n/g,"<br>")}</div>`:""}</div>`;return}
+      rev+=`<div class="card"><b>${k+1}. ${esc(q.q)}</b>${q.o.map((o,j)=>`<div class="opt ${j===q.a?"ok":run.ans[k]===j?"no":""}">${esc(o)}${j===q.a?" ✓":""}</div>`).join("")}${run.ans[k]==null?`<div class="meta">لم تُجب عن هذا السؤال</div>`:""}</div>`;
+    });
+    v.innerHTML=`<div class="card"><div class="score">${sc} / ${mc.length}</div><p style="text-align:center;margin:0">${pct}% — ${pct>=85?"ممتاز 🌟":pct>=60?"جيد، واصل المراجعة":"تحتاج إلى مزيد من المراجعة"}</p></div>${rev}<button class="pri" id="back">العودة للقائمة</button> <button id="again">إعادة المحاولة</button>`;
+    $("back").onclick=exit;$("again").onclick=()=>start(it.id);return;
+  }
+  const q=qs[run.i];
+  v.innerHTML=`<div class="row"><b>${esc(it.title)}</b><span id="tm" class="meta"></span></div><div class="bar" style="margin:8px 0"><i style="width:${(run.i+1)/qs.length*100}%"></i></div>${it.passage?`<details class="card" open><summary><b>📖 النص</b></summary><div style="white-space:pre-line;line-height:2.1;margin-top:6px">${esc(it.passage)}</div></details>`:""}${q.s?`<div class="sec">${esc(q.s)}</div>`:""}<div class="card"><b>سؤال ${run.i+1} من ${qs.length}</b><p>${esc(q.q)}</p>${q.t==="e"?`<textarea id="essay" placeholder="اكتب إجابتك هنا…">${esc(run.ans[run.i]||"")}</textarea>`:q.o.map((o,j)=>`<button class="opt ${run.ans[run.i]===j?"sel":""}" data-o="${j}">${esc(o)}</button>`).join("")}</div><div class="row"><button id="prev" ${run.i?"":"disabled"}>السابق</button><button id="quit">خروج</button>${run.i<qs.length-1?`<button class="pri" id="next">التالي</button>`:`<button class="pri" id="fin">إنهاء</button>`}</div>`;
+  v.querySelectorAll("[data-o]").forEach(b=>b.onclick=()=>{run.ans[run.i]=+b.dataset.o;render()});
+  if($("essay"))$("essay").oninput=e=>{run.ans[run.i]=e.target.value};
+  $("prev").onclick=()=>{run.i--;render()};$("quit").onclick=exit;
+  if($("next"))$("next").onclick=()=>{run.i++;render()};
+  if($("fin"))$("fin").onclick=()=>{if(run.ans.filter(x=>x!=null).length<qs.length&&!confirm("بقيت أسئلة بلا إجابة. إنهاء؟"))return;finish()};
+  tick();
+}
+
+$("type").onchange=()=>{const t=$("type").value,q=t==="quiz"||t==="exam";$("qBox").classList.toggle("hide",!q);$("fileBox").classList.toggle("hide",q);$("mins").parentNode;};
+$("add").onclick=async()=>{
+  const t=$("type").value,title=$("title").value.trim(),m=$("msg");
+  if(!title){m.textContent="أدخل العنوان";return}
+  const d={type:t,title,unit:$("unit").value.trim(),created:Date.now()};
+  try{
+    if(t==="quiz"||t==="exam"){
+      const qs=parse($("qs").value);
+      if(!qs.length){m.textContent="لم يتم التعرّف على أي سؤال. تأكد من وجود * قبل الإجابة الصحيحة.";return}
+      d.qs=qs;if(t==="exam")d.mins=+$("mins").value||60;
+      if($("passage").value.trim())d.passage=$("passage").value.trim();
+    }else{
+      const f=$("file").files[0],l=$("link").value.trim();
+      if(f){if(!assets){m.textContent="رفع الملفات غير متاح: افتح الصفحة المنشورة بحساب المالك (وليس المعاينة داخل المحادثة)";return}
+        const ext=(f.name.split('.').pop()||'').toLowerCase();
+        const MT={pdf:'application/pdf',png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',webp:'image/webp',mp4:'video/mp4',webm:'video/webm',txt:'text/plain',md:'text/markdown',csv:'text/csv',json:'application/json'};
+        const ty=MT[ext];
+        if(!ty){m.textContent="نوع الملف غير مدعوم. استخدم PDF أو صورة أو MP4، أو ضع رابطًا خارجيًا.";return}
+        if(f.size>20*1024*1024){m.textContent="الملف أكبر من 20 ميغابايت. ضعه في Google Drive وأدخل الرابط.";return}
+        m.textContent="جارٍ الرفع…";const r=await assets.upload(f,{type:ty});d.url=r.url;d.isAsset=true}
+      else if(l)d.url=l;else{m.textContent="اختر ملفًا أو أدخل رابطًا";return}
+    }
+    await db.collection("items").doc("i"+Date.now()).set(d);
+    m.textContent="تمت الإضافة ✓";$("title").value="";$("qs").value="";$("file").value="";$("link").value="";
+  }catch(e){const em={unsupported_type:"نوع الملف غير مدعوم",not_granted:"ليست لديك صلاحية الرفع",store_unavailable:"الخدمة مشغولة، أعد المحاولة",capability_disabled:"الرفع غير مفعّل"};m.textContent="تعذّر الحفظ: "+(em[e.code]||e.message||e.code||"")}
+};
+
+(async()=>{
+  render();
+  try{const u=await claude.use("user");window.isAdm=!!(u&&u.canEdit());}catch(e){}
+  try{assets=await claude.use("assets")}catch(e){}
+  try{db=await claude.use("db")}catch(e){}
+  if(window.isAdm&&db)$("admin").classList.remove("hide");
+  if(db){
+    db.collection("items").onSnapshot(s=>{
+      items=s.docs.map(x=>({id:x.id,...x.data()})).sort((a,b)=>(b.created||0)-(a.created||0));
+      if(!run)render();
+    },()=>{});
+  }
+})();
+</script>
+</body>
+</html>

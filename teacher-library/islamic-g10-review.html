@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مراجعة التربية الإسلامية – الصف العاشر</title>
+<style>
+/* Layout: formal school cover, sticky lesson bar with a "test yourself" switch, then one colored section per lesson with uniform question cards */
+:root{
+  --ground:#eef3f1; --paper:#ffffff; --ink:#13283a; --muted:#566871; --line:#d3ddda;
+  --accent:#0d6656; --soft:#e4f1ed; --ans:#f3f8f6;
+  --f:Arial,"Arial Unicode MS",Tahoma,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ground:#0e1618;--paper:#162124;--ink:#e3ebe8;--muted:#9bb0aa;--line:#2a3a3d;--accent:#53c4aa;--soft:#17342f;--ans:#1b2a2d;color-scheme:dark}}
+:root[data-theme="dark"]{--ground:#0e1618;--paper:#162124;--ink:#e3ebe8;--muted:#9bb0aa;--line:#2a3a3d;--accent:#53c4aa;--soft:#17342f;--ans:#1b2a2d;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--ground);color:var(--ink);font-family:var(--f);font-size:17px;line-height:1.85;padding:0 16px 48px}
+h1,h2,h3{margin:0;line-height:1.45;text-wrap:balance}
+.wrap{max-width:900px;margin:0 auto}
+:focus-visible{outline:3px solid #d4a032;outline-offset:2px;border-radius:6px}
+
+.cover{background:var(--paper);border:1px solid var(--line);border-top:6px solid var(--accent);border-radius:8px;margin:24px auto 0;padding:30px 36px;text-align:center}
+.crest{font-size:14px;color:var(--muted);line-height:1.8}
+.crest b{display:block;color:var(--ink);font-size:16px}
+.cover h1{font-size:32px;color:var(--accent);margin-top:18px}
+.cover .sub{font-size:18px;font-weight:700;margin-top:4px}
+.cover .meta{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 18px;margin-top:14px;font-size:14.5px;color:var(--muted)}
+.cover .meta b{color:var(--ink)}
+.toc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:22px;text-align:right}
+.toc a{text-decoration:none;color:var(--ink);border:1px solid var(--line);border-top:4px solid var(--c);border-radius:8px;padding:10px 14px;background:var(--paper)}
+.toc a small{display:block;color:var(--c);font-weight:700;font-size:13px}
+.toc a b{font-size:15.5px}
+.note{margin-top:18px;font-size:14px;color:var(--muted);background:var(--ans);border:1px dashed var(--line);border-radius:8px;padding:8px 14px}
+
+.bar{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line);margin:18px -16px 0;padding:10px 16px}
+.bar .in{max-width:900px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs a{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--ink);font-size:14px;font-weight:700;padding:4px 12px 4px 6px;border-radius:999px;border:1px solid var(--line)}
+.tabs a span{background:var(--c);color:#fff;border-radius:999px;font-size:12px;padding:0 8px}
+.tabs a:hover{border-color:var(--c)}
+.switch{font-family:var(--f);font-size:14px;font-weight:700;cursor:pointer;border-radius:8px;padding:7px 14px;border:1px solid var(--accent);background:var(--paper);color:var(--accent)}
+.switch[aria-pressed="true"]{background:var(--accent);color:var(--paper)}
+
+.lesson{margin-top:26px}
+.lh{display:flex;align-items:center;gap:14px;color:#fff;background:linear-gradient(135deg,var(--c),var(--c2));border-radius:10px;padding:16px 20px}
+.lh .li{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);flex:0 0 auto}
+.lh div{flex:1}
+.lh small{font-size:13px;opacity:.9}
+.lh h2{font-size:24px}
+.lh .lc{background:#fff;color:var(--c);font-size:13.5px;font-weight:700;border-radius:999px;padding:3px 12px;white-space:nowrap}
+.hadith{margin-top:12px;background:var(--paper);border:1px solid var(--line);border-right:5px solid var(--c);border-radius:8px;padding:12px 16px;font-size:16.5px}
+.hadith b{color:var(--c)}
+
+.qs{display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px}
+.qc{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:10px;break-inside:avoid}
+.qh{display:flex;gap:10px;align-items:flex-start}
+.qn{flex:0 0 30px;height:30px;border-radius:8px;display:grid;place-items:center;background:var(--c);color:#fff;font-weight:700;font-size:14px;font-variant-numeric:tabular-nums}
+.qh h3{font-size:17px;font-weight:700}
+.ayah{color:var(--c);font-weight:700}
+.ans{background:var(--ans);border:1px solid color-mix(in srgb,var(--c) 22%,var(--line));border-radius:8px;padding:8px 14px;font-size:16.5px}
+.ans .al{display:block;font-size:12.5px;font-weight:700;color:var(--c)}
+.ans ul{margin:2px 0 0;padding-right:20px}
+.ans p{margin:6px 0 0}
+.ans b{color:var(--c)}
+.tw{overflow-x:auto;margin-top:4px}
+table{width:100%;border-collapse:collapse;font-size:15.5px}
+th{background:var(--c);color:#fff;font-weight:700;padding:6px 10px;text-align:right}
+td{border:1px solid var(--line);padding:6px 10px;vertical-align:top;background:var(--paper)}
+td:first-child{font-weight:700}
+.lines{display:none;height:96px;background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 31px,var(--line) 31px,var(--line) 32px)}
+.qc:has(.tw) .lines{height:128px}
+.show{display:none;align-self:flex-start;font-family:var(--f);font-size:13.5px;font-weight:700;cursor:pointer;border-radius:8px;padding:5px 12px;border:1px solid var(--c);background:var(--paper);color:var(--c)}
+body.quiz .qc .ans{display:none}
+body.quiz .qc .lines,body.quiz .qc .show{display:block}
+body.quiz .qc.open .ans{display:block}
+body.quiz .qc.open .lines,body.quiz .qc.open .show{display:none}
+footer{max-width:900px;margin:28px auto 0;text-align:center;font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+@media (max-width:700px){.toc{grid-template-columns:1fr} .cover{padding:22px 18px}}
+@media print{
+  body{background:#fff;padding:0;font-size:14pt}
+  .bar,.show{display:none!important}
+  .cover,.qc{border-color:#999}
+  .lesson{break-before:page}
+  .lh{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  th,.qn{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<section class="cover">
+  <div class="crest"><b>دولة الإمارات العربية المتحدة</b>وزارة التربية والتعليم<br>مدرسة الأمير للتعليم الثانوي – الحلقة الثالثة بنين</div>
+  <h1>مراجعة التربية الإسلامية</h1>
+  <p class="sub">الصف العاشر · الفصل الدراسي الأول</p>
+  <div class="meta"><span>العام الدراسي <b>2026 – 2027</b></span><span><b>50</b> سؤالًا مع إجابات مختصرة</span><span>إعداد المعلم: <b>محمد السيد محمد</b></span></div>
+  <nav class="toc" aria-label="دروس المراجعة"><a href="#kahf" style="--c:#0d6656"><small>الدرس الأول · 18 سؤالًا</small><b>سورة الكهف (1)</b></a><a href="#fiqh" style="--c:#2a5d9f"><small>الدرس الثاني · 15 سؤالًا</small><b>المدارس الفقهية</b></a><a href="#jam" style="--c:#a4650f"><small>الدرس الثالث · 17 سؤالًا</small><b>مراحل جمع القرآن الكريم</b></a></nav>
+  <p class="note">طريقة المراجعة: اقرأ السؤال وأجب عنه بنفسك، ثم قارن إجابتك بالإجابة المكتوبة. اضغط «اختبر نفسك» لإخفاء الإجابات. ولا تكتفِ بهذه المراجعة، بل راجع كل ما في الكتاب.</p>
+</section>
+</div>
+
+<div class="bar"><div class="in">
+  <nav class="tabs" aria-label="الانتقال إلى الدرس"><a href="#kahf" style="--c:#0d6656"><span>الأول</span>سورة الكهف (1)</a><a href="#fiqh" style="--c:#2a5d9f"><span>الثاني</span>المدارس الفقهية</a><a href="#jam" style="--c:#a4650f"><span>الثالث</span>مراحل جمع القرآن الكريم</a></nav>
+  <button type="button" class="switch" id="quiz" aria-pressed="false">اختبر نفسك: إخفاء الإجابات</button> <button type="button" class="switch" id="prKey">🖨 طباعة نموذج الإجابة</button>
+</div></div>
+
+<main class="wrap">
+<section class="lesson" id="kahf" style="--c:#0d6656;--c2:#1f8f78">
+  <header class="lh"><span class="li"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5.5C4.8 4.3 8.4 4.3 12 6.5c3.6-2.2 7.2-2.2 10-1v13c-2.8-1.2-6.4-1.2-10 1-3.6-2.2-7.2-2.2-10-1z"/><path d="M12 6.5v13"/></svg></span><div><small>الدرس الأول</small><h2>سورة الكهف (1)</h2></div><span class="lc">18 سؤالًا</span></header>
+  
+  <div class="qs"><article class="qc">
+  <div class="qh"><span class="qn">1</span><h3>لماذا نزلت سورة الكهف؟</h3></div>
+  <div class="ans"><span class="al">الإجابة</span>أسئلة قريش (بمساعدة اليهود) لتحدّي النبي صلّى الله عليه وسلّم.</div>
+  <div class="lines" aria-hidden="true"></div>
+  <button type="button" class="show">إظهار الإجابة</button>
+</article><article class="qc">
+  <div class="qh"><span class="qn">2</span><h3>ما الأسئلة الثلاثة التي سألتها قريش للنبي صلّى الله عليه وسلّم؟</h3></div>
+  <div class="ans"><span class="al">الإجابة</span><ul><li><b>الفتية</b> (أصحاب الكهف).</li><li><b>الرجل الطوّاف</b> (ذو القرنين).</li><li><b>الروح</b>.</li></ul></div>
+  <div class="lines" aria-hidden="true"></div>
+  <button type="button" class="show">إظهار الإجابة</button>
+</article><article class="qc">
+  <div class="qh"><span class="qn">3</span><h3>هل سورة الكهف مكية أم مدنية؟</h3></div>
+  <div class="ans"><span class="al">الإجابة</span><b>مكية</b>.</div>
+  <div class="lines" aria-hidden="true"></div>
+  <button type="button" class="show">إظهار الإجابة</button>
+</article><article class="qc">
+  <div class="qh"><span class="qn">4</span><h3>ما الفرق بين الحمد والشكر؟</h3></div>
+  <div class="ans"><span class="al">الإجابة</span><div class="tw"><table><thead><tr><th></th><th>الحمد</th><th>الشكر</th></tr></thead><tbody><tr><td>لمن؟</td><td>لله فقط</td><td>لله ولغيره</td></tr><tr><td>متى؟</td><td>في الخير والشر</td><td>على الخير فقط</td></tr></tbody></table></div></div>
+  <div class="lines" aria-hidden="true"></div>
+  <button type="button" class="show">إظهار الإجابة</button>
+</article><article class="qc">
+  <div class="qh"><span class="qn">5</span><h3>ما معنى (يُنذر) و(يُبشّر)؟</h3></div>
+  <div class="ans"><span class="al">الإجابة</span><div class="tw"><table><thead><tr><th></th><th>يُنذر</th><th>يُبشّر</th></tr></thead><tbody><tr><td>المعنى</td><td>يُخبر بالشرّ</td><td>يُخبر بالخير</td></tr><tr><td>النتيجة</td><td>يُحذِّر</td><td>يُشجِّع</td></tr></tbody></table></div></div>
+  <div class="lines" aria-hidden="true"></div>
+  <button type="button" class="show">إظهار الإجابة</button>
+</article><article class="qc">
+  <div class="qh"><span class="qn">6</span><h3>لماذا بدأت السورة بحمد الله؟</h3></div>
+  <div class="ans"><span class="al">الإجابة</span>لتعليمنا الثناء على الله.</div>
+  <div class="lines" aria-hidden="true"></div>
+  <button type="button" class="show">إظهار الإجابة</button>
+</article><article class="qc">
+  <div class="qh"><span class="qn">7</span><h3>لماذا قال تعالى: <span class="ayah">﴿وَلَمْ يَجْعَل لَّهُ عِوَجًا﴾</span>؟</h3></div>
+  <div class="ans"><span class="al">الإجابة</span>لنفي أن يكون القرآن كلام بشر أو سحرًا أو شعرًا.</div>
+  <div class="lines" aria-hidden="true"></div>
+  <button type="button" class="show">إظهار الإجابة</button>
+</article><article class="qc">
+  <div class="qh"><span class="qn">8</span><h3>لماذا تكرّر التحذير في الآيات؟</h3></div>
+  <div class="ans"><span class="al">الإجابة</span>لخطورة قولهم: إن لله ولدًا.</div>
+  <div class="lines" aria-hidden="true"></div>
+  <button type="button" class="show">إظهار الإجابة</button>
+</article><article class="qc">
+  <div class="qh"><span class="qn">9</span><h3>ما القيمة في قوله تعالى: <span class="ayah">﴿الْمُؤْمِنِينَ الَّذِينَ يَعْمَلُونَ الصَّالِحَاتِ﴾</span>؟</h3></div>
+  <div class="ans"><span class="al">الإجابة</span><b>الإيمان يحتاج إلى عمل.</b></div>
+  <div class="lines" aria-hidden="true"></div>
+  <button type="button" class="show">إظهار الإجابة</button>
+</article><article class="qc">
+  <div class="qh"><span class="qn">10</span><h3>ما معنى قوله تعالى: <span class="ayah">﴿إِنَّا جَعَلْنَا مَا عَلَى الْأَرْضِ زِينَةً لَّهَا لِنَبْلُوَهُمْ أَيُّهُمْ أَحْسَنُ عَمَلًا﴾</span>؟</h3></div>
+  <div class="ans"><span class="al">الإجابة</span>زينة الدنيا <b>اختبار</b>، فلا تُنسينا طاعة الله.</div>
+  <div class="lines" aria-hidden="true"></div>
+  <button type="button" class="show">إظهار الإجابة</button>
+</article><article class="qc">
+  <div class="qh"><span class="qn">11</span><h3>ما معنى قوله تعالى: <span class="ayah">﴿كَبُرَتْ كَلِمَةً تَخْرُجُ مِنْ أَفْوَاهِهِمْ ۚ إِن يَقُولُونَ إِلَّا كَذِبًا﴾</span>؟</h3></div>
+  <div class="ans"><span class="al">الإجابة</span>قولهم «لله ولد» كلمة عظيمة، وهي <b>كذب</b>.</div>
+  <div class="lines" aria-hidden="true"></div>
+  <button type="button" class="show">إظهار الإجابة</button>
+</article><article class="qc">
+  <div class="qh"><span class="qn">12</span><h3>بماذا أنذر الله الكافرين؟</h3></div>
+  <div class="ans"><span class="al">الإجابة</span><b>العذاب الشديد</b> في الآخرة.</div>
+  <div class="lines" aria-hidden="true"></div>
+  <button type="button" class="show">إظهار الإجابة</button>
+</article><article class="qc">
+  <div class="qh"><span class="qn">13</span><h3>اذكر مظاهر حبّ النبي صلّى الله عليه وسلّم للناس.</h3></div>
+  <div class="ans"><span class="al">الإجابة</span><ul><li>حرصه على إيمانهم.</li><li>دعاؤه لهم.</li><li>صبره عليهم.</li></ul></div>
+  <div class="lines" aria-hidden="true"></div>
+  <button type="button" class="show">إظهار الإجابة</button>
+</article><article class="qc">
+  <div class="qh"><span class="qn">14</span><h3>ما الفريقان أمام القرآن الكريم؟</h3></div>
+  <div class="ans"><span class="al">الإجابة</span><ul><li>مؤمن ← له <b>البشرى</b>.</li><li>كافر ← له <b>الإنذار</b>.</li></ul></div>
+  <div class="lines" aria-hidden="true"></div>
+  <button type="button" class="show">إظهار الإجابة</button>
+</article><article class="qc">
+  <div class="qh"><span class="qn">15</span><h3>لماذا خلق الله زينة الدنيا؟ وما موقف المسلم منها؟</h3></div>
+  <div class="ans"><span class="al">الإجابة</span><ul><li><b>الحكمة:</b> الاختبار.</li><li><b>الموقف:</b> يجعلها وسيلة لطاعة الله، لا غاية.</li></ul></div>
+  <div class="lines" aria-hidden="true"></div>
+  <button type="button" class="show">إظهار الإجابة</button>
+</article><article class="qc">
+  <div class="qh"><span class="qn">16</span><h3>ما معاني الكلمات الآتية؟</h3></div>
+  <div class="ans"><span class="al">الإجابة</span><div class="tw"><table><thead><tr><th>الكلمة</th><th>المعنى</th></tr></thead><tbody><tr><td>عِوَجًا</td><td>ميلًا عن الحق</td></tr><tr><td>قَيِّمًا</td><td>مستقيمًا</td></tr><tr><td>باخِعٌ</td><td>مُهلِك</td></tr><tr><td>أَسَفًا</td><td>حزنًا</td></tr><tr><td>لِنَبْلُوَهُم</td><td>لنختبرهم</td></tr><tr><td>صَعيدًا</td><td>ترابًا</td></tr><tr><td>جُرُزًا</td><td>أرضًا بلا نبات</td></tr></tbody></table></div></div>
+  <div class="lines" aria-hidden="true"></div>
+  <button type="button" class="show">إظهار الإجابة</button>
+</article><article class="qc">
+  <div class="qh"><span class="qn">17</span><h3>ضع (صح) أو (خطأ)، وصحّح الخطأ:</h3></div>
+  <div class="ans"><span class="al">الإجابة</span><div class="tw"><table><thead><tr><th>العبارة</th><th>الإجابة</th></tr></thead><tbody><tr><td>سورة الكهف مدنية.</td><td><b>خطأ</b> ← مكية</td></tr><tr><td>الحمد على كل نعمة، والشكر على نعمة خاصة.</td><td><b>صح</b></td></tr><tr><td>المخاطَب في ﴿فَلَعَلَّكَ بَاخِعٌ نَّفْسَكَ﴾ هو جبريل.</td><td><b>خطأ</b> ← النبي صلّى الله عليه وسلّم</td></tr></tbody></table></div></div>
+  <div class="lines" aria-hidden="true"></div>
+  <button type="button" class="show">إظهار الإجابة</button>
+</article><article class="qc">
+  <div class="qh"><span class="qn">18</span><h3>أكمل: سورة الكهف في ثلاث نقاط</h3></div>
+  <div class="ans"><span class="al">الإجابة</span><div class="tw"><table><thead><tr><th>النقطة</th><th>المعنى</th></tr></thead><tbody><tr><td>سبب النزول</td><td>أسئلة قريش لتحدّي النبي صلّى الله عليه وسلّم</td></tr><tr><td>رسالة خالدة</td><td>الإسلام والقرآن باقيان إلى يوم القيامة</td></tr><tr><td>الدنيا دار ابتلاء</td><td>يصبر المؤمن لينال الأجر</td></tr></tbody></table></div></div>
+  <div class="lines" aria-hidden="true"></div>
+  <button type="button" class="show">إظهار الإجابة</button>
+</article></div>
+</section><section class="lesson" id="fiqh" style="--c:#2a5d9f;--c2:#4a82c9">
+  <header class="lh"><span class="li"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3.5 3.5 0 0 0 6 0zM19 7l-3 7a3.5 3.5 0 0 0 6 0z"/></svg></span><div><small>الدرس الثاني</small><h2>المدارس الفقهية</h2></div><span class="lc">15 سؤالًا</span></header>
+  <div class="hadith"><b>الحديث:</b> عن ابن عمر رضي الله عنهما قال: قال رسول الله صلّى الله عليه وسلّم يوم الأحزاب: «لا يُصَلِّيَنَّ أَحَدٌ العَصْرَ إِلَّا فِي بَنِي قُرَيْظَةَ». فأدرك بعضَهم العصرُ في الطريق، فقال بعضهم: لا نصلي حتى نأتيَهم، وقال بعضهم: بل نصلي، لم يُرِدْ منّا ذلك. فذُكر ذلك للنبي صلّى الله عليه وسلّم فلم يُعَنِّف واحدًا منهم. [رواه البخاري]</div>
+  <div class="qs"><article class="qc">
+  <div class="qh"><span class="qn">1</span><h3>ما المشكلة التي واجهت الصحابة؟</h3></div>
+  <div class="ans"><span class="al">الإجابة</span>جاء وقت العصر وهم في الطريق، والنبي صلّى الله عليه وسلّم أمرهم بالصلاة في بني قريظة.</div>
+  <div class="lines" aria-hidden="true"></div>
+  <button type="button" class="show">إظهار الإجابة</button>
+</article><article class="qc">
+  <div class="qh"><span class="qn">2</span><h3>كيف تصرّف الصحابة؟ وما دليل كل فريق؟</h3></div>
+  <div class="ans"><span class="al">الإجابة</span><div class="tw"><table><thead><tr><th></th><th>الفريق الأول</th><th>الفريق الثاني</th></tr></thead><tbody><tr><td>تصرّفوا</td><td>صلّوا في الطريق</td><td>أخّروا الصلاة</td></tr><tr><td>دليلهم</td><td>للصلاة وقت محدّد</td><td>ظاهر كلام النبي صلّى الله عليه وسلّم</td></tr></tbody></table></div></div>
+  <div class="lines" aria-hidden="true"></div>
+  <button type="button" class="show">إظهار الإجابة</button>
+</article><article class="qc">
+  <div class="qh"><span class="qn">3</span><h3>ما سبب اختلاف الفريقين؟</h3></div>
+  <div class="ans"><span class="al">الإجابة</span><b>اختلاف فهم الدليل.</b></div>
+  <div class="lines" aria-hidden="true"></div>
+  <button type="button" class="show">إظهار الإجابة</button>
+</article><article class="qc">
+  <div class="qh"><span class="qn">4</span><h3>ماذا فعل النبي صلّى الله عليه وسلّم؟</h3></div>
+  <div class="ans"><span class="al">الإجابة</span>لم يَلُم أحدًا؛ لأن كليهما <b>اجتهد</b>.</div>
+  <div class="lines" aria-hidden="true"></div>
+  <button type="button" class="show">إظهار الإجابة</button>
+</article><article class="qc">
+  <div class="qh"><span class="qn">5</span><h3>ماذا نتعلّم من الموقف؟</h3></div>
+  <div class="ans"><span class="al">الإجابة</span><ul><li>العلماء قد يختلفون.</li><li>نحترم الرأي الآخر.</li><li>المجتهد لا يُلام.</li></ul></div>
+  <div class="lines" aria-hidden="true"></div>
+  <button type="button" class="show">إظهار الإجابة</button>
+</article><article class="qc">
+  <div class="qh"><span class="qn">6</span><h3>ما المدرسة الفقهية؟</h3></div>
+  <div class="ans"><span class="al">الإجابة</span><b>منهج في الفقه</b> يتّبعه الناس.</div>
+  <div class="lines" aria-hidden="true"></div>
+  <button type="button" class="show">إظهار الإجابة</button>
+</article><article class="qc">
+  <div class="qh"><span class="qn">7</span><h3>لماذا ظهرت المدارس الفقهية؟</h3></div>
+  <div class="ans"><span class="al">الإجابة</span><ul><li>تفرّق الصحابة في البلدان.</li><li>ظهور مسائل جديدة.</li></ul></div>
+  <div class="lines" aria-hidden="true"></div>
+  <button type="button" class="show">إظهار الإجابة</button>
+</article><article class="qc">
+  <div class="qh"><span class="qn">8</span><h3>لماذا اتّسع الخلاف الفقهي بعد الصحابة؟</h3></div>
+  <div class="ans"><span class="al">الإجابة</span><ul><li>كثرة الاعتماد على الرأي.</li><li>كثرة الفتن.</li><li>تفرّق السنّة في البلدان.</li></ul></div>
+  <div class="lines" aria-hidden="true"></div>
+  <button type="button" class="show">إظهار الإجابة</button>
+</article><article class="qc">
+  <div class="qh"><span class="qn">9</span><h3>لماذا سُمّيت مدرسة العراق «مدرسة الرأي»؟</h3></div>
+  <div class="ans"><span class="al">الإجابة</span><b>قلّة الأحاديث</b> عندهم مع <b>كثرة الحوادث</b>.</div>
+  <div class="lines" aria-hidden="true"></div>
+  <button type="button" class="show">إظهار الإجابة</button>
+</article><article class="qc">
+  <div class="qh"><span class="qn">10</span><h3>قارن بين مدرسة المدينة ومدرسة العراق.</h3></div>
+  <div class="ans"><span class="al">الإجابة</span><div class="tw"><table><thead><tr><th></th><th>مدرسة المدينة</th><th>مدرسة العراق</th></tr></thead><tbody><tr><td>تعتمد على</td><td>الحديث</td><td>الرأي والقياس</td></tr><tr><td>تتميّز بـ</td><td>قلّة التفريعات</td><td>الفقه الافتراضي</td></tr></tbody></table></div></div>
+  <div class="lines" aria-hidden="true"></div>
+  <button type="button" class="show">إظهار الإجابة</button>
+</article><article class="qc">
+  <div class="qh"><span class="qn">11</span><h3>لماذا وُضعت الأحاديث المكذوبة؟</h3></div>
+  <div class="ans"><span class="al">الإجابة</span><ul><li>نصرة المذهب.</li><li>نشر الفتنة.</li><li>إفساد الدين.</li></ul></div>
+  <div class="lines" aria-hidden="true"></div>
+  <button type="button" class="show">إظهار الإجابة</button>
+</article><article class="qc">
+  <div class="qh"><span class="qn">12</span><h3>ما مخاطر نشر الكذب والشائعات؟</h3></div>
+  <div class="ans"><span class="al">الإجابة</span><ul><li>فساد الدين.</li><li>عقاب الله.</li><li>تفكّك المجتمع.</li></ul></div>
+  <div class="lines" aria-hidden="true"></div>
+  <button type="button" class="show">إظهار الإجابة</button>
+</article><article class="qc">
+  <div class="qh"><span class="qn">13</span><h3>هل كان خلاف المدارس الفقهية لمصالح شخصية؟</h3></div>
+  <div class="ans"><span class="al">الإجابة</span><b>لا</b>، كان لطلب الحق، وفي <b>الفروع</b> لا الأصول.</div>
+  <div class="lines" aria-hidden="true"></div>
+  <button type="button" class="show">إظهار الإجابة</button>
+</article><article class="qc">
+  <div class="qh"><span class="qn">14</span><h3>ما معنى «لا اجتهاد مع النص»؟</h3></div>
+  <div class="ans"><span class="al">الإجابة</span>إذا وُجد <b>نصّ واضح</b> فلا نجتهد.</div>
+  <div class="lines" aria-hidden="true"></div>
+  <button type="button" class="show">إظهار الإجابة</button>
+</article><article class="qc">
+  <div class="qh"><span class="qn">15</span><h3>اذكر مواقف سلبية بين مشجّعي الكرة وحلولها.</h3></div>
+  <div class="ans"><span class="al">الإجابة</span><div class="tw"><table><thead><tr><th>الموقف</th><th>الحل</th></tr></thead><tbody><tr><td>الشتم والتعصّب</td><td>هتاف جميل</td></tr><tr><td>السخرية</td><td>تشجيع حضاري</td></tr></tbody></table></div></div>
+  <div class="lines" aria-hidden="true"></div>
+  <button type="button" class="show">إظهار الإجابة</button>
+</article></div>
+</section><section class="lesson" id="jam" style="--c:#a4650f;--c2:#d08a2a">
+  <header class="lh"><span class="li"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 7h6M9 11h6M9 15h4"/></svg></span><div><small>الدرس الثالث</small><h2>مراحل جمع القرآن الكريم</h2></div><span class="lc">17 سؤالًا</span></header>
+  
+  <div class="qs"><article class="qc">
+  <div class="qh"><span class="qn">1</span><h3>ما معنيا جمع القرآن في عهد النبي صلّى الله عليه وسلّم؟</h3></div>
+  <div class="ans"><span class="al">الإجابة</span><ul><li><b>الحفظ</b> في الصدور.</li><li><b>الكتابة</b> في السطور.</li></ul><p>وهما متكاملان.</p></div>
+  <div class="lines" aria-hidden="true"></div>
+  <button type="button" class="show">إظهار الإجابة</button>
+</article><article class="qc">
+  <div class="qh"><span class="qn">2</span><h3>لماذا حرص الصحابة على حفظ القرآن؟</h3></div>
+  <div class="ans"><span class="al">الإجابة</span><ul><li>للأجر.</li><li>لفهم الإسلام.</li><li>حتى لا يضيع.</li></ul></div>
+  <div class="lines" aria-hidden="true"></div>
+  <button type="button" class="show">إظهار الإجابة</button>
+</article><article class="qc">
+  <div class="qh"><span class="qn">3</span><h3>اقترح طريقتين لحفظ القرآن.</h3></div>
+  <div class="ans"><span class="al">الإجابة</span><ul><li>مركز التحفيظ.</li><li>الترديد مع التسجيل.</li></ul></div>
+  <div class="lines" aria-hidden="true"></div>
+  <button type="button" class="show">إظهار الإجابة</button>
+</article><article class="qc">
+  <div class="qh"><span class="qn">4</span><h3>كيف تردّ على من يقول إن الجمع في عهد النبي صلّى الله عليه وسلّم كان حفظًا فقط؟</h3></div>
+  <div class="ans"><span class="al">الإجابة</span>النبي صلّى الله عليه وسلّم <b>أمر بكتابة</b> القرآن.</div>
+  <div class="lines" aria-hidden="true"></div>
+  <button type="button" class="show">إظهار الإجابة</button>
+</article><article class="qc">
+  <div class="qh"><span class="qn">5</span><h3>قال النبي صلّى الله عليه وسلّم: «لا تكتبوا عنّي»، فكيف أذن بكتابة القرآن؟</h3></div>
+  <div class="ans"><span class="al">الإجابة</span>النهي عن كتابة <b>الحديث</b> حتى لا يختلط بالقرآن.</div>
+  <div class="lines" aria-hidden="true"></div>
+  <button type="button" class="show">إظهار الإجابة</button>
+</article><article class="qc">
+  <div class="qh"><span class="qn">6</span><h3>لماذا لم يُجمع القرآن في مصحف واحد في عهد النبي صلّى الله عليه وسلّم؟</h3></div>
+  <div class="ans"><span class="al">الإجابة</span><ul><li>الوحي ما زال ينزل.</li><li>احتمال نسخ بعض الأحكام.</li><li>كان محفوظًا ومكتوبًا.</li></ul></div>
+  <div class="lines" aria-hidden="true"></div>
+  <button type="button" class="show">إظهار الإجابة</button>
+</article><article class="qc">
+  <div class="qh"><span class="qn">7</span><h3>لماذا جُمع القرآن في عهد أبي بكر؟</h3></div>
+  <div class="ans"><span class="al">الإجابة</span>استشهاد كثير من <b>الحفّاظ</b>.</div>
+  <div class="lines" aria-hidden="true"></div>
+  <button type="button" class="show">إظهار الإجابة</button>
+</article><article class="qc">
+  <div class="qh"><span class="qn">8</span><h3>ماذا لو لم يقبل أبو بكر مشورة عمر؟</h3></div>
+  <div class="ans"><span class="al">الإجابة</span><ul><li>ضياع شيء من القرآن.</li><li>خلاف بين الصحابة.</li></ul></div>
+  <div class="lines" aria-hidden="true"></div>
+  <button type="button" class="show">إظهار الإجابة</button>
+</article><article class="qc">
+  <div class="qh"><span class="qn">9</span><h3>من جمع القرآن في عهد أبي بكر؟ وماذا نستنتج من طول المدة (سنة وثلاثة أشهر)؟</h3></div>
+  <div class="ans"><span class="al">الإجابة</span><b>زيد بن ثابت</b>. ونستنتج: <b>التثبّت</b> والجهد الكبير.</div>
+  <div class="lines" aria-hidden="true"></div>
+  <button type="button" class="show">إظهار الإجابة</button>
+</article><article class="qc">
+  <div class="qh"><span class="qn">10</span><h3>لو كنت مكان زيد، ماذا تفعل؟</h3></div>
+  <div class="ans"><span class="al">الإجابة</span><ul><li>لا أكتب إلا بعد التأكد.</li><li>أعتمد على الحفّاظ الثقات.</li></ul></div>
+  <div class="lines" aria-hidden="true"></div>
+  <button type="button" class="show">إظهار الإجابة</button>
+</article><article class="qc">
+  <div class="qh"><span class="qn">11</span><h3>لماذا اتّفق الصحابة على صحة مصحف أبي بكر؟</h3></div>
+  <div class="ans"><span class="al">الإجابة</span><ul><li>موافق للعرضة الأخيرة.</li><li>كُتب بدقّة وتثبّت.</li><li>ثقتهم بعمر وزيد.</li><li>فيه الأحرف السبعة.</li></ul></div>
+  <div class="lines" aria-hidden="true"></div>
+  <button type="button" class="show">إظهار الإجابة</button>
+</article><article class="qc">
+  <div class="qh"><span class="qn">12</span><h3>لماذا نسخ عثمان القرآن؟</h3></div>
+  <div class="ans"><span class="al">الإجابة</span><b>اختلاف الناس في القراءة.</b></div>
+  <div class="lines" aria-hidden="true"></div>
+  <button type="button" class="show">إظهار الإجابة</button>
+</article><article class="qc">
+  <div class="qh"><span class="qn">13</span><h3>كيف منع عثمان الاختلاف؟</h3></div>
+  <div class="ans"><span class="al">الإجابة</span>أرسل <b>مصحفًا لكل بلد</b>، وأحرق غيره.</div>
+  <div class="lines" aria-hidden="true"></div>
+  <button type="button" class="show">إظهار الإجابة</button>
+</article><article class="qc">
+  <div class="qh"><span class="qn">14</span><h3>لماذا أحرق عثمان المصاحف الأخرى مع أنها صحيحة؟</h3></div>
+  <div class="ans"><span class="al">الإجابة</span>ليمنع <b>الخلاف</b> في القراءة.</div>
+  <div class="lines" aria-hidden="true"></div>
+  <button type="button" class="show">إظهار الإجابة</button>
+</article><article class="qc">
+  <div class="qh"><span class="qn">15</span><h3>لو وُجدت التكنولوجيا في عهد عثمان، ماذا سيتغيّر؟</h3></div>
+  <div class="ans"><span class="al">الإجابة</span><ul><li>سرعة النسخ والنشر.</li><li>دقّة ووضوح.</li></ul></div>
+  <div class="lines" aria-hidden="true"></div>
+  <button type="button" class="show">إظهار الإجابة</button>
+</article><article class="qc">
+  <div class="qh"><span class="qn">16</span><h3>لو كنت مع الصحابة حين أذن النبي صلّى الله عليه وسلّم بكتابة الوحي، ماذا تقدّم؟</h3></div>
+  <div class="ans"><span class="al">الإجابة</span>أحرص على <b>شرف كتابته</b>.</div>
+  <div class="lines" aria-hidden="true"></div>
+  <button type="button" class="show">إظهار الإجابة</button>
+</article><article class="qc">
+  <div class="qh"><span class="qn">17</span><h3>قارن بين مراحل جمع القرآن الثلاث.</h3></div>
+  <div class="ans"><span class="al">الإجابة</span><div class="tw"><table><thead><tr><th></th><th>عهد النبي صلّى الله عليه وسلّم</th><th>عهد أبي بكر</th><th>عهد عثمان</th></tr></thead><tbody><tr><td>الجمع</td><td>حفظ وكتابة</td><td>مصحف واحد</td><td>نسخ مصحف لكل بلد</td></tr><tr><td>السبب</td><td>نزول الوحي</td><td>موت الحفّاظ</td><td>اختلاف القراءة</td></tr><tr><td>النتيجة</td><td>محفوظ ومكتوب</td><td>مصحف مرتّب</td><td>مصحف موحّد وحرق غيره</td></tr></tbody></table></div></div>
+  <div class="lines" aria-hidden="true"></div>
+  <button type="button" class="show">إظهار الإجابة</button>
+</article></div>
+</section>
+</main>
+<footer>مراجعة التربية الإسلامية · الصف العاشر · الفصل الدراسي الأول 2026 – 2027 · إعداد المعلم: محمد السيد محمد</footer>
+
+<script>
+const sw = document.getElementById('quiz');
+sw.addEventListener('click', () => {
+  const on = !document.body.classList.contains('quiz');
+  document.body.classList.toggle('quiz', on);
+  document.querySelectorAll('.qc.open').forEach(c => c.classList.remove('open'));
+  sw.setAttribute('aria-pressed', on);
+  sw.textContent = on ? 'إظهار كل الإجابات' : 'اختبر نفسك: إخفاء الإجابات';
+});
+document.querySelectorAll('.show').forEach(b => b.addEventListener('click', () => b.closest('.qc').classList.add('open')));
+</script>
+
+<style>@media print{body.pk .ans{display:block!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}body.pk .show,body.pk .switch{display:none!important}
+body.pk main::before{content:"نموذج الإجابة";display:block;text-align:center;font-weight:700;font-size:17pt;border:2px solid #000;border-radius:6px;padding:3px 0;margin:0 0 10px}}</style>
+<script>(function(){var b=document.body;document.getElementById('prKey').onclick=function(){b.dataset.q=b.classList.contains('quiz')?'1':'';b.classList.remove('quiz');b.classList.add('pk');setTimeout(function(){window.print()},80)};
+window.addEventListener('afterprint',function(){b.classList.remove('pk');if(b.dataset.q)b.classList.add('quiz')});})();</script>
+</body>
+</html>

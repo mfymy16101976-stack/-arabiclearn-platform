@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>النموذج الاسترشادي — اللغة العربية — الصف الثامن — الفصل الأول</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@500;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b1f3a;--navy2:#13315c;--navy3:#1d4477;--gold:#c9a227;--gold2:#e6c65c;--goldsoft:#f7eecd;
+--ink:#14213a;--muted:#5b6780;--line:#dfe4ee;--bg:#f4f6fa;--ok:#1f7a4d;--oks:#e3f3ea;--bad:#b3261e;--bads:#fbe7e5;
+--p1:#0f766e;--p2:#1d4ed8;--p3:#6d28d9;--p4:#a16207;--p5:#c2410c;--p6:#0e7490}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.9;font-size:17px}
+h1,h2,h3,.kufi{font-family:"Noto Kufi Arabic",sans-serif;line-height:1.5}
+button{font-family:inherit;cursor:pointer}
+.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(900px 380px at 88% -10%,rgba(201,162,39,.3),transparent 60%),linear-gradient(135deg,var(--navy),var(--navy2) 55%,var(--navy3))}
+.hero .in{max-width:1060px;margin:auto;padding:30px 22px 26px}
+.school{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:14px;color:#d7e0f0;border-bottom:1px solid rgba(230,198,92,.35);padding-bottom:10px;margin-bottom:12px}
+.school b{color:var(--gold2)}
+.eyebrow{display:inline-block;background:rgba(201,162,39,.16);border:1px solid rgba(230,198,92,.45);color:var(--gold2);padding:3px 14px;border-radius:99px;font-size:13.5px;font-weight:600}
+.hero h1{margin:8px 0 4px;font-size:clamp(28px,4.6vw,44px);background:linear-gradient(180deg,#fff 35%,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.meta div{background:rgba(255,255,255,.07);border:1px solid rgba(230,198,92,.35);border-radius:14px;padding:8px 10px;text-align:center}
+.meta b{display:block;font-family:"Noto Kufi Arabic";color:var(--gold2);font-size:20px}
+.meta small{color:#cfd8e8;font-size:12.5px}
+.student{margin-top:12px;display:flex;gap:16px;flex-wrap:wrap;font-size:15px;color:#d7e0f0}
+.student span{flex:1 1 220px;border-bottom:1px dashed rgba(230,198,92,.6);padding-bottom:2px}
+.goldline{height:4px;background:linear-gradient(90deg,transparent,var(--gold),var(--gold2),var(--gold),transparent)}
+.bar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);box-shadow:0 6px 18px rgba(11,31,58,.06)}
+.bar .in{max-width:1060px;margin:auto;padding:8px 16px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.bar a{text-decoration:none;color:var(--c);font-weight:700;font-size:14px;padding:5px 11px;border-radius:10px;border:1px solid color-mix(in srgb,var(--c) 30%,#fff);background:color-mix(in srgb,var(--c) 6%,#fff);white-space:nowrap}
+.bar a:hover{background:var(--c);color:#fff}
+.sp{flex:1}
+.btn{border:1px solid var(--line);background:#fff;color:var(--navy2);padding:6px 12px;border-radius:10px;font-weight:600;font-size:14px}
+.btn:hover{border-color:var(--gold);background:var(--goldsoft)}
+.btn.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+main{max-width:1060px;margin:0 auto;padding:10px 18px 60px}
+.part{margin-top:26px;border-radius:18px;padding:14px 20px;color:#fff;background:linear-gradient(120deg,var(--navy),var(--navy3));display:flex;align-items:center;gap:14px;flex-wrap:wrap;border:1px solid var(--gold)}
+.part h2{margin:0;font-size:22px;color:var(--gold2)}
+.part span{color:#d7e0f0;font-size:14.5px}
+section.blk{--c:var(--p1);margin-top:22px;scroll-margin-top:66px}
+.bh{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.bh .n{min-width:64px;height:40px;padding:0 10px;border-radius:12px;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;font-family:"Noto Kufi Arabic";font-weight:800;font-size:15px}
+.bh h3{margin:0;font-size:20px;color:var(--c)}
+.bh small{display:block;color:var(--muted);font-family:"IBM Plex Sans Arabic";font-size:13.5px;font-weight:500}
+.text{background:#fff;border:1px solid var(--line);border-top:5px solid var(--c);border-radius:16px;padding:16px 20px;box-shadow:0 8px 24px rgba(11,31,58,.05)}
+.text .tt{font-family:"Noto Kufi Arabic";font-weight:700;color:var(--c);text-align:center;font-size:18px;margin-bottom:6px}
+.poem{max-width:700px;margin:6px auto 0;font-family:Amiri,serif;font-size:22px;line-height:2.1}
+.poem .vr{display:grid;grid-template-columns:30px minmax(0,1fr) 34px minmax(0,1fr);align-items:center;padding:3px 0;border-bottom:1px dashed #e7ebf2}
+.poem .vr:last-child{border-bottom:0}
+.poem .sh{text-align:justify;text-align-last:justify;white-space:nowrap;overflow:hidden}
+.poem .sh{white-space:normal}
+.poem .gap{text-align:center;color:var(--gold);font-size:12px;opacity:.8}
+.poem .vn{font-family:"IBM Plex Sans Arabic";font-size:12px;color:#8a6a00;display:inline-flex;width:22px;height:22px;border:1px solid var(--gold);border-radius:50%;align-items:center;justify-content:center}
+.prose p{margin:0 0 8px;text-align:justify}
+.prose .pn{display:inline-flex;width:26px;height:26px;border-radius:8px;background:var(--c);color:#fff;font-size:13px;align-items:center;justify-content:center;margin-inline-end:6px;font-weight:700}
+.gloss{margin-top:8px;font-size:14px;color:var(--muted);border-top:1px dashed var(--line);padding-top:6px}
+.q{background:#fff;border:1px solid var(--line);border-inline-start:5px solid var(--c);border-radius:14px;padding:12px 14px;margin-top:10px}
+.qt{font-weight:600;display:flex;gap:8px;align-items:flex-start}
+.qn{flex:none;min-width:32px;height:30px;padding:0 6px;border-radius:9px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
+.sk{display:inline-block;font-size:12px;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff);border:1px solid color-mix(in srgb,var(--c) 30%,#fff);border-radius:99px;padding:0 9px;margin-inline-start:6px;white-space:nowrap}
+.mk{margin-inline-start:auto;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.lines{margin:8px 4px 2px;height:var(--h,56px);background:repeating-linear-gradient(transparent 0 27px,#cfd6e3 27px 28px)}
+.show-btn{margin-top:6px;border:1px dashed #b8c4da;background:#f8fafd;color:var(--navy2);padding:5px 13px;border-radius:10px;font-weight:600;font-size:14px}
+.ans{display:none;margin-top:8px;background:#f5f8fc;border:1px solid #d6dff0;border-inline-start:4px solid var(--gold);border-radius:10px;padding:9px 13px;font-size:16px}
+.ans.show{display:block}
+.ans p{margin:0 0 4px}.ans p:last-child{margin:0}
+.ans b{color:var(--navy)}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.opts button{text-align:right;border:1.5px solid #c9d3e6;background:#fff;border-radius:12px;padding:7px 12px;font-size:16px;color:var(--ink)}
+.opts button:hover:not(:disabled){border-color:var(--gold);background:var(--goldsoft)}
+.opts .L{display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:8px;background:var(--c);color:#fff;font-weight:700;margin-inline-end:8px;font-size:14px}
+.opts .ok{border-color:var(--ok);background:var(--oks)}.opts .ok .L{background:var(--ok)}
+.opts .bad{border-color:var(--bad);background:var(--bads)}.opts .bad .L{background:var(--bad)}
+.fb{display:none;margin-top:6px;font-size:14.5px;color:var(--muted)}
+.fb.show{display:block}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
+.choice div{border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;background:#fafbfd}
+.choice b{color:var(--c);font-family:"Noto Kufi Arabic"}
+.rub{width:100%;border-collapse:collapse;margin-top:8px;font-size:15px}
+.rub td,.rub th{border:1px solid var(--line);padding:6px 10px}
+.rub th{background:var(--navy);color:#fff;font-weight:600}
+.scorebox{position:sticky;bottom:12px;z-index:15;margin:20px auto 0;max-width:560px;background:var(--navy);color:#fff;border-radius:14px;padding:10px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 10px 30px rgba(11,31,58,.3);border:1px solid var(--gold)}
+.scorebox .m{flex:1;height:8px;background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden}
+.scorebox .m i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .3s}
+.scorebox b{color:var(--gold2)}
+footer{background:var(--navy);color:#cfd8e8;text-align:center;padding:20px;font-size:14px;border-top:4px solid var(--gold);margin-top:30px}
+footer b{color:var(--gold2)}
+@media (max-width:820px){.bar{position:static}.bar .in{flex-wrap:nowrap;overflow-x:auto}.poem{font-size:19px}.scorebox{font-size:13.5px;gap:8px;padding:8px 10px;margin-inline:10px}.scorebox #cnt{display:none}.hero .in{padding:22px 16px}.meta{grid-template-columns:1fr 1fr}.poem .vr{grid-template-columns:26px minmax(0,1fr);row-gap:0;padding:6px 0}.poem .vr .gap{display:none}.poem .vr .sh:last-child{grid-column:2}.opts,.choice{grid-template-columns:1fr}}
+@media print{.poem{max-width:620px!important;font-size:17px!important}.poem .vr{grid-template-columns:24px minmax(0,1fr) 26px minmax(0,1fr)!important;padding:2px 0!important}.poem .vr .gap{display:block!important}.poem .vr .sh:last-child{grid-column:auto!important}}
+@media print{body.keyprint .hero h1::after{content:" — نموذج الإجابة";color:#000}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.bar,.show-btn,.scorebox,.noprint{display:none!important}body{background:#fff;font-size:15px}.hero{background:#fff!important;color:#000}.hero h1{color:#000;background:none;-webkit-text-fill-color:#000}.hero *{color:#000!important}.meta div{border-color:#999}.q,.text{break-inside:avoid;box-shadow:none}.part{background:#fff;color:#000;border:2px solid #000}.part h2,.part span{color:#000}
+ body.withans .ans{display:block!important} body:not(.withans) .ans{display:none!important}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="in">
+ <div class="school"><span>وزارة التربية والتعليم</span><span>العام الدراسي 2026 – 2027</span></div>
+ <span class="eyebrow">✦ نموذج استرشادي وفق هيكل الفصل الدراسي الأول</span>
+ <h1>اختبار اللغة العربية — الصف الثامن</h1>
+ <div class="meta">
+  <div><b>33</b><small>سؤالًا</small></div>
+  <div><b>100</b><small>الدرجة الكلية</small></div>
+  <div><b>40</b><small>الورقي · ساعة ونصف</small></div>
+  <div><b>60</b><small>الإلكتروني · ساعة</small></div>
+ </div>
+ <div class="student"><span>اسم الطالب:</span><span>الشعبة:</span></div>
+</div></header>
+<div class="goldline"></div>
+<div class="bar"><div class="in">
+ <a href="#b1" style="--c:var(--p1)">النص الشعري 1–5</a><a href="#b2" style="--c:var(--p2)">النحو 6–10</a><a href="#b3" style="--c:var(--p3)">البلاغة 11–12</a><a href="#b4" style="--c:var(--p4)">الكتابة 13</a><a href="#b5" style="--c:var(--p5)">السردي 14–23</a><a href="#b6" style="--c:var(--p6)">المعلوماتي 24–33</a>
+ <span class="sp"></span>
+ <button class="btn" id="teach">إظهار نموذج الإجابة</button>
+ <button class="btn" id="prKey" style="background:var(--goldsoft);border-color:#ead9a0">🖨 طباعة نموذج الإجابة</button>
+ <button class="btn" id="prt">🖨 طباعة الاختبار</button>
+</div></div>
+
+<main>
+<div class="part"><h2>الجزء الورقي (مقالي)</h2><span>الأسئلة 1 – 13 · 40 درجة · ساعة ونصف · أجب في المساحات المخصصة</span></div>
+
+<section class="blk" id="b1" style="--c:var(--p1)">
+ <div class="bh"><span class="n">1 – 5</span><h3>أولًا: النص الشعري<small>اقرأ الأبيات الآتية، ثم أجب</small></h3></div>
+ <div class="text"><div class="tt">قال الإمام الشافعي في الحثّ على السعي والارتحال:</div>
+  <div class="poem">
+   <div class="vr"><span class="vn">1</span><span class="sh">سافِرْ تَجِدْ عِوَضًا عَمَّنْ تُفارِقُهُ</span><span class="gap">✦</span><span class="sh">وانْصَبْ فإنَّ لَذيذَ العَيْشِ في النَّصَبِ</span></div>
+   <div class="vr"><span class="vn">2</span><span class="sh">إنّي رأيتُ وُقوفَ الماءِ يُفْسِدُهُ</span><span class="gap">✦</span><span class="sh">إنْ ساحَ طابَ وإنْ لم يَجْرِ لم يَطِبِ</span></div>
+   <div class="vr"><span class="vn">3</span><span class="sh">والأُسْدُ لولا فِراقُ الأرضِ ما افْتَرَسَتْ</span><span class="gap">✦</span><span class="sh">والسَّهْمُ لولا فِراقُ القَوْسِ لم يُصِبِ</span></div>
+   <div class="vr"><span class="vn">4</span><span class="sh">والشَّمْسُ لو وقَفَتْ في الفُلْكِ دائِمَةً</span><span class="gap">✦</span><span class="sh">لَمَلَّها النّاسُ مِنْ عُجْمٍ ومِنْ عَرَبِ</span></div>
+   <div class="vr"><span class="vn">5</span><span class="sh">والتِّبْرُ كالتُّرْبِ مُلْقًى في أماكِنِهِ</span><span class="gap">✦</span><span class="sh">والعُودُ في أرضِهِ نوعٌ مِنَ الحَطَبِ</span></div>
+  </div>
+  <div class="gloss">معاني المفردات: انْصَبْ: اجتهِدْ وتعَبْ · النَّصَب: التعب · ساحَ: جرى وسال · الفُلْك: مدار النجوم · التِّبْر: الذهب قبل صياغته · التُّرْب: التراب · العُود: خشب طيّب الرائحة.</div>
+ </div>
+ <div id="qb1"></div>
+</section>
+
+<section class="blk" id="b2" style="--c:var(--p2)">
+ <div class="bh"><span class="n">6 – 10</span><h3>ثانيًا: النحو<small>اقرأ الفقرة الآتية، ثم أجب</small></h3></div>
+ <div class="text prose"><p>زارَ طلابُ الصفِّ الثامنِ معرضَ الابتكارِ، وكان عددُهم خمسةً وعشرين طالبًا. دخلوا القاعةَ مبتهجين، وتجوّلوا بين الأجنحةِ كي يتعرّفوا أحدثَ الاختراعات. ووقفَ المشرفُ أمامَهم مبتسمًا، وقال: «لن يسعى العالمُ إلى المستقبلِ إلا بعقولٍ تُبدع؛ فاحرصوا على أن تتعلّموا كلَّ يومٍ شيئًا جديدًا». وعاد الطلابُ إلى مدرستِهم وقد امتلأت قلوبُهم حماسًا.</p></div>
+ <div id="qb2"></div>
+</section>
+
+<section class="blk" id="b3" style="--c:var(--p3)">
+ <div class="bh"><span class="n">11 – 12</span><h3>ثالثًا: البلاغة<small>إنشاء جمل تتضمن تشبيهًا</small></h3></div>
+ <div id="qb3"></div>
+</section>
+
+<section class="blk" id="b4" style="--c:var(--p4)">
+ <div class="bh"><span class="n">13</span><h3>رابعًا: الكتابة<small>اختر موضوعًا واحدًا، واكتب فيه في حدود (150 – 200) كلمة</small></h3></div>
+ <div id="qb4"></div>
+</section>
+
+<div class="part"><h2>الجزء الإلكتروني (اختيار من متعدد)</h2><span>الأسئلة 14 – 33 · 60 درجة (3 درجات لكل سؤال) · ساعة · اضغط الإجابة لتُصحَّح فورًا</span></div>
+
+<section class="blk" id="b5" style="--c:var(--p5)">
+ <div class="bh"><span class="n">14 – 23</span><h3>خامسًا: النص السردي<small>اقرأ القصة الآتية، ثم اختر الإجابة الصحيحة</small></h3></div>
+ <div class="text prose"><div class="tt">ومضةٌ في العاصفة</div>
+  <p><span class="pn">1</span>في قريةٍ ساحليةٍ صغيرةٍ على شاطئ الفجيرة، كان سالمٌ يقضي عطلتَه عند جدِّه؛ يستيقظ مع الفجر ليرافقه إلى المرفأ، ويساعده في ترتيب الشِّباك. وكان العمُّ راشد، جارُهم الصيّادُ العجوز، يملك قاربًا قديمًا يعتزّ به، ويردّد دائمًا: «البحرُ لا يُعطي إلا مَن صبرَ عليه».</p>
+  <p><span class="pn">2</span>وفي صباحٍ غائم، حذّرت الأرصادُ من رياحٍ نشطةٍ وارتفاعٍ في الموج، فقرّر الصيادون ألّا يُبحروا. لكنّ العمَّ راشد خرج وحده ليجمع شِباكًا تركها قرب الصخور البعيدة، وقال واثقًا: «ساعةٌ وأعود قبل أن يشتدّ الهواء».</p>
+  <p><span class="pn">3</span>مرّت الساعةُ، ثم أخرى، ولم يعد القارب. وقف سالمٌ على الرصيف يحدّق في الأفق، وقلبُه يخفق كجناحِ طائرٍ مذعور. أسرع إلى جدّه، فاتّصل الجدُّ بخفر السواحل، وجمع الصيادين.</p>
+  <p><span class="pn">4</span>تردّد بعضُهم قائلين: «الموجُ عالٍ، ولن نستطيع الاقتراب». فتذكّر سالمٌ مصباحَ الإشارة الذي علّمه جدُّه استعماله، فحمله وصعد إلى أعلى الصخرة المطلّة على البحر، وراح يُرسل ومضاتِه نحو الصخور البعيدة.</p>
+  <p><span class="pn">5</span>وبعد دقائقَ ثقيلة، لاحت ومضةٌ ضعيفةٌ تُجيب. صاح سالم: «إنه هناك!». فانطلق قاربُ خفر السواحل نحو الضوء، وعاد بعد قليل يجرّ قاربَ العمِّ راشد الذي تعطّل محرّكه.</p>
+  <p><span class="pn">6</span>نزل العمُّ راشد مبتلَّ الثياب، فاحتضن سالمًا طويلًا وقال: «اليومَ عرفتُ أنّ البحرَ يُعطي مَن صبرَ عليه، ومَن كان معه جارٌ وفيّ». ومنذ ذلك اليوم صار سالمٌ يحمل المصباحَ في حقيبته كلّما زار جدَّه، كأنّه يحمل أمانةً لا تفارقه.</p>
+ </div>
+ <div id="qb5"></div>
+</section>
+
+<section class="blk" id="b6" style="--c:var(--p6)">
+ <div class="bh"><span class="n">24 – 33</span><h3>سادسًا: النص المعلوماتي<small>اقرأ النص الآتي، ثم اختر الإجابة الصحيحة</small></h3></div>
+ <div class="text prose"><div class="tt">النخلة… شجرةُ الحياة في الإمارات</div>
+  <p><span class="pn">1</span>تُعدّ النخلةُ من أقدم الأشجار التي عرفها الإنسانُ في شبه الجزيرة العربية، وقد ارتبطت بحياة أهل الإمارات منذ آلاف السنين؛ فكانت مصدرًا للغذاء والظلّ ومواد البناء، حتى سمّاها الأجدادُ «شجرةَ الحياة».</p>
+  <p><span class="pn">2</span>ويُقصد بـ«الأمن الغذائي» قدرةُ الدولة على توفير غذاءٍ كافٍ وآمنٍ لسكانها في جميع الأوقات. وتُسهم النخلة في تحقيقه؛ لأنّ تمرَها غنيٌّ بالسكريات والألياف والمعادن، ويمكن تخزينُه مدةً طويلةً دون أن يفسد.</p>
+  <p><span class="pn">3</span>وتضمّ دولةُ الإمارات أكثرَ من أربعين مليون نخلة، تُنتج قرابةَ مئتي صنفٍ من التمور، مثل: الخلاص والخنيزي واللولو. وتُنتج النخلةُ الواحدة في المتوسط ما بين ستين ومئة كيلوغرامٍ من التمر في الموسم.</p>
+  <p><span class="pn">4</span>غير أنّ النخيلَ يواجه تحدياتٍ عدّة، أبرزُها سوسةُ النخيل الحمراء التي تحفر داخل الجذع حتى تُميت الشجرة، إضافةً إلى ملوحة التربة وقلّة مياه الريّ. لذلك تستخدم المزارعُ الحديثةُ الريَّ بالتنقيط كي تقلّلَ استهلاكَ المياه، وتراقب النخيلَ بأجهزة استشعارٍ ترصد الإصابةَ مبكرًا.</p>
+  <p><span class="pn">5</span>وتحتفي الدولةُ بالنخلة في مهرجاناتٍ سنويةٍ مثل مهرجان ليوا للرطب، وتمنح جوائزَ لأفضل المزارعين؛ لتحافظَ على هذا الإرث وتنقلَه إلى الأجيال القادمة. فالنخلةُ ليست شجرةً فحسب، بل هي جزءٌ من هويّة الإمارات.</p>
+ </div>
+ <div id="qb6"></div>
+</section>
+
+<div class="scorebox noprint"><span>نتيجة الجزء الإلكتروني: <b id="sc">0</b> / 60</span><span class="m"><i id="scm"></i></span><span id="cnt" style="font-size:13px;opacity:.85">0 / 20</span><button class="btn" id="reset" style="padding:3px 10px">إعادة</button></div>
+</main>
+<footer>إعداد المعلم: <b>محمد السيد محمد</b> — نموذج استرشادي لاختبار اللغة العربية للصف الثامن، الفصل الدراسي الأول، وفق الهيكل (33 سؤالًا). النصوص خارجية للتدريب على المهارة.</footer>
+
+<script>
+const $=s=>document.querySelector(s);
+const fmt=s=>s.split(' // ').map(x=>`<p>${x}</p>`).join('');
+const OPEN={
+b1:[
+ {n:1,sk:'الفكرة الرئيسة',m:2,q:'حدِّد الفكرة الرئيسة للنص.',a:'الدعوة إلى السعي والحركة والارتحال في طلب الرزق والعُلا، وبيان أنّ الجمود يُفسد الإنسان ويُضيّع قيمته.'},
+ {n:2,sk:'الشعور السائد',m:2,q:'وضِّح الشعور السائد في النص مع الدليل.',a:'الشعور السائد: الحماسة والتفاؤل والحثّ على العمل. // الدليل: «سافِرْ تجِدْ عِوَضًا»، و«وانْصَبْ فإنّ لذيذَ العيش في النَّصَب».'},
+ {n:3,sk:'الصورة الشعرية',m:2,q:'وضِّح الصورة الشعرية في الشطر الأول من البيت الخامس: «والتِّبْرُ كالتُّرْبِ مُلقًى في أماكنِه».',a:'شبّه الشاعرُ الذهبَ (التِّبر) وهو ملقًى في مكانه بالتراب، والأداة «الكاف» (تشبيه مرسل). // سرّ جمالها: التوضيح؛ فالنفيس لا تظهر قيمتُه ما دام في مكانه، فإذا انتقل وصُقل عرف الناسُ قدره، وكذلك الإنسان.'},
+ {n:4,sk:'شرح بيتين',m:2,q:'اشرح البيتين الثاني والثالث بأسلوبك.',a:'يقول الشاعر إنّ الماء إذا ركد في مكانه فسد وتغيّر طعمه، فإذا جرى صار عذبًا طيبًا؛ وكذلك الأسد لا يظفر بفريسته إلا إذا ترك عرينه وخرج، والسهم لا يصيب هدفه إلا إذا فارق القوس. // فالحركة والسعي سرّ النجاح، والجمود سبب الفساد والضعف.'},
+ {n:5,sk:'الربط بقول آخر',m:2,q:'قال تعالى: ﴿هُوَ الَّذِي جَعَلَ لَكُمُ الْأَرْضَ ذَلُولًا فَامْشُوا فِي مَنَاكِبِهَا وَكُلُوا مِنْ رِزْقِهِ﴾. اربط بين الآية والنص، محدِّدًا وجه الاتفاق.',a:'تتّفق الآية مع البيت الأول: «سافِرْ تجِدْ عِوَضًا عمّن تفارقُه ... وانصَبْ فإنّ لذيذَ العيش في النَّصَب» في الدعوة إلى السعي في الأرض والعمل لطلب الرزق وعدم القعود.'}],
+b2:[
+ {n:6,sk:'استخراج تمييز',m:2,q:'استخرِج من الفقرة تمييزًا.',a:'«طالبًا» في: خمسةً وعشرين طالبًا (تمييز عدد). // أو «حماسًا» في: امتلأت قلوبُهم حماسًا (تمييز نسبة).'},
+ {n:7,sk:'استخراج حال مفردة',m:2,q:'استخرِج من الفقرة حالًا مفردة.',a:'«مبتهجين» في: دخلوا القاعةَ مبتهجين. // أو «مبتسمًا» في: ووقف المشرفُ أمامَهم مبتسمًا.'},
+ {n:8,sk:'استخراج مضارع منصوب',m:2,q:'استخرِج من الفقرة فعلًا مضارعًا منصوبًا.',a:'«يتعرّفوا» (منصوب بـ«كي»)، أو «يسعى» (منصوب بـ«لن»)، أو «تتعلّموا» (منصوب بـ«أن»).'},
+ {n:9,sk:'علامة إعراب المضارع',m:2,q:'بيِّن علامة إعراب الفعل في: «لن يسعى».',a:'فعل مضارع منصوب بـ«لن»، وعلامة نصبه <b>الفتحة المقدّرة</b> على الألف منع من ظهورها التعذّر.'},
+ {n:10,sk:'علامة إعراب المضارع',m:2,q:'بيِّن علامة إعراب الفعل في: «كي يتعرّفوا».',a:'فعل مضارع منصوب بـ«كي»، وعلامة نصبه <b>حذف النون</b>؛ لأنه من الأفعال الخمسة، والواو ضمير في محل رفع فاعل.'}],
+b3:[
+ {n:11,sk:'تشبيه مرسل',m:2.5,q:'أنشِئ جملةً تتضمّن تشبيهًا مرسلًا عن العلم.',a:'«العلمُ كالنورِ يُضيء دروبَ الحياة». // (المشبّه: العلم، المشبّه به: النور، الأداة: الكاف، وجه الشبه: الإضاءة والهداية) — وسُمّي مرسلًا لذكر الأداة.'},
+ {n:12,sk:'تشبيه مؤكّد',m:2.5,q:'أنشِئ جملةً تتضمّن تشبيهًا مؤكّدًا عن الأم.',a:'«الأمُّ شمعةٌ تحترق لتُضيء لأبنائها». // (المشبّه: الأم، المشبّه به: شمعة، حُذفت الأداة) — وسُمّي مؤكّدًا لحذف الأداة، فيصير المشبّه كأنه المشبّه به نفسه.'}]};
+const MC={
+b5:[
+ ['الحدث الرئيس','الحدث الرئيس في القصة:',['رحلة سالم مع جدّه إلى المرفأ','إنقاذ العمّ راشد بعد تعطّل قاربه في العاصفة بفضل فطنة سالم','تحذير الأرصاد من ارتفاع الموج','شراء العمّ راشد قاربًا جديدًا'],1],
+ ['أول حدث','أوّل حدث في القصة:',['خروج العمّ راشد إلى الصخور البعيدة','اتّصال الجدّ بخفر السواحل','قضاء سالم عطلته عند جدّه ومرافقته إلى المرفأ','صعود سالم إلى أعلى الصخرة'],2],
+ ['صفة الشخصية','صفة سالم كما تظهر في القصة:',['التردّد والخوف من المغامرة','الأنانية وحبّ الظهور','سرعة البديهة وحسن التصرّف','اللامبالاة بما يحدث حوله'],2],
+ ['دلالة موقف','صعودُ سالم الصخرةَ وإرسالُه ومضات المصباح يدلّ على:',['أنه أراد اللعب بالمصباح','حسن استثماره ما تعلّمه في موقف صعب','رغبته في مخالفة الصيادين','خوفه من البقاء على الرصيف'],1],
+ ['دلالة عبارة','«وقلبُه يخفق كجناحِ طائرٍ مذعور» تدلّ على:',['شدّة الخوف والقلق على العمّ راشد','فرحه بالعطلة','حبّه للطيور البحرية','تعبه من الوقوف طويلًا'],0],
+ ['المكان','دارت أحداث القصة في:',['مدينة صحراوية','قرية جبلية','قرية ساحلية على شاطئ الفجيرة','ميناء تجاري كبير'],2],
+ ['تعليل التصرّفات','خرج العمّ راشد إلى البحر رغم التحذير؛ لأنه:',['أراد سباق الصيادين','ضلّ طريقه إلى المرفأ','أراد أن يجمع شباكًا تركها قرب الصخور واثقًا من عودته سريعًا','كان يبحث عن سالم'],2],
+ ['مآل الصراع','انتهى الصراع في القصة بـ:',['غرق قارب العمّ راشد','عودة العمّ راشد سالمًا بعد أن قطَر خفرُ السواحل قاربه','بقاء العمّ راشد عند الصخور حتى الصباح','إصلاح العمّ راشد المحرّك وحده'],1],
+ ['المرادف','مرادف كلمة «لاحت» في الفقرة (5):',['اختفت','ظهرت','انطفأت','ابتعدت'],1],
+ ['الدلالة الإيحائية','توحي عبارة «كأنّه يحمل أمانةً لا تفارقه» بـ:',['ثِقَل الحقيبة على سالم','شعور سالم بالمسؤولية واستعداده الدائم لمساعدة الآخرين','رغبته في بيع المصباح','خوفه من البحر بعد الحادثة'],1]],
+b6:[
+ ['الفكرة الرئيسة','الفكرة الرئيسة للنص:',['أنواع التمور في العالم','مكانة النخلة في حياة الإمارات وسُبل الحفاظ عليها','طرق الريّ الحديثة','مهرجانات التراث الشعبي'],1],
+ ['المقصود بمفهوم','المقصود بـ«الأمن الغذائي»:',['زراعة النخيل في كل بيت','قدرة الدولة على توفير غذاء كافٍ وآمن لسكانها في جميع الأوقات','حماية المزارع من السرقة','تصدير التمور إلى الخارج'],1],
+ ['معلومة رقمية','يبلغ عدد النخيل في دولة الإمارات:',['أكثر من أربعين مليون نخلة','نحو مئتي نخلة','ستين مليون نخلة','مئة ألف نخلة'],0],
+ ['معلومات صريحة','تمرُ النخلة غنيٌّ بـ:',['الدهون والأملاح','البروتين والفيتامينات فقط','السكريات والألياف والمعادن','الماء والنشويات'],2],
+ ['نصب المضارع','الفعل المضارع المنصوب في الفقرة (4):',['تحفرُ','يواجهُ','تقلّلَ','تراقبُ'],2],
+ ['أسباب ظاهرة','من أسباب تهديد النخيل كما ورد في النص:',['كثرة الأمطار','سوسة النخيل الحمراء','قلّة المزارعين','برودة الطقس'],1],
+ ['الغرض من الإحصاءات','الغرض من الأرقام الواردة في الفقرة (3):',['تسلية القارئ','إبراز ضخامة ثروة النخيل في الإمارات وتنوّعها','المقارنة بين الإمارات ودول العالم','بيان أسعار التمور'],1],
+ ['الفقرة التي تتضمّن فكرة','الفقرة التي تتحدّث عن احتفاء الدولة بالنخلة:',['الثانية','الثالثة','الرابعة','الخامسة'],3],
+ ['معلومات صريحة','سمّى الأجدادُ النخلةَ «شجرةَ الحياة»؛ لأنها:',['تعيش آلاف السنين','كانت مصدرًا للغذاء والظلّ ومواد البناء','تنمو في الصحراء فقط','تُثمر طوال العام'],1],
+ ['الفقرة التي تتضمّن فكرة','الفقرة التي تتضمّن طرق مواجهة التحديات التي تواجه النخيل:',['الأولى','الثانية','الرابعة','الخامسة'],2]]};
+const WHY={
+ b5:['ما بُنيت عليه القصة كلها هو إنقاذ العمّ راشد.','الفقرة الأولى تبدأ بعطلة سالم عند جدّه.','تذكّر المصباح وتصرّف بسرعة حين تردّد الكبار.','وظّف ما علّمه جدّه.','التشبيه يصوّر اضطراب القلب من الخوف.','«قرية ساحلية صغيرة على شاطئ الفجيرة».','«خرج وحده ليجمع شباكًا… وقال واثقًا: ساعة وأعود».','«عاد بعد قليل يجرّ قارب العمّ راشد».','لاح الشيء: ظهر وبدا.','المصباح صار رمزًا للمسؤولية والاستعداد.'],
+ b6:['النص يعرض أهمية النخلة وتحدياتها وطرق حمايتها.','تعريف صريح في الفقرة الثانية.','«أكثر من أربعين مليون نخلة».','«غنيٌّ بالسكريات والألياف والمعادن».','«كي تقلّلَ»','«أبرزها سوسة النخيل الحمراء».','الأرقام تُبرز حجم الثروة وتنوعها.','الفقرة الخامسة: المهرجانات والجوائز.','«فكانت مصدرًا للغذاء والظل ومواد البناء».','الفقرة الرابعة: الريّ بالتنقيط وأجهزة الاستشعار.']};
+// make q28 unambiguous: options without تُميت
+MC.b6[4][2]=['تحفرُ','يواجهُ','تقلّلَ','تراقبُ'];WHY.b6[4]='«كي تقلّلَ»: فعل مضارع منصوب بـ«كي» وعلامة نصبه الفتحة الظاهرة.';
+const W13=`<div class="choice"><div><b>① نصّ تفسيري:</b> «كيف نحافظ على المياه في حياتنا اليومية؟»</div><div><b>② نصّ سردي:</b> «موقفٌ تعلّمتُ منه قيمةَ الأمانة».</div></div>
+<div class="lines" style="--h:224px"></div>`;
+const A13=`<p><b>نموذج (نص تفسيري): كيف نحافظ على المياه؟</b></p><p>هل تعلم أنّ قطرة الماء التي نهدرها كلّ يوم قد تكون حياةً لإنسانٍ آخر؟ الماءُ أساسُ الحياة، وبلادُنا تعتمد على تحلية مياه البحر بتكلفةٍ كبيرة؛ لذلك صار الحفاظُ عليه واجبًا على كلّ فرد.</p><p>أولًا: الترشيد في البيت؛ فإغلاقُ الصنبور أثناء تنظيف الأسنان يوفّر لترات كثيرة يوميًا، واستخدام الدلو بدل الخرطوم في غسل السيارة يقلّل الهدر. ثانيًا: إصلاح التسرّبات فورًا؛ لأنّ تسرّبًا صغيرًا قد يُضيّع مئات اللترات في الشهر. ثالثًا: الريّ الذكي؛ كاستخدام الريّ بالتنقيط وسقي النباتات في الصباح الباكر أو المساء حتى لا يتبخّر الماء.</p><p>وهكذا يتبيّن أنّ المحافظة على الماء تبدأ بعاداتٍ بسيطة، فإذا التزم بها كلُّ واحد منّا ضمنّا مستقبلًا آمنًا لأجيالنا.</p>
+<p><b>عناصر النص السردي (للموضوع الثاني):</b> مقدمة تحدد الزمان والمكان والشخصيات — حدث يتأزّم (عُثر على محفظة فيها مال) — صراع داخلي (أأحتفظ بها أم أعيدها؟) — ذروة وحلّ (إعادتها لصاحبها) — خاتمة تبيّن الدرس المستفاد، مع حوار قصير ووصف للمشاعر.</p>
+<table class="rub"><tr><th>المعيار</th><th>ما يُنظر إليه</th></tr><tr><td>المحتوى</td><td>أفكار واضحة مرتبطة بالموضوع، مدعومة بأمثلة</td></tr><tr><td>التنظيم</td><td>مقدمة وعرض وخاتمة، وروابط مناسبة (أولًا، لذلك، وهكذا)</td></tr><tr><td>اللغة</td><td>سلامة النحو والإملاء وعلامات الترقيم، وتنوّع الأساليب</td></tr><tr><td>الطول</td><td>150 – 200 كلمة</td></tr></table>`;
+function openQ(q,h){return `<div class="q"><div class="qt"><span class="qn">${q.n}</span><span>${q.q}<span class="sk">${q.sk}</span></span><span class="mk">${q.m===2?'درجتان':q.m+' درجة'}</span></div><div class="lines" style="--h:${h||56}px"></div><button class="show-btn noprint" data-sh>أظهر الإجابة</button><div class="ans">${fmt(q.a)}</div></div>`}
+$('#qb1').innerHTML=OPEN.b1.map(q=>openQ(q,q.n===4?84:56)).join('');
+$('#qb2').innerHTML=OPEN.b2.map(q=>openQ(q,28)).join('');
+$('#qb3').innerHTML=OPEN.b3.map(q=>openQ(q,56)).join('');
+$('#qb4').innerHTML=`<div class="q"><div class="qt"><span class="qn">13</span><span>اختر موضوعًا واحدًا، واكتب فيه في حدود (150 – 200) كلمة:<span class="sk">الكتابة</span></span><span class="mk">15 درجة</span></div>${W13}<button class="show-btn noprint" data-sh>أظهر نموذج الإجابة</button><div class="ans">${A13}</div></div>`;
+let score=0,done=0;const ans={};
+function __mix(it,ak){ak=ak||'a';if(!it||it.tf||!Array.isArray(it.o)||it.o.length<3||it.__m)return;it.__m=1;var P=/(مما سبق|ما سبق|كلاهما|جميع ما|لا شيء)/,n=it.o.length,f=[],p=[];for(var i=0;i<n;i++)(P.test(String(it.o[i]))?p:f).push(i);for(var i=f.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=f[i];f[i]=f[j];f[j]=t}var ord=f.concat(p),o=it.o.slice();it.o=ord.map(function(k){return o[k]});if(typeof it[ak]==='number')it[ak]=ord.indexOf(it[ak]);}
+Object.keys(MC).forEach(function(k){MC[k].forEach(function(x){var it={o:x[2],a:x[3]};__mix(it);x[2]=it.o;x[3]=it.a})});
+function mcHTML(k,start){return MC[k].map((x,i)=>{const n=start+i,id=k+'-'+i;return `<div class="q"><div class="qt"><span class="qn">${n}</span><span>${x[1]}<span class="sk">${x[0]}</span></span><span class="mk">3 درجات</span></div><div class="opts">${x[2].map((o,j)=>`<button data-q="${id}" data-j="${j}"><span class="L">${'أبجد'[j]}</span>${o}</button>`).join('')}</div><div class="fb" id="fb-${id}"></div><div class="ans">الإجابة الصحيحة: <b>(${'أبجد'[x[3]]}) ${x[2][x[3]]}</b> — ${WHY[k][i]}</div></div>`}).join('')}
+function renderMC(){$('#qb5').innerHTML=mcHTML('b5',14);$('#qb6').innerHTML=mcHTML('b6',24);
+ document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const id=b.dataset.q;if(ans[id]!==undefined)return;const [k,i]=id.split('-');const x=MC[k][+i],j=+b.dataset.j;ans[id]=j;done++;
+  document.querySelectorAll(`[data-q="${id}"]`).forEach(o=>{o.disabled=true;if(+o.dataset.j===x[3])o.classList.add('ok');else if(o===b)o.classList.add('bad')});
+  if(j===x[3])score+=3;const f=$('#fb-'+id);f.classList.add('show');f.innerHTML=(j===x[3]?'<b style="color:var(--ok)">✓ أحسنت!</b> ':`<b style="color:var(--bad)">✗ الصحيح: (${'أبجد'[x[3]]})</b> `)+WHY[k][+i];
+  $('#sc').textContent=score;$('#scm').style.width=(score/60*100)+'%';$('#cnt').textContent=done+' / 20'});
+ bindShow();applyTeacher()}
+function bindShow(){document.querySelectorAll('[data-sh]').forEach(b=>b.onclick=()=>{const a=b.nextElementSibling;const o=a.classList.toggle('show');b.textContent=o?'إخفاء الإجابة':'أظهر الإجابة'})}
+let teacher=false;
+function applyTeacher(){document.querySelectorAll('.ans').forEach(a=>a.classList.toggle('show',teacher));document.body.classList.toggle('withans',teacher);
+ $('#teach').classList.toggle('on',teacher);$('#teach').textContent=teacher?'إخفاء نموذج الإجابة':'إظهار نموذج الإجابة';
+ document.querySelectorAll('[data-sh]').forEach(b=>b.textContent=teacher?'إخفاء الإجابة':'أظهر الإجابة')}
+$('#teach').onclick=()=>{teacher=!teacher;applyTeacher()};
+$('#prt').onclick=()=>{teacher=false;applyTeacher();setTimeout(()=>window.print(),80)};
+$('#prKey').onclick=()=>{teacher=true;applyTeacher();document.body.classList.add('keyprint');setTimeout(()=>window.print(),80)};
+addEventListener('afterprint',()=>document.body.classList.remove('keyprint'));
+$('#reset').onclick=()=>{score=0;done=0;for(const k in ans)delete ans[k];$('#sc').textContent=0;$('#scm').style.width='0';$('#cnt').textContent='0 / 20';renderMC()};
+renderMC();
+</script>
+</body>
+</html>

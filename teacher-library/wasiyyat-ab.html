@@ -1,0 +1,198 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>وصية أب التفاعلية</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Baloo+Bhaijaan+2:wght@500..800&family=Tajawal:wght@400;500;700;800&display=swap">
+<style>
+/* Layout: a classroom board — one header with two tabs (listen / game), one wide stage below, big touch targets for a smartboard. */
+:root{
+  --bg:#FFF8E7; --surface:#FFFFFF; --fg:#17313A; --muted:#4F6168; --teal:#0B5D5E; --teal-soft:#D9F1EE;
+  --sun:#FFC93C; --on-sun:#17313A; --orange:#F58A1F; --ok:#1E7B45; --ok-soft:#D8F1E1; --bad:#B3261E; --bad-soft:#FBE1DE; --line:#E4D9BC;
+  --display:'Baloo Bhaijaan 2',Tahoma,sans-serif; --body:Tajawal,Tahoma,sans-serif; --verse:Amiri,'Times New Roman',serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#10262C; --surface:#183840; --fg:#F4EFE0; --muted:#B5C6C9; --teal:#7FD6CF; --teal-soft:#1F4A52;
+  --sun:#FFC93C; --on-sun:#17313A; --orange:#F7A54A; --ok:#7BD69B; --ok-soft:#1D4A33; --bad:#FF9A8F; --bad-soft:#56231F; --line:#2C5059; color-scheme:dark } }
+:root[data-theme="dark"]{
+  --bg:#10262C; --surface:#183840; --fg:#F4EFE0; --muted:#B5C6C9; --teal:#7FD6CF; --teal-soft:#1F4A52;
+  --sun:#FFC93C; --on-sun:#17313A; --orange:#F7A54A; --ok:#7BD69B; --ok-soft:#1D4A33; --bad:#FF9A8F; --bad-soft:#56231F; --line:#2C5059; color-scheme:dark }
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:18px;line-height:1.6}
+.wrap{max-width:1100px;margin-inline:auto;padding-block:24px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:20px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(34px,6vw,56px);line-height:1.1;margin:0;color:var(--teal)}
+.sub{margin:0;color:var(--muted);font-weight:500}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+button,.tab{font-family:var(--body);font-size:18px;font-weight:800;border-radius:999px;border:2px solid var(--teal);background:var(--surface);color:var(--teal);padding:10px 22px;min-height:48px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+.tab[aria-current="page"],button.primary{background:var(--teal);color:var(--bg)}
+button.sun{background:var(--sun);color:var(--on-sun);border-color:var(--sun)}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.card{background:var(--surface);border:2px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,28px);display:flex;flex-direction:column;gap:16px}
+h2{font-family:var(--display);font-weight:800;font-size:clamp(24px,4vw,34px);margin:0;color:var(--teal);line-height:1.2}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.note{color:var(--muted);font-size:16px;margin:0}
+.ctl{background:var(--teal-soft);border-radius:16px;padding:12px 16px;gap:10px 14px}
+.ctl label{font-weight:800;font-size:16px;color:var(--fg)}
+.ctl label span{color:var(--teal)}
+.ctl select{font-family:var(--body);font-size:16px;font-weight:700;min-height:44px;max-width:100%;border-radius:12px;border:2px solid var(--teal);background:var(--surface);color:var(--fg);padding:4px 10px}
+.ctl input[type=range]{accent-color:var(--orange);min-height:44px;width:150px;max-width:100%}
+/* listen */
+.poem{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+.poem button{width:100%;border-radius:14px;border:2px solid transparent;background:transparent;color:var(--fg);font-family:var(--verse);font-weight:700;font-size:clamp(19px,2.6vw,27px);padding:8px 12px;display:grid;grid-template-columns:1fr auto 1fr;gap:12px;text-align:center;line-height:1.7}
+.poem button:hover{background:var(--teal-soft)}
+.poem li.on button{background:var(--sun);color:var(--on-sun)}
+.dia{width:12px;height:12px;background:var(--orange);transform:rotate(45deg);align-self:center}
+@media (max-width:640px){.poem button{grid-template-columns:1fr}.dia{display:none}}
+/* game */
+.teams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.team{border:2px solid var(--line);border-radius:16px;padding:10px 14px;display:flex;align-items:center;gap:10px;min-width:0}
+.team.turn{border-color:var(--orange);background:var(--teal-soft)}
+.team input{flex:1;min-width:0;font-family:var(--body);font-size:18px;font-weight:700;border:0;border-bottom:2px dotted var(--muted);background:transparent;color:var(--fg);padding:4px}
+.score{font-family:var(--display);font-weight:800;font-size:30px;color:var(--teal);font-variant-numeric:tabular-nums}
+.turnlabel{font-size:14px;font-weight:800;color:var(--orange)}
+.slots{display:flex;flex-direction:column;gap:10px}
+.hem{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.hem span.lab{font-size:15px;font-weight:800;color:var(--muted);min-width:96px}
+.slot,.chip{font-family:var(--verse);font-weight:700;font-size:clamp(20px,2.8vw,28px);line-height:1.5;min-height:54px;min-width:84px;padding:4px 16px;border-radius:14px;justify-content:center}
+.slot{border:2px dashed var(--muted);background:transparent;color:var(--fg)}
+.slot.filled{border-style:solid;border-color:var(--teal);background:var(--teal-soft)}
+.slot.good{border-color:var(--ok);background:var(--ok-soft);color:var(--ok)}
+.slot.wrong{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+.pool{display:flex;flex-wrap:wrap;gap:10px;min-height:60px;padding:14px;border-radius:16px;background:var(--teal-soft)}
+.chip{background:var(--sun);color:var(--on-sun);border-color:var(--sun)}
+.msg{font-weight:800;font-size:20px;margin:0;min-height:32px}
+.msg.ok{color:var(--ok)} .msg.bad{color:var(--bad)}
+@media (prefers-reduced-motion:no-preference){ .slot.good{animation:pop .35s ease} @keyframes pop{50%{transform:scale(1.08)}} }
+</style>
+
+<div class="wrap" dir="rtl" lang="ar">
+  <header>
+    <div>
+      <h1>وصيّة أب</h1>
+      <p class="sub">للشاعر عَبْدة بن الطَّبيب · الصف التاسع</p>
+    </div>
+  </header>
+
+  <section class="card" id="view-game">
+    <h2>رتّب الكلمات لتكوّن البيت صحيحًا</h2>
+    <div class="teams">
+      <div class="team" id="team0"><div style="flex:1;min-width:0"><div class="turnlabel" id="turn0">دورهم الآن</div><input id="name0" value="الفريق الأول" aria-label="اسم الفريق الأول"></div><div class="score" id="score0">0</div></div>
+      <div class="team" id="team1"><div style="flex:1;min-width:0"><div class="turnlabel" id="turn1" hidden>دورهم الآن</div><input id="name1" value="الفريق الثاني" aria-label="اسم الفريق الثاني"></div><div class="score" id="score1">0</div></div>
+    </div>
+    <p class="note" id="round-label"></p>
+    <div class="slots">
+      <div class="hem"><span class="lab">الشطر الأول</span><span class="row" id="hemA"></span></div>
+      <div class="hem"><span class="lab">الشطر الثاني</span><span class="row" id="hemB"></span></div>
+    </div>
+    <div class="pool" id="pool" aria-label="الكلمات المبعثرة"></div>
+    <p class="msg" id="msg" role="status"></p>
+    <div class="row">
+      <button class="primary" id="check" type="button">تحقّق</button>
+      <button id="clear" type="button">أعد الكلمات</button>
+      <button class="sun" id="next" type="button" hidden>البيت التالي</button>
+    </div>
+    <p class="note">اضغط الكلمة لتضعها في أول خانة فارغة، واضغط الخانة لتعيد الكلمة. المحاولة الأولى الصحيحة 3 نقاط، والثانية نقطتان، وما بعدها نقطة.</p>
+  </section>
+</div>
+
+<script>
+document.documentElement.lang='ar';document.documentElement.dir='rtl';
+var POEM=[
+["أَبَنِيَّ إِنّي قَد كَبِرتُ وَرابَني","بَصَري وَفِيَّ لِمُصلِحٍ مُستَمتَعُ"],
+["فَلَئِن هَلَكتُ لَقَد بَنَيتُ مَساعِيًا","تَبقى لَكُم مِنها مَآثِرُ أَربَعُ"],
+["ذِكرٌ إِذا ذُكِرَ الكِرامُ يَزينُكُم","وَوِراثَةُ الحَسَبِ المُقَدَّمِ تَنفَعُ"],
+["وَمَقامُ أَيّامٍ لَهُنَّ فَضيلَةٌ","عِندَ الحَفيظَةِ وَالمَجامِعُ تَجمَعُ"],
+["وَلُهىً مِنَ الكَسبِ الَّذي يُغنيكُمُ","يَومًا إِذا احتَضَرَ النُّفوسَ المَطمَعُ"],
+["وَنَصيحَةٌ في الصَّدرِ صادِرَةٌ لَكُم","ما دُمتُ أُبصِرُ في الرِّجالِ وَأَسمَعُ"],
+["أوصيكُمُ بِتُقى الإِلَهِ فَإِنَّهُ","يُعطي الرَّغائِبَ مَن يَشاءُ وَيَمنَعُ"],
+["وَبِبِرِّ والِدِكُم وَطاعَةِ أَمرِهِ","إِنَّ الأَبَرَّ مِنَ البَنينَ الأَطوَعُ"],
+["وَدَعوا الضَّغينَةَ لا تَكُنْ مِنْ شَأنِكُم","إِنَّ الضَّغائِنَ لِلقَرابَةِ توضِعُ"]
+];
+var GAME=[6,7]; // verse indexes used in the game
+function $(id){return document.getElementById(id)}
+
+/* ---------- game ---------- */
+var G={round:0,turn:0,tries:0,scores:[0,0],target:[],pool:[],slots:[],done:false};
+function shuffle(a){
+  var b=a.slice(),same=true,n=0;
+  while(same&&n<20){
+    for(var i=b.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=b[i];b[i]=b[j];b[j]=t}
+    same=b.every(function(x,k){return x===a[k]});n++;
+  }
+  return b;
+}
+function startRound(){
+  var v=POEM[GAME[G.round]],A=v[0].split(' '),B=v[1].split(' ');
+  G.target=A.concat(B);G.split=A.length;G.tries=0;G.done=false;
+  G.pool=shuffle(G.target.map(function(w,i){return {w:w,id:i}}));
+  G.slots=G.target.map(function(){return null});G.marks=null;
+  $('msg').textContent='';$('msg').className='msg';
+  $('next').hidden=true;
+  render();
+}
+function render(){
+  $('round-label').textContent='البيت '+(G.round+1)+' من '+GAME.length;
+  for(var t=0;t<2;t++){
+    $('score'+t).textContent=G.scores[t];
+    $('team'+t).classList.toggle('turn',G.turn===t);$('turn'+t).hidden=G.turn!==t;
+  }
+  var hA=$('hemA'),hB=$('hemB');hA.textContent='';hB.textContent='';
+  G.slots.forEach(function(s,i){
+    var b=document.createElement('button');b.type='button';b.className='slot'+(s?' filled':'');
+    if(G.marks&&s){b.className+=G.marks[i]?' good':' wrong'}
+    b.textContent=s?s.w:'ــــ';
+    b.setAttribute('aria-label',s?('الخانة '+(i+1)+': '+s.w+' — اضغط للإعادة'):('الخانة '+(i+1)+' فارغة'));
+    b.disabled=G.done||!s;
+    b.addEventListener('click',function(){if(G.done||!G.slots[i])return;G.pool.push(G.slots[i]);G.slots[i]=null;G.marks=null;render()});
+    (i<G.split?hA:hB).appendChild(b);
+  });
+  var p=$('pool');p.textContent='';
+  G.pool.forEach(function(c,k){
+    var b=document.createElement('button');b.type='button';b.className='chip';b.textContent=c.w;
+    b.addEventListener('click',function(){
+      var e=G.slots.indexOf(null);if(e<0||G.done)return;
+      G.slots[e]=c;G.pool.splice(k,1);G.marks=null;render();
+    });
+    p.appendChild(b);
+  });
+  $('check').disabled=G.done||G.slots.indexOf(null)>=0;
+  $('clear').disabled=G.done;
+}
+$('check').addEventListener('click',function(){
+  if(G.slots.indexOf(null)>=0||G.done)return;
+  G.tries++;
+  G.marks=G.slots.map(function(s,i){return s.w===G.target[i]});
+  var all=G.marks.every(Boolean);
+  if(all){
+    var pts=G.tries===1?3:(G.tries===2?2:1);
+    G.scores[G.turn]+=pts;G.done=true;
+    var nm=$('name'+G.turn).value||'الفريق';
+    $('msg').className='msg ok';$('msg').textContent='أحسنتم! البيت صحيح. '+nm+' +'+pts;
+    $('next').hidden=false;
+    $('next').textContent=(G.round+1<GAME.length)?'البيت التالي':'النتيجة النهائية';
+    render();
+  }else{
+    var ok=G.marks.filter(Boolean).length;
+    $('msg').className='msg bad';$('msg').textContent=ok+' من '+G.target.length+' في مكانها الصحيح. الكلمات الخاطئة تعود بعد لحظة، حاولوا مرة أخرى.';
+    render();
+    setTimeout(function(){
+      if(G.done||!G.marks)return;
+      G.slots.forEach(function(s,i){if(s&&!G.marks[i]){G.pool.push(s);G.slots[i]=null}});
+      G.marks=null;render();
+    },1600);
+  }
+});
+$('clear').addEventListener('click',function(){
+  G.slots.forEach(function(s,i){if(s){G.pool.push(s);G.slots[i]=null}});G.marks=null;$('msg').textContent='';render();
+});
+$('next').addEventListener('click',function(){
+  if(G.round+1<GAME.length){G.round++;G.turn=1-G.turn;startRound();return}
+  var a=G.scores[0],b=G.scores[1],n0=$('name0').value||'الفريق الأول',n1=$('name1').value||'الفريق الثاني';
+  if(this.dataset.end==='1'){this.dataset.end='';G.round=0;G.turn=0;G.scores=[0,0];startRound();return}
+  $('msg').className='msg ok';
+  $('msg').textContent=a===b?('تعادل رائع! '+a+' – '+b):('الفائز: '+(a>b?n0:n1)+' ('+Math.max(a,b)+' – '+Math.min(a,b)+')');
+  this.textContent='العب من جديد';this.dataset.end='1';
+});
+startRound();
+</script>
+
+</body></html>
