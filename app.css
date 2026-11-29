@@ -32325,6 +32325,16 @@ html.gold-frame-on #atqan-print-date-control {
 .tch-grant .lsr__list li {
   display: block;
 }
+.tch-grant .lsr__list .lgn-btn--gold {
+  background: linear-gradient(135deg,#fde68a,#eab308);
+  border: 0;
+  padding: 0 16px;
+}
+.tch-grant .lsr__list .lgn-btn--ghost {
+  background: #eef5f3;
+  border: 0;
+  padding: 0 16px;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
