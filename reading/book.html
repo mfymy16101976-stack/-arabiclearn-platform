@@ -327,7 +327,7 @@ const PAGES = [
   { t: "أتدرّب: أركّب الكلمة", html: () => `
     <span class="tag">الصفحة ٦ · أتدرّب</span><h2>أركّب الكلمة</h2><p class="hint">ما اسم هذه الصورة؟ رتّب الحروف</p><div id="bw" class="center"></div><p class="msg" id="m"></p>`, mount: build },
   { t: "أغنية الحرف", html: () => `
-    <span class="tag">الصفحة ٧ · أغنّي</span><h2>🎵 أغنية حرف ${Lt.label}</h2><p class="hint">شاهد واستمع، وغنِّ مع الأغنية!</p>
+    <span class="tag">الصفحة ٧ · أغنّي</span><h2>🎵 ${BUILTIN_SONG[Lt.id]?.title || "أغنية حرف " + Lt.label}</h2><p class="hint">شاهد واستمع، وغنِّ مع الأغنية!</p>
     <div class="song" id="song"></div><p class="msg" id="m"></p>`, mount: song },
   { t: "تدرّب", html: () => `
     <span class="tag">الصفحة ٨ · تدرّب</span><h2>تدرّب على حرف ${Lt.label}</h2>
@@ -823,21 +823,58 @@ function practice() {
 }
 /* ——— أغنية الحرف: فيديو يضيفه المعلم (رابط يوتيوب أو ملف من جهازه) ——— */
 const songKey = () => Lt.id + "/song";
+const voiceKey = () => Lt.id + "/song-voice";
+/* فيديوهات أصلية مرفقة بالدفاتر (تُستعمل ما لم يضع المعلم أغنية أخرى) */
+const BUILTIN_SONG = { alif: { type: "file", src: "video/alif.mp4", poster: "video/alif.jpg", title: "الهمزة على الألف" } };
 function ytId(u) { const m = String(u).match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/); return m ? m[1] : null; }
 async function song() {
   const box = $("#song"); let data = null;
   try { if (REMOTE[songKey()]) data = await (await fetch(REMOTE[songKey()])).json(); } catch {}
+  if (!data && BUILTIN_SONG[Lt.id]) data = { ...BUILTIN_SONG[Lt.id], builtin: true };
   const player = () => !data ? `<div class="song-empty"><span>🎶</span><b>أغنية حرف ${Lt.label} قريبًا!</b><small>${isTeacher ? "أضف فيديو الأغنية من الأزرار أدناه." : "سيضيفها معلمك قريبًا."}</small></div>`
     : data.type === "youtube" ? `<div class="song-frame"><iframe src="https://www.youtube-nocookie.com/embed/${data.id}?rel=0&modestbranding=1&playsinline=1" title="أغنية حرف ${Lt.label}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`
-    : `<div class="song-frame"><video src="${data.src}" controls playsinline preload="metadata"></video></div>`;
+    : `<div class="song-frame"><video src="${data.src}" ${data.poster ? `poster="${data.poster}"` : ""} controls playsinline preload="metadata"></video></div>`;
   const draw = () => {
     box.innerHTML = player() + (isTeacher ? `<div class="song-tools">
       <input id="ytIn" dir="ltr" placeholder="الصق رابط يوتيوب هنا" value="${data?.type === "youtube" ? "https://youtu.be/" + data.id : ""}">
       <button class="btn" id="ytSave">حفظ الرابط</button>
       <label class="btn alt" style="display:inline-flex;align-items:center;cursor:pointer">📁 ارفع فيديو من جهازك<input type="file" accept="video/*" id="vidIn" hidden></label>
-      ${data ? `<button class="btn alt" id="songDel">🗑 احذف الأغنية</button>` : ""}</div>` : "");
+      ${data && data.type === "file" ? `<button class="btn sun" id="voRec">${REMOTE[voiceKey()] ? "🎙 أعد تسجيل صوتك على الفيديو" : "🎙 سجّل صوتك على الفيديو"}</button>` : ""}
+      ${data && !data.builtin ? `<button class="btn alt" id="songDel">🗑 احذف الأغنية</button>` : ""}</div>
+      ${data && data.type === "file" ? `<p class="hint" style="margin:0">اضغط «سجّل صوتك» فيبدأ الفيديو من أوله وتتكلم معه، ويتوقف التسجيل عند نهايته أو عند الضغط مرة أخرى.</p>` : ""}` : "");
     if (data?.type === "youtube") { clearTimeout(window.__songT); window.__songT = setTimeout(() => { if (cur === 7 && !mine.done.includes(7)) finish(7, "هَيَّا نُغَنِّي مَعًا!"); }, 40000); }
-    const v = box.querySelector("video"); if (v) v.addEventListener("play", () => { if (!mine.done.includes(7)) finish(7, "هَيَّا نُغَنِّي مَعًا!"); }, { once: true });
+    const v = box.querySelector("video");
+    if (v && data.type === "file") {
+      let vo = REMOTE[voiceKey()] ? new Audio(REMOTE[voiceKey()]) : null; if (vo) { vo.preload = "auto"; v.volume = .35; }
+      const sync = () => { if (!vo) return; if (Math.abs(vo.currentTime - v.currentTime) > .25) { try { vo.currentTime = v.currentTime; } catch {} } };
+      v.addEventListener("play", () => { if (vo && !window.__voRec) { sync(); vo.play().catch(() => {}); } });
+      v.addEventListener("pause", () => vo && vo.pause());
+      v.addEventListener("seeked", () => { if (vo) { sync(); if (!v.paused) vo.play().catch(() => {}); } });
+      v.addEventListener("ended", () => vo && vo.pause());
+      v.addEventListener("timeupdate", () => { if (vo && !vo.paused) sync(); });
+      if (isTeacher && $("#voRec")) {
+        let mr = null;
+        $("#voRec").onclick = async () => {
+          if (mr) { mr.stop(); return; }
+          try { if (!recStream) recStream = await navigator.mediaDevices.getUserMedia(MIC); } catch { recBanner("اسمح للمتصفح باستخدام الميكروفون", "err"); setTimeout(() => recBanner(""), 3500); return; }
+          if (vo) vo.pause(); const chunks = []; mr = new MediaRecorder(recStream, REC_OPT()); window.__voRec = true;
+          mr.ondataavailable = (e) => e.data.size && chunks.push(e.data);
+          mr.onstop = async () => {
+            window.__voRec = false; v.pause(); v.muted = false; const type = mr.mimeType || "audio/webm", ext = /mp4|aac/.test(type) ? "m4a" : /ogg/.test(type) ? "ogg" : "webm", blob = new Blob(chunks, { type }); mr = null;
+            recBanner("جارٍ حفظ صوتك…", "busy");
+            try { const tk = await token(); if (!tk) throw new Error("سجّل الدخول من المنصة أولًا");
+              const r = await fetch(`${SB}/storage/v1/object/voices/${voiceKey()}.${ext}`, { method: "POST", headers: { apikey: SBK, Authorization: "Bearer " + tk, "x-upsert": "true", "Content-Type": type }, body: blob });
+              if (!r.ok) throw new Error((await r.json().catch(() => ({}))).message || "تعذّر الحفظ");
+              REMOTE[voiceKey()] = URL.createObjectURL(blob); recBanner("✓ حُفظ صوتك على الفيديو — شغّله لتسمعه", "ok"); setTimeout(() => recBanner(""), 3500); draw();
+            } catch (x) { recBanner("✖ " + x.message, "err"); setTimeout(() => recBanner(""), 4000); }
+          };
+          v.muted = true; v.currentTime = 0; /* نكتم موسيقى الفيديو أثناء التسجيل حتى لا يلتقطها الميكروفون */ await v.play().catch(() => {});
+          mr.start(); $("#voRec").textContent = "⏹ أوقف التسجيل واحفظ"; $("#voRec").classList.add("live"); recBanner("🔴 تكلّم مع الفيديو الآن (الموسيقى مكتومة أثناء التسجيل)…", "live");
+          v.addEventListener("ended", () => { if (mr) mr.stop(); }, { once: true });
+        };
+      }
+    }
+    if (v) v.addEventListener("play", () => { if (!mine.done.includes(7)) finish(7, "هَيَّا نُغَنِّي مَعًا!"); }, { once: true });
     if (!isTeacher) return;
     const say = (t, k) => { recBanner(t, k); if (k !== "busy") setTimeout(() => recBanner(""), 3500); };
     const put = async (obj) => {
