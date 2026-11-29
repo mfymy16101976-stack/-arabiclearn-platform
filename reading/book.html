@@ -264,7 +264,7 @@ const PAGES = [
     <div class="trace"><div class="pad" id="pad"><canvas id="cv"></canvas></div>
     <div class="tools"><button class="btn" id="check">تحقّق ✓</button><button class="btn alt" id="clear">امسح</button><button class="btn sun" id="nextF">شكل آخر</button></div></div><p class="msg" id="m"></p>`, mount: trace },
   { t: "أتدرّب: البالونات", html: () => `
-    <span class="tag">الصفحة ٥ · أتدرّب</span><h2>اصطد بالونات ${Lt.label}</h2><p class="hint">اضغط على كل بالون فيه <b style="color:var(--c);font-size:30px">${Lt.ch}</b> فقط</p>
+    <span class="tag">الصفحة ٥ · أتدرّب</span><h2>اصطد بالونات ${Lt.label}</h2><p class="hint">اضغط على كل بالون فيه ${(Lt.game || [Lt.ch]).map((c) => `<b style="color:var(--c);font-size:30px;margin:0 4px">${c}</b>`).join(Lt.game ? "أو" : "")}${Lt.game ? "" : " فقط"}</p>
     <div class="meter"><i id="bar"></i></div><div class="sky" id="sky"><div class="ground"></div></div><p class="msg" id="m"></p>`, mount: game },
   { t: "أتدرّب: أركّب الكلمة", html: () => `
     <span class="tag">الصفحة ٦ · أتدرّب</span><h2>أركّب الكلمة</h2><p class="hint">ما اسم هذه الصورة؟ رتّب الحروف</p><div id="bw" class="center"></div><p class="msg" id="m"></p>`, mount: build },
@@ -617,11 +617,12 @@ function stopGame() { clearInterval(gTimer); cancelAnimationFrame(raf); }
 function game() {
   const sky = $("#sky"), GOAL = 8; let hits = 0; const balls = [];
   const grp = SIMILAR.find((g) => g.includes(Lt.ch)) || [];
-  const others = LETTERS.map((l) => l.ch).filter((c) => c !== Lt.ch);
-  const decoys = [...grp.filter((c) => c !== Lt.ch), ...others.sort(() => Math.random() - .5)].slice(0, 4);
+  const goods = Lt.game || [Lt.ch];
+  const others = LETTERS.map((l) => l.ch).filter((c) => !goods.includes(c));
+  const decoys = [...grp.filter((c) => !goods.includes(c)), ...others.sort(() => Math.random() - .5)].slice(0, 4);
   const cols = ["#2f9bff", "#22a85a", "#ff8a1f", "#7c5cff", "#00a6a6"];
   function spawn() {
-    const good = Math.random() < .45, ch = good ? Lt.ch : decoys[Math.floor(Math.random() * decoys.length)], col = cols[Math.floor(Math.random() * 5)];
+    const good = Math.random() < .45, ch = good ? goods[Math.floor(Math.random() * goods.length)] : decoys[Math.floor(Math.random() * decoys.length)], col = cols[Math.floor(Math.random() * 5)];
     const el = document.createElement("button"); el.className = "ball"; el.setAttribute("aria-label", "بالون حرف " + ch);
     el.innerHTML = `<svg viewBox="0 0 92 118"><path d="M46 92q-6 12 2 26" stroke="#7a8aa8" stroke-width="2.5" fill="none"/><ellipse cx="46" cy="46" rx="42" ry="46" fill="${col}"/><path d="M40 90h12l-6 7z" fill="${col}"/><ellipse cx="30" cy="28" rx="9" ry="14" fill="#fff" opacity=".35"/></svg><b>${ch}</b>`;
     el.style.left = Math.random() * Math.max(10, sky.clientWidth - 92) + "px"; sky.appendChild(el);
@@ -631,7 +632,7 @@ function game() {
       if (good) { b.gone = true; el.classList.add("pop"); hits++; sfx("pop"); $("#bar").style.width = (hits / GOAL) * 100 + "%"; setTimeout(() => el.remove(), 300);
         if (hits % 3 === 0 && hits < GOAL) speak("هَيَّا، اِسْتَمِرَّ!", true);
         if (hits >= GOAL) { stopGame(); m.className = "msg ok"; m.textContent = "اصطدتَ كل البالونات! ⭐"; finish(5); } }
-      else { el.classList.remove("bad"); void el.offsetWidth; el.classList.add("bad"); sfx("no"); m.className = "msg no"; m.textContent = "هذا حرف " + ch + "، ابحث عن " + Lt.ch; }
+      else { el.classList.remove("bad"); void el.offsetWidth; el.classList.add("bad"); sfx("no"); m.className = "msg no"; m.textContent = "هذا حرف " + ch + "، ابحث عن " + goods.join(" أو "); }
     };
   }
   const tick = () => { const h = sky.clientHeight; for (const b of balls) { if (b.gone) continue; b.y += b.v; b.el.style.transform = `translateY(${-b.y}px)`; if (b.y > h + 140) { b.gone = true; b.el.remove(); } } raf = requestAnimationFrame(tick); };
