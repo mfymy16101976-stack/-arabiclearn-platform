@@ -176,7 +176,16 @@ footer b{color:var(--gold2)}
 .act-n{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#0b5d5b;color:#f6d27a;font-weight:800}
 .act-nav{display:flex;justify-content:space-between;gap:10px;margin-top:12px}
 @media(min-width:900px){.imgwrap{position:sticky;top:12px;align-self:start}}
-.dict[hidden]{display:none!important}</style>
+.dict[hidden]{display:none!important}.act{border-color:color-mix(in srgb,var(--ac) 30%,#fff)!important;background:linear-gradient(180deg,#fff,var(--acs))!important}
+.act b{background:var(--ac)!important;color:#fff!important}
+.act span{color:var(--ac)}
+.act.on{background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 70%,#000))!important;border-color:var(--ac2)!important;box-shadow:0 10px 22px -10px var(--ac)!important}
+.act.on span,.act.on small{color:#fff!important}
+.act.on b{background:#fff!important;color:var(--ac)!important}
+.act-wrap .act-title{background:linear-gradient(90deg,var(--acs),#fff)!important;border-inline-start:5px solid var(--ac)!important;color:var(--ac)}
+.act-wrap .act-n{background:var(--ac);color:#fff}
+.act-wrap .q{border-inline-start:4px solid var(--ac2)}
+</style>
 <script src="skill-tools.js"></script>
 </head>
 <body>
@@ -294,6 +303,7 @@ function bind(){
  document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>toggleDict(b));
  document.querySelectorAll('[data-go]').forEach(a=>a.onclick=e=>{e.preventDefault();st.skill=null;go(a.dataset.go)});
 }
+const ACOL=[['#0f766e','#14b8a6','#e6f6f3'],['#1d4ed8','#60a5fa','#eaf1fe'],['#b45309','#f59e0b','#fdf4e3'],['#6d28d9','#a78bfa','#f2edfd'],['#15803d','#4ade80','#e9f8ee'],['#0e7490','#22d3ee','#e4f6fa'],['#9a3412','#fb923c','#fcefe6'],['#4d7c0f','#a3e635','#f1f8e3']];
 function renderPage(){
  const p=st.page,list=DATA[p];
  let h=`<div class="phead"><span class="pg">صفحة ${+p}</span><h2>${UNITS[unitOf(p)].n}: ${UNITS[unitOf(p)].t}</h2><span class="ptopic">— ${topicOf(p)}</span>
@@ -302,9 +312,9 @@ function renderPage(){
  const groups=[];list.forEach((it,i)=>{if(it.h||!groups.length)groups.push({h:it.h||'أسئلة الصفحة',items:[]});if(!it.h)groups[groups.length-1].items.push([i,it])});
  const G=groups.filter(g=>g.items.length);st.act=st.act&&st.act.p===p&&st.act.i<G.length?st.act:{p,i:0};const cur=G[st.act.i]||G[0];
  const short=t=>{const m=t.match(/^(نشاط\s*\d+|[^—:–-]{1,22})/);return (m?m[1]:t).trim()};
- h+=`<nav class="acts" role="tablist" aria-label="أنشطة الصفحة">${G.map((g,k)=>{const done=g.items.filter(([i])=>st.mc[p+'-'+i]).length;return `<button role="tab" class="act${k===st.act.i?' on':''}" data-act="${k}" aria-selected="${k===st.act.i}" title="${esc(g.h)}"><b>${k+1}</b><span>${esc(short(g.h))}</span><small>${g.items.length} س${done?` · ✓${done}`:''}</small></button>`}).join('')}</nav>`;
- if(cur){h+=`<div class="sec act-title"><span class="act-n">${st.act.i+1}</span>${esc(cur.h)}</div>`;cur.items.forEach(([i,it])=>{h+=qHTML(p,i,it)});
-  h+=`<div class="act-nav">${st.act.i>0?`<button class="btn" data-act="${st.act.i-1}">→ النشاط السابق</button>`:'<span></span>'}${st.act.i<G.length-1?`<button class="btn gold" data-act="${st.act.i+1}">النشاط التالي ←</button>`:''}</div>`}
+ h+=`<nav class="acts" role="tablist" aria-label="أنشطة الصفحة">${G.map((g,k)=>{const done=g.items.filter(([i])=>st.mc[p+'-'+i]).length;return `<button role="tab" style="--ac:${ACOL[k%ACOL.length][0]};--ac2:${ACOL[k%ACOL.length][1]};--acs:${ACOL[k%ACOL.length][2]}" class="act${k===st.act.i?' on':''}" data-act="${k}" aria-selected="${k===st.act.i}" title="${esc(g.h)}"><b>${k+1}</b><span>${esc(short(g.h))}</span><small>${g.items.length} س${done?` · ✓${done}`:''}</small></button>`}).join('')}</nav>`;
+ if(cur){const C=ACOL[st.act.i%ACOL.length];h+=`<div class="act-wrap" style="--ac:${C[0]};--ac2:${C[1]};--acs:${C[2]}"><div class="sec act-title"><span class="act-n">${st.act.i+1}</span>${esc(cur.h)}</div>`;cur.items.forEach(([i,it])=>{h+=qHTML(p,i,it)});
+  h+=`<div class="act-nav">${st.act.i>0?`<button class="btn" data-act="${st.act.i-1}">→ النشاط السابق</button>`:'<span></span>'}${st.act.i<G.length-1?`<button class="btn gold" data-act="${st.act.i+1}">النشاط التالي ←</button>`:''}</div></div>`}
  h+=`</div></section><aside class="imgwrap"><div class="panel imgbox" id="imgbox"><div class="ttl"><span class="g">▣</span> صفحة الكتاب الأصلية</div>
    <img class="page-img" id="pimg" onerror="this.outerHTML='<div class=&quot;imgmiss&quot;>صورة الصفحة ستُضاف قريبًا</div>'" src="pages/p-${p}.jpg" alt="صفحة ${+p} من كتاب الأداءات والتقييمات"><div class="imgnote"><span>اضغط على الصفحة لتكبيرها</span><span>ص ${+p}</span></div></div></aside></div>`;
  const k=PAGES.indexOf(p);
