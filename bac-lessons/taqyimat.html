@@ -140,7 +140,30 @@ footer b{color:var(--gold2)}
   .q{break-inside:avoid}
   body{background:#fff}
 }
-.imgmiss{padding:40px 16px;text-align:center;border:2px dashed #c9a24a;border-radius:14px;color:#7a5410;background:#fbf6e8;font-weight:700}</style>
+.imgmiss{padding:40px 16px;text-align:center;border:2px dashed #c9a24a;border-radius:14px;color:#7a5410;background:#fbf6e8;font-weight:700}.dict-btn{--tc:#0b5d5b;margin-top:10px;display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:999px;border:1.5px solid var(--tc);background:color-mix(in srgb,var(--tc) 8%,#fff);color:var(--tc);font-weight:700;cursor:pointer;font-family:inherit;font-size:14px}
+.dict-btn[aria-expanded="true"]{background:var(--tc);color:#fff}
+.dict{margin-top:10px;border:1px solid #cfe5df;background:linear-gradient(180deg,#f7fcfa,#fff);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.dict-in{display:flex;align-items:center;gap:8px;border:1.5px solid #c9a24a;border-radius:12px;padding:6px 10px;background:#fff}
+.dict-in input{border:0;outline:0;flex:1;font:inherit;font-size:16px;background:transparent}
+.dict-hit{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:8px 10px;border-radius:12px;background:#fff;border:1px solid #e3ece9}
+.dict-w{font-size:17px;color:#062f34;background:#fbf3df;border:1px solid #e6c57a;border-radius:10px;padding:2px 10px}
+.dict-arrow{color:#c9962e;font-weight:700}
+.dict-means{display:flex;flex-wrap:wrap;gap:6px;flex:1}
+.dict-m{background:#e6f4f0;color:#0b5d5b;border-radius:999px;padding:3px 10px;font-weight:600;font-size:14px}
+.dict-src{color:#7a8a8c;font-size:12px}
+.dict-none{color:#7a5410;background:#fbf6e8;border-radius:10px;padding:8px 10px;font-size:14px}
+.dict-ext{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13.5px;color:#4b5f63}
+.dict-ext a{color:#0b5d5b;font-weight:700;border:1px solid #b9dbd3;border-radius:999px;padding:3px 10px;text-decoration:none;background:#fff}
+.dict-tip{font-size:13px;color:#5a6d72}
+.tl-head{font-weight:800;color:#062f34}
+.tl-steps{margin:0;padding-inline-start:22px;display:flex;flex-direction:column;gap:4px;font-size:14.5px;color:#22383c}
+.tl-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px}
+.tl-card{background:#fff;border:1px solid #e3ece9;border-radius:12px;padding:8px 12px}
+.tl-card summary{cursor:pointer;font-weight:800;color:#0b5d5b}
+.tl-card p{margin:6px 0 0;font-size:14px;line-height:1.8}
+.tl-ex{color:#7a5410;background:#fbf6e8;border-radius:8px;padding:4px 8px}
+</style>
+<script src="skill-tools.js"></script>
 </head>
 <body>
 <header class="hero"><div class="in">
@@ -245,6 +268,7 @@ function qHTML(p,i,it){
   body=`<button class="show-btn" data-m="${key}"${st.teacher?' hidden':''}>أظهر الإجابة النموذجية</button><div class="model${st.teacher?' show':''}" id="m-${key}">${fmt(it.a)}</div>`+
    (it.t==='g'?`<div class="guide">⚑ إجابة استرشادية: تعتمد على نص الكتاب المدرسي أو النص المسموع، وتُراجَع معه.</div>`:'');
  }
+ const TL=(window.SKILL_TOOLS||{})[it.s];if(TL){const wd=it.s==='م'?firstWord(it):'';body+=`<button class="dict-btn" style="--tc:${SK[it.s][1]}" data-d="${key}" data-s="${it.s}" data-w="${esc(wd)}" aria-expanded="false"><span aria-hidden="true">${TL.icon}</span> ${esc(TL.label)}</button><div class="dict" id="d-${key}" hidden></div>`}
  return `<div class="q${st.skill&&st.skill!==it.s?' dim':''}" id="q-${key}">${head}${body}</div>`;
 }
 function bind(){
@@ -253,6 +277,7 @@ function bind(){
   st.mc[key]={c:b.dataset.l,ok:b.dataset.l===it.k};save();
   const el=document.getElementById('q-'+key);el.outerHTML=qHTML(p,+i,it);bind();renderBar();});
  document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{const m=document.getElementById('m-'+b.dataset.m);const on=m.classList.toggle('show');b.textContent=on?'إخفاء الإجابة':'أظهر الإجابة النموذجية'});
+ document.querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>toggleDict(b));
  document.querySelectorAll('[data-go]').forEach(a=>a.onclick=e=>{e.preventDefault();st.skill=null;go(a.dataset.go)});
 }
 function renderPage(){
@@ -281,6 +306,30 @@ function renderSkillList(){
  h+='</div></section>';
  $('#main').innerHTML=h;bind();
 }
+
+/* ===== مصدر تعلّم تفاعلي: البحث عن معنى الكلمة (مهارة المعجم والدلالة) ===== */
+const AR_NORM=t=>(t||'').replace(/[ً-ْٰـ]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/ؤ/g,'و').replace(/ئ/g,'ي').trim();
+const stem=w=>{let x=AR_NORM(w).replace(/^(وال|بال|فال|كال|لل|ال)/,'');x=x.replace(/(ات|ون|ين|ان|يه|ها|هم|هن|كم|نا|ه|ي)$/,'');if(x.length>4)x=x.replace(/^(است|مست|ان|ت|م|ي)/,'');return x};
+const GLOSS=(()=>{const m=new Map();const add=(w,mean,src)=>{w=w.trim();if(!w||w.length>30||!mean)return;const k=AR_NORM(w);const e=m.get(k)||{w,means:new Set(),src:new Set()};mean.split(/[؛;]/).map(x=>x.replace(/[.،]+$/,'').trim()).filter(x=>x&&x.length<90).forEach(x=>e.means.add(x));e.src.add(src);m.set(k,e)};
+ Object.entries(DATA).forEach(([p,list])=>list.forEach(it=>{if(!it.w&&!it.a)return;const ws=[...(it.w||'').matchAll(/«([^»]{1,30})»\s*(?:أي|بمعنى|:|هي|هو|ما)?\s*([^،.؛«]{2,80})?/g)];
+  ws.forEach(([,w,after])=>{const mean=it.s==='م'?it.a:(after||'');add(w,mean,+p)})}));return m})();
+const firstWord=it=>{const m=(it.w||'').match(/«([^»]{1,30})»/);return m?m[1]:''};
+function lookup(q){q=AR_NORM(q);if(!q)return[];const sq=stem(q);const out=[];
+ GLOSS.forEach((e,k)=>{let sc=0;if(k===q)sc=100;else if(k.includes(q)||q.includes(k))sc=70;else{const sk=stem(k);if(sk&&sq&&(sk===sq||(sk.length>2&&sq.length>2&&(sk.includes(sq)||sq.includes(sk)))))sc=50}
+  if(sc)out.push([sc,e])});return out.sort((a,b)=>b[0]-a[0]).slice(0,6).map(x=>x[1])}
+function dictHTML(word){const res=lookup(word);const enc=encodeURIComponent(AR_NORM(word));
+ let h=`<div class="dict-row"><label class="dict-in"><span aria-hidden="true">🔍</span><input type="search" value="${esc(word)}" placeholder="اكتب الكلمة…" aria-label="الكلمة المراد البحث عن معناها"></label></div>`;
+ if(res.length){h+=res.map(e=>`<div class="dict-hit"><b class="dict-w">${esc(e.w)}</b><span class="dict-arrow" aria-hidden="true">←</span><span class="dict-means">${[...e.means].slice(0,4).map(x=>`<span class="dict-m">${esc(x)}</span>`).join('')}</span><small class="dict-src">ص ${[...e.src].slice(0,3).join('، ')}</small></div>`).join('')}
+ else h+=`<div class="dict-none">لا توجد الكلمة في معجم الكتاب بعد — ابحث عنها في المعاجم أدناه.</div>`;
+ h+=`<div class="dict-ext"><span>ابحث في المعاجم:</span><a target="_blank" rel="noopener" href="https://www.almaany.com/ar/dict/ar-ar/${enc}/">المعاني</a><a target="_blank" rel="noopener" href="https://www.baheth.info/all.jsp?term=${enc}">الباحث العربي (لسان العرب والمعاجم)</a><a target="_blank" rel="noopener" href="https://www.dohadictionary.org/dictionary/${enc}">معجم الدوحة التاريخي</a></div>`;
+ h+=`<div class="dict-tip">💡 جرّب أن تستنتج المعنى من السياق أولًا، ثم تحقّق منه هنا.</div><details class="tl-card"><summary>خطوات البحث عن المعنى وبطاقات المعجم</summary>${stepsHTML(window.SKILL_TOOLS['م'])}<div class="tl-cards">${cardsHTML(window.SKILL_TOOLS['م'],'')}</div></details>`;return h}
+function stepsHTML(T){return `<ol class="tl-steps">${T.steps.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`}
+function cardsHTML(T,q){const n=AR_NORM(q);const list=T.cards.filter(c=>!n||AR_NORM(c.k+' '+c.t+' '+c.d).includes(n));
+ return list.length?list.map(c=>`<details class="tl-card"><summary>${esc(c.t)}</summary><p>${esc(c.d)}</p>${c.ex?`<p class="tl-ex">مثال: ${esc(c.ex)}</p>`:''}</details>`).join(''):`<div class="dict-none">لا توجد بطاقة بهذا الاسم — جرّب كلمة أخرى.</div>`}
+function toolHTML(sk,q){const T=window.SKILL_TOOLS[sk];return `<div class="tl-head">خطوات الحل</div>${stepsHTML(T)}<div class="dict-row"><label class="dict-in"><span aria-hidden="true">🔎</span><input type="search" value="${esc(q)}" placeholder="ابحث في بطاقات ${esc(SK[sk][0])}…" aria-label="بحث في بطاقات المهارة"></label></div><div class="tl-cards">${cardsHTML(T,q)}</div>`}
+function toggleDict(b){const box=document.getElementById('d-'+b.dataset.d);const open=box.hidden;box.hidden=!open;b.setAttribute('aria-expanded',open);
+ if(open&&b.dataset.s!=='م'){const sk=b.dataset.s;box.innerHTML=toolHTML(sk,'');const inp=box.querySelector('input');inp.oninput=()=>{box.querySelector('.tl-cards').innerHTML=cardsHTML(window.SKILL_TOOLS[sk],inp.value)};return}
+ if(open){box.innerHTML=dictHTML(b.dataset.w);const inp=box.querySelector('input');let t;inp.oninput=()=>{clearTimeout(t);t=setTimeout(()=>{const v=inp.value;box.innerHTML=dictHTML(v);const n=box.querySelector('input');n.oninput=inp.oninput;n.focus();n.setSelectionRange(v.length,v.length)},250)};inp.focus()}}
 function render(){renderBar();renderSkills();st.skill?renderSkillList():renderPage();}
 function go(p){st.page=p;save();try{history.replaceState(null,'','#p'+p)}catch(e){}render();window.scrollTo({top:$('.bar').offsetTop,behavior:'smooth'})}
 function step(d){const k=PAGES.indexOf(st.page)+d;if(k>=0&&k<PAGES.length)go(PAGES[k])}
