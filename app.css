@@ -34374,6 +34374,176 @@ header.platform-header .lib-curriculum {
   color: #2a1d05 !important;
   text-shadow: none;
 }
+.lib-hero {
+  padding: 8px 0 14px !important;
+}
+.lib-hero__grid {
+  grid-template-columns: minmax(0,1.35fr) minmax(0,1fr) !important;
+  column-gap: 22px !important;
+  row-gap: 6px !important;
+  align-items: center !important;
+}
+.lib-hero__grid>div:first-child,.lib-hero__actions {
+  display: contents !important;
+}
+.lib-hero .lib-pill {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: start;
+  margin: 0 !important;
+}
+.lib-hero h1 {
+  grid-column: 1;
+  grid-row: 2;
+  font-size: clamp(26px,3.4vw,40px) !important;
+  margin: 0 !important;
+}
+.lib-hero__grid>div:first-child>p {
+  grid-column: 1;
+  grid-row: 3;
+  font-size: 14.5px !important;
+  line-height: 1.7 !important;
+}
+.lib-teacher {
+  grid-column: 1;
+  grid-row: 4;
+  margin: 0 !important;
+}
+.lib-stats {
+  grid-column: 2;
+  grid-row: 1/5;
+  align-self: stretch;
+  grid-template-columns: repeat(4,minmax(0,1fr)) !important;
+  grid-auto-rows: auto;
+  gap: 8px !important;
+  align-content: center;
+}
+.lib-stat {
+  padding: 10px 6px !important;
+  text-align: center;
+}
+.lib-stat b {
+  font-size: 1.5rem !important;
+  display: block;
+  line-height: 1.2;
+}
+.lib-stat small {
+  font-size: 11.5px !important;
+}
+.lib-stats__files {
+  grid-column: 1/-1;
+}
+.lib-stats__files button {
+  margin-top: 0 !important;
+  padding: 8px 12px !important;
+}
+.lib-hero form.srx {
+  grid-column: 1;
+  grid-row: 5;
+  margin: 6px 0 0 !important;
+}
+.lib-hero__primary,.lib-hero__secondary {
+  grid-row: 5;
+  grid-column: 2;
+  align-self: start;
+  margin-top: 10px !important;
+}
+.lib-hero__primary {
+  justify-self: start;
+}
+.lib-hero__secondary {
+  justify-self: end;
+}
+.lib-hero__actions>span {
+  grid-column: 2;
+  grid-row: 5;
+  align-self: end;
+  justify-self: center;
+}
+.lib-cats {
+  margin-top: -4px !important;
+}
+.lib-cat {
+  min-height: 0 !important;
+  padding: 10px 8px !important;
+}
+.lib-cat .lib-ci {
+  width: 40px !important;
+  height: 40px !important;
+}
+.lib-hero {
+  display: flex !important;
+  flex-direction: column;
+  justify-content: center;
+}
+.lib-hero>.lib-wrap {
+  width: 100%;
+}
+.lib-stats__files {
+  display: none !important;
+}
+.lib-stats {
+  align-content: center;
+}
+.lib-hero {
+  padding-bottom: 60px !important;
+}
+.lib-cats {
+  margin-top: -58px !important;
+  position: relative;
+  z-index: 2;
+}
+.lib-curriculum--hero {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: end;
+  display: flex !important;
+  gap: 8px;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+.lib-hero__grid {
+  grid-template-columns: minmax(0,1.35fr) repeat(3,minmax(0,.333fr)) !important;
+}
+.lib-stats {
+  grid-column: 2/5 !important;
+}
+.lib-hero__primary,.lib-hero__secondary,.lib-hero__actions>span {
+  grid-row: 5 !important;
+  align-self: start !important;
+  justify-self: stretch !important;
+  margin-top: 8px !important;
+  height: 46px !important;
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px !important;
+}
+.lib-hero__primary {
+  grid-column: 2 !important;
+}
+.lib-hero__secondary {
+  grid-column: 3 !important;
+}
+.lib-hero__actions>span {
+  grid-column: 4 !important;
+  gap: 6px !important;
+  background: rgba(255,255,255,.08);
+  border: 1px solid rgba(246,210,122,.55);
+  padding: 0 8px !important;
+}
+.lib-hero__actions>span * {
+  margin: 0 !important;
+}
+.lib-hero__primary,.lib-hero__secondary {
+  white-space: nowrap !important;
+  font-size: 14.5px !important;
+  padding: 0 10px !important;
+  gap: 6px;
+}
+.lib-hero__actions>span button,.lib-hero__actions>span a {
+  white-space: nowrap;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
