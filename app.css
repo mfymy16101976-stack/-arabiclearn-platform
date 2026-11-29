@@ -33613,6 +33613,53 @@ blockquote,[class*="verse"],[class*="quran"],[class*="ayah"],[class*="poem"],[cl
 .lib-card--grade .lib-tag {
   display: none !important;
 }
+.lib-card-rail {
+  position: relative;
+}
+.lib-grid.lib-grid--rail {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  grid-template-columns: none !important;
+  overflow-x: auto;
+  overflow-y: visible;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  gap: 16px !important;
+  padding: 6px 4px 14px !important;
+  align-items: stretch;
+}
+.lib-grid.lib-grid--rail::-webkit-scrollbar {
+  display: none;
+}
+.lib-grid--rail>.lib-card {
+  flex: 0 0 clamp(230px,calc((100% - 48px)/4),300px);
+  scroll-snap-align: start;
+  height: auto;
+}
+.lib-grid--rail>.lib-card--grade {
+  flex-basis: clamp(200px,calc((100% - 48px)/4),250px);
+}
+@media (max-width:900px) {
+  .lib-grid--rail>.lib-card {
+    flex-basis: clamp(220px,calc((100% - 16px)/2),300px);
+  }
+}
+@media (max-width:560px) {
+  .lib-grid--rail>.lib-card {
+    flex-basis: 78%;
+  }
+}
+.lib-card-rail .lib-cat-arrow {
+  top: 45%;
+}
+.lib-card-rail .lib-cat-arrow--more {
+  left: -6px;
+}
+.lib-card-rail .lib-cat-arrow--back {
+  right: -6px;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
