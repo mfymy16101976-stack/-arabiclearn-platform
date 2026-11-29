@@ -33660,6 +33660,15 @@ blockquote,[class*="verse"],[class*="quran"],[class*="ayah"],[class*="poem"],[cl
 .lib-card-rail .lib-cat-arrow--back {
   right: -6px;
 }
+.lib-grid--rail.rail-tiles>* {
+  flex: 0 0 clamp(220px,calc((100% - 32px)/3),320px);
+  scroll-snap-align: start;
+}
+@media (max-width:560px) {
+  .lib-grid--rail.rail-tiles>* {
+    flex-basis: 78%;
+  }
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
