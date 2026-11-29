@@ -178,11 +178,11 @@ footer b{color:var(--gold2)}
 @media(min-width:900px){.imgwrap{position:sticky;top:12px;align-self:start}}
 .dict[hidden]{display:none!important}@media(min-width:901px){
 .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:stretch!important}
-.grid>.imgwrap{position:static!important;align-self:start;height:820px}
-.grid>.imgwrap>.panel,.grid>section.panel{height:820px;display:flex!important;flex-direction:column}
+.grid>.imgwrap{position:static!important;align-self:start}
+.grid>section.panel{display:flex!important;flex-direction:column;height:var(--imgh,820px)}.grid>.imgwrap>.panel{display:block!important}
 .grid>section.panel{position:static;align-self:start}
 .grid>section.panel>.ans{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c9962e #f5efe0}
-.grid>.imgwrap>.panel>.page-img{flex:1;min-height:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.grid>.imgwrap>.panel>.page-img{width:100%;height:auto;min-height:0}
 .grid>.imgwrap>.panel>.imgnote{flex:none}
 }
 @media(min-width:901px){.grid{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)}.grid>.imgwrap{order:-1}}
@@ -336,6 +336,7 @@ function renderPage(){
  h+=`<div class="pager"><button class="btn" id="prev2"${k===0?' disabled':''}>→ الصفحة السابقة</button><button class="btn gold" id="next2"${k===PAGES.length-1?' disabled':''}>الصفحة التالية ←</button></div>`;
  $('#main').innerHTML=h;
  document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{st.act={p,i:+b.dataset.act};renderPage();const A=document.querySelector('.grid>section.panel>.ans');if(A)A.scrollTop=0;const a=$('.acts');if(a)a.scrollIntoView({block:'nearest',behavior:'smooth'})});
+ {const im=$('#pimg'),fit=()=>{const b=$('#imgbox');if(b&&b.offsetHeight>200)document.documentElement.style.setProperty('--imgh',b.offsetHeight+'px')};if(im){im.complete?fit():im.addEventListener('load',fit)}addEventListener('resize',fit)}
  $('#pimg').onclick=()=>{$('#lbimg').src=$('#pimg').src;$('#lb').classList.add('show')};
  $('#prev2').onclick=()=>step(-1);$('#next2').onclick=()=>step(1);
  $('#imgtog').onclick=()=>{const b=$('#imgbox');const on=b.classList.toggle('show');$('#imgtog').textContent=on?'إخفاء صفحة الكتاب':'عرض صفحة الكتاب'};
