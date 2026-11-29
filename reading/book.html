@@ -212,16 +212,24 @@ function pickVoice() {
 try { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; } catch {}
 function speak(t, cheer, done) {
   if (muted) { done && done(); return; }
-  try { speechSynthesis.cancel(); } catch {}
+  try { if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel(); } catch {}
   if (clip) { clip.pause(); clip = null; }
   const src = remoteFor(t) || CLIPS[t];
   if (src) { clip = new Audio(src); clip.onended = () => done && done(); clip.play().catch(() => done && done()); return; }
   try {
     if (!voice) pickVoice();
-    const u = new SpeechSynthesisUtterance(t); u.lang = voice ? voice.lang : "ar-SA"; if (voice) u.voice = voice;
+    noArabicVoiceHint();
+    const u = new SpeechSynthesisUtterance(t); u.lang = voice ? voice.lang : "ar-SA"; if (voice) u.voice = voice; window.__utt = u;
     u.rate = cheer ? .92 : [...t.replace(/[\u064B-\u0652\u0670]/g, "")].length <= 2 ? .6 : .75; u.pitch = cheer ? 1.25 : 1.05; u.volume = 1; u.onend = () => done && done();
-    speechSynthesis.speak(u);
+    /* أندرويد: الإلغاء ثم النطق مباشرة قد يُسكت الصوت؛ نؤخّر قليلًا ونستأنف المحرّك */
+    const busy = speechSynthesis.speaking || speechSynthesis.pending;
+    setTimeout(() => { try { speechSynthesis.resume(); speechSynthesis.speak(u); } catch {} }, busy ? 120 : 0);
   } catch { done && done(); }
+}
+let hinted = false;
+function noArabicVoiceHint() {
+  if (hinted || voice) return; const vs = (window.speechSynthesis && speechSynthesis.getVoices()) || []; if (!vs.length) return;
+  hinted = true; recBanner("🔇 جهازك لا يحوي صوتًا عربيًا للنطق الآلي. ثبّت «العربية» من إعدادات «تحويل النص إلى كلام» في الجهاز، أو سجّل الأصوات بصوتك.", "err"); setTimeout(() => recBanner(""), 9000);
 }
 function sayList(list) { let k = 0; const step = () => { if (k < list.length) speak(list[k++], false, () => setTimeout(step, 250)); }; step(); }
 function tone(f, s, d, type = "triangle", v = .16) { const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.value = f; g.gain.setValueAtTime(0, ac.currentTime + s); g.gain.linearRampToValueAtTime(v, ac.currentTime + s + .02); g.gain.exponentialRampToValueAtTime(.001, ac.currentTime + s + d); o.connect(g).connect(ac.destination); o.start(ac.currentTime + s); o.stop(ac.currentTime + s + d + .05); }
