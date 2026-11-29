@@ -690,13 +690,25 @@ function trace() {
   let form = 0, strokes = [], drawing = false; const okF = new Set();
   const cv = $("#cv"), pad = $("#pad"), ctx = cv.getContext("2d");
   const G = () => TRACE[form][0];
-  const font = () => { const base = cv.height * (G().includes("ـ") ? .82 : .6); ctx.font = `700 ${base}px "Noto Naskh Arabic", serif`; const w = ctx.measureText(G()).width || 1; return `700 ${Math.min(base, base * (cv.width * .86) / w)}px "Noto Naskh Arabic", serif`; };
-  const setup = (c) => { c.font = font(); c.textAlign = "center"; c.textBaseline = "middle"; c.direction = "rtl"; };
+  /* حجم الحرف وموضعه: يُقاس شكله الفعلي (مع الهمزة والنقاط) ليتوسّط اللوح ولا يُقتطع منه شيء */
+  let FY = .5;
+  const font = () => {
+    const fam = '"Noto Naskh Arabic", serif', W = cv.width, H = cv.height;
+    let size = H * (G().includes("ـ") ? .82 : .6);
+    ctx.font = `700 ${size}px ${fam}`; ctx.textBaseline = "alphabetic";
+    let m = ctx.measureText(G()); const w = m.width || 1, h = (m.actualBoundingBoxAscent + m.actualBoundingBoxDescent) || size;
+    size *= Math.min(1, (W * .82) / w, (H * .74) / h);
+    ctx.font = `700 ${size}px ${fam}`; m = ctx.measureText(G());
+    const asc = m.actualBoundingBoxAscent || size * .6, desc = m.actualBoundingBoxDescent || 0;
+    FY = (H / 2 + (asc - desc) / 2) / H; /* خط الأساس بحيث يتوسّط الشكل رأسيًا */
+    return `700 ${size}px ${fam}`;
+  };
+  const setup = (c) => { const f = font(); c.font = f; c.textAlign = "center"; c.textBaseline = "alphabetic"; c.direction = "rtl"; };
   function paint() {
     ctx.clearRect(0, 0, cv.width, cv.height); setup(ctx);
-    ctx.fillStyle = "rgba(47,155,255,.10)"; ctx.fillText(G(), cv.width / 2, cv.height * .45);
+    ctx.fillStyle = "rgba(47,155,255,.10)"; ctx.fillText(G(), cv.width / 2, cv.height * FY);
     ctx.setLineDash([4 * devicePixelRatio, 10 * devicePixelRatio]); ctx.lineWidth = 4 * devicePixelRatio; ctx.strokeStyle = C1;
-    ctx.strokeText(G(), cv.width / 2, cv.height * .45); ctx.setLineDash([]);
+    ctx.strokeText(G(), cv.width / 2, cv.height * FY); ctx.setLineDash([]);
     ctx.lineCap = "round"; ctx.lineJoin = "round"; ctx.strokeStyle = "#ff8a1f"; ctx.lineWidth = cv.width * .035;
     for (const s of strokes) { ctx.beginPath(); s.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.stroke(); }
   }
@@ -710,7 +722,7 @@ function trace() {
   document.querySelectorAll(".tform").forEach((b) => (b.onclick = () => { sfx("tap"); setForm(+b.dataset.f); }));
   $("#check").onclick = () => {
     const W = cv.width, Hh = cv.height, m1 = document.createElement("canvas"), m2 = document.createElement("canvas"); m1.width = m2.width = W; m1.height = m2.height = Hh;
-    const a = m1.getContext("2d"); setup(a); a.fillText(G(), W / 2, Hh * .45);
+    const a = m1.getContext("2d"); setup(a); a.fillText(G(), W / 2, Hh * FY);
     const k = m2.getContext("2d"); k.lineCap = "round"; k.lineJoin = "round"; k.lineWidth = W * .05;
     for (const s of strokes) { k.beginPath(); s.forEach(([x, y], i) => (i ? k.lineTo(x, y) : k.moveTo(x, y))); k.stroke(); }
     const A = a.getImageData(0, 0, W, Hh).data, B = k.getImageData(0, 0, W, Hh).data; let L = 0, cov = 0, ink = 0, inn = 0;
