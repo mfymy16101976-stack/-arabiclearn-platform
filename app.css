@@ -33468,6 +33468,14 @@ html.gold-frame-on #atqan-print-date-control {
   color: #062f34 !important;
   border-color: #c9962e !important;
 }
+.t2-answers li.t2-subh {
+  border: 0;
+  background: none;
+  overflow: visible;
+}
+.t2-answers li.t2-subh h3 {
+  margin: 6px 0 0;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
