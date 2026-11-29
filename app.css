@@ -10601,7 +10601,7 @@
     background-color: var(--background);
     color: var(--foreground);
     background-color: var(--platform-background);
-    font-family: "Cairo", sans-serif;
+    font-family: "Noto Naskh Arabic", sans-serif;
     overflow-x: hidden;
     transition: background-color 220ms ease;
   }
@@ -19423,7 +19423,7 @@ html.fixed-page-active:has(.fixed-page-frame--home), body.fixed-page-active:has(
 .uae-lesson-hero__title {
   max-width: 850px;
   margin-top: 10px;
-  font-family: "Noto Naskh Arabic", "Cairo", serif;
+  font-family: "Noto Naskh Arabic", "Noto Naskh Arabic", serif;
   font-size: clamp(2.3rem,4.7vw,5rem);
   line-height: 1.33;
   font-weight: 700;
@@ -19545,7 +19545,7 @@ html.fixed-page-active:has(.fixed-page-frame--home), body.fixed-page-active:has(
 }
 .uae-lesson-hero__calligraphy {
   color: #f4d89e;
-  font-family: "Noto Naskh Arabic","Cairo",serif;
+  font-family: "Noto Naskh Arabic","Noto Naskh Arabic",serif;
   font-size: 5.25rem;
   line-height: 1.1;
   transform: rotate(-9deg);
@@ -20320,7 +20320,7 @@ html.fixed-page-active:has(.fixed-page-frame--home), body.fixed-page-active:has(
   padding: 1px 3px;
   background: #fff;
   color: #123b43;
-  font: 800 .83rem "Cairo",sans-serif;
+  font: 800 .83rem "Noto Naskh Arabic",sans-serif;
 }
 .compact-lesson-header__date input {
   min-width: 99px;
@@ -20963,12 +20963,12 @@ html.fixed-page-active:has(.fixed-page-frame--home), body.fixed-page-active:has(
   min-height: 100vh;
   background: var(--lib-bg);
   color: var(--lib-ink);
-  font-family: "Cairo",Tahoma,sans-serif;
+  font-family: "Noto Naskh Arabic",Tahoma,sans-serif;
   line-height: 1.65;
   overflow-x: clip;
 }
 .atqan-lib .lib-display {
-  font-family: "Noto Kufi Arabic","Cairo",Tahoma,sans-serif;
+  font-family: "El Messiri","Noto Naskh Arabic",Tahoma,sans-serif;
 }
 .lib-wrap {
   max-width: 1200px;
@@ -21015,7 +21015,7 @@ html.fixed-page-active:has(.fixed-page-frame--home), body.fixed-page-active:has(
   place-items: center;
   background: linear-gradient(135deg,#f6d27a,#c58f22);
   color: #3a2a05;
-  font-family: "Noto Kufi Arabic","Cairo",sans-serif;
+  font-family: "El Messiri","Noto Naskh Arabic",sans-serif;
   font-size: 22px;
   font-weight: 800;
   box-shadow: 0 8px 16px -8px rgba(0,0,0,.5);
@@ -21026,7 +21026,7 @@ html.fixed-page-active:has(.fixed-page-frame--home), body.fixed-page-active:has(
   line-height: 1.25;
 }
 .lib-logo__name b {
-  font-family: "Noto Kufi Arabic","Cairo",sans-serif;
+  font-family: "El Messiri","Noto Naskh Arabic",sans-serif;
   font-size: 16px;
   font-weight: 800;
   color: #fff;
@@ -21328,7 +21328,7 @@ html.fixed-page-active:has(.fixed-page-frame--home), body.fixed-page-active:has(
   font-size: 30px;
   line-height: 1.15;
   color: #f6d27a;
-  font-family: "Noto Kufi Arabic","Cairo",sans-serif;
+  font-family: "El Messiri","Noto Naskh Arabic",sans-serif;
 }
 .lib-stat small {
   color: #cfe3df;
@@ -22354,7 +22354,7 @@ html.fixed-page-active:has(.fixed-page-frame--home), body.fixed-page-active:has(
   position: absolute;
   left: 150px;
   top: -18px;
-  font-family: "Noto Kufi Arabic",sans-serif;
+  font-family: "El Messiri",sans-serif;
   font-size: 96px;
   font-weight: 800;
   line-height: 1;
@@ -22905,7 +22905,7 @@ html.fixed-page-active:has(.fixed-page-frame--home), body.fixed-page-active:has(
   }
 }
 .bac-lesson {
-  font-family: "Cairo",sans-serif;
+  font-family: "Noto Naskh Arabic",sans-serif;
   color: #10242b;
 }
 .bac-tabs {
@@ -23029,7 +23029,7 @@ html.fixed-page-active:has(.fixed-page-frame--home), body.fixed-page-active:has(
 }
 .bac-passage__title {
   margin: 0 0 4px;
-  font-family: "Noto Kufi Arabic",sans-serif;
+  font-family: "El Messiri",sans-serif;
   font-size: 22px;
   color: #7a5414;
   text-align: center;
@@ -23052,7 +23052,7 @@ html.fixed-page-active:has(.fixed-page-frame--home), body.fixed-page-active:has(
 }
 .bac-para p {
   margin: 0;
-  font-family: "Noto Naskh Arabic","Cairo",serif;
+  font-family: "Noto Naskh Arabic","Noto Naskh Arabic",serif;
   font-size: clamp(19px,2vw,22px);
   line-height: 2.15;
   text-align: justify;
@@ -23131,7 +23131,7 @@ html.fixed-page-active:has(.fixed-page-frame--home), body.fixed-page-active:has(
   color: #fff;
 }
 .bac-vcard__front b {
-  font-family: "Noto Kufi Arabic",sans-serif;
+  font-family: "El Messiri",sans-serif;
   font-size: 22px;
 }
 .bac-vcard__front small {
@@ -24044,7 +24044,7 @@ html,body {
   border-radius: 16px;
   background: #fffdf6;
   border: 1px solid #efe2bf;
-  font-family: "Noto Naskh Arabic","Cairo",serif;
+  font-family: "Noto Naskh Arabic","Noto Naskh Arabic",serif;
   font-size: clamp(21px,2.6vw,25px);
   line-height: 2;
 }
@@ -24204,7 +24204,7 @@ html,body {
 }
 .mx-example p {
   margin: 0;
-  font-family: "Noto Naskh Arabic","Cairo",serif;
+  font-family: "Noto Naskh Arabic","Noto Naskh Arabic",serif;
   font-size: 21px;
   line-height: 1.9;
 }
@@ -24394,7 +24394,7 @@ html,body {
   background: #fdf5ea;
 }
 .mx-found__row b {
-  font-family: "Noto Naskh Arabic","Cairo",serif;
+  font-family: "Noto Naskh Arabic","Noto Naskh Arabic",serif;
   font-size: 21px;
   color: #5a3f08;
   min-width: 76px;
@@ -24675,7 +24675,7 @@ html,body {
   place-items: center;
   background: linear-gradient(140deg,#f6d27a,#d4a032);
   color: #3a2a05;
-  font-family: "Noto Kufi Arabic",sans-serif;
+  font-family: "El Messiri",sans-serif;
   font-weight: 800;
   font-size: 28px;
 }
@@ -24968,7 +24968,7 @@ html,body {
 }
 .ex-para {
   margin: 0 0 10px;
-  font-family: "Noto Naskh Arabic","Cairo",serif;
+  font-family: "Noto Naskh Arabic","Noto Naskh Arabic",serif;
   font-size: clamp(17px,1.9vw,19.5px);
   line-height: 2.05;
   text-align: justify;
@@ -25013,7 +25013,7 @@ html,body {
   background: #fbf0d5;
   color: #7a5414;
   font-size: 12px;
-  font-family: "Cairo",sans-serif;
+  font-family: "Noto Naskh Arabic",sans-serif;
   font-weight: 800;
 }
 .ex-verse__gap {
@@ -30251,7 +30251,7 @@ html.gold-frame-on #atqan-print-date-control {
   }
 }
 .lib-book-on [role="tabpanel"] {
-  font-family: "Cairo","Noto Kufi Arabic",sans-serif !important;
+  font-family: "Noto Naskh Arabic","El Messiri",sans-serif !important;
 }
 .lib-book-on [role="tabpanel"] :is(p,li,span,h1,h2,h3,h4,h5,div,button,label,td,th) {
   font-family: inherit;
@@ -30958,7 +30958,7 @@ html.gold-frame-on #atqan-print-date-control {
   background: #fffdf7;
   border: 1px solid rgba(250,204,21,.45);
   box-shadow: 0 40px 80px -30px rgba(0,0,0,.7);
-  font-family: 'Cairo',sans-serif;
+  font-family: "Noto Naskh Arabic",sans-serif;
   animation: lsrUp .25s cubic-bezier(.2,.8,.2,1);
 }
 .lsr__bar {
@@ -31147,7 +31147,7 @@ html.gold-frame-on #atqan-print-date-control {
   padding: 16px 22px;
   border-radius: 18px;
   text-align: center;
-  font-family: 'Amiri','Cairo',serif;
+  font-family: 'Amiri',"Noto Naskh Arabic",serif;
   font-size: clamp(1.25rem,2.4vw,1.6rem);
   font-weight: 700;
   line-height: 2;
@@ -31177,7 +31177,7 @@ html.gold-frame-on #atqan-print-date-control {
 .lgn-page {
   min-height: 100vh;
   background: radial-gradient(circle at 20% 0%,rgba(250,204,21,.14),transparent 40%),linear-gradient(160deg,#e9f5f1,#f7f3e8);
-  font-family: 'Cairo',sans-serif;
+  font-family: "Noto Naskh Arabic",sans-serif;
 }
 .lgn-wrap {
   display: flex;
@@ -31577,7 +31577,7 @@ html.gold-frame-on #atqan-print-date-control {
   background: linear-gradient(180deg,#fffdf7,#fff8e6);
   border: 1.5px solid rgba(202,138,4,.45);
   box-shadow: 0 30px 60px -40px rgba(6,59,74,.6);
-  font-family: 'Cairo',sans-serif;
+  font-family: "Noto Naskh Arabic",sans-serif;
 }
 .pay-gate__ic {
   display: grid;
@@ -31807,7 +31807,7 @@ html.gold-frame-on #atqan-print-date-control {
   color: #fff;
   background: #1fa855;
   box-shadow: 0 12px 26px -10px rgba(0,0,0,.45);
-  font-family: 'Cairo',sans-serif;
+  font-family: "Noto Naskh Arabic",sans-serif;
   font-weight: 900;
   font-size: .95rem;
   text-decoration: none;
@@ -31868,7 +31868,7 @@ html.gold-frame-on #atqan-print-date-control {
   color: #fff;
   background: #0b6b68;
   box-shadow: 0 12px 26px -10px rgba(0,0,0,.45);
-  font-family: 'Cairo',sans-serif;
+  font-family: "Noto Naskh Arabic",sans-serif;
   font-weight: 900;
   font-size: .95rem;
   border: 0;
@@ -31890,7 +31890,7 @@ html.gold-frame-on #atqan-print-date-control {
   display: grid;
   place-items: center;
   padding: 10px;
-  font-family: 'Cairo',sans-serif;
+  font-family: "Noto Naskh Arabic",sans-serif;
 }
 .pb-card {
   width: min(1100px,100%);
@@ -32067,7 +32067,7 @@ html.gold-frame-on #atqan-print-date-control {
   max-width: 1180px;
   margin: 0 auto;
   padding: 18px 16px 120px;
-  font-family: 'Cairo',sans-serif;
+  font-family: "Noto Naskh Arabic",sans-serif;
 }
 .mp-hero {
   border-radius: 24px;
@@ -32363,7 +32363,7 @@ html.gold-frame-on #atqan-print-date-control {
   background: rgba(255,255,255,.96);
   box-shadow: 0 0 0 1.5px rgba(234,196,92,.75),0 22px 40px -22px rgba(0,0,0,.55);
   overflow: hidden;
-  font-family: 'Cairo',sans-serif;
+  font-family: "Noto Naskh Arabic",sans-serif;
 }
 .srx__seg {
   display: flex;
@@ -32509,7 +32509,7 @@ html.gold-frame-on #atqan-print-date-control {
   border-radius: 26px;
   overflow: hidden;
   box-shadow: 0 0 0 1px rgba(234,196,92,.6),0 40px 80px -30px rgba(0,0,0,.6);
-  font-family: 'Cairo',sans-serif;
+  font-family: "Noto Naskh Arabic",sans-serif;
   animation: srpIn .18s ease;
 }
 @keyframes srpIn {
@@ -32981,7 +32981,7 @@ html.gold-frame-on #atqan-print-date-control {
   font-size: clamp(1.35rem,2.6vw,2rem);
   font-weight: 800;
   line-height: 1.9;
-  font-family: 'Amiri','Noto Naskh Arabic','Cairo',serif;
+  font-family: 'Amiri','Noto Naskh Arabic',"Noto Naskh Arabic",serif;
 }
 .qb-text .mx-mark {
   background: rgba(245,197,66,.25);
@@ -33136,7 +33136,7 @@ html.gold-frame-on #atqan-print-date-control {
   border-radius: 24px;
   background: linear-gradient(135deg,#fffbeb,#fff);
   border: 2px solid #fcd34d;
-  font-family: 'Cairo',sans-serif;
+  font-family: "Noto Naskh Arabic",sans-serif;
 }
 .ufy h2 {
   margin: 0;
@@ -33221,7 +33221,7 @@ html.gold-frame-on #atqan-print-date-control {
   border-radius: 26px;
   background: #fff;
   text-align: center;
-  font-family: 'Cairo',sans-serif;
+  font-family: "Noto Naskh Arabic",sans-serif;
   animation: srpIn .2s ease;
 }
 .ufy-burst {
@@ -33263,7 +33263,7 @@ html.gold-frame-on #atqan-print-date-control {
   border: 0;
   background: linear-gradient(135deg,#fde68a,#f59e0b);
   color: #3a2a05;
-  font-family: 'Cairo',sans-serif;
+  font-family: "Noto Naskh Arabic",sans-serif;
   font-weight: 900;
   box-shadow: 0 10px 22px -10px rgba(180,83,9,.7);
   cursor: pointer;
@@ -33475,6 +33475,42 @@ html.gold-frame-on #atqan-print-date-control {
 }
 .t2-answers li.t2-subh h3 {
   margin: 6px 0 0;
+}
+:root {
+  --ff-body: "Noto Naskh Arabic","Amiri",Tahoma,serif;
+  --ff-head: "El Messiri","Noto Naskh Arabic",Tahoma,sans-serif;
+  --ff-quote: "Amiri","Noto Naskh Arabic",serif;
+  --font-sans: var(--ff-body);
+}
+body,.atqan-lib,#root {
+  font-family: var(--ff-body) !important;
+  line-height: 1.9;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  font-feature-settings: "kern","liga","calt";
+}
+:where(p,li,dd,td) {
+  line-height: 1.95;
+}
+:where(h1,h2,h3,h4,h5,h6),.lib-display,.lib-nav__link,.lib-btn-ghost,.lib-user,.lib-pill,.lib-tool,button,[role="tab"],[role="button"],label,th,select,input,textarea, [class*="title"],[class*="heading"],[class*="badge"],[class*="chip"],[class*="tab-"],[class*="__tab"],[class*="-tab"] {
+  font-family: var(--ff-head) !important;
+  letter-spacing: 0;
+}
+:where(h1,h2,h3) {
+  font-weight: 700;
+  line-height: 1.5;
+}
+:where(h1) {
+  letter-spacing: 0;
+}
+blockquote,[class*="verse"],[class*="quran"],[class*="ayah"],[class*="poem"],[class*="shahid"],[class*="hadith"],.t2-text,.lesson-text,.quran {
+  font-family: var(--ff-quote) !important;
+  line-height: 2.1;
+}
+@media print {
+  body,.atqan-lib,#root {
+    line-height: 1.6;
+  }
 }
 @property --tw-border-spacing-x {
   syntax: "<length>";
