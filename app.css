@@ -32819,6 +32819,15 @@ html.gold-frame-on #atqan-print-date-control {
     font-size: .78rem;
   }
 }
+.srx__seg select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%230b6b68' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") !important;
+  background-position: left center !important;
+  background-size: 12px !important;
+  padding-left: 18px !important;
+}
+.srp-back {
+  z-index: 300 !important;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
