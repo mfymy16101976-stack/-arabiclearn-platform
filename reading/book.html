@@ -207,7 +207,7 @@ const pick = (a) => a[Math.floor(Math.random() * a.length)];
 function pickVoice() {
   const vs = (window.speechSynthesis && speechSynthesis.getVoices()) || [];
   const rank = (v) => (/natural|neural|online|premium|enhanced/i.test(v.name) ? 6 : 0) + (/google|hamed|zariyah|maged|laila|tarik|samsung/i.test(v.name) ? 3 : 0) + (/sa|ae|eg/i.test(v.lang) ? 1 : 0) + (v.localService ? 0 : 1);
-  voice = vs.filter((v) => (v.lang || "").toLowerCase().startsWith("ar")).sort((a, b) => rank(b) - rank(a))[0] || null;
+  voice = vs.filter((v) => /^ar([-_]|$)/i.test(v.lang || "") || /^ar[-_]/i.test(v.name || "") || /arab|عرب/i.test(v.name || "")).sort((a, b) => rank(b) - rank(a))[0] || null;
 }
 try { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; } catch {}
 function speak(t, cheer, done) {
@@ -218,18 +218,18 @@ function speak(t, cheer, done) {
   if (src) { clip = new Audio(src); clip.onended = () => done && done(); clip.play().catch(() => done && done()); return; }
   try {
     if (!voice) pickVoice();
-    noArabicVoiceHint();
     const u = new SpeechSynthesisUtterance(t); u.lang = voice ? voice.lang : "ar-SA"; if (voice) u.voice = voice; window.__utt = u;
-    u.rate = cheer ? .92 : [...t.replace(/[\u064B-\u0652\u0670]/g, "")].length <= 2 ? .6 : .75; u.pitch = cheer ? 1.25 : 1.05; u.volume = 1; u.onend = () => done && done();
+    u.rate = cheer ? .92 : [...t.replace(/[\u064B-\u0652\u0670]/g, "")].length <= 2 ? .6 : .75; u.pitch = cheer ? 1.25 : 1.05; u.volume = 1; u.onend = () => done && done(); let started = false; u.onstart = () => { started = true; }; u.onerror = () => { if (!started) noArabicVoiceHint(true); };
+    setTimeout(() => { if (!started && !speechSynthesis.speaking) noArabicVoiceHint(true); }, 2500);
     /* أندرويد: الإلغاء ثم النطق مباشرة قد يُسكت الصوت؛ نؤخّر قليلًا ونستأنف المحرّك */
     const busy = speechSynthesis.speaking || speechSynthesis.pending;
     setTimeout(() => { try { speechSynthesis.resume(); speechSynthesis.speak(u); } catch {} }, busy ? 120 : 0);
   } catch { done && done(); }
 }
 let hinted = false;
-function noArabicVoiceHint() {
-  if (hinted || voice) return; const vs = (window.speechSynthesis && speechSynthesis.getVoices()) || []; if (!vs.length) return;
-  hinted = true; recBanner("🔇 جهازك لا يحوي صوتًا عربيًا للنطق الآلي. ثبّت «العربية» من إعدادات «تحويل النص إلى كلام» في الجهاز، أو سجّل الأصوات بصوتك.", "err"); setTimeout(() => recBanner(""), 9000);
+function noArabicVoiceHint(failed) {
+  if (hinted || !failed) return;
+  hinted = true; recBanner("🔇 لم يعمل النطق الآلي على هذا الجهاز. تأكد من تثبيت «العربية» في إعدادات «تحويل النص إلى كلام» ثم أعد تشغيل المتصفح، أو سجّل الأصوات بصوتك.", "err"); setTimeout(() => recBanner(""), 9000);
 }
 function sayList(list) { let k = 0; const step = () => { if (k < list.length) speak(list[k++], false, () => setTimeout(step, 250)); }; step(); }
 function tone(f, s, d, type = "triangle", v = .16) { const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.value = f; g.gain.setValueAtTime(0, ac.currentTime + s); g.gain.linearRampToValueAtTime(v, ac.currentTime + s + .02); g.gain.exponentialRampToValueAtTime(.001, ac.currentTime + s + d); o.connect(g).connect(ac.destination); o.start(ac.currentTime + s); o.stop(ac.currentTime + s + d + .05); }
