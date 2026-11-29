@@ -33669,6 +33669,65 @@ blockquote,[class*="verse"],[class*="quran"],[class*="ayah"],[class*="poem"],[cl
     flex-basis: 78%;
   }
 }
+.qb-card .lib-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.qb-card__foot {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+  flex-wrap: wrap;
+}
+.qb-card__all,.qb-card__gold {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 38px;
+  padding: 6px 10px;
+  border-radius: 11px;
+  font-family: var(--ff-head);
+  font-weight: 700;
+  font-size: .86rem;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.qb-card__all {
+  background: linear-gradient(135deg,var(--j2,#1f8f74),var(--j1,#0f5c4f));
+  color: #fff !important;
+  box-shadow: 0 8px 16px -10px var(--j1,#0f5c4f);
+}
+.qb-card__gold {
+  background: #fbf3df;
+  color: #7a5410 !important;
+  border: 1px solid #e6c57a;
+}
+.qb-card__all:hover,.qb-card__gold:hover {
+  filter: brightness(1.07);
+  transform: translateY(-1px);
+}
+.lib-grid--rail.qbh-rail>.qb-card {
+  flex-basis: clamp(220px,calc((100% - 48px)/4),270px);
+}
+.qbh .qb-card {
+  padding: 0 !important;
+  border-radius: 18px !important;
+  overflow: hidden;
+}
+.qbh .qb-card .lib-card__band {
+  margin: 0 !important;
+  border-radius: 0 !important;
+  width: auto !important;
+}
+.qbh .qb-card .lib-card__body {
+  padding: 12px !important;
+}
+.lib-card--grade .lib-row b {
+  white-space: nowrap;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
