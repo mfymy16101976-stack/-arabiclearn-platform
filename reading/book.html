@@ -260,11 +260,11 @@ const PAGES = [
     <span class="tag">الصفحة ٣ · أقرأ</span><h2>أقرأ الكلمات</h2><p class="hint">اضغط على الصورة لتسمع الكلمة. ${Lt.label} بلون برتقالي!</p>
     <div class="words">${Lt.words.map(([w, p], i) => `<button class="word" data-w="${i}"><span class="pic">${img(p, 130)}</span><b>${hl(w)}</b></button>`).join("")}</div><p class="msg" id="m"></p>`, mount: words },
   { t: "أكتب الحرف", html: () => `
-    <span class="tag">الصفحة ٤ · أكتب</span><h2>أكتب حرف ${Lt.label}</h2><p class="hint">مرّر إصبعك فوق النقاط${Lt.dots.startsWith("لا") ? "" : "، ولا تنسَ النقاط"}!</p>
+    <span class="tag">الصفحة ٤ · أكتب</span><h2>أكتب حرف ${Lt.label}</h2><p class="hint">مرّر إصبعك فوق النقاط${!Lt.dots || Lt.dots.startsWith("لا") ? "" : "، ولا تنسَ النقاط"}!</p>
     <div class="trace"><div class="pad" id="pad"><canvas id="cv"></canvas></div>
     <div class="tools"><button class="btn" id="check">تحقّق ✓</button><button class="btn alt" id="clear">امسح</button><button class="btn sun" id="nextF">شكل آخر</button></div></div><p class="msg" id="m"></p>`, mount: trace },
   { t: "أتدرّب: البالونات", html: () => `
-    <span class="tag">الصفحة ٥ · أتدرّب</span><h2>اصطد بالونات ${Lt.label}</h2><p class="hint">اضغط على كل بالون فيه ${(Lt.game || [Lt.ch]).map((c) => `<b style="color:var(--c);font-size:30px;margin:0 4px">${c}</b>`).join(Lt.game ? "أو" : "")}${Lt.game ? "" : " فقط"}</p>
+    <span class="tag">الصفحة ٥ · أتدرّب</span><h2>اصطد بالونات ${Lt.label}</h2><p class="hint">اضغط على كل بالون فيه ${(Lt.game || [Lt.ch]).map((c) => `<b style="color:var(--c);font-size:30px;margin:0 4px">${c}</b>`).join(Lt.game ? " أو " : "")}${Lt.game ? "" : " فقط"}</p>
     <div class="meter"><i id="bar"></i></div><div class="sky" id="sky"><div class="ground"></div></div><p class="msg" id="m"></p>`, mount: game },
   { t: "أتدرّب: أركّب الكلمة", html: () => `
     <span class="tag">الصفحة ٦ · أتدرّب</span><h2>أركّب الكلمة</h2><p class="hint">ما اسم هذه الصورة؟ رتّب الحروف</p><div id="bw" class="center"></div><p class="msg" id="m"></p>`, mount: build },
