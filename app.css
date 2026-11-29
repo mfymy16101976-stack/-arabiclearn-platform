@@ -32335,6 +32335,15 @@ html.gold-frame-on #atqan-print-date-control {
   border: 0;
   padding: 0 16px;
 }
+.tch-grant .tch-grant__row {
+  display: flex !important;
+  justify-content: space-between;
+}
+.tch-grant .tch-grant__row>.lgn-btn {
+  margin-inline-start: auto !important;
+  margin-inline-end: 0 !important;
+  order: 9;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
