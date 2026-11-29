@@ -176,7 +176,16 @@ footer b{color:var(--gold2)}
 .act-n{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#0b5d5b;color:#f6d27a;font-weight:800}
 .act-nav{display:flex;justify-content:space-between;gap:10px;margin-top:12px}
 @media(min-width:900px){.imgwrap{position:sticky;top:12px;align-self:start}}
-.dict[hidden]{display:none!important}@media(min-width:901px){.grid{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)}.grid>.imgwrap{order:-1}}
+.dict[hidden]{display:none!important}@media(min-width:901px){
+.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;align-items:stretch!important}
+.grid>.imgwrap{position:sticky;top:var(--bh,110px);align-self:start;height:calc(100vh - var(--bh,110px) - 12px)}
+.grid>.imgwrap>.panel,.grid>section.panel{height:calc(100vh - var(--bh,110px) - 12px);min-height:560px;max-height:1150px;display:flex!important;flex-direction:column}
+.grid>section.panel{position:sticky;top:var(--bh,110px);align-self:start}
+.grid>section.panel>.ans{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c9962e #f5efe0}
+.grid>.imgwrap>.panel>.page-img{flex:1;min-height:0;width:100%;height:100%;object-fit:contain;background:#fff}
+.grid>.imgwrap>.panel>.imgnote{flex:none}
+}
+@media(min-width:901px){.grid{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)}.grid>.imgwrap{order:-1}}
 .grid>.panel,.grid>.imgwrap>.panel{position:relative;border:2px solid #c9962e!important;border-radius:20px!important;box-shadow:0 0 0 4px #fff,0 0 0 5.5px rgba(201,150,46,.55),0 18px 40px -18px rgba(11,31,58,.45)!important;overflow:visible}
 .grid>.panel>.ttl,.grid>.imgwrap>.panel>.ttl{border-radius:18px 18px 0 0;border-bottom:2px solid #c9962e}
 .grid>.panel::before,.grid>.imgwrap>.panel::before,.grid>.panel::after,.grid>.imgwrap>.panel::after{content:"◆";position:absolute;top:-11px;color:#c9962e;font-size:16px;line-height:1;background:#fff;padding:0 4px;z-index:2}
@@ -326,7 +335,7 @@ function renderPage(){
  const k=PAGES.indexOf(p);
  h+=`<div class="pager"><button class="btn" id="prev2"${k===0?' disabled':''}>→ الصفحة السابقة</button><button class="btn gold" id="next2"${k===PAGES.length-1?' disabled':''}>الصفحة التالية ←</button></div>`;
  $('#main').innerHTML=h;
- document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{st.act={p,i:+b.dataset.act};renderPage();const a=$('.acts');if(a)a.scrollIntoView({block:'nearest',behavior:'smooth'})});
+ document.querySelectorAll('[data-act]').forEach(b=>b.onclick=()=>{st.act={p,i:+b.dataset.act};renderPage();const A=document.querySelector('.grid>section.panel>.ans');if(A)A.scrollTop=0;const a=$('.acts');if(a)a.scrollIntoView({block:'nearest',behavior:'smooth'})});
  $('#pimg').onclick=()=>{$('#lbimg').src=$('#pimg').src;$('#lb').classList.add('show')};
  $('#prev2').onclick=()=>step(-1);$('#next2').onclick=()=>step(1);
  $('#imgtog').onclick=()=>{const b=$('#imgbox');const on=b.classList.toggle('show');$('#imgtog').textContent=on?'إخفاء صفحة الكتاب':'عرض صفحة الكتاب'};
@@ -366,7 +375,8 @@ function toolHTML(sk,q){const T=window.SKILL_TOOLS[sk];return `<div class="tl-he
 function toggleDict(b){const box=document.getElementById('d-'+b.dataset.d);const open=box.hidden;box.hidden=!open;b.setAttribute('aria-expanded',open);
  if(open&&b.dataset.s!=='م'){const sk=b.dataset.s;box.innerHTML=toolHTML(sk,'');const inp=box.querySelector('input');inp.oninput=()=>{box.querySelector('.tl-cards').innerHTML=cardsHTML(window.SKILL_TOOLS[sk],inp.value)};return}
  if(open){box.innerHTML=dictHTML(b.dataset.w);const inp=box.querySelector('input');let t;inp.oninput=()=>{clearTimeout(t);t=setTimeout(()=>{const v=inp.value;box.innerHTML=dictHTML(v);const n=box.querySelector('input');n.oninput=inp.oninput;n.focus();n.setSelectionRange(v.length,v.length)},250)};inp.focus()}}
-function render(){renderBar();renderSkills();st.skill?renderSkillList():renderPage();}
+function setBH(){const b=document.querySelector('.bar');if(b)document.documentElement.style.setProperty('--bh',(b.getBoundingClientRect().height+10)+'px')}addEventListener('resize',setBH);
+function render(){setTimeout(setBH,0);renderBar();renderSkills();st.skill?renderSkillList():renderPage();}
 function go(p){st.page=p;save();try{history.replaceState(null,'','#p'+p)}catch(e){}render();window.scrollTo({top:$('.bar').offsetTop,behavior:'smooth'})}
 function step(d){const k=PAGES.indexOf(st.page)+d;if(k>=0&&k<PAGES.length)go(PAGES[k])}
 $('#pagesel').onchange=e=>{st.skill=null;go(e.target.value)};
