@@ -34544,6 +34544,41 @@ header.platform-header .lib-curriculum {
 .lib-hero__actions>span button,.lib-hero__actions>span a {
   white-space: nowrap;
 }
+header.platform-header .lib-nav {
+  flex-wrap: nowrap !important;
+  min-width: 0;
+  flex-shrink: 1;
+}
+header.platform-header .lib-nav__link {
+  white-space: nowrap;
+  flex: none;
+}
+header.platform-header .lib-user {
+  max-width: 150px !important;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+@media (max-width:1350px) {
+  header.platform-header .lib-nav__link {
+    padding: 0 10px !important;
+    font-size: 12.5px !important;
+  }
+  header.platform-header .lib-nav {
+    gap: 3px !important;
+  }
+  header.platform-header .lib-header__row {
+    gap: 8px !important;
+  }
+}
+@media (max-width:1180px) {
+  header.platform-header .lib-nav__link {
+    padding: 0 8px !important;
+    font-size: 12px !important;
+  }
+  header.platform-header .lib-logo__name small {
+    display: none;
+  }
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
