@@ -723,18 +723,20 @@ function trace() {
   $("#check").onclick = () => {
     const W = cv.width, Hh = cv.height, m1 = document.createElement("canvas"), m2 = document.createElement("canvas"); m1.width = m2.width = W; m1.height = m2.height = Hh;
     const a = m1.getContext("2d"); setup(a); a.fillText(G(), W / 2, Hh * FY);
-    const k = m2.getContext("2d"); k.lineCap = "round"; k.lineJoin = "round"; k.lineWidth = W * .05;
+    /* قناع موسَّع حول الحرف: يُقبل خطّ الطالب القريب من النقاط ولو لم يطابقها تمامًا */
+    const m3 = document.createElement("canvas"); m3.width = W; m3.height = Hh; const d = m3.getContext("2d"); setup(d); d.lineJoin = "round"; d.lineWidth = W * .07; d.fillText(G(), W / 2, Hh * FY); d.strokeText(G(), W / 2, Hh * FY);
+    const k = m2.getContext("2d"); k.lineCap = "round"; k.lineJoin = "round"; k.lineWidth = W * .1;
     for (const s of strokes) { k.beginPath(); s.forEach(([x, y], i) => (i ? k.lineTo(x, y) : k.moveTo(x, y))); k.stroke(); }
-    const A = a.getImageData(0, 0, W, Hh).data, B = k.getImageData(0, 0, W, Hh).data; let L = 0, cov = 0, ink = 0, inn = 0;
-    for (let i = 3; i < A.length; i += 16) { const l = A[i] > 100, s = B[i] > 100; if (l) { L++; if (s) cov++; } if (s) { ink++; if (l) inn++; } }
+    const A = a.getImageData(0, 0, W, Hh).data, B = k.getImageData(0, 0, W, Hh).data, D = d.getImageData(0, 0, W, Hh).data; let L = 0, cov = 0, ink = 0, inn = 0;
+    for (let i = 3; i < A.length; i += 16) { const l = A[i] > 100, s = B[i] > 100; if (l) { L++; if (s) cov++; } if (s) { ink++; if (D[i] > 60) inn++; } }
     const c = cov / Math.max(1, L), acc = inn / Math.max(1, ink), m = $("#m");
     if (!strokes.length) { m.className = "msg no"; m.textContent = "ابدأ بالكتابة فوق النقاط"; return; }
-    if (c > .45 && acc > .5) {
+    if (c > .4 && acc > .45) {
       okF.add(form); document.querySelectorAll(".tform")[form].classList.add("done");
       if (okF.size === TRACE.length) { m.className = "msg ok"; m.textContent = "كتبتَ الأشكال الثلاثة! ⭐"; finish(4); }
       else { const nx = TRACE.findIndex((_, i) => !okF.has(i)); m.className = "msg ok"; m.textContent = `خطّك جميل! الآن اكتبه ${TRACE[nx][1]}`; sfx("good"); speak(pick(CHEER), true); setTimeout(() => setForm(nx), 1300); }
     }
-    else { m.className = "msg no"; m.textContent = c <= .45 ? "أكمل الحرف كله" : "حاول أن تبقى فوق النقاط"; sfx("no"); speak(pick(TRY), true); }
+    else { m.className = "msg no"; m.textContent = c <= .4 ? "أكمل الحرف كله" : "حاول أن تبقى فوق النقاط"; sfx("no"); speak(pick(TRY), true); }
   };
   if (document.fonts) document.fonts.load(font()).then(size); size();
   new ResizeObserver(size).observe(pad); setTimeout(size, 600);
