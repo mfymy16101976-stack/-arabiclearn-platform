@@ -34219,6 +34219,49 @@ header.platform-header .pg-chip {
 header.platform-header .pg-chip__t {
   color: #f6d27a !important;
 }
+.lib-curriculum {
+  flex-wrap: wrap;
+  row-gap: 6px;
+}
+.lib-curriculum #top-tools-host {
+  display: contents;
+}
+.lib-curriculum #top-tools-host .top-tools {
+  margin: 0 !important;
+  padding: 3px !important;
+  gap: 6px;
+}
+.lib-curriculum .top-tools .back-nav,.lib-curriculum .top-tools .pb-fab,.lib-curriculum .top-tools .ss-fab {
+  height: 36px !important;
+  padding: 0 13px !important;
+  font-size: 13.5px !important;
+}
+header.platform-header .lib-wrap {
+  padding-top: 2px;
+  padding-bottom: 2px;
+}
+header.platform-header .lib-header__row {
+  padding-top: 3px !important;
+  padding-bottom: 2px !important;
+  min-height: 0;
+}
+header.platform-header .lib-logo__mark,header.platform-header .lib-logo img {
+  width: 36px !important;
+  height: 36px !important;
+}
+header.platform-header .lib-nav__link,header.platform-header .lib-btn-ghost,header.platform-header .lib-user,header.platform-header .lib-burger {
+  height: 34px !important;
+}
+header.platform-header .lib-curriculum {
+  padding: 0 0 4px !important;
+  gap: 8px;
+}
+header.platform-header .lib-curriculum>* {
+  transform: scale(.94);
+}
+header.platform-header .lib-curriculum .top-tools .back-nav,header.platform-header .lib-curriculum .top-tools .pb-fab,header.platform-header .lib-curriculum .top-tools .ss-fab {
+  height: 32px !important;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
