@@ -61,7 +61,7 @@ h2{margin:0 0 4px;font-size:clamp(28px,4vw,40px);line-height:1.2;text-align:cent
 .sky .ground{position:absolute;inset:auto 0 0;height:40px;background:#5cc26e}
 .ball{position:absolute;bottom:-130px;width:88px;height:112px;background:none;padding:0}
 .ball svg{width:100%;height:100%;overflow:visible}
-.ball b{position:absolute;inset:6px 0 auto;text-align:center;font-size:50px;line-height:1.3;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25)}
+.ball b{position:absolute;inset:6px 0 auto;text-align:center;font-size:44px;white-space:nowrap;line-height:1.3;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.25)}
 .ball.pop{animation:pop .3s forwards}.ball.bad{animation:shake .35s}
 .meter{height:18px;border-radius:999px;background:#eee6cc;overflow:hidden;margin:8px 0}.meter i{display:block;height:100%;width:0;background:var(--grass);transition:width .3s}
 .slots{display:flex;gap:10px;justify-content:center}
@@ -112,6 +112,7 @@ h2{margin:0 0 4px;font-size:clamp(28px,4vw,40px);line-height:1.2;text-align:cent
 .ra-list{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 16px}.ra-list button{padding:4px 10px;border-radius:999px;background:#f1f5f9;font-size:15px;font-weight:700}.ra-list button.ok{background:#dcfce7;color:#166534}.ra-list button.cur{box-shadow:0 0 0 2px #2f9bff}
 .tforms{display:grid;gap:8px;width:100%}.tform{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 14px;border-radius:16px;background:#fff;box-shadow:0 0 0 2px #e2e8f0;cursor:pointer}.tform b{font-family:"Noto Naskh Arabic",serif;font-size:34px;line-height:1.2;color:var(--ink)}.tform small{font-weight:800;color:#64748b}.tform.on{box-shadow:0 0 0 3px var(--c);background:#f0f8ff}.tform.done small::after{content:" ✓";color:#16a34a}
 .song{display:grid;gap:12px;max-width:760px;margin:0 auto}.song-frame{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 10px 0 rgba(0,0,0,.12)}.song-frame iframe,.song-frame video{position:absolute;inset:0;width:100%;height:100%;border:0}.song-empty{aspect-ratio:16/9;border-radius:22px;display:grid;place-content:center;gap:6px;text-align:center;background:linear-gradient(135deg,#fff6d6,#e0f2ff);box-shadow:inset 0 0 0 3px #ffd34d}.song-empty span{font-size:64px}.song-empty b{font-size:26px}.song-empty small{font-size:17px;color:#64748b}.song-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.song-tools input{flex:1;min-width:220px;min-height:48px;border-radius:14px;border:2px solid #e2e8f0;padding:0 14px;font:inherit}
+.steps2{display:flex;gap:8px;justify-content:center;margin:4px 0 6px}.st2{min-height:42px;padding:0 16px;border-radius:999px;background:#fff;box-shadow:0 0 0 2px #e2e8f0;font-weight:800}.st2.on{background:var(--c);color:#fff;box-shadow:none}.st2.ok::after{content:" ✓"}.cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:760px;margin:0 auto}.ccard{position:relative;display:grid;justify-items:center;gap:2px;padding:10px 6px;border-radius:18px;background:#fff;box-shadow:0 4px 0 #e5dcc3}.ccard b{font-size:26px;color:var(--ink)}.ccard .ring{position:absolute;inset:-6px;width:calc(100% + 12px);height:calc(100% + 12px);pointer-events:none;fill:none;stroke:#ff8a1f;stroke-width:4;stroke-dasharray:300;stroke-dashoffset:300;opacity:0}.ccard.on .ring{opacity:1;animation:ring .6s forwards}@keyframes ring{to{stroke-dashoffset:0}}.ccard.bad{animation:shake .4s}@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}.fillw{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap}.fword{font-size:64px;font-weight:800;line-height:1.6;color:var(--ink)}.fword .gap{display:inline-block;min-width:64px;padding:0 6px;border-radius:12px;border:3px dashed var(--c);color:var(--c);text-align:center;line-height:1.2}.fword .hit{color:var(--c)}.fopts{display:flex;justify-content:center;gap:12px;margin-top:10px}.fopts button{min-width:96px;min-height:80px;border-radius:20px;background:#fff;font-size:46px;font-weight:800;box-shadow:0 5px 0 #e5dcc3}.fopts button:disabled{opacity:.35}.filldone{text-align:center;font-size:34px;font-weight:800;padding:30px}@media(max-width:700px){.cgrid{grid-template-columns:repeat(2,1fr)}.fword{font-size:48px}}
 #recbar{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:80;max-width:92vw;border-radius:18px;padding:10px 20px;font-weight:800;font-size:17px;color:#fff;background:#1f2a44;box-shadow:0 12px 24px -10px rgba(0,0,0,.5);text-align:center}
 #recbar.live{background:#e11d48}#recbar.ok{background:#16a34a}#recbar.err{background:#b45309}#recbar.busy{background:#475569}
 
@@ -174,6 +175,20 @@ const TRACE = Lt.join
   ? [[Lt.ch + "ـ", "في أول الكلمة"], ["ـ" + Lt.ch + "ـ", "في وسط الكلمة"], ["ـ" + Lt.ch, "في آخر الكلمة"]]
   : [[Lt.hamza ? "أ" : Lt.ch, "في أول الكلمة"], ["ـ" + Lt.ch, "في وسط الكلمة"], ["ـ" + Lt.ch, "في آخر الكلمة"]];
 
+
+/* ——— أشكال الحرف حسب موضعه في الكلمة ——— */
+const NONJOIN = new Set([..."اأإآٱدذرزوؤءة"]);
+const HAR = /[ً-ْٰ]/g;
+const bare = (w) => w.replace(HAR, "");
+const LSET = Lt.hamza ? new Set([..."اأإآ"]) : new Set([Lt.ch]);
+/* الشكل المتصل للحرف في الموضع i من الكلمة (مع التطويل لإظهار الاتصال) */
+function posForm(word, i) { const b = [...bare(word)], c = b[i]; const prevJ = i > 0 && !NONJOIN.has(b[i - 1]); const nextJ = i < b.length - 1 && !NONJOIN.has(c); return (prevJ ? "ـ" : "") + c + (nextJ ? "ـ" : ""); }
+const posName = (word, i) => { const n = [...bare(word)].length; return i === 0 ? "في أول الكلمة" : i === n - 1 ? "في آخر الكلمة" : "في وسط الكلمة"; };
+const formsOf = (ch) => NONJOIN.has(ch) ? [ch, "ـ" + ch] : [ch + "ـ", "ـ" + ch + "ـ", "ـ" + ch, ch];
+/* بنك كلمات من كل الدفاتر لتمارين الموضع */
+const BANK = (() => { const seen = new Set(), out = []; LETTERS.forEach((l) => l.words.forEach(([w, e]) => { if (!seen.has(w)) { seen.add(w); out.push([w, e]); } })); return out; })();
+const hasL = (w) => [...bare(w)].some((c) => LSET.has(c));
+const idxL = (w) => [...bare(w)].findIndex((c) => LSET.has(c));
 /* ——— الحفظ والنجوم ——— */
 const KEY = "atqan-letters-v1";
 let store = {}; try { store = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch {}
@@ -307,18 +322,22 @@ const PAGES = [
     <div class="trace"><div class="pad" id="pad"><canvas id="cv"></canvas></div>
     <div class="tools"><div class="tforms" role="tablist" aria-label="أشكال الحرف">${TRACE.map(([g, l], i) => `<button role="tab" class="tform${i ? "" : " on"}" data-f="${i}"><b>${g}</b><small>${l}</small></button>`).join("")}</div><button class="btn" id="check">تحقّق ✓</button><button class="btn alt" id="clear">امسح</button></div></div><p class="msg" id="m"></p>`, mount: trace },
   { t: "أتدرّب: البالونات", html: () => `
-    <span class="tag">الصفحة ٥ · أتدرّب</span><h2>اصطد بالونات ${Lt.label}</h2><p class="hint">اضغط على كل بالون فيه ${(Lt.game || [Lt.ch]).map((c) => `<b style="color:var(--c);font-size:30px;margin:0 4px">${c}</b>`).join(Lt.game ? " أو " : "")}${Lt.game ? "" : " فقط"}</p>
+    <span class="tag">الصفحة ٥ · أتدرّب</span><h2>اصطد بالونات ${Lt.label}</h2><p class="hint">اضغط على كل بالون فيه حرف ${Lt.label} بأشكاله: ${(Lt.hamza ? ["أ", "إ", "آ", "ا", "ـا"] : formsOf(Lt.ch)).map((c) => `<b style="color:var(--c);font-size:30px;margin:0 4px">${c}</b>`).join(" ")}</p>
     <div class="meter"><i id="bar"></i></div><div class="sky" id="sky"><div class="ground"></div></div><p class="msg" id="m"></p>`, mount: game },
   { t: "أتدرّب: أركّب الكلمة", html: () => `
     <span class="tag">الصفحة ٦ · أتدرّب</span><h2>أركّب الكلمة</h2><p class="hint">ما اسم هذه الصورة؟ رتّب الحروف</p><div id="bw" class="center"></div><p class="msg" id="m"></p>`, mount: build },
   { t: "أغنية الحرف", html: () => `
     <span class="tag">الصفحة ٧ · أغنّي</span><h2>🎵 أغنية حرف ${Lt.label}</h2><p class="hint">شاهد واستمع، وغنِّ مع الأغنية!</p>
     <div class="song" id="song"></div><p class="msg" id="m"></p>`, mount: song },
+  { t: "تدرّب", html: () => `
+    <span class="tag">الصفحة ٨ · تدرّب</span><h2>تدرّب على حرف ${Lt.label}</h2>
+    <div class="steps2" role="tablist"><button class="st2 on" data-a="0">١ · حوّط الكلمة</button><button class="st2" data-a="1">٢ · أكمل الكلمة</button></div>
+    <div id="act"></div><p class="msg" id="m"></p>`, mount: practice },
   { t: "شهادتي", html: () => {
     const n = mine.done.length; const next = LETTERS[IDX + 1];
     return `<div class="cert"><div class="stars">${"⭐".repeat(Math.max(1, Math.min(5, n)))}</div>
       <h2>أحسنت! أتممتَ دفتر حرف ${Lt.label.replace(/^ال/, "")}</h2>
-      <p class="hint">أنجزتَ ${n} من 6 أنشطة. يمكنك العودة لأي صفحة لتجمع نجومًا أكثر.</p>
+      <p class="hint">أنجزتَ ${n} من 7 أنشطة. يمكنك العودة لأي صفحة لتجمع نجومًا أكثر.</p>
       <div class="certrow">${img(Lt.words[0][1], 80)}<div class="bigl" style="color:var(--c);font-size:140px">${Lt.ch}</div>${img(Lt.words[1][1], 80)}</div>
       <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">${next ? `<a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="?l=${next.id}">الدفتر التالي: حرف ${next.label.replace(/^ال/, "")} ←</a>` : ""}<a class="btn alt" style="text-decoration:none;display:inline-flex;align-items:center" href="./">كل الحروف</a></div></div>`; },
     mount() { if (mine.done.length) { confetti(); sfx("win"); } } },
@@ -746,6 +765,62 @@ function trace() {
   new ResizeObserver(size).observe(pad); setTimeout(size, 600);
 }
 
+
+/* ——— تدرّب: ١) حوّط الكلمة التي فيها الحرف  ٢) أكمل الكلمة بالحرف المناسب ——— */
+function practice() {
+  const shuf = (a) => a.slice().sort(() => Math.random() - .5);
+  const withL = BANK.filter(([w]) => hasL(w)), without = BANK.filter(([w]) => !hasL(w));
+  /* نوزّع الكلمات على المواضع الثلاثة قدر الإمكان */
+  const byPos = (arr) => { const g = { 0: [], 1: [], 2: [] }; arr.forEach((x) => { const i = idxL(x[0]), n = [...bare(x[0])].length; g[i === 0 ? 0 : i === n - 1 ? 2 : 1].push(x); }); return g; };
+  const mix = (arr, k) => { const g = byPos(shuf(arr)), out = []; while (out.length < k && (g[0].length || g[1].length || g[2].length)) for (const p of [0, 1, 2]) if (g[p].length && out.length < k) out.push(g[p].shift()); return out; };
+  let done = [false, false];
+  const tabs = () => document.querySelectorAll(".st2").forEach((b, i) => { b.classList.toggle("on", +b.dataset.a === act); b.classList.toggle("ok", done[i]); });
+  let act = 0;
+  document.querySelectorAll(".st2").forEach((b) => (b.onclick = () => { act = +b.dataset.a; tabs(); (act ? fill : circle)(); }));
+  const check = () => { if (done[0] && done[1]) finish(8); };
+
+  function circle() {
+    $("#m").textContent = "";
+    const targets = mix(withL, Math.min(4, withL.length)), decoys = shuf(without).slice(0, 8 - targets.length), cards = shuf([...targets, ...decoys]);
+    let left = targets.length;
+    $("#act").innerHTML = `<p class="hint">اضغط على كل كلمة فيها حرف <b style="color:var(--c);font-size:28px">${Lt.ch}</b> لتحوّطها ⭕</p>
+      <div class="cgrid">${cards.map(([w, e], k) => `<button class="ccard" data-k="${k}">${img(e, 64)}<b>${w}</b><svg class="ring" viewBox="0 0 100 60" preserveAspectRatio="none"><ellipse cx="50" cy="30" rx="46" ry="26"/></svg></button>`).join("")}</div>`;
+    $("#act").querySelectorAll(".ccard").forEach((b) => (b.onclick = () => {
+      const [w] = cards[+b.dataset.k], m = $("#m"); if (b.classList.contains("on")) return;
+      if (hasL(w)) { b.classList.add("on"); sfx("good"); speak(w); left--; const i = idxL(w); m.className = "msg ok"; m.textContent = `أحسنت! «${bare(w)}» فيها ${posForm(w, i)} ${posName(w, i)}`;
+        if (!left) { done[0] = true; tabs(); setTimeout(() => { m.textContent = "حوّطتَ كل الكلمات! هيا إلى النشاط الثاني ←"; speak(pick(CHEER), true); setTimeout(() => { if (!$("#act")) return; act = 1; tabs(); fill(); }, 1600); }, 900); check(); } }
+      else { b.classList.remove("bad"); void b.offsetWidth; b.classList.add("bad"); sfx("no"); m.className = "msg no"; m.textContent = `«${bare(w)}» ليس فيها حرف ${Lt.label}`; }
+    }));
+  }
+
+  function fill() {
+    $("#m").textContent = "";
+    const words = mix(withL, 4); let r = 0;
+    const grp = (SIMILAR.find((g) => g.includes(Lt.ch)) || []).filter((c) => !LSET.has(c));
+    const pool = [...grp, ...shuf(LETTERS.map((l) => l.ch).filter((c) => !LSET.has(c) && !grp.includes(c)))];
+    const round = () => {
+      if (r >= words.length) { done[1] = true; tabs(); $("#act").innerHTML = `<div class="filldone">🌟 أكملتَ كل الكلمات!</div>`; check(); return; }
+      const [w, e] = words[r], chars = [...w], bi = [...bare(w)], li = idxL(w);
+      /* موضع الحرف في النص المشكول (مع حركاته) */
+      let ci = -1, cnt = -1; for (let k = 0; k < chars.length; k++) { if (!HAR.test(chars[k])) cnt++; HAR.lastIndex = 0; if (cnt === li) { ci = k; break; } }
+      let end = ci + 1; while (end < chars.length && /[ً-ْٰ]/.test(chars[end])) end++;
+      const pre = chars.slice(0, ci).join(""), mark = chars.slice(ci + 1, end).join(""), post = chars.slice(end).join("");
+      const prevJ = li > 0 && !NONJOIN.has(bi[li - 1]), nextJ = li < bi.length - 1 && !NONJOIN.has(bi[li]);
+      const opts = shuf([bi[li], ...pool.slice(0, 2)]);
+      $("#act").innerHTML = `<p class="hint">أكمل الكلمة بالحرف المناسب (${r + 1} من ${words.length}) · الحرف هنا <b>${posName(w, li)}</b></p>
+        <div class="fillw">${img(e, 110)}<div class="fword" dir="rtl">${pre}${prevJ ? "‍" : ""}<span class="gap" id="gap">؟</span>${nextJ ? "‍" : ""}${post}</div><button class="say" id="hear">${ear} اسمع</button></div>
+        <div class="fopts">${opts.map((c) => `<button data-c="${c}">${(prevJ ? "ـ" : "") + c + (nextJ && !NONJOIN.has(c) ? "ـ" : "")}</button>`).join("")}</div>`;
+      $("#hear").onclick = () => speak(w);
+      $("#act").querySelectorAll("[data-c]").forEach((b) => (b.onclick = () => {
+        const m = $("#m");
+        if (b.dataset.c === bi[li]) { sfx("good"); $("#act .fword").innerHTML = `${pre}<span class="hit">${chars[ci]}${mark}</span>${post}`; m.className = "msg ok"; m.textContent = `صحيح! «${bare(w)}»`; speak(w); r++; setTimeout(() => { if ($("#act")) round(); }, 1500); }
+        else { sfx("no"); b.disabled = true; m.className = "msg no"; m.textContent = "ليس هذا الحرف، جرّب غيره"; }
+      }));
+    };
+    round();
+  }
+  circle();
+}
 /* ——— أغنية الحرف: فيديو يضيفه المعلم (رابط يوتيوب أو ملف من جهازه) ——— */
 const songKey = () => Lt.id + "/song";
 function ytId(u) { const m = String(u).match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/); return m ? m[1] : null; }
@@ -801,9 +876,9 @@ function stopGame() { clearInterval(gTimer); cancelAnimationFrame(raf); }
 function game() {
   const sky = $("#sky"), GOAL = 8; let hits = 0; const balls = [];
   const grp = SIMILAR.find((g) => g.includes(Lt.ch)) || [];
-  const goods = Lt.game || [Lt.ch];
-  const others = LETTERS.map((l) => l.ch).filter((c) => !goods.includes(c));
-  const decoys = [...grp.filter((c) => !goods.includes(c)), ...others.sort(() => Math.random() - .5)].slice(0, 4);
+  const goods = Lt.hamza ? ["أ", "إ", "آ", "ا", "ـا"] : formsOf(Lt.ch);
+  const others = LETTERS.map((l) => l.ch).filter((c) => !LSET.has(c));
+  const decoys = [...grp.filter((c) => !LSET.has(c)), ...others.sort(() => Math.random() - .5)].slice(0, 4).flatMap((c) => formsOf(c));
   const cols = ["#2f9bff", "#22a85a", "#ff8a1f", "#7c5cff", "#00a6a6"];
   function spawn() {
     const good = Math.random() < .45, ch = good ? goods[Math.floor(Math.random() * goods.length)] : decoys[Math.floor(Math.random() * decoys.length)], col = cols[Math.floor(Math.random() * 5)];
@@ -816,7 +891,7 @@ function game() {
       if (good) { b.gone = true; el.classList.add("pop"); hits++; sfx("pop"); $("#bar").style.width = (hits / GOAL) * 100 + "%"; setTimeout(() => el.remove(), 300);
         if (hits % 3 === 0 && hits < GOAL) speak(pick(CHEER), true);
         if (hits >= GOAL) { stopGame(); m.className = "msg ok"; m.textContent = "اصطدتَ كل البالونات! ⭐"; finish(5); } }
-      else { el.classList.remove("bad"); void el.offsetWidth; el.classList.add("bad"); sfx("no"); m.className = "msg no"; m.textContent = "هذا حرف " + ch + "، ابحث عن " + goods.join(" أو "); }
+      else { el.classList.remove("bad"); void el.offsetWidth; el.classList.add("bad"); sfx("no"); m.className = "msg no"; m.textContent = "هذا ليس حرف " + Lt.label + "، ابحث عن " + goods.join(" أو "); }
     };
   }
   const tick = () => { const h = sky.clientHeight; for (const b of balls) { if (b.gone) continue; b.y += b.v; b.el.style.transform = `translateY(${-b.y}px)`; if (b.y > h + 140) { b.gone = true; b.el.remove(); } } raf = requestAnimationFrame(tick); };
@@ -831,8 +906,8 @@ function build() {
     const done = filled.length === letters.length;
     $("#bw").innerHTML = `<div class="buildpic">${img(pic, 150)}</div><button class="say" id="hear">${ear} اسمع</button>
       ${done ? `<div class="joined">${shown}</div>` : ""}
-      <div class="slots" style="margin-top:12px">${letters.map((_, i) => `<span class="${filled[i] ? "full" : ""}">${filled[i] ? filled[i].l : ""}</span>`).join("")}</div>
-      <div class="tiles">${tiles.map((t) => `<button data-t="${t.i}" ${filled.some((f) => f.i === t.i) ? "disabled" : ""}>${t.l}</button>`).join("")}</div>
+      <div class="slots" style="margin-top:12px">${letters.map((_, i) => `<span class="${filled[i] ? "full" : ""}">${filled[i] ? posForm(plain, i) : ""}</span>`).join("")}</div>
+      <div class="tiles">${tiles.map((t) => `<button data-t="${t.i}" ${filled.some((f) => f.i === t.i) ? "disabled" : ""}>${t.i < letters.length ? posForm(plain, t.i) : t.l}</button>`).join("")}</div>
       <button class="btn alt" id="undo" style="margin-top:12px">تراجع</button>`;
     $("#hear").onclick = () => speak(shown);
     $("#undo").onclick = () => { filled.pop(); draw(); };
