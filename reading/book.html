@@ -111,6 +111,7 @@ h2{margin:0 0 4px;font-size:clamp(28px,4vw,40px);line-height:1.2;text-align:cent
 .ra-nav{min-height:46px;padding:0 14px;border-radius:14px;background:#eef2f7;font-weight:800}.ra-nav:disabled{opacity:.4}
 .ra-list{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 16px}.ra-list button{padding:4px 10px;border-radius:999px;background:#f1f5f9;font-size:15px;font-weight:700}.ra-list button.ok{background:#dcfce7;color:#166534}.ra-list button.cur{box-shadow:0 0 0 2px #2f9bff}
 .tforms{display:grid;gap:8px;width:100%}.tform{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 14px;border-radius:16px;background:#fff;box-shadow:0 0 0 2px #e2e8f0;cursor:pointer}.tform b{font-family:"Noto Naskh Arabic",serif;font-size:34px;line-height:1.2;color:var(--ink)}.tform small{font-weight:800;color:#64748b}.tform.on{box-shadow:0 0 0 3px var(--c);background:#f0f8ff}.tform.done small::after{content:" ✓";color:#16a34a}
+.song{display:grid;gap:12px;max-width:760px;margin:0 auto}.song-frame{position:relative;aspect-ratio:16/9;border-radius:22px;overflow:hidden;background:#000;box-shadow:0 10px 0 rgba(0,0,0,.12)}.song-frame iframe,.song-frame video{position:absolute;inset:0;width:100%;height:100%;border:0}.song-empty{aspect-ratio:16/9;border-radius:22px;display:grid;place-content:center;gap:6px;text-align:center;background:linear-gradient(135deg,#fff6d6,#e0f2ff);box-shadow:inset 0 0 0 3px #ffd34d}.song-empty span{font-size:64px}.song-empty b{font-size:26px}.song-empty small{font-size:17px;color:#64748b}.song-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.song-tools input{flex:1;min-width:220px;min-height:48px;border-radius:14px;border:2px solid #e2e8f0;padding:0 14px;font:inherit}
 #recbar{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);z-index:80;max-width:92vw;border-radius:18px;padding:10px 20px;font-weight:800;font-size:17px;color:#fff;background:#1f2a44;box-shadow:0 12px 24px -10px rgba(0,0,0,.5);text-align:center}
 #recbar.live{background:#e11d48}#recbar.ok{background:#16a34a}#recbar.err{background:#b45309}#recbar.busy{background:#475569}
 
@@ -310,11 +311,14 @@ const PAGES = [
     <div class="meter"><i id="bar"></i></div><div class="sky" id="sky"><div class="ground"></div></div><p class="msg" id="m"></p>`, mount: game },
   { t: "أتدرّب: أركّب الكلمة", html: () => `
     <span class="tag">الصفحة ٦ · أتدرّب</span><h2>أركّب الكلمة</h2><p class="hint">ما اسم هذه الصورة؟ رتّب الحروف</p><div id="bw" class="center"></div><p class="msg" id="m"></p>`, mount: build },
+  { t: "أغنية الحرف", html: () => `
+    <span class="tag">الصفحة ٧ · أغنّي</span><h2>🎵 أغنية حرف ${Lt.label}</h2><p class="hint">شاهد واستمع، وغنِّ مع الأغنية!</p>
+    <div class="song" id="song"></div><p class="msg" id="m"></p>`, mount: song },
   { t: "شهادتي", html: () => {
     const n = mine.done.length; const next = LETTERS[IDX + 1];
     return `<div class="cert"><div class="stars">${"⭐".repeat(Math.max(1, Math.min(5, n)))}</div>
       <h2>أحسنت! أتممتَ دفتر حرف ${Lt.label.replace(/^ال/, "")}</h2>
-      <p class="hint">أنجزتَ ${n} من 5 تدريبات. يمكنك العودة لأي صفحة لتجمع نجومًا أكثر.</p>
+      <p class="hint">أنجزتَ ${n} من 6 أنشطة. يمكنك العودة لأي صفحة لتجمع نجومًا أكثر.</p>
       <div class="certrow">${img(Lt.words[0][1], 80)}<div class="bigl" style="color:var(--c);font-size:140px">${Lt.ch}</div>${img(Lt.words[1][1], 80)}</div>
       <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">${next ? `<a class="btn" style="text-decoration:none;display:inline-flex;align-items:center" href="?l=${next.id}">الدفتر التالي: حرف ${next.label.replace(/^ال/, "")} ←</a>` : ""}<a class="btn alt" style="text-decoration:none;display:inline-flex;align-items:center" href="./">كل الحروف</a></div></div>`; },
     mount() { if (mine.done.length) { confetti(); sfx("win"); } } },
@@ -740,6 +744,56 @@ function trace() {
   };
   if (document.fonts) document.fonts.load(font()).then(size); size();
   new ResizeObserver(size).observe(pad); setTimeout(size, 600);
+}
+
+/* ——— أغنية الحرف: فيديو يضيفه المعلم (رابط يوتيوب أو ملف من جهازه) ——— */
+const songKey = () => Lt.id + "/song";
+function ytId(u) { const m = String(u).match(/(?:youtu\.be\/|v=|embed\/|shorts\/|live\/)([\w-]{11})/); return m ? m[1] : null; }
+async function song() {
+  const box = $("#song"); let data = null;
+  try { if (REMOTE[songKey()]) data = await (await fetch(REMOTE[songKey()])).json(); } catch {}
+  const player = () => !data ? `<div class="song-empty"><span>🎶</span><b>أغنية حرف ${Lt.label} قريبًا!</b><small>${isTeacher ? "أضف فيديو الأغنية من الأزرار أدناه." : "سيضيفها معلمك قريبًا."}</small></div>`
+    : data.type === "youtube" ? `<div class="song-frame"><iframe src="https://www.youtube-nocookie.com/embed/${data.id}?rel=0&modestbranding=1&playsinline=1" title="أغنية حرف ${Lt.label}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe></div>`
+    : `<div class="song-frame"><video src="${data.src}" controls playsinline preload="metadata"></video></div>`;
+  const draw = () => {
+    box.innerHTML = player() + (isTeacher ? `<div class="song-tools">
+      <input id="ytIn" dir="ltr" placeholder="الصق رابط يوتيوب هنا" value="${data?.type === "youtube" ? "https://youtu.be/" + data.id : ""}">
+      <button class="btn" id="ytSave">حفظ الرابط</button>
+      <label class="btn alt" style="display:inline-flex;align-items:center;cursor:pointer">📁 ارفع فيديو من جهازك<input type="file" accept="video/*" id="vidIn" hidden></label>
+      ${data ? `<button class="btn alt" id="songDel">🗑 احذف الأغنية</button>` : ""}</div>` : "");
+    if (data?.type === "youtube") { clearTimeout(window.__songT); window.__songT = setTimeout(() => { if (cur === 7 && !mine.done.includes(7)) finish(7, "هَيَّا نُغَنِّي مَعًا!"); }, 40000); }
+    const v = box.querySelector("video"); if (v) v.addEventListener("play", () => { if (!mine.done.includes(7)) finish(7, "هَيَّا نُغَنِّي مَعًا!"); }, { once: true });
+    if (!isTeacher) return;
+    const say = (t, k) => { recBanner(t, k); if (k !== "busy") setTimeout(() => recBanner(""), 3500); };
+    const put = async (obj) => {
+      const tk = await token(); if (!tk) throw new Error("سجّل الدخول من المنصة أولًا");
+      const body = JSON.stringify(obj);
+      const r = await fetch(`${SB}/storage/v1/object/voices/${songKey()}.json`, { method: "POST", headers: { apikey: SBK, Authorization: "Bearer " + tk, "x-upsert": "true", "Content-Type": "application/json" }, body });
+      if (!r.ok) throw new Error((await r.json().catch(() => ({}))).message || "تعذّر الحفظ");
+      REMOTE[songKey()] = URL.createObjectURL(new Blob([body], { type: "application/json" })); data = obj; draw();
+    };
+    $("#ytSave").onclick = async () => { const id = ytId($("#ytIn").value.trim()); if (!id) { say("الرابط غير صحيح؛ انسخ رابط الفيديو من يوتيوب", "err"); return; } say("جارٍ الحفظ…", "busy"); try { await put({ type: "youtube", id }); say("✓ حُفظت أغنية الحرف", "ok"); } catch (x) { say("✖ " + x.message, "err"); } };
+    $("#vidIn").onchange = async (e) => {
+      const f = e.target.files[0]; if (!f) return;
+      if (f.size > 45 * 1024 * 1024) { say("الفيديو أكبر من 45 ميغابايت؛ ارفعه على يوتيوب والصق رابطه", "err"); return; }
+      say("جارٍ رفع الفيديو… قد يستغرق دقيقة", "busy");
+      try {
+        const tk = await token(); if (!tk) throw new Error("سجّل الدخول من المنصة أولًا");
+        const ext = (f.name.split(".").pop() || "mp4").toLowerCase(), path = `${Lt.id}/song-${Date.now()}.${ext}`;
+        const r = await fetch(`${SB}/storage/v1/object/voices/${path}`, { method: "POST", headers: { apikey: SBK, Authorization: "Bearer " + tk, "Content-Type": f.type || "video/mp4" }, body: f });
+        if (!r.ok) throw new Error((await r.json().catch(() => ({}))).message || "تعذّر رفع الفيديو");
+        await put({ type: "file", src: `${SB}/storage/v1/object/public/voices/${path}` }); say("✓ رُفع فيديو الأغنية", "ok");
+      } catch (x) { say("✖ " + x.message, "err"); }
+      e.target.value = "";
+    };
+    if ($("#songDel")) { let sure = false; $("#songDel").onclick = async () => {
+      if (!sure) { sure = true; $("#songDel").textContent = "⚠ اضغط مرة أخرى للتأكيد"; setTimeout(() => { sure = false; const b = $("#songDel"); if (b) b.textContent = "🗑 احذف الأغنية"; }, 4000); return; }
+      try { const tk = await token(); const files = [`${songKey()}.json`]; if (data?.type === "file") { const m = data.src.match(/voices\/([^?]+)/); if (m) files.push(m[1]); }
+        await fetch(`${SB}/storage/v1/object/voices`, { method: "DELETE", headers: { apikey: SBK, Authorization: "Bearer " + tk, "Content-Type": "application/json" }, body: JSON.stringify({ prefixes: files }) });
+        delete REMOTE[songKey()]; data = null; draw(); say("✓ حُذفت الأغنية", "ok");
+      } catch { say("✖ تعذّر الحذف", "err"); } }; }
+  };
+  draw();
 }
 /* البالونات */
 let gTimer = 0, raf = 0;
