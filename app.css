@@ -33516,8 +33516,9 @@ blockquote,[class*="verse"],[class*="quran"],[class*="ayah"],[class*="poem"],[cl
   height: 100%;
 }
 .lib-card--grade .lib-card__band {
-  height: 112px !important;
-  min-height: 112px;
+  height: 84px !important;
+  min-height: 84px;
+  padding: 10px 12px !important;
   align-items: center !important;
   gap: 12px;
   justify-content: flex-start !important;
@@ -33562,6 +33563,34 @@ blockquote,[class*="verse"],[class*="quran"],[class*="ayah"],[class*="poem"],[cl
 .lib-cat--textbooks .lib-grid {
   align-items: stretch;
   grid-auto-rows: 1fr;
+}
+.lib-card--grade .lib-card__big {
+  width: 38px !important;
+  height: 38px !important;
+  border-radius: 12px;
+}
+.lib-card--grade .lib-card__gradename {
+  font-size: 1.02rem !important;
+  line-height: 1.35;
+}
+.lib-card--grade .lib-card__body {
+  padding: 10px 12px 12px !important;
+}
+.lib-card--grade .lib-rows {
+  gap: 6px;
+}
+.lib-card--grade .lib-row {
+  min-height: 40px !important;
+  padding: 5px 8px !important;
+  font-size: .92rem;
+}
+.lib-card--grade .lib-row__go {
+  padding: 4px 10px !important;
+  font-size: .8rem;
+}
+:is(.lib-cat--textbooks,.lib-panel):has(.lib-card--grade) .lib-grid {
+  grid-template-columns: repeat(auto-fill,minmax(210px,1fr)) !important;
+  gap: 14px !important;
 }
 @property --tw-border-spacing-x {
   syntax: "<length>";
