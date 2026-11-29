@@ -33736,6 +33736,272 @@ blockquote,[class*="verse"],[class*="quran"],[class*="ayah"],[class*="poem"],[cl
 .qb-card .lib-row {
   min-height: 48px !important;
 }
+.ss-fab {
+  position: fixed;
+  left: 16px;
+  bottom: 212px;
+  z-index: 60;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 2px solid #d4a032;
+  background: linear-gradient(135deg,#0b5d5b,#083f44);
+  color: #fff;
+  font-family: var(--ff-head);
+  font-weight: 700;
+  font-size: 14.5px;
+  box-shadow: 0 12px 24px -12px rgba(6,47,52,.7);
+  cursor: pointer;
+}
+.ss-fab:hover {
+  filter: brightness(1.1);
+}
+.ss-fab--inbox {
+  background: linear-gradient(135deg,#1d4ed8,#1e3a8a);
+}
+.ss-dot {
+  min-width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background: #f6d27a;
+  color: #062f34;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  padding: 0 5px;
+}
+.ss-back {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: rgba(6,30,34,.55);
+  backdrop-filter: blur(3px);
+  display: grid;
+  place-items: center;
+  padding: 14px;
+}
+.ss-modal {
+  width: min(560px,100%);
+  max-height: 92vh;
+  overflow: auto;
+  background: #fff;
+  border-radius: 22px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-shadow: 0 30px 60px -20px rgba(0,0,0,.5);
+  border-top: 4px solid #d4a032;
+}
+.ss-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.ss-head div {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+.ss-head b {
+  font-family: var(--ff-head);
+  font-size: 18px;
+  color: #062f34;
+}
+.ss-head small {
+  color: #7a8a8c;
+  font-size: 12px;
+  direction: ltr;
+  text-align: right;
+}
+.ss-head__ic {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  background: #e6f4f0;
+  color: #0b5d5b;
+}
+.ss-x {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  border: 1px solid #e3ece9;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.ss-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-weight: 700;
+  color: #22383c;
+  font-size: 14px;
+}
+.ss-field input,.ss-field textarea,.ss-filters select {
+  border: 1.5px solid #d9e3e0;
+  border-radius: 12px;
+  padding: 8px 10px;
+  font: inherit;
+  font-weight: 400;
+}
+.ss-filters {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 8px;
+}
+@media (max-width:520px) {
+  .ss-filters {
+    grid-template-columns: 1fr 1fr;
+  }
+  .ss-search {
+    grid-column: 1/-1;
+  }
+}
+.ss-search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 1.5px solid #c9a24a;
+  border-radius: 12px;
+  padding: 0 10px;
+}
+.ss-search input {
+  border: 0;
+  outline: 0;
+  flex: 1;
+  font: inherit;
+  padding: 8px 0;
+  background: transparent;
+}
+.ss-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.ss-all {
+  border: 1px solid #0b5d5b;
+  color: #0b5d5b;
+  background: #eef8f5;
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-weight: 700;
+  cursor: pointer;
+  font-family: inherit;
+}
+.ss-count {
+  color: #5a6d72;
+}
+.ss-count b {
+  color: #0b5d5b;
+}
+.ss-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 42vh;
+  overflow: auto;
+}
+.ss-empty {
+  text-align: center;
+  color: #7a8a8c;
+  padding: 16px;
+}
+.ss-st {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  border: 1px solid #e3ece9;
+  background: #fbfdfc;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: start;
+}
+.ss-st b {
+  flex: 1;
+  font-size: 15px;
+  color: #10242b;
+}
+.ss-st small {
+  color: #7a8a8c;
+}
+.ss-st[aria-pressed="true"] {
+  border-color: #0b5d5b;
+  background: #e6f4f0;
+}
+.ss-box {
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  border: 2px solid #9fbfb8;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  flex: none;
+}
+.ss-st[aria-pressed="true"] .ss-box {
+  background: #0b5d5b;
+  border-color: #0b5d5b;
+}
+.ss-send {
+  height: 48px;
+  border-radius: 14px;
+  border: 0;
+  background: linear-gradient(135deg,#d4a032,#b07d1a);
+  color: #062f34;
+  font-family: var(--ff-head);
+  font-weight: 800;
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  cursor: pointer;
+}
+.ss-send:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+.ss-task {
+  width: 100%;
+  text-align: start;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 1px solid #e3ece9;
+  background: #fff;
+  cursor: pointer;
+  font-family: inherit;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.ss-task[data-new="true"] {
+  border-color: #1d4ed8;
+  background: #eef3ff;
+}
+.ss-task b {
+  color: #062f34;
+}
+.ss-task p {
+  margin: 0;
+  color: #4b5f63;
+  font-size: 14px;
+}
+.ss-task small {
+  color: #7a8a8c;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
