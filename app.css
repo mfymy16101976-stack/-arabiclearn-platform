@@ -33350,6 +33350,85 @@ html.gold-frame-on #atqan-print-date-control {
   background: #e6f2f0;
   box-shadow: none;
 }
+.lib-cat-rail {
+  position: relative;
+}
+.lib-cats .lib-cat-grid,.lib-cats .lib-cat-grid {
+  display: flex !important;
+  flex-wrap: nowrap;
+  gap: 12px;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  padding: 6px 2px 10px;
+  grid-template-columns: none !important;
+}
+.lib-cats .lib-cat-grid::-webkit-scrollbar {
+  display: none;
+}
+.lib-cats .lib-cat-grid>.lib-cat {
+  flex: 0 0 calc((100% - 6*12px)/7);
+  min-width: 128px;
+  scroll-snap-align: start;
+  height: auto;
+}
+@media (max-width:1080px) {
+  .lib-cats .lib-cat-grid>.lib-cat {
+    flex-basis: calc((100% - 3*12px)/4);
+  }
+}
+@media (max-width:560px) {
+  .lib-cats .lib-cat-grid>.lib-cat {
+    flex-basis: calc((100% - 2*12px)/2.6);
+  }
+}
+.lib-cat-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 2px solid #d4a032;
+  background: #0b5d5b;
+  color: #fff;
+  display: none;
+  place-items: center;
+  box-shadow: 0 10px 22px -8px rgba(6,47,52,.6);
+  cursor: pointer;
+}
+.lib-cat-arrow--more {
+  left: 4px;
+}
+.lib-cat-arrow--back {
+  right: 4px;
+}
+.lib-cat-rail.has-more .lib-cat-arrow--more,.lib-cat-rail.has-back .lib-cat-arrow--back {
+  display: grid;
+}
+.lib-cat-arrow:hover {
+  background: #d4a032;
+  color: #062f34;
+}
+.lib-cat-arrow--more {
+  animation: libNudge 1.6s ease-in-out infinite;
+}
+@keyframes libNudge {
+  0%,100% {
+    transform: translate(0,-50%);
+  }
+  50% {
+    transform: translate(-5px,-50%);
+  }
+}
+.lib-cat--teacher-lib {
+  --c1: #7e5c10;
+  --c2: #c2922e;
+  --pat: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27120%27%20height%3D%27120%27%20viewBox%3D%270%200%20120%20120%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%237e5c10%27%20stroke-opacity%3D%270.16%27%20stroke-width%3D%272.2%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M8%2074c8-4%2018-4%2026%202%208-6%2018-6%2026-2v30c-8-4-18-4-26%202-8-6-18-6-26-2z%27%2F%3E%3Cpath%20d%3D%27M34%2076v30%27%2F%3E%3Cpath%20d%3D%27M28%2012a12%2012%200%200%201%2012%2020v6H28v-6a12%2012%200%200%201%200-20z%27%2F%3E%3Cpath%20d%3D%27M29%2042h10%27%2F%3E%3Cpath%20d%3D%27m78%2046%2026-26%206%206-26%2026-9%203z%27%2F%3E%3Cpath%20d%3D%27m98%2026%206%206%27%2F%3E%3Cpath%20d%3D%27M84%2084l3-7%203%207%207%203-7%203-3%207-3-7-7-3z%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --patw: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27120%27%20height%3D%27120%27%20viewBox%3D%270%200%20120%20120%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%23ffffff%27%20stroke-opacity%3D%270.22%27%20stroke-width%3D%272.2%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M8%2074c8-4%2018-4%2026%202%208-6%2018-6%2026-2v30c-8-4-18-4-26%202-8-6-18-6-26-2z%27%2F%3E%3Cpath%20d%3D%27M34%2076v30%27%2F%3E%3Cpath%20d%3D%27M28%2012a12%2012%200%200%201%2012%2020v6H28v-6a12%2012%200%200%201%200-20z%27%2F%3E%3Cpath%20d%3D%27M29%2042h10%27%2F%3E%3Cpath%20d%3D%27m78%2046%2026-26%206%206-26%2026-9%203z%27%2F%3E%3Cpath%20d%3D%27m98%2026%206%206%27%2F%3E%3Cpath%20d%3D%27M84%2084l3-7%203%207%207%203-7%203-3%207-3-7-7-3z%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+  --patt: url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27120%27%20height%3D%27120%27%20viewBox%3D%270%200%20120%20120%27%3E%3Cg%20fill%3D%27none%27%20stroke%3D%27%237e5c10%27%20stroke-opacity%3D%270.07%27%20stroke-width%3D%272.2%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M8%2074c8-4%2018-4%2026%202%208-6%2018-6%2026-2v30c-8-4-18-4-26%202-8-6-18-6-26-2z%27%2F%3E%3Cpath%20d%3D%27M34%2076v30%27%2F%3E%3Cpath%20d%3D%27M28%2012a12%2012%200%200%201%2012%2020v6H28v-6a12%2012%200%200%201%200-20z%27%2F%3E%3Cpath%20d%3D%27M29%2042h10%27%2F%3E%3Cpath%20d%3D%27m78%2046%2026-26%206%206-26%2026-9%203z%27%2F%3E%3Cpath%20d%3D%27m98%2026%206%206%27%2F%3E%3Cpath%20d%3D%27M84%2084l3-7%203%207%207%203-7%203-3%207-3-7-7-3z%27%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
