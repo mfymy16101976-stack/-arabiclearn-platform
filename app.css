@@ -34002,6 +34002,94 @@ blockquote,[class*="verse"],[class*="quran"],[class*="ayah"],[class*="poem"],[cl
 .ss-task small {
   color: #7a8a8c;
 }
+#top-tools-host {
+  position: relative;
+  z-index: 5;
+  pointer-events: none;
+}
+.top-tools {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 8px 14px;
+  pointer-events: none;
+}
+.top-tools:empty {
+  display: none;
+}
+.top-tools--float {
+  position: fixed;
+  top: 8px;
+  left: 12px;
+  z-index: 70;
+}
+.top-tools>* {
+  pointer-events: auto;
+}
+.top-tools .back-nav,.top-tools .pb-fab,.top-tools .ss-fab {
+  position: static !important;
+  inset: auto !important;
+  transform: none;
+  animation: none;
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--ff-head) !important;
+  font-weight: 700;
+  font-size: 14.5px;
+  letter-spacing: 0;
+  color: #f6e7bf !important;
+  background: linear-gradient(145deg,#2a1f4e 0%,#1b1438 55%,#120d27 100%) !important;
+  border: 1.5px solid transparent !important;
+  background-clip: padding-box !important;
+  box-shadow: 0 0 0 1.5px #d4a032,0 0 0 3px rgba(246,210,122,.22),inset 0 1px 0 rgba(255,255,255,.12),0 10px 22px -12px rgba(18,13,39,.9) !important;
+  cursor: pointer;
+  transition: transform .18s,box-shadow .18s,filter .18s;
+}
+.top-tools .back-nav:hover,.top-tools .pb-fab:hover,.top-tools .ss-fab:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.12);
+  box-shadow: 0 0 0 1.5px #f6d27a,0 0 0 4px rgba(246,210,122,.3),inset 0 1px 0 rgba(255,255,255,.15),0 14px 26px -12px rgba(18,13,39,.95) !important;
+}
+.top-tools .back-nav svg,.top-tools .ss-fab svg {
+  color: #f6d27a;
+}
+.top-tools .pb-fab.has {
+  color: #1b1438 !important;
+  background: linear-gradient(145deg,#f6d27a,#c9962e) !important;
+}
+.top-tools .ss-dot {
+  background: #f6d27a;
+  color: #1b1438;
+}
+.top-tools .back-nav {
+  order: -1;
+}
+@media (max-width:600px) {
+  .top-tools {
+    padding: 6px 8px;
+    gap: 6px;
+  }
+  .top-tools .back-nav,.top-tools .pb-fab,.top-tools .ss-fab {
+    height: 38px;
+    padding: 0 12px;
+    font-size: 13px;
+  }
+}
+@media print {
+  #top-tools-host,.top-tools {
+    display: none !important;
+  }
+}
+#top-tools-host .top-tools {
+  background: linear-gradient(180deg,rgba(6,47,52,.06),transparent);
+  border-bottom: 1px solid rgba(212,160,50,.25);
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
