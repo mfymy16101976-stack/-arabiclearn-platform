@@ -34168,6 +34168,57 @@ blockquote,[class*="verse"],[class*="quran"],[class*="ayah"],[class*="poem"],[cl
     justify-content: flex-start;
   }
 }
+header.platform-header.lib-band {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23ffffff' stroke-opacity='.22' stroke-width='1.2'%3E%3Cpath d='M36 10l7.6 18.4L62 36l-18.4 7.6L36 62l-7.6-18.4L10 36l18.4-7.6z'/%3E%3Crect x='22' y='22' width='28' height='28' transform='rotate(45 36 36)'/%3E%3C/g%3E%3C/svg%3E"), radial-gradient(700px 300px at 85% -20%,rgba(255,244,205,.75),transparent 60%), linear-gradient(160deg,#f3d78a 0%,#d9ac45 45%,#b8862b 100%) !important;
+  color: #2a1d05 !important;
+  border-bottom: 2px solid #8a6216 !important;
+  box-shadow: 0 8px 22px -12px rgba(90,60,10,.6),inset 0 1px 0 rgba(255,255,255,.6) !important;
+}
+header.platform-header .lib-logo__name b,header.platform-header .lib-logo__name {
+  color: #2a1d05 !important;
+}
+header.platform-header .lib-logo__name small,header.platform-header .lib-logo__name span {
+  color: #5b3f0c !important;
+}
+header.platform-header .lib-nav__link {
+  color: #3a2806 !important;
+  font-weight: 700;
+}
+header.platform-header .lib-nav__link:hover {
+  background: rgba(255,255,255,.35) !important;
+  color: #1b1203 !important;
+}
+header.platform-header .lib-nav__link[aria-current="page"],header.platform-header .lib-nav__link.active,header.platform-header .lib-nav__link[data-active="true"] {
+  background: #1b1438 !important;
+  color: #f6d27a !important;
+}
+header.platform-header .lib-btn-ghost,header.platform-header .lib-user,header.platform-header .lib-burger {
+  background: rgba(255,255,255,.35) !important;
+  border-color: rgba(90,60,10,.35) !important;
+  color: #2a1d05 !important;
+}
+header.platform-header .lib-btn-gold {
+  background: #1b1438 !important;
+  color: #f6d27a !important;
+  border: 1px solid #8a6216 !important;
+}
+header.platform-header .lib-logo__mark {
+  box-shadow: 0 0 0 2px #fff6dc,0 8px 16px -8px rgba(0,0,0,.45);
+}
+header.platform-header svg {
+  color: inherit;
+}
+#top-tools-host .top-tools {
+  background: rgba(27,20,56,.12) !important;
+  box-shadow: inset 0 0 0 1px rgba(90,60,10,.35) !important;
+}
+header.platform-header .pg-chip {
+  background: #1b1438 !important;
+  border-color: #8a6216 !important;
+}
+header.platform-header .pg-chip__t {
+  color: #f6d27a !important;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
