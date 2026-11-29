@@ -34103,6 +34103,71 @@ blockquote,[class*="verse"],[class*="quran"],[class*="ayah"],[class*="poem"],[cl
   background: rgba(0,0,0,.18) !important;
   box-shadow: inset 0 0 0 1px rgba(246,210,122,.35);
 }
+.bac-lib-page .lib-lessonhead {
+  background: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  padding: 14px 12px 0 !important;
+}
+.bac-lib-page .lib-lessonhead::before,.bac-lib-page .lib-lessonhead::after {
+  display: none !important;
+}
+.bac-lib-page .lib-lessonhead__inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid !important;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: "title nav" "info tools";
+  align-items: center;
+  gap: 6px 14px;
+  padding: 12px 18px !important;
+  border-radius: 18px;
+  background: linear-gradient(135deg,#1b1438,#2a1f4e 60%,#1b1438) !important;
+  border: 1.5px solid #c9962e;
+  box-shadow: 0 0 0 3px rgba(201,150,46,.18),0 14px 30px -18px rgba(18,13,39,.8);
+}
+.bac-lib-page .lib-lessonhead__chips {
+  display: none !important;
+}
+.bac-lib-page .lib-lessonhead h1 {
+  grid-area: title;
+  margin: 0 !important;
+  font-size: clamp(1.15rem,2.2vw,1.55rem) !important;
+  line-height: 1.4;
+}
+.bac-lib-page .lib-lessonhead__nav {
+  grid-area: nav;
+  margin: 0 !important;
+  justify-content: flex-end;
+}
+.bac-lib-page .lib-lessonhead__nav a {
+  height: 34px !important;
+  font-size: 13px !important;
+}
+.bac-lib-page .lib-lessonhead__outcomes {
+  grid-area: info;
+  margin: 0 !important;
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font-size: 13px !important;
+}
+.bac-lib-page .lib-lessonhead__outcomes li {
+  color: #e9dfc4 !important;
+}
+.bac-lib-page .lib-lessonhead__tools {
+  grid-area: tools;
+  margin: 0 !important;
+}
+@media (max-width:700px) {
+  .bac-lib-page .lib-lessonhead__inner {
+    grid-template-columns: 1fr;
+    grid-template-areas: "nav" "title" "info" "tools";
+  }
+  .bac-lib-page .lib-lessonhead__nav {
+    justify-content: flex-start;
+  }
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
