@@ -33516,8 +33516,8 @@ blockquote,[class*="verse"],[class*="quran"],[class*="ayah"],[class*="poem"],[cl
   height: 100%;
 }
 .lib-card--grade .lib-card__band {
-  height: auto !important;
-  min-height: 96px;
+  height: 112px !important;
+  min-height: 112px;
   align-items: center !important;
   gap: 12px;
   justify-content: flex-start !important;
@@ -33554,7 +33554,6 @@ blockquote,[class*="verse"],[class*="quran"],[class*="ayah"],[class*="poem"],[cl
 }
 .lib-card--grade .lib-rows {
   margin-top: 0;
-  min-height: calc(3 * 52px + 2 * 8px);
   gap: 8px;
 }
 .lib-card--grade .lib-row {
