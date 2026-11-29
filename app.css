@@ -33592,6 +33592,27 @@ blockquote,[class*="verse"],[class*="quran"],[class*="ayah"],[class*="poem"],[cl
   grid-template-columns: repeat(auto-fill,minmax(210px,1fr)) !important;
   gap: 14px !important;
 }
+.lib-card--grade .lib-card__band {
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center;
+  height: 72px !important;
+  min-height: 72px !important;
+  padding: 8px 10px !important;
+}
+.lib-card--grade .lib-card__big {
+  display: none !important;
+}
+.lib-card--grade .lib-card__gradename {
+  flex: none;
+  width: 100%;
+  font-size: 1.12rem !important;
+  text-align: center;
+}
+.lib-card--grade .lib-tag {
+  display: none !important;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
