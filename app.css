@@ -34262,6 +34262,29 @@ header.platform-header .lib-curriculum>* {
 header.platform-header .lib-curriculum .top-tools .back-nav,header.platform-header .lib-curriculum .top-tools .pb-fab,header.platform-header .lib-curriculum .top-tools .ss-fab {
   height: 32px !important;
 }
+header.platform-header .lib-nav {
+  gap: 5px !important;
+}
+header.platform-header .lib-nav__link {
+  background: linear-gradient(135deg,#14b8a6,#0d8f86) !important;
+  color: #fff !important;
+  border: 1px solid rgba(255,255,255,.55) !important;
+  border-radius: 999px !important;
+  padding: 0 13px !important;
+  box-shadow: 0 4px 10px -6px rgba(13,143,134,.9),inset 0 1px 0 rgba(255,255,255,.35) !important;
+}
+header.platform-header .lib-nav__link svg {
+  color: #fff !important;
+}
+header.platform-header .lib-nav__link:hover {
+  background: linear-gradient(135deg,#2dd4bf,#14b8a6) !important;
+  color: #fff !important;
+}
+header.platform-header .lib-nav__link[aria-current="page"],header.platform-header .lib-nav__link.active,header.platform-header .lib-nav__link[data-active="true"] {
+  background: linear-gradient(135deg,#0b5d5b,#063f3d) !important;
+  color: #f6d27a !important;
+  border-color: #f6d27a !important;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
