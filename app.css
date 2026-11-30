@@ -34590,6 +34590,29 @@ header.platform-header .lib-user {
     display: none;
   }
 }
+.tl-fixed-frame {
+  height: calc(100dvh - 190px);
+  min-height: 460px;
+  border: 3px solid #c9a24a;
+  border-radius: 24px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(15,43,33,.18),inset 0 0 0 4px #fff,inset 0 0 0 5px rgba(201,162,74,.45);
+  padding: 6px;
+}
+.tl-fixed-iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+  border-radius: 18px;
+  overflow: auto;
+}
+@media (max-width:700px) {
+  .tl-fixed-frame {
+    height: calc(100dvh - 160px);
+  }
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
