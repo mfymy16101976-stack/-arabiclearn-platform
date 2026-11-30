@@ -35129,6 +35129,72 @@ header.platform-header .lib-user {
 .rm-result.fail .rm-score {
   color: #b45309;
 }
+.rm-text {
+  margin: 14px 0 6px;
+  padding: 18px 22px 20px;
+  border-radius: 20px;
+  background: linear-gradient(180deg,#e6f4ff 0%,#cfe9fb 100%);
+  border: 2px solid #8cc8ee;
+  box-shadow: inset 0 0 0 4px rgba(255,255,255,.55),0 10px 22px -16px rgba(30,100,160,.6);
+  color: #0b2540;
+}
+.rm-text figcaption {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-bottom: 10px;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #9fd0f0;
+  color: #1d5d8c;
+  font-size: .82rem;
+  font-weight: 800;
+  font-family: "Noto Naskh Arabic",sans-serif;
+}
+.rm-text p {
+  margin: 0 0 6px;
+  font-family: 'Amiri','Noto Naskh Arabic',serif;
+  font-weight: 700;
+  font-size: clamp(1.2rem,2.2vw,1.55rem);
+  line-height: 2.05;
+  text-align: justify;
+}
+.rm-text p:last-child {
+  margin-bottom: 0;
+}
+.rm-text.quran p {
+  text-align: center;
+  font-size: clamp(1.35rem,2.6vw,1.9rem);
+  line-height: 2.2;
+}
+.rm-text.poem {
+  text-align: center;
+}
+.rm-bayt {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 28px;
+  font-family: 'Amiri','Noto Naskh Arabic',serif;
+  font-weight: 700;
+  font-size: clamp(1.3rem,2.6vw,1.85rem);
+  line-height: 2.1;
+}
+.rm-bayt span:first-child {
+  text-align: left;
+}
+.rm-bayt span:last-child {
+  text-align: right;
+}
+@media (max-width:640px) {
+  .rm-bayt {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .rm-bayt span {
+    text-align: center !important;
+  }
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
