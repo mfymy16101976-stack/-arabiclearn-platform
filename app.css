@@ -35338,6 +35338,24 @@ header.platform-header .lib-user {
   background: #b91c1c !important;
   color: #fff !important;
 }
+.question-bank-question-card>div:first-child :is(button,a,span[class*="rounded"]) {
+  background: #fffaf0 !important;
+  color: #3b2416 !important;
+  border: 1px solid #d6b06a !important;
+  opacity: 1 !important;
+}
+.question-bank-question-card>div:first-child :is(button,a) * {
+  color: inherit !important;
+}
+.question-bank-question-card>div:first-child {
+  border-color: rgba(214,176,106,.45) !important;
+}
+.question-bank-question-card :is(p,div,label,span,h3,h4,small):not([class*="bg-"]):not(.question-bank-question-card [class*="bg-"] *):not(.atqan-option):not(.atqan-option *):not(button *):not(button) {
+  color: #fff8ec;
+}
+.question-bank-question-card .bg-amber-500 {
+  background: #d6b06a !important;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
