@@ -35534,6 +35534,63 @@ header.platform-header .lib-user {
   background: #fff8e6;
   color: #6b4a0c;
 }
+@media (min-width:900px) {
+  .lib-pagehead__inner,.lib-lessonhead__inner:not(.bac-lib-page *) {
+    display: grid !important;
+    grid-template-columns: minmax(0,1fr) auto;
+    column-gap: 18px;
+    row-gap: 4px !important;
+    align-items: center;
+    justify-items: start;
+  }
+  :is(.lib-pagehead__inner,.lib-lessonhead__inner:not(.bac-lib-page *))>* {
+    grid-column: 1;
+  }
+  :is(.lib-pagehead__inner,.lib-lessonhead__inner:not(.bac-lib-page *))>#top-tools-host {
+    grid-column: 2;
+    grid-row: 1/span 6;
+    align-self: end;
+    margin-top: 0 !important;
+  }
+}
+.lib-pagehead {
+  padding-top: 6px !important;
+  padding-bottom: 62px !important;
+}
+.lib-pagehead__inner,.lib-lessonhead__inner {
+  gap: 4px !important;
+}
+.lib-pagehead .lib-display,.lib-lessonhead .lib-display,.lib-lessonhead h1 {
+  margin: 0 !important;
+  line-height: 1.25 !important;
+}
+.lib-pagehead__inner>p {
+  margin: 0 !important;
+}
+.lib-page__content.fixed-page-frame__content {
+  padding-top: 16px !important;
+}
+.lib-lessonhead:not(.bac-lib-page *) {
+  padding-top: 6px !important;
+  padding-bottom: 10px !important;
+}
+.grade-lesson-page>div.mx-auto {
+  padding-top: 10px !important;
+}
+.grade-lesson-frame {
+  padding-top: 12px !important;
+}
+.qbg-hero {
+  padding-top: 10px !important;
+  padding-bottom: 24px !important;
+}
+.qbg-hero h1 {
+  margin-top: 2px !important;
+  margin-bottom: 2px !important;
+}
+.qbg-stats {
+  margin-top: 10px !important;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
