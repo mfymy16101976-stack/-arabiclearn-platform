@@ -35195,6 +35195,53 @@ header.platform-header .lib-user {
     text-align: center !important;
   }
 }
+.rm .rm-panel {
+  background: radial-gradient(circle at 85% 0%,rgba(214,176,106,.22),transparent 45%),linear-gradient(160deg,#4e3423 0%,#6f4e37 55%,#45301f 100%) !important;
+  border: 2px solid #d6b06a !important;
+  border-top: 6px solid #d6b06a !important;
+}
+.rm-qhead .rm-lv {
+  color: #f6d77a;
+}
+.rm-qhead .rm-count {
+  color: #efe0cc;
+}
+.rm-bar {
+  background: rgba(255,255,255,.16);
+}
+.rm-prompt {
+  color: #fff8ec;
+}
+.rm-opt {
+  background: #fffaf0;
+}
+.rm-opts {
+  grid-template-columns: 1fr 1fr;
+}
+.rm-opt {
+  min-height: 64px;
+}
+@media (max-width:600px) {
+  .rm-opts {
+    grid-template-columns: 1fr;
+  }
+}
+.rm .rm-panel .rm-box {
+  color: #1f2a44;
+}
+.rm .rm-panel .rm-master {
+  color: #f6d77a;
+}
+.rm .rm-result h2,.rm .rm-result p {
+  color: #fff8ec;
+}
+.rm .rm-result .rm-score {
+  color: #f6d77a;
+}
+.rm .rm-panel.rm-result h2 {
+  color: #f6d77a !important;
+  font-size: 1.6rem;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
