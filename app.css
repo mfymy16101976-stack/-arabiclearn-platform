@@ -36157,6 +36157,29 @@ header.platform-header .lib-user {
 .ip-toggle span {
   font-size: 1.15rem;
 }
+.ip-classic {
+  display: block;
+  margin: 0 0 14px;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: #fff8e6;
+  border: 1.5px dashed #c08a1e;
+  color: #6b4c10;
+  font-weight: 700;
+  text-align: center;
+  text-decoration: none;
+}
+.ip-classic:hover {
+  background: #c08a1e;
+  color: #fff;
+}
+.imm-rt span {
+  display: block;
+  font-size: .72rem !important;
+  line-height: 1.4;
+  max-width: 140px;
+  margin: 2px auto 0;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
