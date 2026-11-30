@@ -9390,6 +9390,9 @@
     .sm\:grid-cols-\[1fr_auto\] {
       grid-template-columns: 1fr auto;
     }
+    .sm\:grid-cols-\[auto_1fr_1fr\] {
+      grid-template-columns: auto 1fr 1fr;
+    }
     .sm\:grid-rows-2 {
       grid-template-rows: repeat(2, minmax(0, 1fr));
     }
@@ -35434,6 +35437,68 @@ header.platform-header .lib-user {
   border-radius: 999px;
   padding: 10px 22px;
   font-weight: 900;
+}
+.qbq-head {
+  padding: 14px 18px 12px !important;
+}
+.qbq-head>div:first-child {
+  flex-direction: column !important;
+  align-items: stretch !important;
+  gap: 10px !important;
+}
+.qbq-head>div:first-child>* {
+  width: 100%;
+}
+.qbq-head>div:first-child>div {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: center;
+  gap: 8px !important;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(214,176,106,.55);
+}
+.qbq-head>div:first-child>div * {
+  flex-shrink: 0;
+}
+.qbq-head [data-slot="card-title"],.qbq-head h3:first-child {
+  font-family: "El Messiri","Noto Naskh Arabic",serif;
+}
+.atqan-activity-shell:has(>.qbq-head) {
+  padding-top: 0 !important;
+  gap: 0 !important;
+  overflow: hidden;
+}
+.qbq-head {
+  padding: 14px 18px 12px !important;
+  gap: 0 !important;
+}
+.qbq-head [data-slot="card-title"] {
+  border: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+}
+.qbq-tools>*,.qbq-tools>div {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  width: auto !important;
+  margin: 0 !important;
+}
+.qbq-tools button {
+  height: 34px !important;
+  min-height: 34px !important;
+  padding: 0 12px !important;
+  border-radius: 999px !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  box-shadow: none !important;
+}
+.qbq-tools {
+  gap: 8px !important;
+}
+.qbq-student {
+  border-width: 1.5px !important;
 }
 @property --tw-border-spacing-x {
   syntax: "<length>";
