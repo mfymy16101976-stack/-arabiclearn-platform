@@ -35591,6 +35591,26 @@ header.platform-header .lib-user {
 .qbg-stats {
   margin-top: 10px !important;
 }
+:is(.grade-lesson-frame,.lib-page__content) .min-h-screen {
+  min-height: 0 !important;
+  padding-bottom: 12px !important;
+}
+:is(.grade-lesson-frame,.lib-page__content) :is(main,div).container {
+  padding-top: 6px !important;
+  padding-bottom: 6px !important;
+}
+:is(.grade-lesson-frame,.lib-page__content) .space-y-8>:not(:last-child) {
+  margin-bottom: 20px !important;
+}
+:is(.grade-lesson-frame,.lib-page__content) .space-y-8>:not(:first-child) {
+  margin-top: 0 !important;
+}
+.grade-lesson-frame.space-y-5>:not(:first-child) {
+  margin-top: 12px !important;
+}
+.grade-lesson-frame>aside {
+  margin-bottom: 0 !important;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
