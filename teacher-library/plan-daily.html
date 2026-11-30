@@ -219,6 +219,15 @@ html{overflow-x:hidden}
 .toc ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
 .dhead{margin-top:16px;padding:6px 12px;background:var(--gold-soft);border-radius:6px;font-family:var(--display);color:var(--gold);font-size:16px}
 .dhead:first-child{margin-top:0}
+.sktabs{flex-basis:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px;margin-top:6px}
+.skt{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 8px 10px;border:1.5px solid color-mix(in srgb,var(--c) 35%,transparent);border-radius:16px;background:linear-gradient(160deg,#fff,color-mix(in srgb,var(--c) 9%,#fff));color:var(--c);cursor:pointer;font:inherit;transition:transform .15s,box-shadow .15s;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+.skt:hover{transform:translateY(-2px);box-shadow:0 8px 18px color-mix(in srgb,var(--c) 25%,transparent)}
+.skt .ski{font-size:24px;line-height:1}.skt .skl{font-family:var(--display);font-size:15.5px;font-weight:700}
+.skt .skn{position:absolute;top:6px;inset-inline-start:8px;min-width:22px;height:22px;border-radius:11px;background:color-mix(in srgb,var(--c) 14%,#fff);font-size:12px;font-weight:700;display:grid;place-items:center;padding:0 5px}
+.skt[aria-selected="true"]{background:var(--c);color:#fff;border-color:var(--c);box-shadow:0 8px 20px color-mix(in srgb,var(--c) 40%,transparent);outline:2px solid var(--gold);outline-offset:2px}
+.skt[aria-selected="true"] .skn{background:rgba(255,255,255,.25);color:#fff}
+.skt.empty{opacity:.55}
+
 .trow{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:10px;align-items:center;padding-block:10px;border-bottom:1px solid var(--line)}
 .trow .num{font-family:var(--display);font-size:20px;color:var(--gold);text-align:center;font-variant-numeric:tabular-nums}
 .trow .mid{display:flex;align-items:baseline;gap:8px;min-width:0}
@@ -369,7 +378,7 @@ function book(){return [...plans.entries()].sort((a,b)=>(gIdx(a[1].grade)-gIdx(b
 const nextOrder=()=>Math.max(0,...[...plans.values()].map(p=>+p.order||0))+1;
 function latest(){return (sorted().find(([,p])=>isReady(p))||sorted()[0]||[])[1]||{};}
 function stateOf(id,p){const g=gen.get(id);if(g&&!g.err)return '<span class="pill gen">جارٍ التصميم…</span>';if(g&&g.err)return '<span class="pill err">تعذّر التصميم</span>';return isReady(p)?'<span class="pill ready">مكتمل</span>':'<span class="pill pending">بانتظار التصميم</span>';}
-let tocG=null,tocT=0;
+let tocG=null,tocT=0,tocD="";
 function renderLib(){
   const all=book(),L=latest(),sh=$("#shelf");
   $("#cTeacher").textContent=L.teacher||"محمد السيد محمد";$("#cPrincipal").textContent=L.principal||"أ / مريم عبيد عيسى الغربي";
@@ -379,18 +388,25 @@ function renderLib(){
   if(!$("#a_grade").value&&(tocG||L.grade))$("#a_grade").value=tocG&&tocG!=="بلا صف"?tocG:L.grade;
   $("#libCount").textContent=!loaded?"جارٍ فتح الكتاب…":(all.length?("يضم "+all.length+" درسًا · "+ready+" تخطيطًا مكتملًا"):"كتاب جديد بلا دروس بعد");
   const idx=new Map(all.map(([id],i)=>[id,i]));
-  const list=all.filter(([,p])=>(p.grade||"بلا صف")===tocG&&(!tocT||+p.term===tocT));
+  const list0=all.filter(([,p])=>(p.grade||"بلا صف")===tocG&&(!tocT||+p.term===tocT));
+  const domOf=p=>DOMAINS.includes(p.domain)?p.domain:"دروس أخرى";
+  const SK=[["","كل المهارات","📚","#1d5c45"],["القراءة","القراءة","📖","#0f766e"],["الاستماع","الاستماع","🎧","#245a8c"],["المحادثة","المحادثة","🗣️","#5b4a9e"],["الكتابة","الكتابة","✍️","#a4561c"],["النحو","النحو","🧩","#2f6b2f"],["البلاغة","البلاغة","✨","#b8862b"],["المراجعة","المراجعة","🔁","#475569"]];
+  if(list0.some(([,p])=>domOf(p)==="دروس أخرى"))SK.push(["دروس أخرى","دروس أخرى","📎","#64748b"]);
+  const cntD=d=>d?list0.filter(([,p])=>domOf(p)===d).length:list0.length;
+  const list=tocD?list0.filter(([,p])=>domOf(p)===tocD):list0;
   const pend=all.filter(([id,p])=>!isReady(p)&&!gen.has(id));
   const exp=list.filter(([,p])=>isReady(p));
   $("#tocFilt").innerHTML=gs.length?'<div class="seg" role="group" aria-label="الصف">'+gs.map(g=>'<button type="button" class="segb" data-g="'+esc(g)+'" aria-pressed="'+(g===tocG)+'">'+esc(g)+'</button>').join("")+'</div><div class="seg" role="group" aria-label="الفصل الدراسي">'+["كل الفصول","الفصل الأول","الفصل الثاني","الفصل الثالث"].map((t,i)=>'<button type="button" class="segb" data-t="'+i+'" aria-pressed="'+(i===tocT)+'">'+t+'</button>').join("")+'</div>':'';
+  if(gs.length)$("#tocFilt").insertAdjacentHTML("beforeend",'<div class="sktabs" role="tablist" aria-label="المهارات">'+SK.map(([d,l,ic,c])=>{const n=cntD(d);return '<button type="button" role="tab" class="skt'+(n?'':' empty')+'" data-d="'+esc(d)+'" aria-selected="'+(d===tocD)+'" style="--c:'+c+'"><span class="ski">'+ic+'</span><span class="skl">'+esc(l)+'</span><span class="skn">'+n+'</span></button>';}).join("")+'</div>');
+  $("#tocFilt").querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{tocD=b.dataset.d;renderLib();});
   $("#tocFilt").querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{tocG=b.dataset.g;renderLib();});
   $("#tocFilt").querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{tocT=+b.dataset.t;renderLib();});
-  const scope=esc((tocG||"")+(tocT?" · "+TERMS[tocT-1]:""));
+  const scope=esc((tocG||"")+(tocT?" · "+TERMS[tocT-1]:"")+(tocD?" · "+tocD:""));
   $("#tocBar").innerHTML=(downloads&&exp.length?'<button class="btn primary" type="button" id="pdfAll">تنزيل '+scope+' PDF ('+exp.length+')</button><button class="btn" type="button" id="htmlAll">نسخة HTML للطباعة</button>':'')+(canWrite?'<a class="btn" href="#new">+ تخطيط يدوي</a>':'')+(canWrite&&sample&&pend.length>1?'<button class="btn" type="button" id="allBtn">صمّم كل الدروس المنتظرة ('+pend.length+')</button>':'')+(canWrite&&!sample&&pend.length?'<span class="status">التصميم التلقائي غير متاح في هذا العرض؛ يمكنك كتابة التخطيط يدويًا.</span>':'')+'<span class="status" id="tocStatus" aria-live="polite"></span>';
   const ab=$("#allBtn");if(ab)ab.onclick=()=>designAll(pend.map(x=>x[0]));
   const sayT=t=>{const e=$("#tocStatus");if(e)e.textContent=t;};
   const meta={grade:tocG||"",term:tocT?TERMS[tocT-1]:"الفصول الدراسية الثلاثة",teacher:L.teacher||"",principal:L.principal||""};
-  const fname="ملف التخطيط الدرسي - "+(tocG||"")+(tocT?" - "+TERMS[tocT-1]:"");
+  const fname="ملف التخطيط الدرسي - "+(tocG||"")+(tocT?" - "+TERMS[tocT-1]:"")+(tocD?" - "+tocD:"");
   const pa=$("#pdfAll");if(pa)pa.onclick=()=>exportPlans(exp,fname,meta,"pdf",sayT);
   const ha=$("#htmlAll");if(ha)ha.onclick=()=>exportPlans(exp,fname,meta,"html",sayT);
   $("#adder").hidden=!canWrite||!db;
