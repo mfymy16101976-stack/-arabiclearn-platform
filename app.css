@@ -35356,6 +35356,85 @@ header.platform-header .lib-user {
 .question-bank-question-card .bg-amber-500 {
   background: #d6b06a !important;
 }
+.qbm {
+  margin-top: 14px;
+}
+.qbm-rail {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 6px 2px 14px;
+  scrollbar-width: thin;
+}
+.qbm-tab {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 6px 16px 6px 8px;
+  border-radius: 999px;
+  background: #fffdf7;
+  border: 2px solid #e3d3a6;
+  color: #1f2a44;
+  font-weight: 800;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 4px 10px -6px rgba(0,0,0,.25);
+  transition: transform .15s;
+}
+.qbm-tab:hover {
+  transform: translateY(-2px);
+}
+.qbm-tab__n {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #f1ead6;
+  color: #5b4a1e;
+  font-size: .85rem;
+}
+.qbm-tab[data-kind="guide"] {
+  border-color: #d6b06a;
+  background: #fff8e6;
+}
+.qbm-tab.on {
+  background: linear-gradient(135deg,#4e3423,#6f4e37);
+  color: #fff8ec;
+  border-color: #d6b06a;
+  outline: 2px solid #d6b06a;
+  outline-offset: 2px;
+}
+.qbm-tab.on .qbm-tab__n {
+  background: #f6d77a;
+  color: #3b2416;
+}
+.qbm-frame {
+  height: calc(100dvh - 170px);
+}
+.qbm-bac {
+  padding: 22px;
+  border-radius: 22px;
+  background: var(--mc-bg);
+  border: 2px solid #d6b06a;
+  color: #fff8ec;
+  text-align: center;
+}
+.qbm-bac b {
+  font-size: 1.3rem;
+  color: #f6d77a;
+}
+.qbm-go {
+  display: inline-block;
+  margin-top: 10px;
+  background: #f6d77a;
+  color: #3b2416;
+  border-radius: 999px;
+  padding: 10px 22px;
+  font-weight: 900;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
