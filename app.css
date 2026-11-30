@@ -35723,6 +35723,34 @@ header.platform-header .lib-user {
 .ip-sec h2,.ip-sum h2 {
   color: #0b3d3a !important;
 }
+.exm-card .exm-passage {
+  border: 2px solid #8cc8ee !important;
+  border-radius: 18px !important;
+  background: #e6f4ff !important;
+}
+.exm-card .exm-passage summary {
+  background: #cfe9fb !important;
+  color: #0b2540 !important;
+}
+.exm-card .ex-passage,.exm-card .ex-quotes,.exm-card .ex-quote {
+  background: linear-gradient(180deg,#eef8ff,#dcefff) !important;
+  border-color: #9fd0f0 !important;
+}
+.exm-card :is(.ex-passage,.ex-quotes,.ex-quote,.exm-passage) :is(p,span,div,b,strong,em,i,small,li,h3,h4,figcaption) {
+  color: #0b2540 !important;
+  opacity: 1 !important;
+}
+.exm-card .ex-passage p {
+  font-size: 1.06rem;
+  line-height: 2.1;
+}
+.exm-card .exm-meta,.exm-card .exm-meta * {
+  color: #f6d77a !important;
+  opacity: 1 !important;
+}
+.exm-card .exm-model,.exm-card .exm-model * {
+  color: #1f2937;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
