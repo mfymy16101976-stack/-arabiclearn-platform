@@ -219,14 +219,14 @@ html{overflow-x:hidden}
 .toc ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
 .dhead{margin-top:16px;padding:6px 12px;background:var(--gold-soft);border-radius:6px;font-family:var(--display);color:var(--gold);font-size:16px}
 .dhead:first-child{margin-top:0}
-.sktabs{flex-basis:100%;display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:10px;margin-top:6px}
-.skt{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 8px 10px;border:1.5px solid color-mix(in srgb,var(--c) 35%,transparent);border-radius:16px;background:linear-gradient(160deg,#fff,color-mix(in srgb,var(--c) 9%,#fff));color:var(--c);cursor:pointer;font:inherit;transition:transform .15s,box-shadow .15s;box-shadow:0 2px 6px rgba(0,0,0,.05)}
-.skt:hover{transform:translateY(-2px);box-shadow:0 8px 18px color-mix(in srgb,var(--c) 25%,transparent)}
-.skt .ski{font-size:24px;line-height:1}.skt .skl{font-family:var(--display);font-size:15.5px;font-weight:700}
-.skt .skn{position:absolute;top:6px;inset-inline-start:8px;min-width:22px;height:22px;border-radius:11px;background:color-mix(in srgb,var(--c) 14%,#fff);font-size:12px;font-weight:700;display:grid;place-items:center;padding:0 5px}
-.skt[aria-selected="true"]{background:var(--c);color:#fff;border-color:var(--c);box-shadow:0 8px 20px color-mix(in srgb,var(--c) 40%,transparent);outline:2px solid var(--gold);outline-offset:2px}
-.skt[aria-selected="true"] .skn{background:rgba(255,255,255,.25);color:#fff}
-.skt.empty{opacity:.55}
+.sktabs{flex-basis:100%;width:100%;display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.skt{position:relative;flex:1 1 96px;min-width:96px;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 8px 10px;border:2px solid var(--c);border-radius:16px;background:var(--s);color:var(--c);cursor:pointer;font:inherit;transition:transform .15s,box-shadow .15s;box-shadow:0 3px 8px rgba(0,0,0,.08)}
+.skt:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.15)}
+.skt .ski{font-size:24px;line-height:1}.skt .skl{font-family:var(--display);font-size:15.5px;font-weight:700;color:var(--c)}
+.skt .skn{position:absolute;top:6px;inset-inline-start:8px;min-width:22px;height:22px;border-radius:11px;background:#fff;border:1px solid var(--c);font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 5px;color:var(--c)}
+.skt[aria-selected="true"]{background:var(--c);color:#fff;box-shadow:0 8px 20px rgba(0,0,0,.22);outline:3px solid var(--gold);outline-offset:2px}
+.skt[aria-selected="true"] .skl{color:#fff}
+.skt[aria-selected="true"] .skn{background:rgba(255,255,255,.25);color:#fff;border-color:#fff}
 
 .trow{display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:10px;align-items:center;padding-block:10px;border-bottom:1px solid var(--line)}
 .trow .num{font-family:var(--display);font-size:20px;color:var(--gold);text-align:center;font-variant-numeric:tabular-nums}
@@ -390,14 +390,14 @@ function renderLib(){
   const idx=new Map(all.map(([id],i)=>[id,i]));
   const list0=all.filter(([,p])=>(p.grade||"بلا صف")===tocG&&(!tocT||+p.term===tocT));
   const domOf=p=>DOMAINS.includes(p.domain)?p.domain:"دروس أخرى";
-  const SK=[["","كل المهارات","📚","#1d5c45"],["القراءة","القراءة","📖","#0f766e"],["الاستماع","الاستماع","🎧","#245a8c"],["المحادثة","المحادثة","🗣️","#5b4a9e"],["الكتابة","الكتابة","✍️","#a4561c"],["النحو","النحو","🧩","#2f6b2f"],["البلاغة","البلاغة","✨","#b8862b"],["المراجعة","المراجعة","🔁","#475569"]];
-  if(list0.some(([,p])=>domOf(p)==="دروس أخرى"))SK.push(["دروس أخرى","دروس أخرى","📎","#64748b"]);
+  const SK=[["","كل المهارات","📚","#1d5c45","#e3f0ea"],["القراءة","القراءة","📖","#0f766e","#dff3f0"],["الاستماع","الاستماع","🎧","#245a8c","#e1ebf6"],["المحادثة","المحادثة","🗣️","#5b4a9e","#ebe7f6"],["الكتابة","الكتابة","✍️","#a4561c","#f8eadf"],["النحو","النحو","🧩","#2f6b2f","#e4f1e1"],["البلاغة","البلاغة","✨","#9a6d14","#f7eed8"],["المراجعة","المراجعة","🔁","#475569","#e8ecf1"]];
+  if(list0.some(([,p])=>domOf(p)==="دروس أخرى"))SK.push(["دروس أخرى","دروس أخرى","📎","#64748b","#eceff3"]);
   const cntD=d=>d?list0.filter(([,p])=>domOf(p)===d).length:list0.length;
   const list=tocD?list0.filter(([,p])=>domOf(p)===tocD):list0;
   const pend=all.filter(([id,p])=>!isReady(p)&&!gen.has(id));
   const exp=list.filter(([,p])=>isReady(p));
   $("#tocFilt").innerHTML=gs.length?'<div class="seg" role="group" aria-label="الصف">'+gs.map(g=>'<button type="button" class="segb" data-g="'+esc(g)+'" aria-pressed="'+(g===tocG)+'">'+esc(g)+'</button>').join("")+'</div><div class="seg" role="group" aria-label="الفصل الدراسي">'+["كل الفصول","الفصل الأول","الفصل الثاني","الفصل الثالث"].map((t,i)=>'<button type="button" class="segb" data-t="'+i+'" aria-pressed="'+(i===tocT)+'">'+t+'</button>').join("")+'</div>':'';
-  if(gs.length)$("#tocFilt").insertAdjacentHTML("beforeend",'<div class="sktabs" role="tablist" aria-label="المهارات">'+SK.map(([d,l,ic,c])=>{const n=cntD(d);return '<button type="button" role="tab" class="skt'+(n?'':' empty')+'" data-d="'+esc(d)+'" aria-selected="'+(d===tocD)+'" style="--c:'+c+'"><span class="ski">'+ic+'</span><span class="skl">'+esc(l)+'</span><span class="skn">'+n+'</span></button>';}).join("")+'</div>');
+  if(gs.length)$("#tocFilt").insertAdjacentHTML("beforeend",'<div class="sktabs" role="tablist" aria-label="المهارات">'+SK.map(([d,l,ic,c,s])=>{const n=cntD(d);return '<button type="button" role="tab" class="skt" data-d="'+esc(d)+'" aria-selected="'+(d===tocD)+'" style="--c:'+c+';--s:'+s+'"><span class="ski">'+ic+'</span><span class="skl">'+esc(l)+'</span><span class="skn">'+n+'</span></button>';}).join("")+'</div>');
   $("#tocFilt").querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>{tocD=b.dataset.d;renderLib();});
   $("#tocFilt").querySelectorAll("[data-g]").forEach(b=>b.onclick=()=>{tocG=b.dataset.g;renderLib();});
   $("#tocFilt").querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{tocT=+b.dataset.t;renderLib();});
