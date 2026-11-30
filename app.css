@@ -36135,6 +36135,28 @@ header.platform-header .lib-user {
   font-size: 1.18rem !important;
   line-height: 1.4 !important;
 }
+.ip-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin: 0 auto 16px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  border: 2px solid #c08a1e;
+  background: linear-gradient(135deg,#073b3a,#0b5d5b);
+  color: #f8dc8e;
+  font: 700 1rem "El Messiri",serif;
+  cursor: pointer;
+  box-shadow: 0 10px 20px -14px rgba(7,59,58,.8);
+}
+.ip-toggle:hover {
+  background: linear-gradient(135deg,#c08a1e,#d4a032);
+  color: #2b1d02;
+}
+.ip-toggle span {
+  font-size: 1.15rem;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
