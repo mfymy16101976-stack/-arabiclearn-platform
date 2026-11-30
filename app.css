@@ -35500,6 +35500,40 @@ header.platform-header .lib-user {
 .qbq-student {
   border-width: 1.5px !important;
 }
+:root {
+  --atq-teal: #0b5d5b;
+  --atq-teal-d: #073b3a;
+  --atq-gold1: #c08a1e;
+  --atq-gold2: #d4a032;
+  --atq-gold-ink: #2b1d02;
+}
+:is(.qbg-tabs,.qbh-switch,.ex-modes,[data-slot="tabs-list"]:not(.grade-lesson-page[data-skill-color] *)) {
+  background: linear-gradient(135deg,var(--atq-teal-d),var(--atq-teal)) !important;
+  border: 1px solid rgba(246,210,122,.35) !important;
+  box-shadow: 0 10px 24px rgba(7,59,58,.22) !important;
+}
+:is(.qbg-tabs,.qbh-switch,.ex-modes) button:not([data-on="true"]),[data-slot="tabs-list"]:not(.grade-lesson-page[data-skill-color] *) [data-slot="tabs-trigger"]:not([data-state="active"]) {
+  color: #e3f3ef !important;
+  background: transparent !important;
+  border-color: transparent !important;
+}
+:is(.qbg-tabs,.qbh-switch,.ex-modes) button:not([data-on="true"]):hover,[data-slot="tabs-list"]:not(.grade-lesson-page[data-skill-color] *) [data-slot="tabs-trigger"]:not([data-state="active"]):hover {
+  background: rgba(255,255,255,.1) !important;
+}
+:is(.qbg-tabs,.qbh-switch,.ex-modes) button[data-on="true"],[data-slot="tabs-list"]:not(.grade-lesson-page[data-skill-color] *) [data-slot="tabs-trigger"][data-state="active"],.mx-chip[data-on="true"] {
+  background: linear-gradient(135deg,var(--atq-gold1),var(--atq-gold2)) !important;
+  color: var(--atq-gold-ink) !important;
+  border-color: #f6d27a !important;
+  box-shadow: 0 6px 16px rgba(192,138,30,.35) !important;
+}
+.qbg-tabs button:not([data-on="true"]) .qbg-tabs__n {
+  background: rgba(255,255,255,.16);
+  color: #fff4d6;
+}
+.qbg-tabs button[data-on="true"] .qbg-tabs__n {
+  background: #fff8e6;
+  color: #6b4a0c;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
