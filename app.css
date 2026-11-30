@@ -34788,6 +34788,347 @@ header.platform-header .lib-user {
   height: auto !important;
   min-height: 0;
 }
+.rm .rm-hero h1 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.rm-prog {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+}
+.rm-prog span {
+  width: 34px;
+  height: 8px;
+  border-radius: 99px;
+  background: rgba(255,255,255,.2);
+}
+.rm-prog span.open {
+  background: rgba(246,215,122,.45);
+}
+.rm-prog span.on {
+  background: #f6d77a;
+}
+.rm-prog b {
+  margin-inline-start: 8px;
+  color: #f6d77a;
+  font-size: .9rem;
+}
+.rm-steps {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 14px 2px 12px;
+  scrollbar-width: none;
+}
+.rm-steps::-webkit-scrollbar {
+  display: none;
+}
+.rm-step {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px 7px 10px;
+  border-radius: 999px;
+  background: #fffdf7;
+  border: 2px solid #e3d3a6;
+  font-weight: 800;
+  color: #1f2a44;
+  cursor: pointer;
+  font-family: inherit;
+}
+.rm-step i {
+  font-style: normal;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #f1ead6;
+  color: #5b4a1e;
+  font-size: .85rem;
+}
+.rm-step.done i {
+  background: #0f766e;
+  color: #fff;
+}
+.rm-step.cur {
+  background: linear-gradient(135deg,#0b5d5a,#073f43);
+  color: #fff;
+  border-color: #d6b06a;
+}
+.rm-step.cur i {
+  background: #f6d77a;
+  color: #073f43;
+}
+.rm-step:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+.rm-panel {
+  background: linear-gradient(180deg,#fffdf8,#fff);
+  border: 2px solid #ead9ab;
+  border-top: 6px solid #7c3aed;
+  border-radius: 24px;
+  padding: 20px;
+  box-shadow: 0 20px 40px -28px rgba(7,63,67,.55);
+}
+.rm-cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(280px,1fr));
+  gap: 14px;
+}
+.rm-box {
+  background: #fff;
+  border: 1.5px solid #eee3c4;
+  border-radius: 18px;
+  padding: 16px;
+}
+.rm-box h2 {
+  margin: 0 0 10px;
+  font-family: "El Messiri","Noto Naskh Arabic",serif;
+  font-size: 1.2rem;
+  color: #5b21b6;
+}
+.rm-can,.rm-strat {
+  margin: 0;
+  padding-inline-start: 22px;
+  line-height: 2;
+}
+.rm-can li::marker {
+  content: "✔  ";
+  color: #0f766e;
+}
+.rm-strat li::marker {
+  color: #b8862b;
+  font-weight: 900;
+}
+.rm-model {
+  margin-top: 14px;
+}
+.rm-pass {
+  margin: 10px 0;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: #faf6ea;
+  border-inline-start: 5px solid #b8862b;
+  font-size: 1.08rem;
+  line-height: 2.1;
+  white-space: pre-line;
+  color: #1b2533;
+}
+.rm-pass.verse {
+  font-family: "Amiri","Noto Naskh Arabic",serif;
+  font-size: 1.2rem;
+  text-align: center;
+  border-inline-start: 0;
+  border: 2px solid #e6d29a;
+  background: linear-gradient(180deg,#fffaf0,#faf3df);
+}
+.rm-pass cite {
+  display: block;
+  margin-top: 6px;
+  font-style: normal;
+  font-size: .82rem;
+  color: #8a6d2b;
+  font-family: "Noto Naskh Arabic",sans-serif;
+  text-align: left;
+}
+.rm-mq,.rm-ma {
+  margin: 6px 0;
+}
+.rm-ma {
+  color: #0f766e;
+  font-weight: 700;
+}
+.rm-why {
+  margin: 8px 0 0;
+  background: #f3f0fb;
+  border-radius: 12px;
+  padding: 10px 12px;
+  color: #3b2a6b;
+}
+.rm-cta {
+  margin-top: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: linear-gradient(135deg,#0b5d5a,#073f43);
+  color: #fff;
+  border: 2px solid #d6b06a;
+  border-radius: 999px;
+  padding: 10px 22px;
+  font-weight: 900;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 10px 18px -12px rgba(7,63,67,.9);
+}
+.rm-btn {
+  margin-top: 16px;
+  background: #fff;
+  color: #073f43;
+  border: 2px solid #d6b06a;
+  border-radius: 999px;
+  padding: 10px 20px;
+  font-weight: 800;
+  font-family: inherit;
+  cursor: pointer;
+}
+.rm-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+}
+.rm-master {
+  margin-top: 12px;
+  font-weight: 800;
+  color: #0f766e;
+}
+.rm-qhead {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-weight: 800;
+}
+.rm-lv {
+  color: #5b21b6;
+}
+.rm-count {
+  color: #64748b;
+}
+.rm-bar {
+  height: 8px;
+  border-radius: 99px;
+  background: #efe8d4;
+  margin: 10px 0 4px;
+  overflow: hidden;
+}
+.rm-bar span {
+  display: block;
+  height: 100%;
+  background: linear-gradient(90deg,#d6b06a,#0f766e);
+  transition: width .3s;
+}
+.rm-prompt {
+  font-size: 1.15rem;
+  margin: 14px 0 10px;
+  color: #132131;
+  line-height: 1.9;
+}
+.rm-hard {
+  display: inline-block;
+  margin-inline-end: 8px;
+  font-size: .78rem;
+  background: #fff4d6;
+  color: #8a5a00;
+  border: 1px solid #e9c46a;
+  border-radius: 999px;
+  padding: 2px 10px;
+  vertical-align: middle;
+}
+.rm-opts {
+  display: grid;
+  gap: 10px;
+}
+.rm-opt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-align: right;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: #fff;
+  border: 2px solid #e8dcc0;
+  font-size: 1.02rem;
+  font-family: inherit;
+  cursor: pointer;
+  color: #1f2a44;
+  transition: border-color .15s,transform .15s;
+}
+.rm-opt:hover:not(:disabled) {
+  border-color: #0f766e;
+  transform: translateX(-2px);
+}
+.rm-opt b {
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #f4eedc;
+  color: #7a5a12;
+}
+.rm-opt.right {
+  border-color: #15803d;
+  background: #eefaf0;
+}
+.rm-opt.right b {
+  background: #15803d;
+  color: #fff;
+}
+.rm-opt.wrong {
+  border-color: #b91c1c;
+  background: #fdf0ee;
+}
+.rm-opt.wrong b {
+  background: #b91c1c;
+  color: #fff;
+}
+.rm-opt.dim {
+  opacity: .55;
+}
+.rm-fb {
+  margin-top: 14px;
+  border-radius: 16px;
+  padding: 14px 16px;
+}
+.rm-fb.ok {
+  background: #eefaf0;
+  border: 1.5px solid #86d19a;
+}
+.rm-fb.no {
+  background: #fdf3ee;
+  border: 1.5px solid #f0b19c;
+}
+.rm-fb b {
+  display: block;
+  margin-bottom: 4px;
+}
+.rm-fb.ok b {
+  color: #15803d;
+}
+.rm-fb.no b {
+  color: #b91c1c;
+}
+.rm-fb p {
+  margin: 0;
+  line-height: 1.9;
+}
+.rm-result {
+  text-align: center;
+}
+.rm-badge {
+  font-size: 56px;
+}
+.rm-result h2 {
+  font-family: "El Messiri",serif;
+  margin: 6px 0;
+}
+.rm-score {
+  font-size: 2rem;
+  font-weight: 900;
+  color: #0f766e;
+  margin: 4px 0;
+}
+.rm-result.fail .rm-score {
+  color: #b45309;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
