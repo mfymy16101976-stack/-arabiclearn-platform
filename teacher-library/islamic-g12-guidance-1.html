@@ -69,7 +69,7 @@ tr:nth-child(even) td{background:#fdf9ef}
 .lessons button.done{border-color:#16a34a}
 .lestop{margin:-4px -6px 14px;padding:10px;border-radius:18px;background:rgba(255,255,255,.06);border:1px dashed rgba(246,215,122,.5)}
 .lestop-t{margin:0 4px 8px;font:700 .9rem "El Messiri",serif;color:#f6d77a}
-.lessons{grid-template-columns:repeat(auto-fill,minmax(108px,1fr))!important}
+.lessons{display:flex!important;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 2px 12px!important;scrollbar-width:thin;scrollbar-color:#d4a032 rgba(255,255,255,.15)}.lessons::-webkit-scrollbar{height:8px}.lessons::-webkit-scrollbar-thumb{background:#d4a032;border-radius:99px}.lessons::-webkit-scrollbar-track{background:rgba(255,255,255,.12);border-radius:99px}.lessons button{flex:0 0 132px;scroll-snap-align:start}
 .lessons button{align-items:center!important;text-align:center!important;min-height:104px;padding:8px 6px!important;background:rgba(255,255,255,.95)!important}
 .lessons button i{display:grid;place-items:center;width:46px;height:46px;margin-bottom:4px;border-radius:50%;font-style:normal;font-size:1.45rem;background:linear-gradient(135deg,#fff3d6,#f3dfae);border:2px solid #d4a032;box-shadow:0 4px 10px -6px rgba(0,0,0,.4)}
 .lessons button b{font:700 .8rem/1.5 "El Messiri",serif;color:#0b3d3a}
@@ -95,7 +95,7 @@ tr:nth-child(even) td{background:#fdf9ef}
 }
 </style></head><body><div class="wrap">
 <header class="hero">
- <div class="lestop"><div class="lestop-t">🧭 دروس الامتحان · اضغط أيقونة الدرس لحل أسئلته</div><div class="lessons" id="lessons"></div></div>
+ <div class="lestop"><div class="lestop-t">🧭 دروس الامتحان · اضغط أيقونة الدرس لحل أسئلته · مرّر الشريط لرؤية بقية الدروس ⟵</div><div class="lessons" id="lessons"></div></div>
  <small>نموذج امتحان استرشادي · الفصل الدراسي الأول 2026 – 2027</small>
  <h1>التربية الإسلامية · الصف الثاني عشر</h1>
  <p>وفق هيكل اختبار نهاية الفصل: 27 بندًا · 100 درجة · تطبيق إلكتروني · 120 دقيقة</p>
@@ -132,6 +132,7 @@ const LES=[];Q.forEach(it=>{let g=LES.find(x=>x.t===it.les);if(!g){g={t:it.les,u
 let lesson=0,cur=0,showKey=false;
 function drawLessons(){const el=document.getElementById('lessons');el.innerHTML=LES.map((g,i)=>{const done=g.items.every(k=>Q[k].pick!=null);const nums=g.items.map(k=>Q[k].n);return '<button type="button" aria-pressed="'+(i===lesson)+'" class="'+(done?'done':'')+'" title="'+g.t+'"><i aria-hidden="true">'+(ICON[g.t]||'📘')+'</i><b>'+g.t.replace(/ –.*$/,'').replace(' وضوابطه في الإسلام','')+'</b><small>البنود '+nums[0]+(nums.length>1?'–'+nums[nums.length-1]:'')+' · '+g.items.reduce((a,k)=>a+Q[k].m,0)+' د</small></button>';}).join('');
  [...el.children].forEach((b,i)=>b.onclick=()=>{lesson=i;cur=LES[i].items[0];draw();});
+ const act=el.children[lesson];if(act&&act.scrollIntoView)act.scrollIntoView({block:'nearest',inline:'center'});
  const g=LES[lesson];const ok=g.items.filter(k=>Q[k].pick===Q[k].a).length,an=g.items.filter(k=>Q[k].pick!=null).length;
  document.getElementById('lessonhead').innerHTML='الدرس '+(lesson+1)+': '+g.t+'<span>'+an+' / '+g.items.length+' مُجاب · الصحيح '+ok+'</span>';}
 const nav=document.getElementById('nav'),card=document.getElementById('card');
