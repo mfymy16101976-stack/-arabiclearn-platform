@@ -36318,7 +36318,7 @@ header.platform-header .lib-user {
 .ex-main {
   min-width: 0;
 }
-@media (max-width:760px) {
+@media (max-width:739px) {
   .ex-layout {
     grid-template-columns: 1fr;
   }
@@ -36338,7 +36338,7 @@ header.platform-header .lib-user {
     display: block;
   }
 }
-@media screen and (min-width:980px) {
+@media screen and (min-width:740px) {
   .t2:has(>.t2-tabs:not(.lib-book__hidden-tabs)) {
     display: grid;
     grid-template-columns: 200px minmax(0,1fr);
@@ -36397,7 +36397,7 @@ header.platform-header .lib-user {
     top: auto !important;
   }
 }
-@media screen and (min-width:980px) {
+@media screen and (min-width:740px) {
   .t2>.t2-tabs {
     position: relative !important;
     top: auto !important;
@@ -37042,7 +37042,7 @@ header.platform-header .lib-user {
 .lx-lesson [data-testid]>section:first-child[class*="bg-gradient"] {
   display: none !important;
 }
-@media screen and (min-width:980px) {
+@media screen and (min-width:740px) {
   .lx-lesson [data-testid]:has(>nav) {
     display: grid !important;
     grid-template-columns: 210px minmax(0,1fr);
@@ -37093,6 +37093,21 @@ header.platform-header .lib-user {
 }
 .lx-lesson [data-testid]>div[class*="rounded"],.lx-lesson [data-testid]>section[class*="rounded"] {
   border-color: #d6b06a !important;
+}
+.lx-lesson [data-testid]>nav button {
+  border: 0 !important;
+  border-radius: 14px !important;
+}
+@media screen and (min-width:740px) and (max-width:979px) {
+  .t2:has(>.t2-tabs:not(.lib-book__hidden-tabs)),.lx-lesson [data-testid]:has(>nav) {
+    grid-template-columns: 170px minmax(0,1fr) !important;
+  }
+  .ex-layout {
+    grid-template-columns: 170px minmax(0,1fr) !important;
+  }
+  .lx-lesson [data-testid] [class*="grid-cols-2"],.lx-lesson [data-testid] [class*="grid-cols-3"] {
+    grid-template-columns: 1fr !important;
+  }
 }
 @property --tw-border-spacing-x {
   syntax: "<length>";
