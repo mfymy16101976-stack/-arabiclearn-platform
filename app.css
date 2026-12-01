@@ -36354,7 +36354,7 @@ header.platform-header .lib-user {
   }
   .t2>.t2-tabs:not(.lib-book__hidden-tabs) {
     grid-column: 1;
-    grid-row: 1/span 30;
+    grid-row: 2/span 30;
     align-self: start;
     position: sticky;
     top: 84px;
@@ -36841,6 +36841,145 @@ header.platform-header .lib-user {
   box-shadow: none !important;
   border: 0 !important;
   font-size: 1.4rem !important;
+}
+.t2>.t2-hero.t2-lux {
+  display: block !important;
+  grid-column: 1/-1;
+  grid-row: 1;
+  position: relative;
+  overflow: hidden;
+  margin: 7px 7px 18px;
+  padding: 22px 26px !important;
+  border-radius: 24px !important;
+  color: #073b3a !important;
+  background: radial-gradient(circle at 12% 20%,rgba(255,255,255,.6),transparent 40%),linear-gradient(135deg,#e3f5f2,#bfe6e0 55%,#a6dad3) !important;
+  border: 0 !important;
+  box-shadow: 0 0 0 1px #8a6414,0 0 0 4px #d4a032,0 0 0 5px #f6d77a,0 0 0 7px #a87b1c,0 20px 40px -20px rgba(11,93,91,.5),inset 0 0 0 5px rgba(255,255,255,.55),inset 0 0 0 6.5px #c08a1e !important;
+}
+.t2-lux .t2-hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.t2-lux .t2-hero__meta span:first-child {
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: #0b5d5b;
+  color: #f6d77a;
+  font: 700 .85rem "El Messiri",serif;
+}
+.t2-lux .t2-hero__meta span+span {
+  display: none;
+}
+.t2-lux h2 {
+  margin: 8px 0 2px !important;
+  font: 700 2rem "El Messiri",serif !important;
+  color: #073b3a !important;
+}
+.t2-lux h2::after {
+  content: "";
+  display: block;
+  width: 220px;
+  height: 3px;
+  margin-top: 6px;
+  background: linear-gradient(90deg,#d4a032,#f6d77a,transparent);
+}
+.t2-lux p {
+  margin: 8px 0 0 !important;
+  font-size: 1.05rem;
+  line-height: 1.9;
+  color: #24524f !important;
+  max-width: 900px;
+}
+.t2-lux__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.t2-lux__chips span {
+  padding: 3px 12px;
+  border-radius: 999px;
+  border: 1px solid #c08a1e;
+  background: rgba(255,255,255,.6);
+  font-weight: 700;
+  font-size: .85rem;
+  color: #073b3a;
+}
+.t2-lux .t2-hero__back {
+  margin-top: 10px;
+  background: #0b5d5b !important;
+  color: #f6d77a !important;
+  border-radius: 999px;
+}
+@media (max-width:700px) {
+  .t2-lux h2 {
+    font-size: 1.5rem !important;
+  }
+}
+.t2 .t2-sec {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 4px 0 14px;
+  font: 700 1.35rem "El Messiri",serif;
+  color: #073b3a;
+}
+.t2 .t2-sec::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  background: linear-gradient(90deg,#d6b06a,transparent);
+}
+.t2 .t2-goals {
+  display: grid;
+  gap: 10px;
+}
+.t2 .t2-goal {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid #d9e6e1;
+  border-inline-start: 5px solid #c08a1e;
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: #1f2a44;
+}
+.t2 .t2-goal b {
+  display: grid;
+  place-items: center;
+  min-width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: linear-gradient(135deg,#0b5d5b,#17908a);
+  color: #f6d77a;
+  font-family: "El Messiri",serif;
+}
+.t2 .t2x-card__wm {
+  display: none !important;
+}
+.t2 .t2x-pt__n {
+  display: none !important;
+}
+.t2 .t2x-pt__c::before {
+  content: "◆";
+  color: #c08a1e;
+  margin-inline-end: 8px;
+}
+.t2 .t2x-pt__c {
+  display: block !important;
+}
+.t2 .t2x-pt__c b {
+  margin-inline-end: 4px;
+}
+.t2 .t2x-lead svg {
+  display: none;
+}
+.t2 .t2x-lead {
+  font-weight: 500;
 }
 @property --tw-border-spacing-x {
   syntax: "<length>";
