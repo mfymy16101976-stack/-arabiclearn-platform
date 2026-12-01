@@ -223,7 +223,7 @@ const idsOf=si=>Q.map((x,i)=>x.sec===si?i:-1).filter(i=>i>=0);
 function drawLessons(){const el=document.getElementById('lessons');el.innerHTML=D.secs.map((s,i)=>{const ids=idsOf(i);const done=ids.length&&ids.every(k=>isDone(Q[k]));const mm=ids.reduce((a,k)=>a+(Q[k].m||0),0);
   return '<button type="button" aria-pressed="'+(i===lesson)+'" class="'+(done?'done':'')+'" title="'+s.title+'"><i aria-hidden="true">'+s.icon+'</i><b>'+s.title+'</b><small>'+(s.qnum||'')+(mm?' · '+mm+' د':'')+'</small></button>';}).join('');
  [...el.children].forEach((b,i)=>b.onclick=()=>{lesson=i;cur=idsOf(i)[0];draw();if(view==='review')drawMap();});
- const act=el.children[lesson];if(act&&act.scrollIntoView)act.scrollIntoView({block:'nearest',inline:'center'});
+ const act=el.children[lesson];if(act){const a=act.getBoundingClientRect(),bb=el.getBoundingClientRect();el.scrollBy({left:(a.left+a.width/2)-(bb.left+bb.width/2),behavior:'smooth'});}
  const s=D.secs[lesson],ids=idsOf(lesson),ok=ids.filter(k=>Q[k].pick!=null&&Q[k].pick===Q[k].a).length,an=ids.filter(k=>isDone(Q[k])).length;
  document.getElementById('lessonhead').innerHTML=s.icon+' '+(s.qnum?s.qnum+': ':'')+s.title+'<span>'+an+' / '+ids.length+' مُنجز'+(ids.some(k=>Q[k].t==='mcq'||Q[k].t==='tf')?' · الصحيح '+ok:'')+'</span>';
  document.getElementById('passBox').innerHTML=s.passages.length?'<details class="passage" open><summary>📄 النص · اقرأه قبل الإجابة (اضغط لطيّه أو فتحه)</summary><div class="pbody">'+(s.lead?'<p style="color:#55606a;font-family:inherit">'+s.lead+'</p>':'')+s.passages.join('')+'</div></details>':(s.lead?'<p class="lessonhead" style="font-size:.95rem">'+s.lead+'</p>':'');}

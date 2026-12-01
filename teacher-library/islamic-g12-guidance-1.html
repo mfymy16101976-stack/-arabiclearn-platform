@@ -200,7 +200,7 @@ addEventListener('resize',()=>requestAnimationFrame(links));
 
 function drawLessons(){const el=document.getElementById('lessons');el.innerHTML=LES.map((g,i)=>{const done=g.items.every(k=>Q[k].pick!=null);const nums=g.items.map(k=>Q[k].n);return '<button type="button" aria-pressed="'+(i===lesson)+'" class="'+(done?'done':'')+'" title="'+g.t+'"><i aria-hidden="true">'+(ICON[g.t]||'📘')+'</i><b>'+g.t.replace(/ –.*$/,'').replace(' وضوابطه في الإسلام','')+'</b><small>البنود '+nums[0]+(nums.length>1?'–'+nums[nums.length-1]:'')+' · '+g.items.reduce((a,k)=>a+Q[k].m,0)+' د</small></button>';}).join('');
  [...el.children].forEach((b,i)=>b.onclick=()=>{lesson=i;cur=LES[i].items[0];draw();if(typeof view!=='undefined'&&view==='review')drawMap();});
- const act=el.children[lesson];if(act&&act.scrollIntoView)act.scrollIntoView({block:'nearest',inline:'center'});
+ const act=el.children[lesson];if(act){const a=act.getBoundingClientRect(),bb=el.getBoundingClientRect();el.scrollBy({left:(a.left+a.width/2)-(bb.left+bb.width/2),behavior:'smooth'});}
  const g=LES[lesson];const ok=g.items.filter(k=>Q[k].pick===Q[k].a).length,an=g.items.filter(k=>Q[k].pick!=null).length;
  document.getElementById('lessonhead').innerHTML='الدرس '+(lesson+1)+': '+g.t+'<span>'+an+' / '+g.items.length+' مُجاب · الصحيح '+ok+'</span>';}
 const nav=document.getElementById('nav'),card=document.getElementById('card');
