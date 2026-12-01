@@ -36397,6 +36397,12 @@ header.platform-header .lib-user {
     top: auto !important;
   }
 }
+@media screen and (min-width:980px) {
+  .t2>.t2-tabs {
+    position: relative !important;
+    top: auto !important;
+  }
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
