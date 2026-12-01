@@ -36518,6 +36518,23 @@ header.platform-header .lib-user {
   background: transparent !important;
   color: #e3f3ef !important;
 }
+.bac-switch {
+  display: flex;
+  justify-content: flex-start;
+  margin: 10px 0;
+}
+.bac-switch a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: linear-gradient(135deg,#c08a1e,#d4a032);
+  color: #2b1d02;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 6px 16px rgba(192,138,30,.3);
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
