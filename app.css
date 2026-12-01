@@ -33790,7 +33790,7 @@ blockquote,[class*="verse"],[class*="quran"],[class*="ayah"],[class*="poem"],[cl
 .ss-back {
   position: fixed;
   inset: 0;
-  z-index: 1000;
+  z-index: 100000;
   background: rgba(6,30,34,.55);
   backdrop-filter: blur(3px);
   display: grid;
