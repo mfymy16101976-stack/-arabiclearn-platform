@@ -36180,6 +36180,43 @@ header.platform-header .lib-user {
   max-width: 140px;
   margin: 2px auto 0;
 }
+.ss-what {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 4px 0 10px;
+}
+.ss-what button {
+  display: grid;
+  gap: 2px;
+  text-align: right;
+  padding: 10px 12px;
+  border-radius: 14px;
+  border: 2px solid #d6e4e2;
+  background: #f7fbfa;
+  font-weight: 800;
+  color: #073b3a;
+}
+.ss-what button small {
+  font-weight: 600;
+  color: #5b6b6a;
+  font-size: .78rem;
+}
+.ss-what button[aria-checked="true"] {
+  border-color: #c08a1e;
+  background: linear-gradient(180deg,#fff8e6,#fdf0cc);
+}
+.ss-modal .ss-what button {
+  height: auto !important;
+  min-height: 58px;
+  display: flex !important;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 3px;
+  line-height: 1.4;
+  white-space: normal;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
