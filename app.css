@@ -36217,6 +36217,19 @@ header.platform-header .lib-user {
   line-height: 1.4;
   white-space: normal;
 }
+.qbm-tools {
+  margin-top: 18px;
+  border: 1px dashed #c9b07a;
+  border-radius: 16px;
+  background: #fffaf0;
+  padding: 8px 14px;
+}
+.qbm-tools>summary {
+  cursor: pointer;
+  font-weight: 800;
+  color: #4e3423;
+  padding: 4px 0;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
