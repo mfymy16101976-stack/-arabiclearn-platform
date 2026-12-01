@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>النموذج الاسترشادي الثاني للعاشر</title>
+<style>
+/* Layout: A4 "exam sheets" stacked on a tinted desk; sticky section bar on screen, clean page breaks in print */
+:root{
+  --ground:#eaf0ee; --paper:#ffffff; --ink:#13283a; --muted:#566871; --line:#d3ddda;
+  --accent:#0d6656; --accent-soft:#e1f0ec; --gold:#0d6656; --gold-soft:#f1f2ef;
+  --ok:#1d7a3b; --ok-soft:#e3f4e8; --bad:#55595d; --bad-soft:#ececec;
+  --f-display:Arial,"Arial Unicode MS",Tahoma,sans-serif;
+  --f-body:Arial,"Arial Unicode MS",Tahoma,sans-serif;
+  --f-verse:Arial,"Arial Unicode MS",Tahoma,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ground:#0e1618; --paper:#162124; --ink:#e3ebe8; --muted:#9bb0aa; --line:#2a3a3d;
+  --accent:#53c4aa; --accent-soft:#17342f; --gold:#53c4aa; --gold-soft:#23302e;
+  --ok:#62d08c; --ok-soft:#173523; --bad:#b8bcc0; --bad-soft:#2a2d30; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --ground:#0e1618; --paper:#162124; --ink:#e3ebe8; --muted:#9bb0aa; --line:#2a3a3d;
+  --accent:#53c4aa; --accent-soft:#17342f; --gold:#53c4aa; --gold-soft:#23302e;
+  --ok:#62d08c; --ok-soft:#173523; --bad:#b8bcc0; --bad-soft:#2a2d30; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.9;direction:rtl;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 48px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+h1,h2,h3{font-family:var(--f-display);font-weight:700;text-wrap:balance;line-height:1.4;margin:0}
+p{margin:0}
+
+/* top bar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--paper);border-bottom:1px solid var(--line);
+  margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding:10px max(16px,env(safe-area-inset-right,0px))}
+.bar-in{max-width:880px;margin:0 auto;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs a{font-family:var(--f-display);font-size:14px;text-decoration:none;color:var(--ink);padding:4px 12px;border-radius:999px;border:1px solid var(--line)}
+.tabs a:hover,.tabs a:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
+.tools{display:flex;gap:6px;flex-wrap:wrap}
+button{font-family:var(--f-display);font-size:14px;cursor:pointer;border-radius:8px;padding:6px 14px;border:1px solid var(--accent);background:var(--paper);color:var(--accent)}
+button.primary{background:var(--accent);color:var(--paper)}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+button[aria-pressed="true"]{background:var(--gold-soft);border-color:var(--gold);color:var(--gold)}
+
+/* sheets */
+.sheet{max-width:880px;margin:24px auto 0;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:40px 44px;position:relative}
+@media (max-width:640px){.sheet{padding:24px 18px}}
+.sheet-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap;border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:22px}
+.qtitle{display:flex;align-items:center;gap:14px}
+.qnum{font-family:var(--f-display);font-size:13px;letter-spacing:.04em;color:var(--accent);display:block}
+.qtitle h2{font-size:26px}
+.part-tag{font-family:var(--f-display);font-size:13px;padding:4px 12px;border-radius:4px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
+.part-tag.e{background:var(--gold-soft);color:var(--gold)}
+.lead{color:var(--muted);font-size:15.5px;margin-bottom:18px}
+
+/* cover */
+.cover{text-align:center}
+.crest{font-family:var(--f-display);font-size:14px;color:var(--muted);line-height:1.7}
+.crest b{display:block;color:var(--ink);font-size:16px}
+.cover h1{font-size:34px;margin-top:28px;color:var(--accent)}
+.cover .sub{font-family:var(--f-display);font-size:18px;margin-top:6px}
+.meta{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:28px 0 0;border:1px solid var(--ink);text-align:right}
+.meta div{padding:10px 14px;border-bottom:1px solid var(--line);border-left:1px solid var(--line);display:flex;gap:8px;min-width:0}
+.meta div:nth-child(2n){border-left:none}
+.meta div:nth-last-child(-n+2){border-bottom:none}
+.meta span{color:var(--muted);font-size:15px;white-space:nowrap}
+.meta i{flex:1;border-bottom:1px dotted var(--muted);font-style:normal;min-width:40px}
+@media (max-width:560px){.meta{grid-template-columns:1fr}.meta div{border-left:none}.meta div:nth-last-child(2){border-bottom:1px solid var(--line)}}
+.tbl-wrap{overflow-x:auto;margin-top:26px}
+table{border-collapse:collapse;width:100%;font-size:15.5px;font-variant-numeric:tabular-nums}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:right;vertical-align:top}
+th{background:var(--accent-soft);font-family:var(--f-display);font-weight:500;color:var(--accent)}
+tfoot td{font-weight:700;background:var(--gold-soft)}
+.rules{margin-top:24px;text-align:right;border-inline-start:3px solid var(--gold);padding:4px 16px}
+.rules h3{font-size:17px;color:var(--gold);margin-bottom:4px}
+.rules ul{margin:0;padding-inline-start:20px}
+
+/* texts */
+.text-box{border:1px solid var(--line);border-radius:4px;padding:22px 26px;margin-bottom:26px;background:var(--paper)}
+.text-box h3{text-align:center;font-size:21px}
+.text-box .by{text-align:center;color:var(--muted);font-family:var(--f-display);font-size:15px;margin-bottom:14px}
+.text-box p{text-align:justify;margin-top:12px}
+.pno{font-family:var(--f-display);font-size:12px;color:var(--accent);border:1px solid var(--accent);border-radius:3px;padding:0 6px;margin-inline-end:6px;vertical-align:2px}
+.poem{font-family:var(--f-verse);font-size:21px;line-height:2.1;display:grid;gap:4px;max-width:720px;margin:6px auto 0}
+.verse{display:grid;grid-template-columns:28px 1fr 1fr;column-gap:28px;align-items:baseline}
+.verse .n{font-family:var(--f-display);font-size:12px;color:var(--muted);text-align:center}
+.verse span:nth-child(2){text-align:justify;text-align-last:justify}
+.verse span:nth-child(3){text-align:justify;text-align-last:justify}
+@media (max-width:600px){.verse{grid-template-columns:22px 1fr;row-gap:0}.verse span:nth-child(3){grid-column:2;padding-inline-start:28px}.verse span{text-align-last:auto!important}}
+
+.gloss{margin-top:16px;border-top:1px dashed var(--line);padding-top:10px}
+.gloss h4{font-family:var(--f-display);font-weight:500;font-size:14px;color:var(--accent);margin:0 0 6px}
+.gloss dl{margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 18px;font-size:14.5px;line-height:1.7}
+.gloss dl div{min-width:0}
+.gloss dt{font-weight:700;display:inline}
+.gloss dt::after{content:": "}
+.gloss dd{display:inline;margin:0;color:var(--muted)}
+@media (max-width:700px){.gloss dl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.gloss dl{grid-template-columns:1fr}}
+
+/* questions */
+.q{border-top:1px solid var(--line);padding:18px 0 6px;break-inside:avoid}
+.q-top{display:flex;gap:12px;align-items:flex-start}
+.badge{flex:0 0 auto;min-width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--paper);display:grid;place-items:center;font-family:var(--f-display);font-size:15px;font-variant-numeric:tabular-nums;padding:0 6px}
+.q-body{flex:1;min-width:0}
+.skill{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}
+.skill span{font-family:var(--f-display);font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:3px;padding:0 7px;line-height:1.9}
+.marks{flex:0 0 auto;font-family:var(--f-display);font-size:13px;color:var(--gold);border:1px solid var(--gold);border-radius:4px;padding:2px 8px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.stem{font-weight:600}
+.quote{font-family:var(--f-verse);font-size:19px;color:var(--accent);display:block;margin:6px 0}
+.ayah{font-family:var(--f-verse);font-size:21px;display:block;margin:8px 0;text-align:center}
+.ayah small{font-family:var(--f-body);font-size:13px;color:var(--muted)}
+textarea.ans{width:100%;min-height:96px;margin-top:8px;resize:vertical;border:none;border-bottom:1px solid var(--line);background-color:transparent;
+  background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 35px,var(--line) 35px,var(--line) 36px);line-height:36px;
+  font-family:var(--f-body);font-size:16px;color:var(--ink);padding:0 4px}
+textarea.ans:focus{outline:2px solid var(--accent-soft)}
+textarea.ans.s{min-height:72px}
+textarea.ans.xl{min-height:540px}
+.fill td{height:44px}
+.fill input{width:100%;border:none;border-bottom:1px dotted var(--muted);background:transparent;font-family:var(--f-body);font-size:16px;color:var(--ink)}
+.key{display:none;margin-top:10px;background:var(--ok-soft);border-inline-start:3px solid var(--ok);padding:8px 14px;border-radius:3px;font-size:15.5px}
+.key b{color:var(--ok);font-family:var(--f-display);font-weight:500}
+body.show-key .key{display:block}
+
+/* writing */
+.choice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:20px}
+@media (max-width:680px){.choice{grid-template-columns:1fr}}
+.topic{border:1px solid var(--line);border-radius:6px;padding:18px 20px;min-width:0}
+.topic h3{font-size:19px;color:var(--accent)}
+.topic .tag{font-family:var(--f-display);font-size:12px;color:var(--gold)}
+.topic ul{margin:10px 0 0;padding-inline-start:18px;font-size:15px;color:var(--muted)}
+.wc{font-family:var(--f-display);font-size:13px;color:var(--muted);text-align:left;font-variant-numeric:tabular-nums}
+
+/* MCQ */
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+@media (max-width:680px){.opts{grid-template-columns:1fr}}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:6px;padding:8px 12px;cursor:pointer;min-width:0;font-size:16px;line-height:1.75}
+.opt:hover{border-color:var(--accent)}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt .l{flex:0 0 auto;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--muted);display:grid;place-items:center;font-family:var(--f-display);font-size:13px;margin-top:2px}
+.opt input:checked + .l{background:var(--accent);border-color:var(--accent);color:var(--paper)}
+.opt input:focus-visible + .l{outline:3px solid var(--gold);outline-offset:2px}
+.opt.right{border-color:var(--ok);background:var(--ok-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+body.show-key .opt.is-key{border-color:var(--ok);background:var(--ok-soft)}
+
+.score{max-width:880px;margin:24px auto 0;background:var(--ink);color:var(--paper);border-radius:6px;padding:20px 26px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between}
+.score .big{font-family:var(--f-display);font-size:34px;font-variant-numeric:tabular-nums}
+.score small{display:block;font-size:14px;opacity:.8}
+.score button{border-color:var(--paper);background:transparent;color:var(--paper)}
+.score button.primary{background:var(--paper);color:var(--ink)}
+.foot{max-width:880px;margin:18px auto 0;color:var(--muted);font-size:14px;text-align:center}
+
+
+/* skills review */
+.sk-intro{color:var(--muted);font-size:15.5px;margin-bottom:6px}
+.sk-part{margin-top:26px}
+.sk-part > h3{break-after:avoid;page-break-after:avoid;font-size:18px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.sk-part > h3 small{font-family:var(--f-display);font-weight:500;font-size:12.5px;color:var(--muted)}
+.sk-part > h3 .part-tag{font-size:12px;padding:2px 10px}
+.sk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:700px){.sk-grid{grid-template-columns:1fr}}
+.sk{border:1px solid var(--line);border-radius:6px;padding:14px 16px;min-width:0;break-inside:avoid;display:flex;flex-direction:column;gap:6px}
+.sk.wide{grid-column:1 / -1}
+.sk-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.sk h4{font-family:var(--f-display);font-weight:700;font-size:16px;margin:0;color:var(--accent)}
+.sk-n{font-family:var(--f-display);font-size:12px;color:var(--gold);white-space:nowrap;font-variant-numeric:tabular-nums}
+.sk p{font-size:15px;line-height:1.8}
+.sk ul{margin:0;padding-inline-start:18px;font-size:15px;line-height:1.8}
+.sk .ex{background:var(--accent-soft);border-radius:4px;padding:6px 10px;font-size:14.5px}
+.sk .ex b{font-family:var(--f-display);font-weight:500;color:var(--accent)}
+.sk table{font-size:14.5px}
+.sk th,.sk td{padding:5px 8px}
+
+@media (prefers-reduced-motion:no-preference){.opt,button,.tabs a{transition:border-color .15s,background .15s}}
+
+@media print{
+  :root{--ground:#fff;--paper:#fff;--ink:#000;--muted:#444;--line:#999;--accent:#0d6656;--accent-soft:#eef5f3;--gold:#0d6656;--gold-soft:#f1f2ef;color-scheme:light}
+  body{padding:0;font-size:14.5px;background:#fff}
+  body::before,.bar,.score,.no-print,.wc{display:none!important}
+  .sheet{border:none;margin:0;max-width:none;padding:0 4mm;page-break-before:always;border-radius:0}
+  .sheet:first-of-type{page-break-before:auto}
+  .q{break-inside:avoid}
+  textarea.ans{resize:none}
+  .opt{break-inside:avoid;border-color:#bbb}
+}
+
+/* ===== formatting: bold, frame, margins, teacher footer ===== */
+body{font-weight:700}
+.stem,.verse,.text-box p,.opt,.topic p,.sk p,.sk li,td,th{font-weight:600}
+h1,h2,h3,h4,.qnum,.badge,.marks,.part-tag,.gloss dt,.key b{font-weight:700}
+.sheet{border:2px solid var(--accent);box-shadow:0 0 0 5px var(--paper),0 0 0 6px var(--line)}
+.sheet::after{content:"إعداد المعلم: محمد السيد محمد";display:block;margin-top:28px;padding-top:10px;border-top:1px solid var(--line);
+  text-align:center;font-family:var(--f-display);font-weight:700;font-size:14px;color:var(--muted)}
+@page{size:A4;margin:18mm 15mm 20mm;border:1.6pt solid #0d6656;padding:5mm 6mm;
+  @bottom-center{content:"إعداد المعلم: محمد السيد محمد";font-family:Arial,Tahoma,sans-serif;font-weight:700;font-size:11pt;color:#13283a}
+  @bottom-left{content:"صفحة " counter(page) " من " counter(pages);font-family:Arial,Tahoma,sans-serif;font-size:9pt;color:#566871}}
+@media print{
+  body{font-weight:700}
+  .sheet{border:none!important;box-shadow:none!important}
+  .sheet::after{display:none}
+  p{orphans:3;widows:3}
+  .q,.sk,.opt,.topic,.rules,.meta,tr,.gloss,.verse{break-inside:avoid;page-break-inside:avoid}
+  .sheet-head,.lead,.sk-part > h3,.text-box h3,.text-box .by,.stem{break-after:avoid;page-break-after:avoid}
+  .text-box{border:none;padding:0}
+  .cover h1{margin-top:14px;font-size:28px}
+  .cover .meta{margin-top:16px}
+  .cover .tbl-wrap{margin-top:16px}
+  .cover th,.cover td{padding:5px 8px;font-size:13.5px;line-height:1.6}
+  .cover .rules{margin-top:14px;font-size:14px;line-height:1.7}
+  .cover .meta div{padding:6px 12px}
+}
+
+/* ===== table formatting ===== */
+table{border-collapse:collapse;width:100%;border:1.5px solid var(--ink);font-variant-numeric:tabular-nums}
+th,td{border:1px solid color-mix(in srgb,var(--ink) 45%,transparent);padding:7px 10px;vertical-align:middle;text-align:right;line-height:1.7}
+thead th{background:var(--accent);color:var(--paper);font-family:var(--f-display);font-weight:700;text-align:center;border-color:var(--accent)}
+thead tr + tr th{background:var(--accent-soft);color:var(--accent)}
+tbody tr:nth-child(even) td{background:color-mix(in srgb,var(--accent-soft) 55%,transparent)}
+tfoot td{background:var(--gold-soft);font-weight:700;border-top:1.5px solid var(--ink)}
+.cover table td:last-child,#q2 table td:last-child{white-space:nowrap;width:1%}
+.cover table td:nth-child(n+3),.cover table th{text-align:center}
+.cover table td:last-child,.cover tfoot td:last-child,#q2 table td:last-child{text-align:center;font-family:var(--f-display);font-weight:700}
+#q4 .text-box table td:first-child:not(:only-child){font-weight:700;color:var(--accent);white-space:nowrap}
+.fill td:first-child{width:46%}
+.text-box .tbl-wrap{margin:12px 0}
+.sk table thead th{font-size:13.5px}
+@media print{
+  table{border-color:#000}
+  thead{display:table-header-group}
+  tfoot{display:table-footer-group}
+  thead th,tbody tr:nth-child(even) td,tfoot td{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  th,td{border-color:#555}
+}
+/* ===== A4 refinement: consistent type scale, calm spacing ===== */
+@media print{
+  @page{size:A4;margin:15mm 13mm 18mm}
+  html body,html body *{font-family:Arial,"Arial Unicode MS",Tahoma,sans-serif!important}
+  html body{font-size:16pt;line-height:1.75}
+  html body .skill,html body .wc,html body .sk-intro{display:none!important}
+  html body .sheet{padding:0 2mm}
+  html body .sheet-head{margin-bottom:9pt;padding-bottom:6pt;border-bottom-width:1.5pt}
+  html body .qtitle h2{font-size:20pt}
+  html body .qnum{font-size:12pt}
+  html body .part-tag{font-size:12pt;padding:2pt 8pt}
+  html body .lead{font-size:16pt;margin-bottom:8pt}
+  /* passages */
+  html body .text-box{border:1pt solid #9fb3ad!important;border-radius:3pt;padding:9pt 12pt!important;margin-bottom:10pt}
+  html body .text-box h3{font-size:18pt}
+  html body .text-box .by{font-size:14pt;margin-bottom:4pt}
+  html body .text-box p{font-size:16pt;line-height:1.85;margin-top:6pt}
+  html body .poem{font-size:16pt;line-height:2;gap:0}
+  html body .verse{column-gap:22pt}
+  html body .gloss dl{font-size:13pt;line-height:1.6}
+  html body .gloss h4{font-size:14pt}
+  /* items */
+  html body .q{padding:7pt 0 3pt;border-top:0.6pt solid #b9c6c2}
+  html body .q-top{gap:8pt}
+  html body .badge{min-width:26pt;height:26pt;font-size:14pt}
+  html body .marks{font-size:12pt;padding:1pt 6pt}
+  html body .stem{font-size:16pt;line-height:1.7}
+  html body .quote{font-size:16pt;margin:3pt 0}
+  html body .ayah{font-size:16pt}
+  html body .opts{grid-template-columns:1fr 1fr;gap:4pt 10pt;margin-top:5pt}
+  html body .opt{font-size:16pt;line-height:1.55;padding:3pt 8pt;border:0.6pt solid #b9c6c2!important;border-radius:3pt}
+  html body .opt .l{width:22pt;height:22pt;font-size:13pt;margin-top:2pt}
+  html body .lines,html body textarea.ans{height:22mm!important;min-height:0!important;margin-top:3pt;border:none!important;resize:none;
+    background-image:repeating-linear-gradient(to bottom,transparent 0,transparent 10.3mm,#9aa9a5 10.3mm,#9aa9a5 11mm)!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  html body .lines.xl,html body textarea.ans.xl{height:198mm!important}
+  html body .tbl-wrap th,html body .tbl-wrap td{font-size:15pt;padding:4pt 7pt}
+  html body .fill td{height:30pt}
+  /* writing & skills */
+  html body .topic{padding:8pt 10pt}
+  html body .topic p,html body .topic li{font-size:16pt;line-height:1.7}
+  html body .sk{padding:8pt 10pt}
+  html body .sk p,html body .sk li{font-size:16pt;line-height:1.7}
+  html body .sk h4{font-size:17pt}
+  html body .sk-part{margin-top:12pt}
+  html body .sk-grid{gap:7pt}
+  /* page flow */
+  html body .sk-grid,html body .sk-part{break-inside:auto}
+  html body .q,html body .opt,html body .sk,html body .verse,html body tr,html body .topic{break-inside:avoid}
+  html body .stem,html body .sheet-head,html body .sk-part>h3,html body .lead{break-after:avoid}
+  html body p{orphans:3;widows:3}
+  html body .sk table td,html body .sk table th{font-size:14pt}
+  html body .cover th,html body .cover td{font-size:12.5pt;padding:3pt 6pt;line-height:1.5}
+  html body .cover .rules{margin-top:8pt} html body .rules li{font-size:13pt;line-height:1.6}
+  html body .meta div{font-size:13pt;padding:4pt 10pt}
+  html body .verse{grid-template-columns:22pt 1fr 1fr}
+  html body .q:has(table),html body .q:has(.lines.xl){break-inside:auto}
+  html body .q-body .opts{margin-inline-end:-66pt}
+  html body .opt{padding:2pt 7pt}
+  html body .gloss dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+  html body .qs .stem{margin-top:9pt;padding-top:7pt}
+  html body .instr{font-size:16pt;padding:3pt 9pt}
+  html body .fv p{font-size:16pt}
+}
+
+.free{display:grid;gap:14px;max-width:640px;margin:6px auto 0;font-family:var(--f-verse);font-size:20px;line-height:2}
+.free .fv b{display:block;font-family:var(--f-display);font-size:13px;color:var(--accent)}
+.free .fv p{margin:0}
+.verse-note{font-size:13px;color:var(--muted);text-align:center;margin-top:6px}
+.text-box table{margin:10px 0}
+</style>
+</head>
+<body>
+<header class="bar no-print">
+  <div class="bar-in">
+    <nav class="tabs" aria-label="أقسام الامتحان">
+      <a href="#cover">الغلاف</a><a href="#skills">مراجعة المهارات</a><a href="#q1">الأول: الشعري</a><a href="#q2">الثاني: الكتابة</a><a href="#q3">الثالث: السردي</a><a href="#q4">الرابع: المعلوماتي</a>
+    </nav>
+    <div class="tools">
+      <button type="button" id="keyBtn" aria-pressed="false">إظهار نموذج الإجابة</button>
+      <button type="button" class="primary" id="gradeBtn">تصحيح الجزء الإلكتروني</button>
+    </div>
+  </div>
+</header>
+
+<section class="sheet cover" id="cover">
+  <div class="crest">
+    <b>دولة الإمارات العربية المتحدة</b>
+    وزارة التربية والتعليم</div>
+  <h1>النموذج الاسترشادي الثاني</h1>
+  <p class="sub">اللغة العربية · الصف العاشر · المسار العام / المتقدم</p>
+  <p class="crest" style="margin-top:6px">الفصل الدراسي الأول · العام الدراسي 2026 – 2027 · مراجعة نهائية</p>
+
+  <div class="meta">
+    <div><span>اسم الطالب:</span><i></i></div>
+    <div><span>الصف والشعبة:</span><i></i></div>
+    <div><span>التاريخ:</span><i></i></div>
+    <div><span>الدرجة:</span><i></i><span>/ 100</span></div>
+  </div>
+
+  <div class="tbl-wrap">
+    <table>
+      <thead><tr><th>السؤال</th><th>المجال</th><th>أرقام البنود</th><th>نوع الأسئلة</th><th>الدرجة</th></tr></thead>
+      <tbody>
+        <tr><td>الأول</td><td>النص الشعري (نص خارجي) والمهارات اللغوية</td><td>1 – 8</td><td>مقالية FRQ</td><td>25</td></tr>
+        <tr><td>الثاني</td><td>الكتابة: مقال تحليلي أو سيرة غيرية</td><td>9</td><td>مقالية FRQ</td><td>15</td></tr>
+        <tr><td>الثالث</td><td>النص السردي (نص خارجي)</td><td>10 – 19</td><td>اختيار من متعدد MCQ</td><td>30</td></tr>
+        <tr><td>الرابع</td><td>النص المعلوماتي (نص خارجي)</td><td>20 – 29</td><td>اختيار من متعدد MCQ</td><td>30</td></tr>
+      </tbody>
+      <tfoot><tr><td colspan="4">الجزء الورقي 40 درجة (ساعة ونصف) + الجزء الإلكتروني 60 درجة (ساعة)</td><td>100</td></tr></tfoot>
+    </table>
+  </div>
+
+  <div class="rules">
+    <h3>تعليمات للطالب</h3>
+    <ul>
+      <li>اقرأ كل نص قراءة متأنية قبل الإجابة عن أسئلته.</li>
+      <li>أجب عن أسئلة الجزء الورقي في الأماكن المخصصة، واختر موضوعًا واحدًا فقط في سؤال الكتابة.</li>
+      <li>في الجزء الإلكتروني اختر إجابة واحدة لكل بند، ولكل بند 3 درجات.</li>
+      <li>قد تظهر الأسئلة في الامتحان الفعلي بترتيب مختلف، وتوزيع درجات الجزء الورقي هنا استرشادي.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="sheet" id="skills">
+  <div class="sheet-head">
+    <div class="qtitle"><div><span class="qnum">قبل الامتحان</span><h2>مراجعة مهارات الامتحان</h2></div></div>
+    <span class="part-tag">من واقع هيكل الصف العاشر</span>
+  </div>
+  <p class="sk-intro">كل بطاقة تشرح مهارة يقيسها الامتحان، وأرقام البنود التي تقيسها، وطريقة الإجابة الصحيحة عنها.</p>
+
+  <div class="sk-part">
+    <h3>النص الشعري <small>البنود 1 – 5 · أسئلة مقالية</small> <span class="part-tag">الجزء الورقي</span></h3>
+    <div class="sk-grid">
+      <div class="sk"><div class="sk-top"><h4>الفكرة الرئيسة</h4><span class="sk-n">البند 1</span></div>
+        <p>اقرأ الأبيات كاملة، وحدّد موضوعها ومن يخاطب الشاعر، ثم صُغ الفكرة في جملة واحدة شاملة.</p>
+        <div class="ex"><b>صيغة مقترحة:</b> «ينصح / يدعو الشاعر إلى …»</div></div>
+      <div class="sk"><div class="sk-top"><h4>العاطفة المسيطرة</h4><span class="sk-n">البند 2</span></div>
+        <p>العاطفة الغالبة على الأبيات كلها: حرص، حكمة، حزن، فخر، حب… سمِّها باسمها، ثم اذكر دليلها من الأبيات.</p></div>
+      <div class="sk"><div class="sk-top"><h4>شرح بيتين شرحًا أدبيًّا</h4><span class="sk-n">البند 4</span></div>
+        <p>الشرح الأدبي الوافي يشرح المعنى بلغتك، ويوضح الكلمات الصعبة، ويربط بين البيتين، ويشير إلى جمال الأسلوب إن وُجد.</p></div>
+      <div class="sk"><div class="sk-top"><h4>القيمة الأخلاقية والرأي</h4><span class="sk-n">البند 5</span></div>
+        <p>سمِّ القيمة باسم واضح: الأمانة، الصدق، التثبّت، الحكمة… ثم اكتب رأيك مع التعليل.</p>
+        <div class="ex"><b>صيغة مقترحة:</b> «يدعو الشاعر إلى قيمة …، وأؤيده؛ لأن …»</div></div>
+      <div class="sk wide"><div class="sk-top"><h4>الأساليب البلاغية والمحسّنات</h4><span class="sk-n">البند 3</span></div>
+        <div class="tbl-wrap" style="margin-top:2px"><table>
+          <thead><tr><th>الأسلوب</th><th>كيف أعرفه</th><th>غرضه في الحكمة والنصح</th></tr></thead>
+          <tbody>
+            <tr><td>الأمر</td><td>فعل أمر أو مضارع مسبوق بلام الأمر: فأرسِلْ، فشاوِرْ</td><td>النصح والإرشاد</td></tr>
+            <tr><td>النهي</td><td>«لا» الناهية مع المضارع المجزوم: لا تنتقصْ، لا تَنْأَ</td><td>النصح والتحذير</td></tr>
+            <tr><td>الشرط</td><td>أداة شرط وفعل شرط وجوابه: وإنْ … فـ…</td><td>ربط النتيجة بسببها</td></tr>
+            <tr><td>الجناس</td><td>كلمتان متشابهتان في اللفظ مختلفتان في المعنى</td><td>إيقاع موسيقي يجذب الانتباه</td></tr>
+            <tr><td>الطباق</td><td>الجمع بين الكلمة وضدها</td><td>توضيح المعنى بالتضاد</td></tr>
+          </tbody></table></div></div>
+    </div>
+  </div>
+
+  <div class="sk-part">
+    <h3>المهارات اللغوية <small>البنود 6 – 8 · أسئلة مقالية</small> <span class="part-tag">الجزء الورقي</span></h3>
+    <div class="sk-grid">
+      <div class="sk"><div class="sk-top"><h4>صيغ مبالغة اسم الفاعل</h4><span class="sk-n">البند 6</span></div>
+        <p>تدل على الكثرة في الفعل، وتُصاغ من الثلاثي على خمسة أوزان:</p>
+        <div class="ex"><b>فعّال:</b> صبّار · <b>مِفعال:</b> مِقدام · <b>فَعول:</b> غفور · <b>فَعيل:</b> سميع · <b>فَعِل:</b> حَذِر</div></div>
+      <div class="sk"><div class="sk-top"><h4>الصفة المشبهة</h4><span class="sk-n">البند 7</span></div>
+        <p>تدل على صفة ثابتة في صاحبها، وأشهر أوزانها:</p>
+        <div class="ex"><b>فَعيل:</b> حكيم · <b>فَعِل:</b> فَرِح · <b>فَعْلان:</b> عطشان · <b>أفعل:</b> أبيض · <b>فَعْل:</b> سَهْل</div>
+        <p>تُعرب حسب موقعها: نعت، خبر، حال…</p></div>
+      <div class="sk wide"><div class="sk-top"><h4>نوعا الاستعارة</h4><span class="sk-n">البند 8</span></div>
+        <div class="tbl-wrap" style="margin-top:2px"><table>
+          <thead><tr><th>النوع</th><th>المحذوف</th><th>مثال</th></tr></thead>
+          <tbody>
+            <tr><td>استعارة مكنية</td><td>المشبه به، ويبقى شيء من صفاته أو لوازمه</td><td>ابتسمَ الأملُ في وجهي</td></tr>
+            <tr><td>استعارة تصريحية</td><td>المشبه، ويُصرَّح بالمشبه به</td><td>صافحتُ قمرًا يقرأ الكتاب</td></tr>
+          </tbody></table></div>
+        <p><b>لإنتاج استعارة:</b> اجعل الكلمة المعنوية تفعل فعلًا من أفعال الإنسان ينتج استعارة مكنية، أو سمِّ الشخص باسم ما يشبهه ينتج استعارة تصريحية.</p></div>
+    </div>
+  </div>
+
+  <div class="sk-part">
+    <h3>الكتابة <small>البند 9 · يختار الطالب موضوعًا واحدًا</small> <span class="part-tag">الجزء الورقي</span></h3>
+    <div class="sk-grid">
+      <div class="sk"><div class="sk-top"><h4>المقال التحليلي</h4><span class="sk-n">الموضوع الأول</span></div>
+        <ul><li>يتناول فكرة أو قضية مهمة.</li><li>يسجّل الأفكار المهمة في فقرات مترابطة: مقدمة، عرض، خاتمة.</li><li>يدعمها بالاقتباسات: آية، حديث، بيت شعر، قول مأثور.</li><li>يضيف معلومات متصلة بالموضوع وأمثلة من الواقع.</li></ul></div>
+      <div class="sk"><div class="sk-top"><h4>السيرة الغيرية</h4><span class="sk-n">الموضوع الثاني</span></div>
+        <ul><li>يكتب الطالب عن حياة شخص آخر بضمير الغائب (هو، هي).</li><li>يعرّف بالشخصية: نشأتها، وصفاتها، وأبرز مواقفها وإنجازاتها، مرتّبة زمنيًّا.</li><li>يصف المشاهد والأحداث والحركات وتعبير الوجوه والمشاعر.</li><li>يبيّن أثر الشخصية فيه وفي مجتمعه، ويوظّف الاقتباس من أقوالها.</li></ul>
+        <div class="ex"><b>الفرق:</b> الذاتية يكتبها صاحبها عن نفسه بضمير المتكلم، والغيرية يكتبها كاتب عن غيره بضمير الغائب.</div></div>
+    </div>
+  </div>
+
+
+  <div class="sk-part">
+    <h3>النص السردي <small>البنود 10 – 19 · اختيار من متعدد</small> <span class="part-tag e">الجزء الإلكتروني</span></h3>
+    <div class="sk-grid">
+      <div class="sk wide"><div class="sk-top"><h4>العناصر الفنية للقصة</h4><span class="sk-n">أساس أسئلة النص السردي</span></div>
+        <div class="tbl-wrap" style="margin-top:2px"><table>
+          <thead><tr><th>العنصر</th><th>ما يجب أن أعرفه</th></tr></thead>
+          <tbody>
+            <tr><td>الشخصيات</td><td>رئيسة تدور حولها الأحداث، وثانوية تساعد على تطويرها. والشخصية <b>النامية</b> تتغيّر مع الأحداث، و<b>الثابتة</b> لا تتغيّر.</td></tr>
+            <tr><td>الأحداث والحبكة</td><td><b>البداية</b> تمهيد، ثم <b>العقدة</b> وهي ذروة التأزّم، ثم <b>الحلّ</b> أو النهاية، وقد تكون مفتوحة.</td></tr>
+            <tr><td>الزمان والمكان</td><td>البيئة التي تجري فيها الأحداث، وقد تصنع المفارقة: فرح الناس في العيد وحزن البطل.</td></tr>
+            <tr><td>الصراع</td><td><b>خارجي</b> بين الشخصية وغيرها أو ظروفها، و<b>داخلي</b> بين الشخصية ونفسها.</td></tr>
+            <tr><td>الراوي</td><td>راوٍ <b>مشارك</b> يروي بضمير المتكلم (أنا)، أو راوٍ <b>عليم</b> يروي بضمير الغائب (هو، هي).</td></tr>
+          </tbody></table></div></div>
+      <div class="sk wide"><div class="sk-top"><h4>التقنيات القصصية</h4><span class="sk-n">أسئلة الحوار والوصف والتقنية</span></div>
+        <div class="tbl-wrap" style="margin-top:2px"><table>
+          <thead><tr><th>التقنية</th><th>تعريفها</th><th>علامتها في النص</th></tr></thead>
+          <tbody>
+            <tr><td>السرد</td><td>رواية الأحداث وتتابعها</td><td>أفعال متتالية</td></tr>
+            <tr><td>الوصف</td><td>رسم المكان أو الشخصية بالكلمات</td><td>صفات وتشبيهات وتفاصيل حسية</td></tr>
+            <tr><td>الحوار الخارجي</td><td>كلام متبادل بين شخصيتين أو أكثر</td><td>شَرطة وعلامتا تنصيص</td></tr>
+            <tr><td>الحوار الداخلي</td><td>حديث الشخصية مع نفسها</td><td>«قلتُ في نفسي…»، «تمتم لنفسه»</td></tr>
+            <tr><td>الاسترجاع</td><td>العودة إلى أحداث مضت</td><td>تذكّرتُ، كنتُ أيام…</td></tr>
+            <tr><td>التشويق والمفاجأة</td><td>إثارة فضول القارئ</td><td>فجأةً..، النهايات غير المتوقعة</td></tr>
+          </tbody></table></div></div>
+      <div class="sk"><div class="sk-top"><h4>الحدث الرئيس والمغزى</h4><span class="sk-n">الفهم العام</span></div>
+        <p>الحدث الرئيس تدور حوله القصة كلها، والمغزى هو الرسالة التي يريدها الكاتب. استبعد الخيارات التي تصف تفصيلًا جزئيًّا.</p></div>
+      <div class="sk"><div class="sk-top"><h4>تفسير الأحداث وترتيبها</h4><span class="sk-n">التحليل</span></div>
+        <p>ابحث عن السبب في الجمل المحيطة: لأنّ، فـ، لذلك، خوفًا من. ولترتيب الأحداث تتبّع أدوات الزمن.</p></div>
+      <div class="sk"><div class="sk-top"><h4>الدلالة الشعورية والإيحائية</h4><span class="sk-n">الدلالة</span></div>
+        <p>ما توحي به العبارة من شعور أو موقف في سياقها، مثل: «ارتعدت فرائصه» ← الخوف. اقرأ ما قبلها وما بعدها.</p></div>
+      <div class="sk"><div class="sk-top"><h4>النحو والمعجم في السياق</h4><span class="sk-n">اللغة</span></div>
+        <p>الحال تبيّن هيئة صاحبها: «تبعه ساكنًا». ولمعنى الكلمة جرّب وضع كل خيار مكانها في الجملة.</p></div>
+    </div>
+  </div>
+
+  <div class="sk-part">
+    <h3>النص المعلوماتي <small>البنود 20 – 29 · اختيار من متعدد</small> <span class="part-tag e">الجزء الإلكتروني</span></h3>
+    <div class="sk-grid">
+      <div class="sk"><div class="sk-top"><h4>الفكرة المحورية</h4><span class="sk-n">الفهم العام</span></div>
+        <p>اقرأ العنوان وأول فقرة وآخر فقرة، واختر الإجابة التي تجمع أفكار الفقرات كلها، لا تفصيلًا واحدًا منها.</p></div>
+      <div class="sk"><div class="sk-top"><h4>المعلومة الصريحة</h4><span class="sk-n">أكثر البنود تكرارًا</span></div>
+        <p>حدّد الكلمة المفتاحية في السؤال (رقم، اسم، تاريخ) وابحث عنها في النص؛ فالإجابة موجودة بصياغة قريبة.</p></div>
+      <div class="sk"><div class="sk-top"><h4>الفكرة غير الواردة</h4><span class="sk-n">«لم يُذكر» / «لا ينطبق»</span></div>
+        <p>اختبر كل خيار في النص؛ الخيار الصحيح قد يبدو صحيحًا في الواقع، لكنه غير مذكور في النص.</p></div>
+      <div class="sk"><div class="sk-top"><h4>دلالة العبارة والمعنى المقصود</h4><span class="sk-n">الدلالة</span></div>
+        <p>العبارات المجازية لا تُفهم حرفيًّا: «يجعله صديقًا للمعدة» أي لا يضرّها. ومعنى الكلمة يُعرف بتجربة الخيار مكانها.</p></div>
+      <div class="sk"><div class="sk-top"><h4>التعليل والدليل</h4><span class="sk-n">التحليل</span></div>
+        <p>ابحث عن أدوات التعليل: لأنّ، لذلك، بسبب، مما. والدليل جملة من النص تثبت الفكرة بمعلومة أو رقم.</p></div>
+      <div class="sk"><div class="sk-top"><h4>النحو والصرف في السياق</h4><span class="sk-n">اللغة</span></div>
+        <p>المشتقات: اسم الفاعل (باحث)، اسم المفعول (مُكتسَب)، الصفة المشبهة (عذب). والتمييز يزيل الإبهام: «أقلّ الأنواع ضررًا».</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="sheet" id="q1">
+  <div class="sheet-head">
+    <div class="qtitle"><div><span class="qnum">السؤال الأول</span><h2>النص الشعري والمهارات اللغوية</h2></div></div>
+    <span class="part-tag">الجزء الورقي · 25 درجة</span>
+  </div>
+  <p class="lead">اقرأ الأبيات الآتية للخنساء في رثاء أخيها صخر، ثم أجب عن الأسئلة التي تليها.</p>
+  <div class="text-box">
+    <div class="poem"><div class="verse"><span class="n">1</span><span>يُذَكِّرُني طُلوعُ الشَّمسِ صَخرًا</span><span>وأَندُبُهُ لِكُلِّ غُروبِ شَمسِ</span></div><div class="verse"><span class="n">2</span><span>ولَولا كَثرَةُ الباكينَ حَولي</span><span>على إِخوانِهِم لَقَتَلتُ نَفسي</span></div><div class="verse"><span class="n">3</span><span>وما يَبكونَ مِثلَ أَخي ولكِنْ</span><span>أُعَزّي النَّفسَ عَنهُ بِالتَّأَسّي</span></div><div class="verse"><span class="n">4</span><span>فَلا واللهِ لا أَنساكَ حَتّى</span><span>أُفارِقَ مُهجَتي ويُشَقَّ رَمسي</span></div><div class="verse"><span class="n">5</span><span>فَقَد وَدَّعتُ يَومَ فِراقِ صَخرٍ</span><span>أَبي حَسّانَ لَذّاتي وأُنسي</span></div><div class="verse"><span class="n">6</span><span>فَيا لَهفي عَلَيهِ ولَهفَ أُمّي</span><span>أَيُصبِحُ في الضَّريحِ وفيهِ يُمسي؟</span></div><div class="verse"><span class="n">7</span><span>وإِنَّ صَخرًا لَوالِينا وسَيِّدُنا</span><span>وإِنَّ صَخرًا إِذا نَشتو لَنَحّارُ</span></div><div class="verse"><span class="n">8</span><span>جَلْدٌ جَميلُ المُحَيّا كامِلٌ وَرِعٌ</span><span>ولِلحُروبِ غَداةَ الرَّوعِ مِسعارُ</span></div></div><p class="verse-note">البيتان السابع والثامن من قصيدة أخرى للخنساء في رثاء صخر.</p>
+    <div class="gloss"><h4>معاني المفردات</h4><dl><div><dt>أندُبُه</dt><dd>أبكيه وأعدّد محاسنه</dd></div><div><dt>التأسّي</dt><dd>التصبّر بمصاب غيري</dd></div><div><dt>مُهجتي</dt><dd>روحي</dd></div><div><dt>رَمسي</dt><dd>قبري</dd></div><div><dt>لهفي</dt><dd>حسرتي</dd></div><div><dt>الضريح</dt><dd>القبر</dd></div><div><dt>نشتو</dt><dd>ندخل في الشتاء وقت القحط</dd></div><div><dt>جَلْد</dt><dd>قويّ صبور</dd></div><div><dt>المُحيّا</dt><dd>الوجه</dd></div><div><dt>الرَّوع</dt><dd>الفزع</dd></div><div><dt>مِسعار</dt><dd>مُوقِد الحرب ومُشعلها</dd></div></dl></div>
+  </div>
+  <div class="q">
+    <div class="q-top"><div class="badge">1</div><div class="q-body">
+      <div class="skill"><span>الفكرة الرئيسة</span><span>سؤال مقالي</span></div>
+      <p class="stem">حدّد الفكرة الرئيسة للأبيات الشعرية.</p><textarea class="ans s" id="a1" aria-label="إجابة السؤال 1"></textarea>
+      <div class="key"><b>نموذج الإجابة:</b> رثاء الخنساء أخاها صخرًا، وحزنها الدائم عليه، وتعداد صفاته من سيادة وكرم وشجاعة.</div>
+    </div><span class="marks">2 درجتان</span></div>
+  </div>
+  <div class="q">
+    <div class="q-top"><div class="badge">2</div><div class="q-body">
+      <div class="skill"><span>العاطفة المسيطرة</span><span>سؤال مقالي</span></div>
+      <p class="stem">وضّح العاطفة المسيطرة على الشاعرة في الأبيات، مع ذكر الدليل.</p><textarea class="ans s" id="a2" aria-label="إجابة السؤال 2"></textarea>
+      <div class="key"><b>نموذج الإجابة:</b> عاطفة الحزن العميق والأسى على فقد أخيها، ممزوجة بالإعجاب بصفاته. الدليل: «فيا لهفي عليه ولهفَ أمّي» أو «يذكّرني طلوعُ الشمس صخرًا».</div>
+    </div><span class="marks">2 درجتان</span></div>
+  </div>
+  <div class="q">
+    <div class="q-top"><div class="badge">3</div><div class="q-body">
+      <div class="skill"><span>الأساليب البلاغية</span><span>سؤال مقالي</span></div>
+      <p class="stem">استخرج من البيت السادس ما يأتي:</p><div class="tbl-wrap" style="margin-top:8px"><table class="fill"><thead><tr><th>المطلوب</th><th>الإجابة</th></tr></thead><tbody><tr><td>أسلوب نداء، وغرضه البلاغي</td><td><input id="a3a" aria-label="الإجابة 3 أسلوب نداء، وغرضه البلاغي"></td></tr><tr><td>أسلوب استفهام، وغرضه البلاغي</td><td><input id="a3b" aria-label="الإجابة 3 أسلوب استفهام، وغرضه البلاغي"></td></tr></tbody></table></div>
+      <div class="key"><b>نموذج الإجابة:</b> النداء: «فيا لهفي عليه»، وغرضه التحسّر والتوجّع · الاستفهام: «أيُصبح في الضريح وفيه يُمسي؟»، وغرضه التحسّر والتعجّب من حاله بعد الموت.</div>
+    </div><span class="marks">4 درجات</span></div>
+  </div>
+  <div class="q">
+    <div class="q-top"><div class="badge">4</div><div class="q-body">
+      <div class="skill"><span>الشرح الأدبي</span><span>سؤال مقالي</span></div>
+      <p class="stem">اشرح البيتين الرابع والخامس شرحًا أدبيًّا وافيًا.</p><textarea class="ans" id="a4" aria-label="إجابة السؤال 4"></textarea>
+      <div class="key"><b>نموذج الإجابة:</b> تُقسم الشاعرة أنها لن تنسى أخاها ما دامت حيّة، حتى تفارق روحُها جسدَها ويُحفر قبرها؛ فقد ودّعت يوم فراق صخرٍ -وكنيته أبو حسّان- كلَّ لذّاتها وأُنسها، فلم تعد تجد في الحياة متعة بعده. وقد أكّدت المعنى بالقسم (واللهِ) وبالنفي (لا أنساك).</div>
+    </div><span class="marks">4 درجات</span></div>
+  </div>
+  <div class="q">
+    <div class="q-top"><div class="badge">5</div><div class="q-body">
+      <div class="skill"><span>القيمة الأخلاقية وإبداء الرأي</span><span>سؤال مقالي</span></div>
+      <p class="stem">استنتج قيمة إيجابية تدعو إليها الأبيات، وبيّن رأيك فيها.</p><textarea class="ans s" id="a5" aria-label="إجابة السؤال 5"></textarea>
+      <div class="key"><b>نموذج الإجابة:</b> الوفاء للأخ وصلة الرحم (ويُقبل: الكرم، أو الشجاعة، أو الصبر بالتأسّي). الرأي: تُقبل أي إجابة معلّلة، مثل: أؤيدها؛ لأن الوفاء للأهل يقوّي روابط الأسرة ويحفظ الودّ بعد الفراق.</div>
+    </div><span class="marks">3 درجات</span></div>
+  </div>
+  <div class="q">
+    <div class="q-top"><div class="badge">6</div><div class="q-body">
+      <div class="skill"><span>مهارة لغوية: صيغ المبالغة</span><span>سؤال مقالي</span></div>
+      <p class="stem">استخرج من البيت السابع صيغة مبالغة اسم الفاعل، وبيّن وزنها وفعلها.</p><textarea class="ans s" id="a6" aria-label="إجابة السؤال 6"></textarea>
+      <div class="key"><b>نموذج الإجابة:</b> صيغة المبالغة: نَحّار · وزنها: فَعّال · فعلها: نَحَرَ.</div>
+    </div><span class="marks">3 درجات</span></div>
+  </div>
+  <div class="q">
+    <div class="q-top"><div class="badge">7</div><div class="q-body">
+      <div class="skill"><span>مهارة لغوية: الصفة المشبهة</span><span>سؤال مقالي</span></div>
+      <p class="stem">استخرج من البيت الثامن صفة مشبهة، وبيّن وزنها وفعلها.</p><textarea class="ans s" id="a7" aria-label="إجابة السؤال 7"></textarea>
+      <div class="key"><b>نموذج الإجابة:</b> الصفة المشبهة: جَميل · وزنها: فَعيل · فعلها: جَمُلَ. (ويُقبل: جَلْد، على وزن فَعْل، وفعله جَلُدَ).</div>
+    </div><span class="marks">3 درجات</span></div>
+  </div>
+  <div class="q">
+    <div class="q-top"><div class="badge">8</div><div class="q-body">
+      <div class="skill"><span>مهارة لغوية: الاستعارة</span><span>سؤال مقالي</span></div>
+      <p class="stem">استخرج من البيت الخامس استعارة، وحدّد نوعها.</p><textarea class="ans" id="a8" aria-label="إجابة السؤال 8"></textarea>
+      <div class="key"><b>نموذج الإجابة:</b> «ودّعتُ … لذّاتي وأُنسي»: شبّهت اللذّات والأنس بإنسان يُودَّع، فحذفت المشبه به وأبقت شيئًا من لوازمه (ودّعت). نوعها: استعارة مكنية.</div>
+    </div><span class="marks">4 درجات</span></div>
+  </div>
+</section>
+
+<section class="sheet" id="q2">
+  <div class="sheet-head">
+    <div class="qtitle"><div><span class="qnum">السؤال الثاني · البند 9</span><h2>الكتابة</h2></div></div>
+    <span class="part-tag">الجزء الورقي · 15 درجة</span>
+  </div>
+  <p class="lead">اختر الكتابة في أحد الموضوعين الآتيين، في حدود 200 – 250 كلمة.</p>
+  <div class="choice">
+    <div class="topic">
+      <span class="tag">الموضوع الأول</span>
+      <h3>اكتب مقالًا تحليليًّا</h3>
+      <p>اكتب مقالًا تحليليًّا عن القضية الآتية، مسجّلًا الأفكار المهمة، ومستعينًا بالاقتباسات والمعلومات المتصلة بالموضوع:</p>
+      <p style="font-weight:700">«الثقة بالنفس مفتاح النجاح في الحياة»، متناولًا وسائل تعزيز الثقة بالنفس، ونتائجها الإيجابية على الفرد والمجتمع.</p>
+      <ul><li>يعرض القضية في مقدمة واضحة.</li><li>يسجّل وسائل تعزيز الثقة بالنفس في فقرات مترابطة.</li><li>يوظّف الاقتباسات: آية، حديث، قول مأثور، بيت شعر.</li><li>يختم برأي أو توصية.</li></ul>
+    </div>
+    <div class="topic">
+      <span class="tag">الموضوع الثاني</span>
+      <h3>اكتب سيرة غيرية</h3>
+      <p>اكتب سيرة غيرية مترابطة الأحداث عن شخصية وطنية كان لها أثر كبير في حبّك لوطنك وتعلّقك به، مبرزًا أهم إنجازاتها:</p>
+      <p style="font-weight:700">«شخصية وطنية ملهمة»</p>
+      <ul><li>يروي سيرة الشخصية بضمير الغائب.</li><li>يعرض نشأتها وصفاتها وأبرز إنجازاتها بأحداث مترابطة.</li><li>يصف المشاهد والحركات والمشاعر.</li><li>يبيّن أثر الشخصية فيه، ويوظّف الصور البلاغية.</li></ul>
+    </div>
+  </div>
+  <div class="tbl-wrap" style="margin-top:0">
+    <table>
+      <thead><tr><th>معيار التقييم</th><th>الدرجة</th></tr></thead>
+      <tbody>
+        <tr><td>الأفكار والمحتوى، والاقتباسات أو الوصف حسب نوع الكتابة</td><td>5</td></tr>
+        <tr><td>التنظيم وترابط الأفكار أو الأحداث</td><td>4</td></tr>
+        <tr><td>اللغة والأسلوب والصور البلاغية</td><td>4</td></tr>
+        <tr><td>سلامة الإملاء وعلامات الترقيم</td><td>2</td></tr>
+      </tbody>
+      <tfoot><tr><td>المجموع</td><td>15</td></tr></tfoot>
+    </table>
+  </div>
+  <p class="stem" style="margin-top:22px">الموضوع الذي اخترته: &nbsp; ☐ الأول &nbsp;&nbsp; ☐ الثاني</p>
+  <textarea class="ans xl" id="a9" aria-label="مساحة الكتابة"></textarea>
+  <p class="wc" id="wc">عدد الكلمات: 0</p>
+  <div class="key"><b>توجيه للمعلم:</b> في المقال يُنتظر تعريف الثقة بالنفس، وعرض وسائل تعزيزها (التخطيط، والتعلّم من الأخطاء، والإنجازات الصغيرة، والصحبة الإيجابية)، ونتائجها على الفرد والمجتمع، مع اقتباس مناسب وخاتمة برأي. وفي السيرة الغيرية يُنتظر الالتزام بضمير الغائب، وعرض حياة الشخصية وإنجازاتها بتسلسل زمني، والوصف، وبيان أثرها في الكاتب.</div>
+</section>
+
+<section class="sheet" id="q3">
+  <div class="sheet-head">
+    <div class="qtitle"><div><span class="qnum">السؤال الثالث</span><h2>النص السردي</h2></div></div>
+    <span class="part-tag e">الجزء الإلكتروني · 30 درجة</span>
+  </div>
+  <p class="lead">اقرأ القصة الآتية، ثم اختر الإجابة الصحيحة لكل بند (3 درجات لكل بند).</p>
+  <div class="text-box">
+    <h3>يوم العيد</h3>
+    <p class="by">قصة قصيرة</p>
+    <p><span class="pno">1</span>الْهَوَاء لَهُ رَائِحَةٌ وَكُلَّمَا تَحَرَّكَت هَبَّة مِنْهُ وَصَلَتْ إلَى أَنْفَاسِه تِلْكَ الرَّائِحَة الَّتِي تَعوَّدَ أنْ يَشُمَّهَا فِي مِثْلِ هَذَا الْيَوْمِ مِنْ كُلِّ سَنَةٍ، وَالشَّمْس حارِقَةٌ، فَكُلَّمَا أَرَادَ أَنْ يَخْطُوَ بِقَدَمَيْه الحافيتين اللَّتَيْن أرهقهما السَّيْرُ دَائِمًا لَسَعَتْهُ الْأَرْض لسعاتٍ، جَعَلَتْه يَلْتَمِسُ الظِّلَّ إلَى جَانِبِ الْحِيطَان الْمُرْتَفِعَة.</p>
+    <p><span class="pno">2</span>السكون حَوْلَه عَمِيمٌ فَلَيْسَ هُنَاكَ مَنْ مَارٍّ سِوَاهُ فِي الشَّوَارِعِ الْمُتَّسِعَةِ وَالضَّيِّقَةِ مَا حَدا بِهِ إلَى التَّفْكِيرِ فِي عَدَمِ التَّجَوُّل كَثِيرًا لَيَعْرِض بِضَاعَتَه وتمتم لِنَفْسِهِ:<br>-وَلِمَنْ سأبيعها؟</p>
+    <p><span class="pno">3</span>حتى الْمَقَاهِي قَدْ خَلَتْ مِنْ روادها، وَرَأَى لِهَذَا الْيَوْمِ عِنْدَ كُلِّ النَّاسِ تَمَييزًا، كَمَا تَمَيَّزَ عِنْدَهُ أَيْضًا وَلَكِنْ لَيْسَ كَبَقِيَّة الصِّغَار، وَمِنْ أَيْنَ لَهُ أَنْ يَكُونَ مِثْلَهُم، وَبِأَيِّ شَيْءٍ؟ فَهُوَ لَا يُعْرَفُ مِنْ أَمْرِ حَيَاتِه سِوَى أَنَّهُ يَمْلِكُ هَذِهِ الْقُرُوشُ الَّتِي يُتَاجِر بِهَا، فَيَشْتَرِي صُنْدُوقَ الْحَلْوَى ثُمَّ يَدُورُ بِه لِيَبِيعَه فَيَكْسِب قِرْشَيْن أَوْ ثَلَاثَةً، حَتَّى إذَا جَاءَ اللَّيْلُ أَوَى إلَى ذَلِكَ الْمَكَانِ خَارِج الْمَدِينَةِ حيثُ خُرُوقِه الْبَالِيَةِ، وَقَد حَشْدُهَا فِي رُكْنٍ حَائِطٍ قَدِيمٍ مُتَهَدِّمٍ، فيلْتفُّ بِهَا، وَيُلْقِي بِجَسَدِهِ فِي ذَلِكَ الْمَكَانِ الْمُظْلِم فَلَا يَصْحُو إلَّا عِنْدَ الْفَجْرِ عَلَى أَصْوَاتِ العربات تَقْطَع ذَلِكَ الطَّرِيقَ الْبَعِيدِ، فَيُسْرِع آخِذًا صُنْدُوقَه، وَمَا تَبَقَّى فِيهِ مِنْ بِضَاعَتِه، وَيَسِير مُتَمَهِّلا، وَعَيْنَاه مازالتا يغلقهما النَّوْم، وَجَسَدُه قَد رضَّه هَوَاءُ اللَّيْلِ الْبَارِدِ، الَّذِي نَفَذَ إلَى جِلْدِهِ مِنْ خِلَالِ الْخُرُوقِ التي تَغَطَّى بِها، ويتغلَّب عَلَى خُمولِه رُوَيْدًا رُوَيْدًا.. وَيَسِير، ثُمّ يَقْفِزُ خِلَال الْأَزِقَّة حَتَّى يَصِلَ الشَّوَارِع الْوَاسِعَة، فَيَرْفَعُ صَوْتَهُ بِالنِّدَاءِ عَلَى بِضَاعَتِه بَادِئًا يَوْمًا جَدِيدًا.</p>
+    <p><span class="pno">4</span>إلَّا هَذَا الْيَوْمَ عِنْدَمَا بَدَأَهُ أَحَسّ بِثِقَلٍ غَرِيبٍ يدْهَسُ نَفْسَهُ فَكَثِيرًا مَا عَرَفَ مِنْ النَّاسِ أَنَّ الْعِيدَ قَرِيبٌ وَ كَثِيرًا مَا رَأَى أَطْفَالًا قَد سَبَقُوا الْعِيد، فَلَبِسُوا الجديد، وروائحُ جَدِيدَةٌ تَمْلَأ الجَوَّ، وَالْبُيُوتُ قَد عَمّهَا الضَّجيجُ وَالْأَطْفَالُ . . . وَالْأَطْفَالُ فِي صِيَاحٍ وهرجٍ، و . . وَلَكِنَّه بَاتَ لَيْلَتَهُ كَبَقِيَّةِ لَيَالِيه، ليصْحوَ فِي فَجْرِ هَذَا الْيَوْمِ كَعَادَتِه. فَهَلْ مِنْ مُشْتَرٍ لِبِضَاعَتِه؟ لَا أَحَدَ، فَكُلُّ النَّاسِ لاهون فِي بُيُوتِهِمْ، وَالْأَطْفَال، فِي أَيْدِيهِمْ النُّقُودُ ولكن لَا يَشْتَرُونَ بِضَاعَتَه،إنَّ مَا يَعْرِضُه لَا قِيمَةَ لَهُ الْآنَ، لَا قِيمَةَ لِمَا يَبِيعَهُ فِي الْعِيدِ، وانبعثت فِي نَفْسِهِ خَاطِرِةٌ.<br>- أرجع إلَى مَكَانِي وَأَرْقُد.</p>
+    <p><span class="pno">5</span>أَحَسَّ بِالجُوعِ، فَمُنْذ أنْ اسْتَيْقَظَ فِي الصَّبَاحِ، وَهُوَ لَمْ يَتَنَاوَلْ شَيْئًا مِنْ الطَّعَامِ، وَعَدَّ الْقُرُوشَ فَوَجَدَهَا ثَلَاثَةً وانْتابَتْهُ حَيْرَةً.. مَاذَا تَكْفِي؟<br>- قَطَعَةُ خُبْزٍ بِنِصْفِ قِرْشٍ.. وَمَاذَا مَعَهَا؟</p>
+    <p><span class="pno">6</span>وَكَادَ أَنْ يَخْنُقَهُ الْبُكَاءُ عِنْدَمَا اِنْعَطَفَ إلَى شَارِعٍ، فواجَهَ أحدَ أَصْحَابِهِ مِنْ الْبَاعَةِ فَهَمَسَ:<br>- هه.. كَيْفَ الْحَالُ يَا سَالِمُ؟<br>- عِيسَى.. كَيْفَ الْحَالُ؟<br>- مَا بِعْتُ شَيْئًا هَذَا الْيَوْم..<br>- حَتَّى إِنَّا وَالْيَوْمَ عِيدٌ..<br>- لَكِنْ كَيْفَ يَعرِفُ الْعِيدُ مَنْ هُمْ فِي مِثْلِ حَالِنَا.</p>
+    <p><span class="pno">7</span>وكسَفَ بَصَرَهُ وَكَانَ عَلَى وَشْكِ أَن يَصْرُخَ فِي وَجْهِ صَاحِبِهِ قَائِلًا:<br>- عِيدُنَا فِي السَّمَاءِ.<br>- ولكنْ بَلَعَ رِيقَهُ وَسَكَت وباغَتَهُ صَاحِبُه وَهُمَا سائرانِ:<br>- عيسى هَيَّانَعُد!<br>- كَاد يَصِيحُ:<br>- إلَى أَيْنَ ؟ إلَى السَّمَاءِ ؟<br>- وَلَكِنَّه فَضَّلَ أنْ يتساءلَ مُتبالِهًا :<br>- أَيْن ؟<br>- عِنْدَنَا . . فِي الْحَوْشِ دعني اشْتَرَيْت قَلِيلًا مِنْ اللَّحْمِ ولعلَّ وَالِدَتِي طَبَخَتْهُ.</p>
+    <p><span class="pno">8</span>كَادَت شَرْقَةٌ مِنْ الْبُكَاءِ تهزُّه فَتَغْلِبُه، إلَّا أَنَّهُ عندما نَظَرَ فرأى صَاحِبَهُ"سَالِم"مُحَمْلِقًا فِيه، وَكَأَنَّهُ يُوَبِّخُهُ عَلَى ضَعْفِهِ الدَّاخِلِيّ، سَكَت وَعَاد (سَالِم) لِيُعِيد عَلَى مِسْمَعَه:<br>- هَيَّا.. يَا أَخِي وتفادى تَأَزَّمَ الْمَوْقِفُ بِأَنْ سَارَ مَعَهُ وانبثقت مِنْ فَمِهِ كَلِمَةٌ:<br>- أَنَا مِسْكِينٌ.</p>
+    <p><span class="pno">9</span>وَلَمْ يُجِبْهُ سَالِم بِشَيْءٍ وَكَان يَسْبِقْه بِخُطُواتٍ، فَأَسْرَع عِيسَى لِيَلْحَقَ بِهِ.<br>- حقًّا عِيدُنَا فِي السَّمَاءِ.. عِيد الْمَسَاكِين مِثْلُنَا؟<br>- وَأَنْت مِسْكِين؟<br>- وَمَنْ لِي؟<br>- لَك نَفْسُك.<br>- لَا تَهْتَمْ.. تَكَبَّرُ وتشتغلُ.</p>
+    <p><span class="pno">10</span>نَفْسِي الْيَوْم جوعانةٌ فِي يَوْمِ عِيدٍ وَلَا أَمَل لِي... ثَلَاثَة قُرُوش.هَاه..</p>
+    <p><span class="pno">11</span>وضحك فِي سُخْرِيَةٍ مَرِيرَةٍ لَا تَصْدُرُ إلَّا مِنْ رَجُلٍ كَهْلٍ، سَكَت بَعْدَهَا فَجْأَة، ونظر إليه "سَالِم" مُسْتَغْرَبًا مِن ضحكته، وَأَسْرَعْا، فَالشَّمْسُ قَدْ اشْتَدَّتْ حَرَارَتُهَا وَلَا شَيْءَ حَوْلَهَمَا سِوَى الْفَرَح السَّاكِن، وَاسْتَمَرَّا فِي سَيْرِهِمَا حَتَّى تَرْكا البِنايات الْكَبِيرَة خَلْفَهُمَا، وَبَانَت أمَام عَيْنَيْهِمَا أَطْرافِ الْمَدينَةِ، حيثُ تَقْبَعُ الأكواخُ وَسَط وَأَكْوَام مِن الْمُهْمَلَات وَبَقَايَا الْحَرْب الْمَاضِيَة.<br>- وَالْتَفَت إلَيْه سَالِمٌ قَائِلًا:<br>- لَعَلّ وَالِدَتِي قَد طُبِخَت الطَّعَام وتنتظرني وَتَبِعَه عِيسَى سَاكِنًا وَسَارَا خِلَال الْمَسَارِب الَّتِي تُفْصَلُ الأكواخَ الْمُتَلَاصِقَةِ.</p>
+    <p><span class="pno">12</span>فواجههما صِيَاحُ الْأَطْفَال وقفزاتهم، وَنَادَوْا عَلَيْهِمَا فَلَمْ يرٌدَّا أحسَّا بِأَنَّهُمَا رَجُلَانِ قَدْ كَبِرا قَبْل أوانهما رَغْم أَنَّهُمَا لَمْ يتعديا الثانية عَشَرَة مِنْ عُمْرِ كُلٍّ مِنْهُمَا.</p>
+    <p><span class="pno">13</span>انْتَشَرَتْ فِي الجَوِّ رَائِحَةَ الثُّومِ وَالْبَصَلِ وَاللَّحْم، وَدَخَلَت إلَى أَنْف عِيسَى، فَحَاوَل أَن يُقَارِنُهَا بِمَا تَخَلَّلَ أَنْفَاسَه أَثْنَاءَ سَيرهِ فِي الشَّوَارِعِ الْوَاسِعَة، فَأَدْرَك أَنَّ الْفَرْقَ بَيْنَهُمَا فَرْقٌ غَيْرُ مَرْئِيٍّ، ومصمص شَفَتَيْه وَسَكَت.</p>
+    <p><span class="pno">14</span>ودلفا إلَى دَاخِلِ أَحَدِ الأكواخِ وجلسا قُرْبَ الْبَاب، وَنَادَى سَالِمٌ عَلَى أُمِّهِ: وَأَطَلَّت عَجُوزٌ مِنْ خَلْفِ سِتارٍ مِن الخَيْشِ، وَغَابَت هُنَيْهَةً، ثُمَّ جَاءَتْ تَحْمِل صحْنًا مِن إِدَامٍ، أَبْرَزُ مَا فِيهِ قِطْعَتَان مِنْ اللَّحْمِ وَضَعَتْه أمَامهُما مَع قِطْعَتَيْنِ مِنْ الْخُبْزِ الْأَبْيَضُ،   وتمتمت .<br>- عِيدُكُم مُبَارَكٌ..<br>- فَأَجَابَهَا عِيسَى ساهِمًا:</p>
+    <p><span class="pno">15</span>أعَادَهُ اللَّهُ عَلَيْك بِالْخَيْر.. ومدَّ يَدِه وَكَسْر قِطْعَةً مِنْ رَغِيفِه، وَغَمَسهَا فِي الْإِدَامِ، ثُمَّ تَنَاوَلَ قِطْعَةً مِنْ اللَّحْمِ، وَأَخَذَ مِنْهَا مَزْقَةً بِأَصَابِعِه وَضَعَهَا فِي فَمِهِ، وَبَدَأ يَمْضَغُهَا فِي غَيْرِ انْتِبَاهٍ، وَذِهْنُه مَرْكَزٌ فِي آلامِ قَدَمَيْه الحافيتين مِنْ جَرَّاءِ حَرَارَةِ الطَّرِيقِ.</p>
+    <p><span class="pno">16</span>وَتَفَتَّحَت أَنْفَاسَه لرائحة الصَّحْن الموضوع أمَامَه فَأَحَسّ بمذاق لَذِيذٌ لِمَا فِي فَمِهِ، فَأَسْرَعَت يَدُهُ فِي امتداداتها إلَى الصَّحْن، ثُمّ رُجُوعِهَا إلَى فَمِهِ وَأَكْل أكلًا كَثِيرًا، فَقَدْ كَانَ جَائِعًا.. جَائِعًا، وَالْيَوْمَ عِيدٌ، وَكُلُّ النَّاسِ يأكلون.. يَأْكُلُون كَثِيرًا،و حالَما أَوْشَكَ عَلَى الشَّبَعِ بَقِيَتْ فِي نَفْسِهِ غَصَّةٌ:<br>- هَاه..<br>- وشهِقَ ثُمّ انْفَجَرَ بَاكِيًا وَكَلِمَاتُهُ تَقْطَعُهَا شهقاتٌ.<br>- الْعِيدُ فِي الْأَرْضِ.. هُنَا.. مَا هُوَ فِي السَّمَاءِ هُنَا.</p>
+    <p><span class="pno">17</span>لَا بُدَّ أَنْ يَكُونَ العِيدُ هُنَا.. فِي الْأَرْضِ.. لَنَا كُلُّنَا.. لِي..وَلِغَيْرِي .</p>
+  </div>
+  <div id="mcq-narr"></div>
+</section>
+
+<section class="sheet" id="q4">
+  <div class="sheet-head">
+    <div class="qtitle"><div><span class="qnum">السؤال الرابع</span><h2>النص المعلوماتي</h2></div></div>
+    <span class="part-tag e">الجزء الإلكتروني · 30 درجة</span>
+  </div>
+  <p class="lead">اقرأ النص الآتي، ثم اختر الإجابة الصحيحة لكل بند (3 درجات لكل بند).</p>
+  <div class="text-box">
+    <h3>كنز الماعز</h3>
+    <p class="by">د. محمد لبيب سالم</p>
+    <p><span class="pno">1</span>يُعَدُّ الماعِزُ مِنْ سُلالاتِ الحَيَوَانَاتِ الثّدَيَّةِ ، اَلَّتِي تَتْبَعُ الفَصيلَةَ البَقَريّةَ، وَهِيَ مِنْ أَوْلَى الحَيَوَانَاتِ المُسْتَأْنَسَةِ اَلَّتِي اسْتَفَادَ مِنْهَا اَلْإِنْسانُ؛ فَهِيَ مَصْدَرٌ مُهِمٌّ لِلْحَلِيبِ، وَأَنَّ حَليبَ الماعِزِ يُشَكِّلُ مَا نِسْبَتُهُ 15 - 50 % مِنْ إِجْماليِّ اسْتِهْلاكِ الحَليبِ فِي كَثيرٍ مِنْ المَناطِقِ، وَتَجْدُرُ الإِشارَةُ إِلَى أَنَّ هُنَاكَ مَا يُقَارِبُ مِنْ 250 - 300 مِلْيونِ رَأْسِ ماعِزٍ وَغَنِمٍ فِي العالَمِ. وَمَعَ وَفْرَةِ المَعادِنِ المُعَزَّزَةِ لِلصِّحَّةِ فِيه مِثْلَ اَلْكالسيومِ، وَاَلْفوسْفورِ، والْبوتاسْيومِ بَدَأَ حَليبُ الماعِزِ يَظْهَرُ كمُنافِسٍ قَويّ يُبَرْهِنُ عَلَى أَنَّهُ الْخَيَارُ الغِذائيُّ الأَمْثَلُ والْأَسْهَلُ هَضْمًا لِلْمَعِدَةِ مِنْ حَليبِ البَقَرِ الشّائِعِ الِاسْتِخْدام.</p>
+    <p><span class="pno">2</span>يُمَثِّلُ الجَدْوَلُ اَلآتي القيمَةَ الغِذائيَّةَ فِي 100 غ لِكُلٍّ مِنْ حَليبِ الماعِزِ وَحَليبِ الأَبْقارِ :</p>
+    <div class="tbl-wrap"><table><thead><tr><th>العنصر الغذائي</th><th>حليب الماعز</th><th>حليب الأبقار</th></tr></thead><tbody><tr><td>الطاقة ( سعرة حرارية )</td><td>60</td><td>66</td></tr><tr><td>الماء ( غرام )</td><td>88.9</td><td>87.8</td></tr><tr><td>الدهون ( غرام )</td><td>3.5</td><td>3.9</td></tr><tr><td>البروتينات ( غرام )</td><td>3.1</td><td>3.2</td></tr><tr><td>الكربوهيدرات ( غرام )</td><td>4.4</td><td>4.8</td></tr><tr><td>سكر اللاكتوز ( غرام )</td><td>4.4</td><td>4.8</td></tr><tr><td>الدهون المشبعة ( مليغرام )</td><td>2.3</td><td>2.4</td></tr></tbody></table></div>
+    <p><span class="pno">3</span>وَقَدْ بَدَأَتْ الأَبْحاثُ الجَديدَةُ تَظْهَرُ فَوائِدَ حَليبِ الماعِزِ وَالمَشْرُوبَاتِ الغَنيَّةِ بِهِ كمغذّيات لِصِحَّةِ اَلْإِنْسانِ، وَنَمَوُّهُ مِمَّا زَادَ فِي شَعْبيَّتِهِ؛ فَمَن مُمَيِّزاتِ حَليبِ الماعِزِ أَنَّهُ أَسْهَلُ هَضْمًا مَعَ الأَشْخاصِ اَلَّذِينَ يُعَانُونَ مِنْ حَساسيَةِ الحَليبِ مِثْلَ عَدَمِ تَحَمُّلِ ( اللَّاكِتُورِ )؛ وَذَلِكَ لِأَنَّهُ يُحْسِنُ قُدْرَةَ الجِسْمِ عَلَى اسْتِخْدامِ الحَديدِ، كَمَا يُعَزِّزُ عَمَليَّةَ تَجَدُّدِ (اَلْهيموجْلوبينِ)، إِذْ يُساعِدُ الِاسْتِهْلَاكُ المُنْتَظِمُ لِحَليبِ الماعِزِ فِي عِلاجِ فَقْرِ الدَّمِ النّاجِمِ عَنْ عَوْزِ الحَديدِ، كَمَا يُساعِدُ حَليبُ الماعِزِ عَلَى حِمايَةِ اسْتِقْرارِ الحَمْضِ النَّوَويِّ اَلْريبوزْ منقوص الأُكْسُجينِ ( RNA ) .</p>
+    <p><span class="pno">4</span>وقد وَجَدَ بَاحِثُونَ مِنْ جامِعَةِ غَرْناطَةَ عِدَّةَ أَوْجُهِ تَشابُهٍ بَيْنَ حَليبِ الماعِزِ، والْمُكَوِّناتِ الغِذائيَّةِ لِحَليبِ الأُمِّ، قد تَكونُ وَراءَ أَهَمِّ خَصائِصِهِ؛ وَهِيَ التَّحَسُّسُ المُنْخَفِضُ فِي أَثْناءِ الهَضْمِ، وَيَظْهَرُ البَحْثُ أَنَّهُ وَبِشَكْلٍ مُماثِلٍ لِلْحَلِيبِ البَشَريِّ، يَحْتَوِي حَليبُ الماعِزِ عَلَى نِسْبَةٍ مُنْخَفِضَةٍ مِنْ سُكَّرٍ ( اَلْلاكْتوزْ )، وَمُسَبِّباتِ الحَساسيَةِ لِلْحَلِيبِ وَ (اَلْكازينِ) (أَلْفَا 1)؛ مِمَّا يَجْعَلُهُ صَديقًا لِلْمَعِدَةِ فِي أَثْناءِ الهَضْمِ، وَفِي دِراسَةٍ أُخْرَى وَجَدَ البَاحِثُونَ أَنَّهُ عِنْدَمَا تَتَعَرَّضُ عَصَارَاتُ المَعِدَةِ وَالْإِثْنَى عَشْرَ لِحَليبِ الماعِزِ يَكونُ الهَضْمُ أَسْرَعَ ثَلاثِ مَرَّاتٍ مُقارَنَةً بِحَليبِ البَقَرِ؛ وَيَرْجِعُ السَّبَبُ فِي ذَلِكَ إِلَى أَنَّ المادَّةَ البُروتينيَّةَ فِي حَليبِ الماعِزِ تَتَفَكَّكُ بِشَكْلٍ أَسْرَعَ مِنْ المادَّةِ نَفْسِها فِي حَليبِ البَقَرِ، عِلْمًا أَنَّ هَذِهِ المادَّةَ جَنْبًا إِلَى جَنْبٍ مَعَ (اَلْكازينِ) ، هُمَا المسؤولتان عَنْ رَدِّ الفِعْلِ التُّحسِسيِّ فِي الحَليبِ .</p>
+    <p><span class="pno">5</span>كَمَا تَوَصَّلَتْ دِراساتٌ حَديثَةٌ إِلَى خَواصٍّ جَديدَةٍ مُضادَّةٍ لِلِالْتِهَابَاتِ فِي حَليبِ الماعِزِ تُساعِدُ فِي إِراحَةِ الجِهازِ الهَضْمِيِّ؛ فَالْكَمِّيَّاتُ اَلْعاليَةُ مِنْ مُكَوَّنٍ (قِلَّةُ السُّكَّرِيَّاتِ)، تَعْمَلُ بِمَثَابَةِ الْ (بُرُوبْيُوتِكْ) اَلْمُعَقَّمِ لِلْأَمْعَاءِ، وَتُغَذّي البَكْتيرْيا الصِّحّيَّةِ، وَتَقْمَعُ السَّيِّئَةِ، بِالْإِضَافَةِ إِلَى تَعْزيزِ قُدُراتِ الجَراثيمِ المُعوّيَةِ الصِّحّيَّةِ، وَيَعْتَقِدُ البَاحِثُونَ أَنَّ (لِقِلَّةِ السُّكَّرِيَّاتِ) خَصائِصَ مُضادَّةً لِلِالْتِهَابَاتِ، وَقَدْ أَظْهَرَتْ دِراسَةٌ أَنَّ هَذِهِ السِّلْسِلَةَ السُّكَّريَّةَ فِي حَليبِ الماعِزِ تَحْمي الجِسْمَ مِنْ التِهابِ القُولُونِ. وَقَدْ يَكونُ هَذَا التَّأْثيرُ المُضادُّ لِلِالْتِهَابَاتِ مُهِمًّا فِي المُسْتَقْبَلِ إِذَا اسْتَخْدَمَ لِعِلَاجِ العَديدِ مِنْ الأَمْرَاضِ الأُخْرَى مِثْلَ أَعْراضِ مَرَضِ القُولُونِ العَصَبيِّ .</p>
+    <p><span class="pno">6</span>وَعَلَى الرَّغْمِ مِنْ أَنَّ المُغَذِّيَاتِ الكَثيفَةَ المَوْجودَةَ فِي حَليبِ البَقَرِ تُشْبِهُ تِلْكَ المَوْجودَةَ فِي الماعِزِ مِنْ جِهَةِ المُحْتَوَى المَعْدِنيِّ، فَإِنَّ الحُزْمَةَ الغِذائيَّةَ فِي الأَخيرِ هِيَ أَقْوَى بِكَثِيرٍ؛ فَقَدْ وَجَدَتِ الدِّراساتُ الحَديثَةُ أَنَّ اَلْكالسيومَ، وَاَلْفوسْفورَ، والْحَديدَ، والنُّحاسَ، والزِّنْكَ، والْمَغْنيسْيومْ، وَاَلسّيلينْيومْ فِي حَليبِ الماعِزِ يُمْكِنُ لِلْجِسْمِ امْتِصاصُها؛ والِاسْتِفادَةُ مِنْهَا بِشَكْلٍ أَفْضَلَ، وَأَنَّ هَذِهِ الوَفْرَةَ البَيولوجيَّةَ مِنْ المَعادِنِ فِي حَليبِ الماعِزِ تَبْدُو واعِدَةً فِي عِلاجِ الحَالَاتِ النّاجِمَةِ عَنْ نَقْصِ التَّغْذِيَةِ مِثْلَ فَقْرِ الدَّمِ، وَإِزالَةِ الأَمْلَاحِ المَعْدِنيَّةِ مِنْ العِظامِ، أَيْ مَا يُسَمَّى بِتَنْقيَةِ العِظامِ.</p>
+    <p><span class="pno">7</span>وَلَا تَتَوَقَّفُ فَوائِدُ حَليبِ الماعِزِ عِنْدَ الجِهازِ الهَضْمِيِّ بَلْ تَتَعَدَّى ذَلِكَ إِلَى القَلْبِ؛ فَقَدْ وَجَدَ بَاحِثُونَ إِيطَالِيُّونَ أَنَّ حَليبَ الماعِزِ لديه القُدْرَةُ عَلَى تَحْفيزِ فَرْزِ أُكْسيدِ النَّيِتْريكْ، اَلَّذِي يُساعِدُ عَلَى تَمَدُّدِ واتِّساعِ الشَّرَايِينِ؛ مِمَّا يَسْمَحُ لِلدَّمِ بِاَلْتُدَقِّقِ بِحُرّيَّةٍ، وَحَليبُ الماعِزِ مَصْدَرٌ جَيِّدٌ لِلْأَحْمَاضِ الدُّهْنيَّةِ مُتَوَسِّطَةِ السَّلِسَةِ، اَلَّتِي تُعَدُّ مِنْ الدُّهونِ الصِّحّيَّةِ المَسْؤولَةِ عَنْ خَفْضِ مُسْتَوَياتِ الدُّهونِ الثُّلاثيَّةِ، وَالكوليسْتُرولَ فِي الدَّمِ ، وَبِالْمُجْمَلِ يُساعِدُ حَليبُ الماعِزِ عَلَى الِاسْتِرْخاءِ عَبْرَ خَفْضِ ضَغْطِ الدَّمِ، فَيَسَاعِدُ جَنْبًا إِلَى جَنْبٍ مَعَ خَفْضِ الكوليسْتُرولِ فِي الحَدِّ مِنْ خَطَرِ الإِصابَةِ بِأَمْراضِ القَلْبِ والسَّكْتَةِ الدِّماغِيَّةِ.</p>
+    <p><span class="pno">8</span>وَهَكَذَا نَرَى أَنَّ الماعِزَ ثَرْوَةٌ يُمْكِنُ لِلْمُزَارِعِينَ والْهواةِ تربيتها ؛ لِسُهولَةِ التَّعامُلِ مَعَهَا ، وَلِأَنَّهَا كَنْزٌ ذُو مَرْدودٍ اقْتِصاديٍّ، خُصُوصًا أَنَّهَا مِنْ الحَيَوَانَاتِ ذَاتِ الخُصُوبَةِ العاليَةِ اَلَّتِي تَضَعُ العَديدَ مِنْ المَوَالِيدِ فِي السَّنَةِ، وَأَنَّ لَدَيْهَا القُدْرَةَ عَلَى التَّكَيُّفِ، والْعَيْشَ فِي مُخْتَلَفِ البِيئَاتِ، كَاَلْصَّحاري والْجِبالِ وَاَلْمُنْخَفَضاتِ .</p>
+  </div>
+  <div id="mcq-info"></div>
+</section>
+
+<div class="score no-print" id="scoreBox">
+  <div><small>نتيجة الجزء الإلكتروني (السؤالان الثالث والرابع)</small><span class="big" id="scoreTxt">— / 60</span><small id="scoreNote">اختر إجاباتك ثم اضغط «تصحيح».</small></div>
+  <div class="tools">
+    <button type="button" class="primary" id="gradeBtn2">تصحيح الآن</button>
+    <button type="button" id="resetBtn">مسح الإجابات</button>
+  </div>
+</div>
+<p class="foot no-print">للطباعة: افتح الملف في نافذة كاملة ثم اضغط Ctrl + P (أو ⌘ + P). يُطبع النموذج بدون الإجابات، وإذا كان «نموذج الإجابة» ظاهرًا طُبع معه.</p>
+
+<script>
+const L=['أ','ب','ج','د'];
+const narr=[
+ {"n": "10", "sk": ["المغزى", "تحليل النص الأدبي"], "q": "ما المغزى الأساسي الذي تدعو إليه القصة؟", "o": ["فرحة الناس بالمناسبات السعيدة.", "الشعور بمعاناة المحتاجين ومساندتهم.", "الصداقة كنز يجب المحافظة عليه.", "تقدير الأم وما تقوم به من تضحيات."], "a": 1},
+ {"n": "11", "sk": ["الموقع الإعرابي", "النحو في السياق"], "q": "ما الموقع الإعرابي لكلمة (ساكنًا) في العبارة: «وتبعه عيسى ساكنًا، وسارا خلال المسارب»؟", "o": ["مفعول به منصوب بالفتحة.", "حال منصوبة بالفتحة.", "نعت منصوب بالفتحة.", "مفعول لأجله منصوب."], "a": 1},
+ {"n": "12", "sk": ["صفات الشخصية", "تحليل النص الأدبي"], "q": "من خلال الحوار بين عيسى وسالم، ما الصفتان اللتان اختلف فيهما سالم عن عيسى؟", "o": ["الكرم والسخاء.", "الرضا والتفاؤل.", "الضعف والاستسلام.", "الهدوء والسكينة."], "a": 1},
+ {"n": "13", "sk": ["سبب الشعور", "تحليل النص الأدبي"], "q": "ما الذي جعل عيسى يشعر بالأسى والحزن في يوم العيد؟", "o": ["أن صديقه لا يشعر بألمه وحزنه.", "أن الناس لا يشترون منه.", "أن العيد غير متساوٍ بين الناس.", "أن عمله لا يفي بحاجاته."], "a": 2},
+ {"n": "14", "sk": ["أثر البيئة والزمان", "عناصر القصة"], "q": "ما أثر البيئة والزمان (يوم العيد) في تشكيل أحداث القصة؟", "o": ["تغيير مجرى الأحداث وحدوث المفارقة بين فرح الناس وحزن عيسى.", "تنامي الشخصيات مع تطوّر الأحداث.", "تشابك الأحداث وتعقّدها منذ البداية.", "انتقال الشخصيات من مكان إلى آخر."], "a": 0},
+ {"n": "15", "sk": ["المشتقات", "الصرف في السياق"], "q": "إلى أي نوع من المشتقات تنتمي كلمة (مُتهدِّم) في العبارة: «حشدها في ركن حائطٍ قديمٍ مُتهدِّم»؟", "o": ["اسم مفعول.", "اسم فاعل.", "صيغة مبالغة.", "صفة مشبهة."], "a": 1},
+ {"n": "16", "sk": ["الدلالة الإيحائية", "تحليل النص الأدبي"], "q": "ما الدلالة الإيحائية لقوله: «الهواء له رائحة… تلك الرائحة التي تعوّد أن يشمّها في مثل هذا اليوم من كل سنة»؟", "o": ["فقر الصبي وجوعه وحرمانه مما يتمتع به غيره.", "سعادة الصبي بهذا اليوم.", "استمتاع الصبي بالرائحة.", "شدّة انتقال الرائحة في الهواء."], "a": 0},
+ {"n": "17", "sk": ["التعبير عن المعاناة", "تحليل النص الأدبي"], "q": "ما العبارة الأكثر دقّة في التعبير عن معاناة عيسى اليومية؟", "o": ["وضحك في سخرية مريرة لا تصدر إلا من رجل كهل.", "نفسي اليوم جوعانة في يوم عيد، ولا أمل لي.", "رأى أطفالًا قد سبقوا العيد، فلبسوا الجديد.", "فهو لا يعرف من أمر حياته سوى أنه يملك هذه القروش."], "a": 3},
+ {"n": "18", "sk": ["نوع الصورة", "الاستعارة"], "q": "ما نوع الصورة في العبارة: «أحسّ بثقلٍ غريبٍ يدهسُ نفسه»؟", "o": ["استعارة تصريحية.", "استعارة مكنية.", "تشبيه بليغ.", "تشبيه تمثيلي."], "a": 1},
+ {"n": "19", "sk": ["دلالة النهاية", "تحليل النص الأدبي"], "q": "ما الدلالة التي تحملها نهاية القصة: «لا بدّ أن يكون العيد هنا.. في الأرض.. لنا كلّنا»؟", "o": ["الرضا بالواقع.", "صرخة للتغيير والعدل بين الناس.", "اليأس والاستسلام.", "رفض كل مظاهر العيد."], "a": 1}
+];
+const info=[
+ {"n": "20", "sk": ["الفكرة الرئيسة", "النص المعلوماتي"], "q": "ما الفكرة الرئيسة التي تناولها النص؟", "o": ["تكيّف الماعز مع البيئات المختلفة.", "حليب الماعز مغذٍّ وسهل الهضم.", "الفوائد الغذائية والصحية لحليب الماعز.", "الأمراض التي يمكن علاجها بحليب الماعز."], "a": 2},
+ {"n": "21", "sk": ["الفكرة غير الواردة", "النص المعلوماتي"], "q": "أيّ الفوائد الآتية لحليب الماعز لم تُذكر في النص؟", "o": ["يساعد في إراحة الجهاز الهضمي.", "يعزّز قدرات الجراثيم المعوية الصحية.", "يعالج فقر الدم الناجم عن عوز الحديد.", "يخفّف من تهيّج الأكزيما الجلدية."], "a": 3},
+ {"n": "22", "sk": ["معلومة صريحة", "النص المعلوماتي"], "q": "لماذا يُعدّ الماعز ثروة اقتصادية؟", "o": ["لأن حليب الأغنام يشكّل ما نسبته 15 – 50% من استهلاك الحليب.", "لأن في العالم ما يقارب 250 – 300 مليون رأس ماعز وغنم.", "لأنها من الحيوانات ذات الخصوبة العالية، وتتكيّف مع مختلف البيئات.", "لأنها حيوانات مستأنسة منذ آلاف السنين."], "a": 2},
+ {"n": "23", "sk": ["دلالة عبارة", "النص المعلوماتي"], "q": "ما دلالة العبارة: «يجعله صديقًا للمعدة»؟", "o": ["حليب الماعز يُشبع المعدة.", "حليب الماعز لا يؤثّر سلبًا في المعدة وسهل الهضم.", "حليب الماعز قليل السكريات.", "حليب الماعز غذاء أساسي للفرد."], "a": 1},
+ {"n": "24", "sk": ["المقارنة", "النص المعلوماتي"], "q": "ما وجه الشبه بين حليب الماعز والحليب البشري كما ورد في النص؟", "o": ["كلاهما يحتوي على نسبة منخفضة من سكر اللاكتوز.", "كلاهما يمدّ الجسم بسعرات حرارية عالية.", "كلاهما يساعد على استقرار الحمض النووي.", "كلاهما يساعد الجسم على الاسترخاء."], "a": 0},
+ {"n": "25", "sk": ["تعليل", "النص المعلوماتي"], "q": "لماذا يُعدّ حليب الماعز أسرع هضمًا من حليب البقر؟", "o": ["لأن المادة البروتينية تتفكّك فيه بشكل أسرع.", "لأنه يحتوي على معادن كثيرة مثل البوتاسيوم.", "لأن الماء يشكّل 88.9 غرامًا في كل 100 غرام منه.", "لأن دهونه المشبعة قليلة."], "a": 0},
+ {"n": "26", "sk": ["قراءة الجدول", "النص المعلوماتي"], "q": "ما الفرق بين حليب الماعز وحليب البقر كما يتّضح من الجدول؟", "o": ["الدهون المشبعة في حليب الماعز أعلى منها في حليب البقر.", "السعرات الحرارية في حليب الماعز أقل منها في حليب البقر.", "البروتينات في حليب الماعز أكثر منها في حليب البقر.", "نسبة الماء في حليب الماعز أقل منها في حليب البقر."], "a": 1},
+ {"n": "27", "sk": ["تفسير", "النص المعلوماتي"], "q": "بمَ تفسّر إمكانية استخدام حليب الماعز في علاج القولون العصبي؟", "o": ["لقدرته على تحفيز إفراز أكسيد النيتريك.", "لأن المغذيات الكثيفة فيه قوية.", "لأنه مصدر جيد للأحماض الدهنية.", "لاحتوائه على مكوّن (قلّة السكريات) ذي الخصائص المضادة للالتهابات."], "a": 3},
+ {"n": "28", "sk": ["نوع المشتق", "الصرف في السياق"], "q": "ما نوع كلمة (باحثون) من المشتقات في العبارة: «فقد وجد باحثون إيطاليون…»؟", "o": ["اسم فاعل.", "صفة مشبهة.", "اسم مفعول.", "صيغة مبالغة."], "a": 0},
+ {"n": "29", "sk": ["معلومة صريحة", "النص المعلوماتي"], "q": "ما فائدة تحفيز حليب الماعز لإفراز أكسيد النيتريك؟", "o": ["يساعد على تمدّد الشرايين واتساعها، فيتدفّق الدم بحرّية.", "يخفض مستويات الدهون الثلاثية والكوليسترول.", "يحدّ من خطر الجلطات والسكتة الدماغية.", "يساعد على الهدوء ويخفّف التوتر."], "a": 0}
+];
+function __mix(it,ak){ak=ak||'a';if(!it||it.tf||!Array.isArray(it.o)||it.o.length<3||it.__m)return;it.__m=1;var P=/(مما سبق|ما سبق|كلاهما|جميع ما|لا شيء)/,n=it.o.length,f=[],p=[];for(var i=0;i<n;i++)(P.test(it.o[i])?p:f).push(i);for(var i=f.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=f[i];f[i]=f[j];f[j]=t}var ord=f.concat(p),o=it.o.slice();it.o=ord.map(function(k){return o[k]});if(typeof it[ak]==='number')it[ak]=ord.indexOf(it[ak]);}
+function render(list,el,pre){
+  const box=document.getElementById(el);
+  list.forEach((it,i)=>{ __mix(it);
+    const id=pre+i, d=document.createElement('div'); d.className='q'; d.dataset.key=it.a; d.dataset.qid=id;
+    let h='<div class="q-top"><div class="badge">'+it.n+'</div><div class="q-body"><div class="skill">'+it.sk.map(s=>'<span>'+s+'</span>').join('')+'<span>اختيار من متعدد</span></div><p class="stem">'+it.q+'</p><div class="opts" role="radiogroup">';
+    it.o.forEach((t,j)=>{h+='<label class="opt'+(j===it.a?' is-key':'')+'"><input type="radio" name="'+id+'" id="'+id+'_'+j+'" value="'+j+'"><span class="l">'+L[j]+'</span><span>'+t+'</span></label>';});
+    h+='</div></div><span class="marks">3 درجات</span></div>';
+    d.innerHTML=h; box.appendChild(d);
+  });
+}
+render(narr,'mcq-narr','n'); render(info,'mcq-info','i');
+
+function grade(){
+  let s=0,ans=0;
+  document.querySelectorAll('[data-qid]').forEach(q=>{
+    const k=+q.dataset.key, c=q.querySelector('input:checked');
+    q.querySelectorAll('.opt').forEach(o=>o.classList.remove('right','wrong'));
+    if(c){ans++; const lab=c.closest('.opt'); if(+c.value===k){s+=3;lab.classList.add('right');}else{lab.classList.add('wrong');q.querySelectorAll('.opt')[k].classList.add('right');}}
+  });
+  document.getElementById('scoreTxt').textContent=s+' / 60';
+  document.getElementById('scoreNote').textContent='أجبت عن '+ans+' من 20 بندًا · الإجابات الصحيحة بالأخضر';
+  document.getElementById('scoreBox').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'center'});
+}
+document.getElementById('gradeBtn').onclick=grade;
+document.getElementById('gradeBtn2').onclick=grade;
+document.getElementById('resetBtn').onclick=()=>{
+  document.querySelectorAll('[data-qid] input').forEach(i=>i.checked=false);
+  document.querySelectorAll('.opt').forEach(o=>o.classList.remove('right','wrong'));
+  document.getElementById('scoreTxt').textContent='— / 60';
+  document.getElementById('scoreNote').textContent='اختر إجاباتك ثم اضغط «تصحيح».';
+};
+const kb=document.getElementById('keyBtn');
+kb.onclick=()=>{const on=document.body.classList.toggle('show-key');kb.setAttribute('aria-pressed',on);kb.textContent=on?'إخفاء نموذج الإجابة':'إظهار نموذج الإجابة';};
+const w=document.getElementById('a9');
+w.addEventListener('input',()=>{const n=w.value.trim()?w.value.trim().split(/\s+/).length:0;document.getElementById('wc').textContent='عدد الكلمات: '+n;});
+</script>
+</body>
+</html>

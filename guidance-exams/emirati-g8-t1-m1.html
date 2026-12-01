@@ -1,264 +1,287 @@
-<!DOCTYPE html>
-<html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>النموذج الاسترشادي — اللغة العربية — الصف الثامن — الفصل الأول</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@500;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اللغة العربية · الصف الثامن</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=El+Messiri:wght@600;700&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0b1f3a;--navy2:#13315c;--navy3:#1d4477;--gold:#c9a227;--gold2:#e6c65c;--goldsoft:#f7eecd;
---ink:#14213a;--muted:#5b6780;--line:#dfe4ee;--bg:#f4f6fa;--ok:#1f7a4d;--oks:#e3f3ea;--bad:#b3261e;--bads:#fbe7e5;
---p1:#0f766e;--p2:#1d4ed8;--p3:#6d28d9;--p4:#a16207;--p5:#c2410c;--p6:#0e7490}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.9;font-size:17px}
-h1,h2,h3,.kufi{font-family:"Noto Kufi Arabic",sans-serif;line-height:1.5}
-button{font-family:inherit;cursor:pointer}
-.hero{position:relative;overflow:hidden;color:#fff;background:radial-gradient(900px 380px at 88% -10%,rgba(201,162,39,.3),transparent 60%),linear-gradient(135deg,var(--navy),var(--navy2) 55%,var(--navy3))}
-.hero .in{max-width:1060px;margin:auto;padding:30px 22px 26px}
-.school{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:14px;color:#d7e0f0;border-bottom:1px solid rgba(230,198,92,.35);padding-bottom:10px;margin-bottom:12px}
-.school b{color:var(--gold2)}
-.eyebrow{display:inline-block;background:rgba(201,162,39,.16);border:1px solid rgba(230,198,92,.45);color:var(--gold2);padding:3px 14px;border-radius:99px;font-size:13.5px;font-weight:600}
-.hero h1{margin:8px 0 4px;font-size:clamp(28px,4.6vw,44px);background:linear-gradient(180deg,#fff 35%,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent}
-.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
-.meta div{background:rgba(255,255,255,.07);border:1px solid rgba(230,198,92,.35);border-radius:14px;padding:8px 10px;text-align:center}
-.meta b{display:block;font-family:"Noto Kufi Arabic";color:var(--gold2);font-size:20px}
-.meta small{color:#cfd8e8;font-size:12.5px}
-.student{margin-top:12px;display:flex;gap:16px;flex-wrap:wrap;font-size:15px;color:#d7e0f0}
-.student span{flex:1 1 220px;border-bottom:1px dashed rgba(230,198,92,.6);padding-bottom:2px}
-.goldline{height:4px;background:linear-gradient(90deg,transparent,var(--gold),var(--gold2),var(--gold),transparent)}
-.bar{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);box-shadow:0 6px 18px rgba(11,31,58,.06)}
-.bar .in{max-width:1060px;margin:auto;padding:8px 16px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
-.bar a{text-decoration:none;color:var(--c);font-weight:700;font-size:14px;padding:5px 11px;border-radius:10px;border:1px solid color-mix(in srgb,var(--c) 30%,#fff);background:color-mix(in srgb,var(--c) 6%,#fff);white-space:nowrap}
-.bar a:hover{background:var(--c);color:#fff}
-.sp{flex:1}
-.btn{border:1px solid var(--line);background:#fff;color:var(--navy2);padding:6px 12px;border-radius:10px;font-weight:600;font-size:14px}
-.btn:hover{border-color:var(--gold);background:var(--goldsoft)}
-.btn.on{background:var(--navy);color:#fff;border-color:var(--navy)}
-main{max-width:1060px;margin:0 auto;padding:10px 18px 60px}
-.part{margin-top:26px;border-radius:18px;padding:14px 20px;color:#fff;background:linear-gradient(120deg,var(--navy),var(--navy3));display:flex;align-items:center;gap:14px;flex-wrap:wrap;border:1px solid var(--gold)}
-.part h2{margin:0;font-size:22px;color:var(--gold2)}
-.part span{color:#d7e0f0;font-size:14.5px}
-section.blk{--c:var(--p1);margin-top:22px;scroll-margin-top:66px}
-.bh{display:flex;align-items:center;gap:12px;margin-bottom:10px}
-.bh .n{min-width:64px;height:40px;padding:0 10px;border-radius:12px;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;font-family:"Noto Kufi Arabic";font-weight:800;font-size:15px}
-.bh h3{margin:0;font-size:20px;color:var(--c)}
-.bh small{display:block;color:var(--muted);font-family:"IBM Plex Sans Arabic";font-size:13.5px;font-weight:500}
-.text{background:#fff;border:1px solid var(--line);border-top:5px solid var(--c);border-radius:16px;padding:16px 20px;box-shadow:0 8px 24px rgba(11,31,58,.05)}
-.text .tt{font-family:"Noto Kufi Arabic";font-weight:700;color:var(--c);text-align:center;font-size:18px;margin-bottom:6px}
-.poem{max-width:700px;margin:6px auto 0;font-family:Amiri,serif;font-size:22px;line-height:2.1}
-.poem .vr{display:grid;grid-template-columns:30px minmax(0,1fr) 34px minmax(0,1fr);align-items:center;padding:3px 0;border-bottom:1px dashed #e7ebf2}
-.poem .vr:last-child{border-bottom:0}
-.poem .sh{text-align:justify;text-align-last:justify;white-space:nowrap;overflow:hidden}
-.poem .sh{white-space:normal}
-.poem .gap{text-align:center;color:var(--gold);font-size:12px;opacity:.8}
-.poem .vn{font-family:"IBM Plex Sans Arabic";font-size:12px;color:#8a6a00;display:inline-flex;width:22px;height:22px;border:1px solid var(--gold);border-radius:50%;align-items:center;justify-content:center}
-.prose p{margin:0 0 8px;text-align:justify}
-.prose .pn{display:inline-flex;width:26px;height:26px;border-radius:8px;background:var(--c);color:#fff;font-size:13px;align-items:center;justify-content:center;margin-inline-end:6px;font-weight:700}
-.gloss{margin-top:8px;font-size:14px;color:var(--muted);border-top:1px dashed var(--line);padding-top:6px}
-.q{background:#fff;border:1px solid var(--line);border-inline-start:5px solid var(--c);border-radius:14px;padding:12px 14px;margin-top:10px}
-.qt{font-weight:600;display:flex;gap:8px;align-items:flex-start}
-.qn{flex:none;min-width:32px;height:30px;padding:0 6px;border-radius:9px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px}
-.sk{display:inline-block;font-size:12px;font-weight:700;color:var(--c);background:color-mix(in srgb,var(--c) 10%,#fff);border:1px solid color-mix(in srgb,var(--c) 30%,#fff);border-radius:99px;padding:0 9px;margin-inline-start:6px;white-space:nowrap}
-.mk{margin-inline-start:auto;font-size:12.5px;color:var(--muted);white-space:nowrap}
-.lines{margin:8px 4px 2px;height:var(--h,56px);background:repeating-linear-gradient(transparent 0 27px,#cfd6e3 27px 28px)}
-.show-btn{margin-top:6px;border:1px dashed #b8c4da;background:#f8fafd;color:var(--navy2);padding:5px 13px;border-radius:10px;font-weight:600;font-size:14px}
-.ans{display:none;margin-top:8px;background:#f5f8fc;border:1px solid #d6dff0;border-inline-start:4px solid var(--gold);border-radius:10px;padding:9px 13px;font-size:16px}
-.ans.show{display:block}
-.ans p{margin:0 0 4px}.ans p:last-child{margin:0}
-.ans b{color:var(--navy)}
-.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-.opts button{text-align:right;border:1.5px solid #c9d3e6;background:#fff;border-radius:12px;padding:7px 12px;font-size:16px;color:var(--ink)}
-.opts button:hover:not(:disabled){border-color:var(--gold);background:var(--goldsoft)}
-.opts .L{display:inline-block;width:26px;height:26px;line-height:26px;text-align:center;border-radius:8px;background:var(--c);color:#fff;font-weight:700;margin-inline-end:8px;font-size:14px}
-.opts .ok{border-color:var(--ok);background:var(--oks)}.opts .ok .L{background:var(--ok)}
-.opts .bad{border-color:var(--bad);background:var(--bads)}.opts .bad .L{background:var(--bad)}
-.fb{display:none;margin-top:6px;font-size:14.5px;color:var(--muted)}
-.fb.show{display:block}
-.choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}
-.choice div{border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;background:#fafbfd}
-.choice b{color:var(--c);font-family:"Noto Kufi Arabic"}
-.rub{width:100%;border-collapse:collapse;margin-top:8px;font-size:15px}
-.rub td,.rub th{border:1px solid var(--line);padding:6px 10px}
-.rub th{background:var(--navy);color:#fff;font-weight:600}
-.scorebox{position:sticky;bottom:12px;z-index:15;margin:20px auto 0;max-width:560px;background:var(--navy);color:#fff;border-radius:14px;padding:10px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 10px 30px rgba(11,31,58,.3);border:1px solid var(--gold)}
-.scorebox .m{flex:1;height:8px;background:rgba(255,255,255,.15);border-radius:99px;overflow:hidden}
-.scorebox .m i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));transition:width .3s}
-.scorebox b{color:var(--gold2)}
-footer{background:var(--navy);color:#cfd8e8;text-align:center;padding:20px;font-size:14px;border-top:4px solid var(--gold);margin-top:30px}
-footer b{color:var(--gold2)}
-@media (max-width:820px){.bar{position:static}.bar .in{flex-wrap:nowrap;overflow-x:auto}.poem{font-size:19px}.scorebox{font-size:13.5px;gap:8px;padding:8px 10px;margin-inline:10px}.scorebox #cnt{display:none}.hero .in{padding:22px 16px}.meta{grid-template-columns:1fr 1fr}.poem .vr{grid-template-columns:26px minmax(0,1fr);row-gap:0;padding:6px 0}.poem .vr .gap{display:none}.poem .vr .sh:last-child{grid-column:2}.opts,.choice{grid-template-columns:1fr}}
-@media print{.poem{max-width:620px!important;font-size:17px!important}.poem .vr{grid-template-columns:24px minmax(0,1fr) 26px minmax(0,1fr)!important;padding:2px 0!important}.poem .vr .gap{display:block!important}.poem .vr .sh:last-child{grid-column:auto!important}}
-@media print{body.keyprint .hero h1::after{content:" — نموذج الإجابة";color:#000}body{-webkit-print-color-adjust:exact;print-color-adjust:exact}.bar,.show-btn,.scorebox,.noprint{display:none!important}body{background:#fff;font-size:15px}.hero{background:#fff!important;color:#000}.hero h1{color:#000;background:none;-webkit-text-fill-color:#000}.hero *{color:#000!important}.meta div{border-color:#999}.q,.text{break-inside:avoid;box-shadow:none}.part{background:#fff;color:#000;border:2px solid #000}.part h2,.part span{color:#000}
- body.withans .ans{display:block!important} body:not(.withans) .ans{display:none!important}}
-</style>
-</head>
-<body>
-<header class="hero"><div class="in">
- <div class="school"><span>وزارة التربية والتعليم</span><span>العام الدراسي 2026 – 2027</span></div>
- <span class="eyebrow">✦ نموذج استرشادي وفق هيكل الفصل الدراسي الأول</span>
- <h1>اختبار اللغة العربية — الصف الثامن</h1>
- <div class="meta">
-  <div><b>33</b><small>سؤالًا</small></div>
-  <div><b>100</b><small>الدرجة الكلية</small></div>
-  <div><b>40</b><small>الورقي · ساعة ونصف</small></div>
-  <div><b>60</b><small>الإلكتروني · ساعة</small></div>
- </div>
- <div class="student"><span>اسم الطالب:</span><span>الشعبة:</span></div>
-</div></header>
-<div class="goldline"></div>
-<div class="bar"><div class="in">
- <a href="#b1" style="--c:var(--p1)">النص الشعري 1–5</a><a href="#b2" style="--c:var(--p2)">النحو 6–10</a><a href="#b3" style="--c:var(--p3)">البلاغة 11–12</a><a href="#b4" style="--c:var(--p4)">الكتابة 13</a><a href="#b5" style="--c:var(--p5)">السردي 14–23</a><a href="#b6" style="--c:var(--p6)">المعلوماتي 24–33</a>
- <span class="sp"></span>
- <button class="btn" id="teach">إظهار نموذج الإجابة</button>
- <button class="btn" id="prKey" style="background:var(--goldsoft);border-color:#ead9a0">🖨 طباعة نموذج الإجابة</button>
- <button class="btn" id="prt">🖨 طباعة الاختبار</button>
-</div></div>
+:root{--teal:#0b5d5b;--teal-d:#073b3a;--gold:#d6b06a;--gold2:#c08a1e;--ink:#fff8ec;--opt:#fffaf0;--optb:#e8dcc0;--sky:#e6f4ff;--skyb:#8cc8ee;
+ --coffee:radial-gradient(circle at 85% 0%,rgba(214,176,106,.22),transparent 45%),linear-gradient(160deg,#4e3423 0%,#6f4e37 55%,#45301f 100%)}
+*{box-sizing:border-box}
+body{margin:0;background:#f4efe3;font-family:"Noto Naskh Arabic",Tahoma,serif;color:#1f2937}
+.wrap{max-width:980px;margin:0 auto;padding:14px 14px 40px}
+.hero{border-radius:24px;padding:18px 22px;background:linear-gradient(135deg,var(--teal-d),var(--teal));color:#eaf6f3;box-shadow:0 18px 34px -24px rgba(7,59,58,.8);border:2px solid rgba(214,176,106,.55)}
+.hero small{display:block;color:#f6d77a;font:700 .9rem "El Messiri",serif}
+.hero h1{margin:4px 0 2px;font:700 1.6rem "El Messiri",serif;color:#fff}
+.hero p{margin:0;font-size:.95rem;opacity:.9}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.stats span{padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(246,215,122,.45);font-weight:700;font-size:.85rem}
+.student{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px;align-items:center;margin-top:12px;padding:8px 12px;border-radius:16px;background:linear-gradient(90deg,#fff7e3,#fff,#e9f6f2);border:1.5px solid #ecd9a6;color:#0b3d3a;font-weight:700}
+.student input{width:100%;padding:8px 12px;border-radius:12px;border:1px solid #cfe3dd;font:inherit;background:#fff}
+@media(max-width:640px){.student{grid-template-columns:1fr}}
+.tabsbar{display:flex;gap:8px;margin:14px 0 10px;padding:6px;border-radius:18px;background:linear-gradient(135deg,var(--teal-d),var(--teal));border:1px solid rgba(246,210,122,.35)}
+.tabsbar button{flex:1;padding:10px;border:0;border-radius:14px;background:transparent;color:#e3f3ef;font:700 1rem "El Messiri",serif;cursor:pointer}
+.tabsbar button[aria-selected="true"]{background:linear-gradient(135deg,#c08a1e,#d4a032);color:#2b1d02;box-shadow:0 6px 16px rgba(192,138,30,.35)}
+.nav{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.nav button{width:38px;height:38px;border-radius:50%;border:2px solid #d9c9a3;background:#fff;color:#4e3423;font:700 .95rem "El Messiri",serif;cursor:pointer}
+.nav button.cur{border-color:var(--gold2);background:#fff3d6;transform:scale(1.08)}
+.nav button.ok{background:#16a34a;border-color:#16a34a;color:#fff}
+.nav button.no{background:#b45309;border-color:#b45309;color:#fff}
+.nav button.ans{background:#e8dcc0}
+.card{border-radius:22px;padding:16px 20px 20px;background:var(--coffee);border:2px solid var(--gold);border-top:6px solid var(--gold);color:var(--ink);box-shadow:0 18px 36px -24px rgba(45,25,10,.7)}
+.ctop{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between}
+.ctop .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ctop .meta b{display:grid;place-items:center;min-width:34px;height:34px;padding:0 8px;border-radius:999px;background:var(--gold);color:#3b2416;font:700 1rem "El Messiri",serif}
+.ctop .meta span{padding:2px 10px;border-radius:999px;border:1px solid rgba(214,176,106,.55);color:#f6d77a;font-size:.8rem;font-weight:700}
+.ctop .mk{padding:3px 12px;border-radius:999px;background:#fff3d6;color:#6b4c10;font-weight:800;font-size:.85rem}
+.qtext{margin:14px 0 0;padding:16px 18px;border-radius:18px;background:linear-gradient(180deg,#eef8ff,#dcefff);border:2px solid var(--skyb);color:#0b2540;font:700 clamp(1.15rem,2.2vw,1.45rem)/1.95 Amiri,"Noto Naskh Arabic",serif;text-align:center}
+.qtext .ayah-in{display:block;margin-top:6px;color:#0b5d5b;font-size:1.08em}
+.ask{margin:14px 2px 8px;color:var(--ink);font-weight:700}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:640px){.opts{grid-template-columns:1fr}}
+.opt{display:flex;align-items:center;gap:12px;min-height:62px;padding:10px 14px;border-radius:14px;background:var(--opt);border:2px solid var(--optb);color:#1f2a44;font:700 1.02rem/1.7 "Noto Naskh Arabic",serif;text-align:right;cursor:pointer;box-shadow:0 4px 10px -6px rgba(0,0,0,.35);transition:transform .15s,border-color .15s}
+.opt:hover:not(:disabled){border-color:var(--gold);transform:translateY(-2px)}
+.opt .l{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#f3ead6;color:#6b4c10;font:700 .95rem "El Messiri",serif;border:1.5px solid #d9c9a3}
+.opt.right{border-color:#16a34a;background:#f0fdf4;color:#14532d}.opt.right .l{background:#16a34a;color:#fff;border-color:#16a34a}
+.opt.wrong{border-color:#b45309;background:#fff7ed;color:#7c2d12}.opt.wrong .l{background:#b45309;color:#fff;border-color:#b45309}
+.opt:disabled{cursor:default}
+.fb{display:none;margin-top:12px;padding:10px 14px;border-radius:14px;background:#fffbeb;border-inline-start:5px solid var(--gold2);color:#3b2a10;line-height:1.9}
+.fb.on{display:block}
+.fb b{color:#0b5d5b}
+.ctl{display:flex;gap:8px;justify-content:space-between;margin-top:14px}
+.btn{padding:10px 18px;border-radius:999px;border:2px solid var(--gold);background:transparent;color:var(--ink);font:700 .95rem "El Messiri",serif;cursor:pointer}
+.btn.pri{background:linear-gradient(135deg,#c08a1e,#d4a032);color:#2b1d02;border-color:#f6d27a}
+.btn.teal{background:var(--teal);color:#fff;border-color:var(--teal)}
+.result{display:none;border-radius:22px;padding:20px;background:linear-gradient(135deg,var(--teal-d),var(--teal));color:#fff;text-align:center;border:2px solid var(--gold)}
+.result.on{display:block}
+.result .big{font:700 2.4rem "El Messiri",serif;color:#f8dc8e}
+.keybox{margin-top:14px;background:#fff;border-radius:18px;border:2px solid #d9c9a3;overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th{background:var(--teal);color:#fff;font-family:"El Messiri",serif;padding:8px}
+td{border-top:1px solid #eee3c9;padding:8px;vertical-align:top;line-height:1.8}
+td:nth-child(1),td:nth-child(3),td:nth-child(5){text-align:center;white-space:nowrap;font-weight:800}
+td small{color:#555}
+tr:nth-child(even) td{background:#fdf9ef}
+.foot{margin-top:16px;text-align:center;color:#6b5a3a;font-weight:700;font-size:.9rem}
 
-<main>
-<div class="part"><h2>الجزء الورقي (مقالي)</h2><span>الأسئلة 1 – 13 · 40 درجة · ساعة ونصف · أجب في المساحات المخصصة</span></div>
+/* ===== خرائط مراجعة الامتحان ===== */
+.mm{position:relative;margin:4px 0 14px;padding:22px 18px 18px;border-radius:26px;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#fffdf6 0%,#faf5e7 55%,#f1e8d2 100%);box-shadow:0 26px 50px -36px rgba(40,30,10,.55),inset 0 0 0 2px #c9a45a,inset 0 0 0 9px #fbf7ec,inset 0 0 0 10px #c9a45a}
+.mm-links{position:absolute;inset:0;pointer-events:none;z-index:1}
+.mm-ttl{position:relative;z-index:2;text-align:center;margin-bottom:16px}
+.mm-ttl small{display:block;font:600 .85rem "El Messiri",serif;color:#9a7a33}
+.mm-ttl b{font:700 1.3rem "El Messiri",serif;color:#0b3f3d}
+.mm-grid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,.72fr) minmax(0,1fr);gap:24px 30px;align-items:start}
+.mm-ctr{display:grid;gap:16px;align-content:start}.mm-ctr1{align-self:center}
+.mm-root{position:relative;margin:auto;width:220px;height:220px;display:grid;place-items:center}
+.mm-root svg{position:absolute;inset:0}
+.mm-rt{position:relative;text-align:center;max-width:145px}
+.mm-rt b{display:block;font:700 1.15rem/1.45 "El Messiri",serif;color:#f8dc8e}
+.mm-rt span{display:block;font:500 .72rem "El Messiri",serif;color:#cfe9e4;margin-top:2px}
+.mm-card{position:relative;background:rgba(255,255,255,.95);border-radius:18px;box-shadow:0 14px 30px -18px rgba(30,25,10,.55),0 0 0 1px rgba(201,164,90,.45);overflow:hidden}
+.mm-card h4{margin:0;display:flex;align-items:center;gap:10px;padding:9px 14px;font:700 1.02rem "El Messiri",serif;color:#fff;background:linear-gradient(135deg,var(--c2),var(--c))}
+.mm-n{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;background:#fbf3dc;color:var(--c);font-size:.85rem}
+.mm-ic{margin-inline-start:auto}
+.mm-body{padding:4px 14px 8px}
+.mm-row{padding:6px 0;border-bottom:1px dashed rgba(0,0,0,.09)}.mm-row:last-child{border-bottom:0}
+.mm-l{display:flex;align-items:center;gap:8px;font-size:.95rem;color:#222;line-height:1.65}
+.mm-l:before{content:"";flex:none;width:7px;height:7px;transform:rotate(45deg);background:var(--c)}
+.mm-l b{color:var(--c)}
+.mm-m{margin-inline-start:auto;flex:none;max-width:52%;padding:1px 10px;border-radius:999px;background:var(--s);color:var(--c);font-size:.78rem;font-weight:700;text-align:center}
+.mm-i{flex:none;width:22px;height:22px;padding:0;border-radius:50%;border:1.5px solid var(--c);background:#fff;color:var(--c);font:700 .72rem "El Messiri",serif;cursor:pointer}
+.mm-l>span:first-child+.mm-i{margin-inline-start:auto}
+.mm-row.open .mm-i{background:var(--c);color:#fff}
+.mm-e{display:block;margin:2px 15px 0 0;font-family:Amiri,serif;font-size:1.02rem;color:#6b4c10;line-height:1.75}
+.mm-d{display:none;margin:6px 15px 2px 0;padding:7px 10px;border-radius:10px;background:var(--s);border-right:3px solid var(--c);font-size:.86rem;line-height:1.75}
+.mm-row.open .mm-d{display:block}
+.k1{--c:#0b5d5b;--c2:#127a76;--s:#e5f3f0}.k2{--c:#1e3f6e;--c2:#2d5a94;--s:#e7eef8}.k3{--c:#8a5a14;--c2:#b07a22;--s:#faf1df}.k4{--c:#4a3b6b;--c2:#655391;--s:#eeebf6}.k5{--c:#3e5f2a;--c2:#587f3c;--s:#ecf3e4}
+.mm-warn{padding:10px 12px;border-radius:16px;background:#fff7e3;border:2px solid #c08a1e;text-align:center}
+.mm-warn h5{margin:0 0 6px;font:700 .95rem "El Messiri",serif;color:#8a5a14}
+.mm-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mm-two div{padding:6px;border-radius:10px;font-size:.84rem;line-height:1.6}
+.mm-two div:first-child{background:#fbf1dc;color:#6b4c10}.mm-two div:last-child{background:#eeebf6;color:#4a3b6b}.mm-two b{display:block}
+.mm-key{position:relative;z-index:2;max-width:620px;margin:14px auto 0;padding:11px 16px;border-radius:16px;text-align:center;background:linear-gradient(135deg,#073b3a,#0b5d5b);color:#eaf6f3;font-weight:600;line-height:1.8}
+.mm-key em{font-style:normal;color:#f8dc8e}
+.mm-go{display:flex;justify-content:center;gap:10px;margin-top:4px}
+@media(max-width:900px){.mm-grid{grid-template-columns:1fr}.mm-ctr1{order:-1}.mm-root{width:190px;height:190px}}
+@media print{body.print-map #quizView,body.print-map .hero,body.print-map .foot,body.print-map #all{display:none!important}body.print-map #reviewView{display:block!important}body.print-map .mm-d{display:block}body.print-map .mm-i,body.print-map .mm-go{display:none}.mm,.mm-card,.mm-key{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+#all{display:none}
+.lessons{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;padding:4px 2px 8px}
+.lessons button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 12px;border-radius:16px;border:2px solid #d9c9a3;background:#fff;color:#0b3d3a;font:700 .92rem "El Messiri",serif;cursor:pointer;text-align:right}
+.lessons button small{font:600 .75rem "Noto Naskh Arabic",serif;color:#8a6a1f}
+.lessons button[aria-pressed="true"]{background:linear-gradient(135deg,var(--teal-d),var(--teal));color:#fff;border-color:var(--gold2)}
+.lessons button[aria-pressed="true"] small{color:#f6d77a}
+.lessons button.done{border-color:#16a34a}
+.lestop{margin:-4px -6px 14px;padding:10px;border-radius:18px;background:rgba(255,255,255,.06);border:1px dashed rgba(246,215,122,.5)}
+.lestop-t{margin:0 4px 8px;font:700 .9rem "El Messiri",serif;color:#f6d77a}
+.lessons{display:flex!important;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 2px 12px!important;scrollbar-width:thin;scrollbar-color:#d4a032 rgba(255,255,255,.15)}.lessons::-webkit-scrollbar{height:8px}.lessons::-webkit-scrollbar-thumb{background:#d4a032;border-radius:99px}.lessons::-webkit-scrollbar-track{background:rgba(255,255,255,.12);border-radius:99px}.lessons button{flex:0 0 132px;scroll-snap-align:start}
+.lessons button{align-items:center!important;text-align:center!important;min-height:104px;padding:8px 6px!important;background:rgba(255,255,255,.95)!important}
+.lessons button i{display:grid;place-items:center;width:46px;height:46px;margin-bottom:4px;border-radius:50%;font-style:normal;font-size:1.45rem;background:linear-gradient(135deg,#fff3d6,#f3dfae);border:2px solid #d4a032;box-shadow:0 4px 10px -6px rgba(0,0,0,.4)}
+.lessons button b{font:700 .8rem/1.5 "El Messiri",serif;color:#0b3d3a}
+.lessons button small{font-size:.68rem!important}
+.lessons button[aria-pressed="true"]{background:linear-gradient(135deg,#c08a1e,#d4a032)!important;border-color:#f6d27a!important}
+.lessons button[aria-pressed="true"] b,.lessons button[aria-pressed="true"] small{color:#2b1d02!important}
+.lessons button[aria-pressed="true"] i{background:#073b3a;border-color:#f6d27a}
+.lessons button.done i::after{content:"✓";position:absolute;margin:-34px -34px 0 0;width:18px;height:18px;border-radius:50%;background:#16a34a;color:#fff;font-size:.7rem;display:grid;place-items:center}
+.lessons button i{position:relative}
+.unitlbl{margin:10px 2px 2px;font:700 .85rem "El Messiri",serif;color:#8a5a14}
+.keyfab{position:fixed;left:18px;bottom:18px;z-index:20;display:flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;border:2px solid #f6d27a;background:linear-gradient(135deg,#c08a1e,#d4a032);color:#2b1d02;font:700 1rem "El Messiri",serif;box-shadow:0 12px 26px -10px rgba(120,80,10,.7);cursor:pointer}
+.keyfab span{font-size:1.3rem}
+.qkey{margin-inline-start:6px;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:2px solid var(--gold);background:rgba(255,255,255,.08);color:#f6d77a;font-size:1rem;cursor:pointer}
+.qkey[aria-pressed="true"]{background:var(--gold);color:#3b2416}
+.lessonhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 2px 8px;color:#0b3d3a;font:700 1.05rem "El Messiri",serif}
+.lessonhead span{font:700 .85rem "Noto Naskh Arabic",serif;color:#8a6a1f}
+@media print{.keyfab,.lessons,.unitlbl,.lessonhead{display:none!important}}
+@media print{
+ body{background:#fff}.tabsbar,.nav,.ctl,#single,.result .btn,.noprint{display:none!important}
+ #all{display:block!important}.card{break-inside:avoid;margin-bottom:10px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .hero,.qtext,.opt,th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ @page{size:A4;margin:12mm}
+}
 
-<section class="blk" id="b1" style="--c:var(--p1)">
- <div class="bh"><span class="n">1 – 5</span><h3>أولًا: النص الشعري<small>اقرأ الأبيات الآتية، ثم أجب</small></h3></div>
- <div class="text"><div class="tt">قال الإمام الشافعي في الحثّ على السعي والارتحال:</div>
-  <div class="poem">
-   <div class="vr"><span class="vn">1</span><span class="sh">سافِرْ تَجِدْ عِوَضًا عَمَّنْ تُفارِقُهُ</span><span class="gap">✦</span><span class="sh">وانْصَبْ فإنَّ لَذيذَ العَيْشِ في النَّصَبِ</span></div>
-   <div class="vr"><span class="vn">2</span><span class="sh">إنّي رأيتُ وُقوفَ الماءِ يُفْسِدُهُ</span><span class="gap">✦</span><span class="sh">إنْ ساحَ طابَ وإنْ لم يَجْرِ لم يَطِبِ</span></div>
-   <div class="vr"><span class="vn">3</span><span class="sh">والأُسْدُ لولا فِراقُ الأرضِ ما افْتَرَسَتْ</span><span class="gap">✦</span><span class="sh">والسَّهْمُ لولا فِراقُ القَوْسِ لم يُصِبِ</span></div>
-   <div class="vr"><span class="vn">4</span><span class="sh">والشَّمْسُ لو وقَفَتْ في الفُلْكِ دائِمَةً</span><span class="gap">✦</span><span class="sh">لَمَلَّها النّاسُ مِنْ عُجْمٍ ومِنْ عَرَبِ</span></div>
-   <div class="vr"><span class="vn">5</span><span class="sh">والتِّبْرُ كالتُّرْبِ مُلْقًى في أماكِنِهِ</span><span class="gap">✦</span><span class="sh">والعُودُ في أرضِهِ نوعٌ مِنَ الحَطَبِ</span></div>
-  </div>
-  <div class="gloss">معاني المفردات: انْصَبْ: اجتهِدْ وتعَبْ · النَّصَب: التعب · ساحَ: جرى وسال · الفُلْك: مدار النجوم · التِّبْر: الذهب قبل صياغته · التُّرْب: التراب · العُود: خشب طيّب الرائحة.</div>
- </div>
- <div id="qb1"></div>
+.hero h2{margin:2px 0 0;font:700 1.05rem "El Messiri",serif;color:#cfe9e4}
+details.struct{margin-top:10px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(246,215,122,.35);padding:6px 12px}
+details.struct summary{cursor:pointer;font:700 .9rem "El Messiri",serif;color:#f6d77a}
+details.struct table{background:#fff;color:#1f2937;border-radius:10px;overflow:hidden;margin-top:8px}
+details.struct ul{margin:8px 0 4px;padding-inline-start:20px;font-size:.9rem;line-height:1.9}
+.passage{margin:0 0 12px;border-radius:20px;border:2px solid #8cc8ee;background:linear-gradient(180deg,#f3faff,#e3f2fd);overflow:hidden}
+.passage>summary{cursor:pointer;padding:10px 16px;background:#cfe9fb;color:#0b2540;font:700 1rem "El Messiri",serif;list-style:none}
+.passage>summary::-webkit-details-marker{display:none}
+.passage .pbody{padding:12px 18px;max-height:62vh;overflow:auto;color:#0b2540;font-family:Amiri,"Noto Naskh Arabic",serif;font-size:1.12rem;line-height:2.05}
+.text-box h3{text-align:center;margin:4px 0;font:700 1.25rem "El Messiri",serif;color:#0b3d3a}
+.text-box .by{text-align:center;color:#55606a;font-size:.95rem;margin-bottom:8px}
+.text-box p{text-align:justify;margin:8px 0}
+.pno{display:inline-grid;place-items:center;min-width:22px;height:22px;margin-inline-end:6px;border-radius:6px;border:1px solid #0b5d5b;color:#0b5d5b;font:700 .75rem "El Messiri",serif;vertical-align:3px}
+.poem{display:grid;gap:4px;max-width:760px;margin:6px auto}
+.verse{display:grid;grid-template-columns:26px 1fr 1fr;column-gap:24px;align-items:baseline}
+.verse .n{font:700 .75rem "El Messiri",serif;color:#7a8a90;text-align:center}
+.verse span:nth-child(2),.verse span:nth-child(3){text-align:justify;text-align-last:justify}
+@media(max-width:600px){.verse{grid-template-columns:22px 1fr}.verse span:nth-child(3){grid-column:2;padding-inline-start:24px}.verse span{text-align-last:auto!important}}
+.gloss{margin-top:12px;border-top:1px dashed #9fc3d8;padding-top:8px;font-family:"Noto Naskh Arabic",serif;font-size:.92rem}
+.gloss h4{margin:0 0 4px;color:#0b5d5b;font:700 .9rem "El Messiri",serif}
+.gloss dl{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 14px}
+.gloss dt{display:inline;font-weight:700}.gloss dt::after{content:": "}.gloss dd{display:inline;margin:0;color:#475569}
+@media(max-width:700px){.gloss dl{grid-template-columns:1fr 1fr}}
+.qtext.html{text-align:right;font-size:1.12rem}
+.qtext .stem{margin:0;font-weight:700}
+.qtext .quote,.qtext .ayah{display:block;margin:6px 0;color:#0b5d5b;text-align:center}
+.qtext table{background:#fff;margin-top:8px}
+.qtext .choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+@media(max-width:640px){.qtext .choice{grid-template-columns:1fr}}
+.qtext .topic{background:#fff;border:1px solid #bfdcef;border-radius:12px;padding:10px 12px;font-size:1rem;line-height:1.9}
+.qtext .topic h3{margin:0;color:#0b5d5b;font:700 1.05rem "El Messiri",serif}.qtext .topic .tag{font-size:.8rem;color:#8a6a1f}
+.qtext ul{margin:6px 0;padding-inline-start:20px}
+.wbox{width:100%;min-height:130px;margin-top:10px;padding:10px 14px;border-radius:14px;border:2px solid #e8dcc0;background:#fffaf0;font:600 1.02rem/2 "Noto Naskh Arabic",serif;color:#1f2a44;resize:vertical}
+.wbox.xl{min-height:320px}
+.wbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.nav button.wr{background:#e8dcc0;border-color:#c9b07a}
+.tagbad{display:inline-block;margin-inline-start:6px;padding:1px 8px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(214,176,106,.55);color:#f6d77a;font-size:.75rem}
+.classic{display:inline-block;margin-top:8px;color:#0b5d5b;font-weight:700}
+.empty{padding:20px;text-align:center;color:#6b5a3a;font-weight:700}
+.text-box .ttl{text-align:center;margin:4px 0 8px;font:700 1.15rem "El Messiri",serif;color:#0b3d3a}
+.qtext .rub{width:100%;margin-top:8px}
+.k6{--c:#7a3e22;--c2:#9c5a36;--s:#f7ebe3}.k7{--c:#20586a;--c2:#2f7890;--s:#e5f1f5}.k8{--c:#6b5a1e;--c2:#8c7a2e;--s:#f4f0de}
+</style></head><body><div class="wrap">
+<header class="hero">
+ <div class="lestop"><div class="lestop-t">🧭 أسئلة الامتحان · اضغط أيقونة السؤال لحل بنوده · مرّر الشريط لرؤية البقية ⟵</div><div class="lessons" id="lessons"></div></div>
+ <small id="hCrest"></small><h1 id="hTitle"></h1><h2 id="hSub"></h2>
+ <div class="stats" id="hStats"></div>
+ <details class="struct"><summary>📋 هيكل الامتحان وتعليماته</summary><div id="hTable"></div><ul id="hRules"></ul></details>
+ <div class="student"><span>① بيانات الطالب</span><input placeholder="اكتب اسمك الثلاثي" aria-label="اسم الطالب"><input placeholder="الصف والشعبة" aria-label="الشعبة"></div>
+</header>
+<div class="tabsbar noprint" role="tablist">
+ <button role="tab" aria-selected="true" data-t="quiz">الحل التفاعلي</button>
+ <button role="tab" aria-selected="false" data-t="review">🧠 مراجعة الامتحان</button>
+ <button role="tab" aria-selected="false" data-t="print">طباعة النموذج</button>
+</div>
+<section id="quizView">
+ <div class="lessonhead" id="lessonhead"></div>
+ <div id="passBox"></div>
+ <div class="nav" id="nav" aria-label="أرقام البنود"></div>
+ <div id="single"><article class="card" id="card"></article></div>
+ <div class="result" id="result"><div>درجتك في الأسئلة الموضوعية</div><div class="big" id="score"></div><p id="scoreNote"></p>
+  <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn pri" id="toKey">عرض نموذج الإجابة</button><button class="btn" id="again">إعادة المحاولة</button></div></div>
 </section>
-
-<section class="blk" id="b2" style="--c:var(--p2)">
- <div class="bh"><span class="n">6 – 10</span><h3>ثانيًا: النحو<small>اقرأ الفقرة الآتية، ثم أجب</small></h3></div>
- <div class="text prose"><p>زارَ طلابُ الصفِّ الثامنِ معرضَ الابتكارِ، وكان عددُهم خمسةً وعشرين طالبًا. دخلوا القاعةَ مبتهجين، وتجوّلوا بين الأجنحةِ كي يتعرّفوا أحدثَ الاختراعات. ووقفَ المشرفُ أمامَهم مبتسمًا، وقال: «لن يسعى العالمُ إلى المستقبلِ إلا بعقولٍ تُبدع؛ فاحرصوا على أن تتعلّموا كلَّ يومٍ شيئًا جديدًا». وعاد الطلابُ إلى مدرستِهم وقد امتلأت قلوبُهم حماسًا.</p></div>
- <div id="qb2"></div>
+<section id="reviewView" hidden><div id="mapBox"></div><div class="mm-go noprint"><button class="btn pri" id="goSolve" style="color:#2b1d02">✍️ حل بنود هذا السؤال</button><button class="btn" id="printMap" style="color:#4e3423;border-color:#c08a1e">🖨️ طباعة الخريطة</button></div></section>
+<section id="keyView" hidden>
+ <div class="lessonhead">🔑 نموذج الإجابة <span>الإجابات الصحيحة والإجابات النموذجية لجميع البنود</span></div>
+ <div class="keybox"><table><thead><tr><th>البند</th><th>المهارة</th><th>الإجابة</th><th>الإجابة الصحيحة / النموذجية</th><th>الدرجة</th></tr></thead><tbody id="keyBody"></tbody></table></div>
 </section>
-
-<section class="blk" id="b3" style="--c:var(--p3)">
- <div class="bh"><span class="n">11 – 12</span><h3>ثالثًا: البلاغة<small>إنشاء جمل تتضمن تشبيهًا</small></h3></div>
- <div id="qb3"></div>
-</section>
-
-<section class="blk" id="b4" style="--c:var(--p4)">
- <div class="bh"><span class="n">13</span><h3>رابعًا: الكتابة<small>اختر موضوعًا واحدًا، واكتب فيه في حدود (150 – 200) كلمة</small></h3></div>
- <div id="qb4"></div>
-</section>
-
-<div class="part"><h2>الجزء الإلكتروني (اختيار من متعدد)</h2><span>الأسئلة 14 – 33 · 60 درجة (3 درجات لكل سؤال) · ساعة · اضغط الإجابة لتُصحَّح فورًا</span></div>
-
-<section class="blk" id="b5" style="--c:var(--p5)">
- <div class="bh"><span class="n">14 – 23</span><h3>خامسًا: النص السردي<small>اقرأ القصة الآتية، ثم اختر الإجابة الصحيحة</small></h3></div>
- <div class="text prose"><div class="tt">ومضةٌ في العاصفة</div>
-  <p><span class="pn">1</span>في قريةٍ ساحليةٍ صغيرةٍ على شاطئ الفجيرة، كان سالمٌ يقضي عطلتَه عند جدِّه؛ يستيقظ مع الفجر ليرافقه إلى المرفأ، ويساعده في ترتيب الشِّباك. وكان العمُّ راشد، جارُهم الصيّادُ العجوز، يملك قاربًا قديمًا يعتزّ به، ويردّد دائمًا: «البحرُ لا يُعطي إلا مَن صبرَ عليه».</p>
-  <p><span class="pn">2</span>وفي صباحٍ غائم، حذّرت الأرصادُ من رياحٍ نشطةٍ وارتفاعٍ في الموج، فقرّر الصيادون ألّا يُبحروا. لكنّ العمَّ راشد خرج وحده ليجمع شِباكًا تركها قرب الصخور البعيدة، وقال واثقًا: «ساعةٌ وأعود قبل أن يشتدّ الهواء».</p>
-  <p><span class="pn">3</span>مرّت الساعةُ، ثم أخرى، ولم يعد القارب. وقف سالمٌ على الرصيف يحدّق في الأفق، وقلبُه يخفق كجناحِ طائرٍ مذعور. أسرع إلى جدّه، فاتّصل الجدُّ بخفر السواحل، وجمع الصيادين.</p>
-  <p><span class="pn">4</span>تردّد بعضُهم قائلين: «الموجُ عالٍ، ولن نستطيع الاقتراب». فتذكّر سالمٌ مصباحَ الإشارة الذي علّمه جدُّه استعماله، فحمله وصعد إلى أعلى الصخرة المطلّة على البحر، وراح يُرسل ومضاتِه نحو الصخور البعيدة.</p>
-  <p><span class="pn">5</span>وبعد دقائقَ ثقيلة، لاحت ومضةٌ ضعيفةٌ تُجيب. صاح سالم: «إنه هناك!». فانطلق قاربُ خفر السواحل نحو الضوء، وعاد بعد قليل يجرّ قاربَ العمِّ راشد الذي تعطّل محرّكه.</p>
-  <p><span class="pn">6</span>نزل العمُّ راشد مبتلَّ الثياب، فاحتضن سالمًا طويلًا وقال: «اليومَ عرفتُ أنّ البحرَ يُعطي مَن صبرَ عليه، ومَن كان معه جارٌ وفيّ». ومنذ ذلك اليوم صار سالمٌ يحمل المصباحَ في حقيبته كلّما زار جدَّه، كأنّه يحمل أمانةً لا تفارقه.</p>
- </div>
- <div id="qb5"></div>
-</section>
-
-<section class="blk" id="b6" style="--c:var(--p6)">
- <div class="bh"><span class="n">24 – 33</span><h3>سادسًا: النص المعلوماتي<small>اقرأ النص الآتي، ثم اختر الإجابة الصحيحة</small></h3></div>
- <div class="text prose"><div class="tt">النخلة… شجرةُ الحياة في الإمارات</div>
-  <p><span class="pn">1</span>تُعدّ النخلةُ من أقدم الأشجار التي عرفها الإنسانُ في شبه الجزيرة العربية، وقد ارتبطت بحياة أهل الإمارات منذ آلاف السنين؛ فكانت مصدرًا للغذاء والظلّ ومواد البناء، حتى سمّاها الأجدادُ «شجرةَ الحياة».</p>
-  <p><span class="pn">2</span>ويُقصد بـ«الأمن الغذائي» قدرةُ الدولة على توفير غذاءٍ كافٍ وآمنٍ لسكانها في جميع الأوقات. وتُسهم النخلة في تحقيقه؛ لأنّ تمرَها غنيٌّ بالسكريات والألياف والمعادن، ويمكن تخزينُه مدةً طويلةً دون أن يفسد.</p>
-  <p><span class="pn">3</span>وتضمّ دولةُ الإمارات أكثرَ من أربعين مليون نخلة، تُنتج قرابةَ مئتي صنفٍ من التمور، مثل: الخلاص والخنيزي واللولو. وتُنتج النخلةُ الواحدة في المتوسط ما بين ستين ومئة كيلوغرامٍ من التمر في الموسم.</p>
-  <p><span class="pn">4</span>غير أنّ النخيلَ يواجه تحدياتٍ عدّة، أبرزُها سوسةُ النخيل الحمراء التي تحفر داخل الجذع حتى تُميت الشجرة، إضافةً إلى ملوحة التربة وقلّة مياه الريّ. لذلك تستخدم المزارعُ الحديثةُ الريَّ بالتنقيط كي تقلّلَ استهلاكَ المياه، وتراقب النخيلَ بأجهزة استشعارٍ ترصد الإصابةَ مبكرًا.</p>
-  <p><span class="pn">5</span>وتحتفي الدولةُ بالنخلة في مهرجاناتٍ سنويةٍ مثل مهرجان ليوا للرطب، وتمنح جوائزَ لأفضل المزارعين؛ لتحافظَ على هذا الإرث وتنقلَه إلى الأجيال القادمة. فالنخلةُ ليست شجرةً فحسب، بل هي جزءٌ من هويّة الإمارات.</p>
- </div>
- <div id="qb6"></div>
-</section>
-
-<div class="scorebox noprint"><span>نتيجة الجزء الإلكتروني: <b id="sc">0</b> / 60</span><span class="m"><i id="scm"></i></span><span id="cnt" style="font-size:13px;opacity:.85">0 / 20</span><button class="btn" id="reset" style="padding:3px 10px">إعادة</button></div>
-</main>
-<footer>إعداد المعلم: <b>محمد السيد محمد</b> — نموذج استرشادي لاختبار اللغة العربية للصف الثامن، الفصل الدراسي الأول، وفق الهيكل (33 سؤالًا). النصوص خارجية للتدريب على المهارة.</footer>
-
+<section id="all"></section>
+<p class="foot">إعداد المعلم: محمد السيد محمد · <a class="classic noprint" id="classic" href="#">📄 النسخة الورقية الأصلية</a></p>
+</div>
+<button class="keyfab noprint" id="keyfab" type="button" aria-label="نموذج الإجابة"><span>🔑</span><b id="keyfabT">نموذج الإجابة</b></button>
 <script>
-const $=s=>document.querySelector(s);
-const fmt=s=>s.split(' // ').map(x=>`<p>${x}</p>`).join('');
-const OPEN={
-b1:[
- {n:1,sk:'الفكرة الرئيسة',m:2,q:'حدِّد الفكرة الرئيسة للنص.',a:'الدعوة إلى السعي والحركة والارتحال في طلب الرزق والعُلا، وبيان أنّ الجمود يُفسد الإنسان ويُضيّع قيمته.'},
- {n:2,sk:'الشعور السائد',m:2,q:'وضِّح الشعور السائد في النص مع الدليل.',a:'الشعور السائد: الحماسة والتفاؤل والحثّ على العمل. // الدليل: «سافِرْ تجِدْ عِوَضًا»، و«وانْصَبْ فإنّ لذيذَ العيش في النَّصَب».'},
- {n:3,sk:'الصورة الشعرية',m:2,q:'وضِّح الصورة الشعرية في الشطر الأول من البيت الخامس: «والتِّبْرُ كالتُّرْبِ مُلقًى في أماكنِه».',a:'شبّه الشاعرُ الذهبَ (التِّبر) وهو ملقًى في مكانه بالتراب، والأداة «الكاف» (تشبيه مرسل). // سرّ جمالها: التوضيح؛ فالنفيس لا تظهر قيمتُه ما دام في مكانه، فإذا انتقل وصُقل عرف الناسُ قدره، وكذلك الإنسان.'},
- {n:4,sk:'شرح بيتين',m:2,q:'اشرح البيتين الثاني والثالث بأسلوبك.',a:'يقول الشاعر إنّ الماء إذا ركد في مكانه فسد وتغيّر طعمه، فإذا جرى صار عذبًا طيبًا؛ وكذلك الأسد لا يظفر بفريسته إلا إذا ترك عرينه وخرج، والسهم لا يصيب هدفه إلا إذا فارق القوس. // فالحركة والسعي سرّ النجاح، والجمود سبب الفساد والضعف.'},
- {n:5,sk:'الربط بقول آخر',m:2,q:'قال تعالى: ﴿هُوَ الَّذِي جَعَلَ لَكُمُ الْأَرْضَ ذَلُولًا فَامْشُوا فِي مَنَاكِبِهَا وَكُلُوا مِنْ رِزْقِهِ﴾. اربط بين الآية والنص، محدِّدًا وجه الاتفاق.',a:'تتّفق الآية مع البيت الأول: «سافِرْ تجِدْ عِوَضًا عمّن تفارقُه ... وانصَبْ فإنّ لذيذَ العيش في النَّصَب» في الدعوة إلى السعي في الأرض والعمل لطلب الرزق وعدم القعود.'}],
-b2:[
- {n:6,sk:'استخراج تمييز',m:2,q:'استخرِج من الفقرة تمييزًا.',a:'«طالبًا» في: خمسةً وعشرين طالبًا (تمييز عدد). // أو «حماسًا» في: امتلأت قلوبُهم حماسًا (تمييز نسبة).'},
- {n:7,sk:'استخراج حال مفردة',m:2,q:'استخرِج من الفقرة حالًا مفردة.',a:'«مبتهجين» في: دخلوا القاعةَ مبتهجين. // أو «مبتسمًا» في: ووقف المشرفُ أمامَهم مبتسمًا.'},
- {n:8,sk:'استخراج مضارع منصوب',m:2,q:'استخرِج من الفقرة فعلًا مضارعًا منصوبًا.',a:'«يتعرّفوا» (منصوب بـ«كي»)، أو «يسعى» (منصوب بـ«لن»)، أو «تتعلّموا» (منصوب بـ«أن»).'},
- {n:9,sk:'علامة إعراب المضارع',m:2,q:'بيِّن علامة إعراب الفعل في: «لن يسعى».',a:'فعل مضارع منصوب بـ«لن»، وعلامة نصبه <b>الفتحة المقدّرة</b> على الألف منع من ظهورها التعذّر.'},
- {n:10,sk:'علامة إعراب المضارع',m:2,q:'بيِّن علامة إعراب الفعل في: «كي يتعرّفوا».',a:'فعل مضارع منصوب بـ«كي»، وعلامة نصبه <b>حذف النون</b>؛ لأنه من الأفعال الخمسة، والواو ضمير في محل رفع فاعل.'}],
-b3:[
- {n:11,sk:'تشبيه مرسل',m:2.5,q:'أنشِئ جملةً تتضمّن تشبيهًا مرسلًا عن العلم.',a:'«العلمُ كالنورِ يُضيء دروبَ الحياة». // (المشبّه: العلم، المشبّه به: النور، الأداة: الكاف، وجه الشبه: الإضاءة والهداية) — وسُمّي مرسلًا لذكر الأداة.'},
- {n:12,sk:'تشبيه مؤكّد',m:2.5,q:'أنشِئ جملةً تتضمّن تشبيهًا مؤكّدًا عن الأم.',a:'«الأمُّ شمعةٌ تحترق لتُضيء لأبنائها». // (المشبّه: الأم، المشبّه به: شمعة، حُذفت الأداة) — وسُمّي مؤكّدًا لحذف الأداة، فيصير المشبّه كأنه المشبّه به نفسه.'}]};
-const MC={
-b5:[
- ['الحدث الرئيس','الحدث الرئيس في القصة:',['رحلة سالم مع جدّه إلى المرفأ','إنقاذ العمّ راشد بعد تعطّل قاربه في العاصفة بفضل فطنة سالم','تحذير الأرصاد من ارتفاع الموج','شراء العمّ راشد قاربًا جديدًا'],1],
- ['أول حدث','أوّل حدث في القصة:',['خروج العمّ راشد إلى الصخور البعيدة','اتّصال الجدّ بخفر السواحل','قضاء سالم عطلته عند جدّه ومرافقته إلى المرفأ','صعود سالم إلى أعلى الصخرة'],2],
- ['صفة الشخصية','صفة سالم كما تظهر في القصة:',['التردّد والخوف من المغامرة','الأنانية وحبّ الظهور','سرعة البديهة وحسن التصرّف','اللامبالاة بما يحدث حوله'],2],
- ['دلالة موقف','صعودُ سالم الصخرةَ وإرسالُه ومضات المصباح يدلّ على:',['أنه أراد اللعب بالمصباح','حسن استثماره ما تعلّمه في موقف صعب','رغبته في مخالفة الصيادين','خوفه من البقاء على الرصيف'],1],
- ['دلالة عبارة','«وقلبُه يخفق كجناحِ طائرٍ مذعور» تدلّ على:',['شدّة الخوف والقلق على العمّ راشد','فرحه بالعطلة','حبّه للطيور البحرية','تعبه من الوقوف طويلًا'],0],
- ['المكان','دارت أحداث القصة في:',['مدينة صحراوية','قرية جبلية','قرية ساحلية على شاطئ الفجيرة','ميناء تجاري كبير'],2],
- ['تعليل التصرّفات','خرج العمّ راشد إلى البحر رغم التحذير؛ لأنه:',['أراد سباق الصيادين','ضلّ طريقه إلى المرفأ','أراد أن يجمع شباكًا تركها قرب الصخور واثقًا من عودته سريعًا','كان يبحث عن سالم'],2],
- ['مآل الصراع','انتهى الصراع في القصة بـ:',['غرق قارب العمّ راشد','عودة العمّ راشد سالمًا بعد أن قطَر خفرُ السواحل قاربه','بقاء العمّ راشد عند الصخور حتى الصباح','إصلاح العمّ راشد المحرّك وحده'],1],
- ['المرادف','مرادف كلمة «لاحت» في الفقرة (5):',['اختفت','ظهرت','انطفأت','ابتعدت'],1],
- ['الدلالة الإيحائية','توحي عبارة «كأنّه يحمل أمانةً لا تفارقه» بـ:',['ثِقَل الحقيبة على سالم','شعور سالم بالمسؤولية واستعداده الدائم لمساعدة الآخرين','رغبته في بيع المصباح','خوفه من البحر بعد الحادثة'],1]],
-b6:[
- ['الفكرة الرئيسة','الفكرة الرئيسة للنص:',['أنواع التمور في العالم','مكانة النخلة في حياة الإمارات وسُبل الحفاظ عليها','طرق الريّ الحديثة','مهرجانات التراث الشعبي'],1],
- ['المقصود بمفهوم','المقصود بـ«الأمن الغذائي»:',['زراعة النخيل في كل بيت','قدرة الدولة على توفير غذاء كافٍ وآمن لسكانها في جميع الأوقات','حماية المزارع من السرقة','تصدير التمور إلى الخارج'],1],
- ['معلومة رقمية','يبلغ عدد النخيل في دولة الإمارات:',['أكثر من أربعين مليون نخلة','نحو مئتي نخلة','ستين مليون نخلة','مئة ألف نخلة'],0],
- ['معلومات صريحة','تمرُ النخلة غنيٌّ بـ:',['الدهون والأملاح','البروتين والفيتامينات فقط','السكريات والألياف والمعادن','الماء والنشويات'],2],
- ['نصب المضارع','الفعل المضارع المنصوب في الفقرة (4):',['تحفرُ','يواجهُ','تقلّلَ','تراقبُ'],2],
- ['أسباب ظاهرة','من أسباب تهديد النخيل كما ورد في النص:',['كثرة الأمطار','سوسة النخيل الحمراء','قلّة المزارعين','برودة الطقس'],1],
- ['الغرض من الإحصاءات','الغرض من الأرقام الواردة في الفقرة (3):',['تسلية القارئ','إبراز ضخامة ثروة النخيل في الإمارات وتنوّعها','المقارنة بين الإمارات ودول العالم','بيان أسعار التمور'],1],
- ['الفقرة التي تتضمّن فكرة','الفقرة التي تتحدّث عن احتفاء الدولة بالنخلة:',['الثانية','الثالثة','الرابعة','الخامسة'],3],
- ['معلومات صريحة','سمّى الأجدادُ النخلةَ «شجرةَ الحياة»؛ لأنها:',['تعيش آلاف السنين','كانت مصدرًا للغذاء والظلّ ومواد البناء','تنمو في الصحراء فقط','تُثمر طوال العام'],1],
- ['الفقرة التي تتضمّن فكرة','الفقرة التي تتضمّن طرق مواجهة التحديات التي تواجه النخيل:',['الأولى','الثانية','الرابعة','الخامسة'],2]]};
-const WHY={
- b5:['ما بُنيت عليه القصة كلها هو إنقاذ العمّ راشد.','الفقرة الأولى تبدأ بعطلة سالم عند جدّه.','تذكّر المصباح وتصرّف بسرعة حين تردّد الكبار.','وظّف ما علّمه جدّه.','التشبيه يصوّر اضطراب القلب من الخوف.','«قرية ساحلية صغيرة على شاطئ الفجيرة».','«خرج وحده ليجمع شباكًا… وقال واثقًا: ساعة وأعود».','«عاد بعد قليل يجرّ قارب العمّ راشد».','لاح الشيء: ظهر وبدا.','المصباح صار رمزًا للمسؤولية والاستعداد.'],
- b6:['النص يعرض أهمية النخلة وتحدياتها وطرق حمايتها.','تعريف صريح في الفقرة الثانية.','«أكثر من أربعين مليون نخلة».','«غنيٌّ بالسكريات والألياف والمعادن».','«كي تقلّلَ»','«أبرزها سوسة النخيل الحمراء».','الأرقام تُبرز حجم الثروة وتنوعها.','الفقرة الخامسة: المهرجانات والجوائز.','«فكانت مصدرًا للغذاء والظل ومواد البناء».','الفقرة الرابعة: الريّ بالتنقيط وأجهزة الاستشعار.']};
-// make q28 unambiguous: options without تُميت
-MC.b6[4][2]=['تحفرُ','يواجهُ','تقلّلَ','تراقبُ'];WHY.b6[4]='«كي تقلّلَ»: فعل مضارع منصوب بـ«كي» وعلامة نصبه الفتحة الظاهرة.';
-const W13=`<div class="choice"><div><b>① نصّ تفسيري:</b> «كيف نحافظ على المياه في حياتنا اليومية؟»</div><div><b>② نصّ سردي:</b> «موقفٌ تعلّمتُ منه قيمةَ الأمانة».</div></div>
-<div class="lines" style="--h:224px"></div>`;
-const A13=`<p><b>نموذج (نص تفسيري): كيف نحافظ على المياه؟</b></p><p>هل تعلم أنّ قطرة الماء التي نهدرها كلّ يوم قد تكون حياةً لإنسانٍ آخر؟ الماءُ أساسُ الحياة، وبلادُنا تعتمد على تحلية مياه البحر بتكلفةٍ كبيرة؛ لذلك صار الحفاظُ عليه واجبًا على كلّ فرد.</p><p>أولًا: الترشيد في البيت؛ فإغلاقُ الصنبور أثناء تنظيف الأسنان يوفّر لترات كثيرة يوميًا، واستخدام الدلو بدل الخرطوم في غسل السيارة يقلّل الهدر. ثانيًا: إصلاح التسرّبات فورًا؛ لأنّ تسرّبًا صغيرًا قد يُضيّع مئات اللترات في الشهر. ثالثًا: الريّ الذكي؛ كاستخدام الريّ بالتنقيط وسقي النباتات في الصباح الباكر أو المساء حتى لا يتبخّر الماء.</p><p>وهكذا يتبيّن أنّ المحافظة على الماء تبدأ بعاداتٍ بسيطة، فإذا التزم بها كلُّ واحد منّا ضمنّا مستقبلًا آمنًا لأجيالنا.</p>
-<p><b>عناصر النص السردي (للموضوع الثاني):</b> مقدمة تحدد الزمان والمكان والشخصيات — حدث يتأزّم (عُثر على محفظة فيها مال) — صراع داخلي (أأحتفظ بها أم أعيدها؟) — ذروة وحلّ (إعادتها لصاحبها) — خاتمة تبيّن الدرس المستفاد، مع حوار قصير ووصف للمشاعر.</p>
-<table class="rub"><tr><th>المعيار</th><th>ما يُنظر إليه</th></tr><tr><td>المحتوى</td><td>أفكار واضحة مرتبطة بالموضوع، مدعومة بأمثلة</td></tr><tr><td>التنظيم</td><td>مقدمة وعرض وخاتمة، وروابط مناسبة (أولًا، لذلك، وهكذا)</td></tr><tr><td>اللغة</td><td>سلامة النحو والإملاء وعلامات الترقيم، وتنوّع الأساليب</td></tr><tr><td>الطول</td><td>150 – 200 كلمة</td></tr></table>`;
-function openQ(q,h){return `<div class="q"><div class="qt"><span class="qn">${q.n}</span><span>${q.q}<span class="sk">${q.sk}</span></span><span class="mk">${q.m===2?'درجتان':q.m+' درجة'}</span></div><div class="lines" style="--h:${h||56}px"></div><button class="show-btn noprint" data-sh>أظهر الإجابة</button><div class="ans">${fmt(q.a)}</div></div>`}
-$('#qb1').innerHTML=OPEN.b1.map(q=>openQ(q,q.n===4?84:56)).join('');
-$('#qb2').innerHTML=OPEN.b2.map(q=>openQ(q,28)).join('');
-$('#qb3').innerHTML=OPEN.b3.map(q=>openQ(q,56)).join('');
-$('#qb4').innerHTML=`<div class="q"><div class="qt"><span class="qn">13</span><span>اختر موضوعًا واحدًا، واكتب فيه في حدود (150 – 200) كلمة:<span class="sk">الكتابة</span></span><span class="mk">15 درجة</span></div>${W13}<button class="show-btn noprint" data-sh>أظهر نموذج الإجابة</button><div class="ans">${A13}</div></div>`;
-let score=0,done=0;const ans={};
-function __mix(it,ak){ak=ak||'a';if(!it||it.tf||!Array.isArray(it.o)||it.o.length<3||it.__m)return;it.__m=1;var P=/(مما سبق|ما سبق|كلاهما|جميع ما|لا شيء)/,n=it.o.length,f=[],p=[];for(var i=0;i<n;i++)(P.test(String(it.o[i]))?p:f).push(i);for(var i=f.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=f[i];f[i]=f[j];f[j]=t}var ord=f.concat(p),o=it.o.slice();it.o=ord.map(function(k){return o[k]});if(typeof it[ak]==='number')it[ak]=ord.indexOf(it[ak]);}
-Object.keys(MC).forEach(function(k){MC[k].forEach(function(x){var it={o:x[2],a:x[3]};__mix(it);x[2]=it.o;x[3]=it.a})});
-function mcHTML(k,start){return MC[k].map((x,i)=>{const n=start+i,id=k+'-'+i;return `<div class="q"><div class="qt"><span class="qn">${n}</span><span>${x[1]}<span class="sk">${x[0]}</span></span><span class="mk">3 درجات</span></div><div class="opts">${x[2].map((o,j)=>`<button data-q="${id}" data-j="${j}"><span class="L">${'أبجد'[j]}</span>${o}</button>`).join('')}</div><div class="fb" id="fb-${id}"></div><div class="ans">الإجابة الصحيحة: <b>(${'أبجد'[x[3]]}) ${x[2][x[3]]}</b> — ${WHY[k][i]}</div></div>`}).join('')}
-function renderMC(){$('#qb5').innerHTML=mcHTML('b5',14);$('#qb6').innerHTML=mcHTML('b6',24);
- document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>{const id=b.dataset.q;if(ans[id]!==undefined)return;const [k,i]=id.split('-');const x=MC[k][+i],j=+b.dataset.j;ans[id]=j;done++;
-  document.querySelectorAll(`[data-q="${id}"]`).forEach(o=>{o.disabled=true;if(+o.dataset.j===x[3])o.classList.add('ok');else if(o===b)o.classList.add('bad')});
-  if(j===x[3])score+=3;const f=$('#fb-'+id);f.classList.add('show');f.innerHTML=(j===x[3]?'<b style="color:var(--ok)">✓ أحسنت!</b> ':`<b style="color:var(--bad)">✗ الصحيح: (${'أبجد'[x[3]]})</b> `)+WHY[k][+i];
-  $('#sc').textContent=score;$('#scm').style.width=(score/60*100)+'%';$('#cnt').textContent=done+' / 20'});
- bindShow();applyTeacher()}
-function bindShow(){document.querySelectorAll('[data-sh]').forEach(b=>b.onclick=()=>{const a=b.nextElementSibling;const o=a.classList.toggle('show');b.textContent=o?'إخفاء الإجابة':'أظهر الإجابة'})}
-let teacher=false;
-function applyTeacher(){document.querySelectorAll('.ans').forEach(a=>a.classList.toggle('show',teacher));document.body.classList.toggle('withans',teacher);
- $('#teach').classList.toggle('on',teacher);$('#teach').textContent=teacher?'إخفاء نموذج الإجابة':'إظهار نموذج الإجابة';
- document.querySelectorAll('[data-sh]').forEach(b=>b.textContent=teacher?'إخفاء الإجابة':'أظهر الإجابة')}
-$('#teach').onclick=()=>{teacher=!teacher;applyTeacher()};
-$('#prt').onclick=()=>{teacher=false;applyTeacher();setTimeout(()=>window.print(),80)};
-$('#prKey').onclick=()=>{teacher=true;applyTeacher();document.body.classList.add('keyprint');setTimeout(()=>window.print(),80)};
-addEventListener('afterprint',()=>document.body.classList.remove('keyprint'));
-$('#reset').onclick=()=>{score=0;done=0;for(const k in ans)delete ans[k];$('#sc').textContent=0;$('#scm').style.width='0';$('#cnt').textContent='0 / 20';renderMC()};
-renderMC();
-</script>
-</body>
-</html>
+const D={"title": "نموذج امتحان استرشادي", "sub": "اللغة العربية · الصف الثامن", "crest": "الفصل الدراسي الأول · العام الدراسي 2026 – 2027 · وفق الهيكل (33 سؤالًا)", "table": "<table style=\"width:100%;border-collapse:collapse;text-align:center\"><tr><th>الجزء<\/th><th>الأسئلة<\/th><th>الدرجة<\/th><th>الزمن<\/th><\/tr><tr><td>الورقي (مقالي)<\/td><td>1 – 13<\/td><td>40<\/td><td>ساعة ونصف<\/td><\/tr><tr><td>الإلكتروني (اختيار من متعدد)<\/td><td>14 – 33<\/td><td>60<\/td><td>ساعة<\/td><\/tr><\/table>", "rules": ["أجب عن جميع الأسئلة.", "الجزء الورقي مقالي، والإلكتروني اختيار من متعدد (3 درجات لكل سؤال).", "النصوص خارجية للتدريب على المهارة."], "secs": [{"id": "b1", "title": "النص الشعري", "qnum": "السؤال الأول", "tag": "الجزء الورقي · 10 درجات", "lead": "اقرأ الأبيات الآتية، ثم أجب", "icon": "🖋️", "passages": ["<div class=\"text-box\"><div class=\"ttl\">قال الإمام الشافعي في الحثّ على السعي والارتحال:<\/div>\n<div class=\"poem\">\n<div class=\"verse\"><span class=\"n\">1<\/span><span>سافِرْ تَجِدْ عِوَضًا عَمَّنْ تُفارِقُهُ<\/span><span>وانْصَبْ فإنَّ لَذيذَ العَيْشِ في النَّصَبِ<\/span><\/div>\n<div class=\"verse\"><span class=\"n\">2<\/span><span>إنّي رأيتُ وُقوفَ الماءِ يُفْسِدُهُ<\/span><span>إنْ ساحَ طابَ وإنْ لم يَجْرِ لم يَطِبِ<\/span><\/div>\n<div class=\"verse\"><span class=\"n\">3<\/span><span>والأُسْدُ لولا فِراقُ الأرضِ ما افْتَرَسَتْ<\/span><span>والسَّهْمُ لولا فِراقُ القَوْسِ لم يُصِبِ<\/span><\/div>\n<div class=\"verse\"><span class=\"n\">4<\/span><span>والشَّمْسُ لو وقَفَتْ في الفُلْكِ دائِمَةً<\/span><span>لَمَلَّها النّاسُ مِنْ عُجْمٍ ومِنْ عَرَبِ<\/span><\/div>\n<div class=\"verse\"><span class=\"n\">5<\/span><span>والتِّبْرُ كالتُّرْبِ مُلْقًى في أماكِنِهِ<\/span><span>والعُودُ في أرضِهِ نوعٌ مِنَ الحَطَبِ<\/span><\/div>\n<\/div>\n<div class=\"gloss\"><h4>معاني المفردات<\/h4>انْصَبْ: اجتهِدْ وتعَبْ · النَّصَب: التعب · ساحَ: جرى وسال · الفُلْك: مدار النجوم · التِّبْر: الذهب قبل صياغته · التُّرْب: التراب · العُود: خشب طيّب الرائحة.<\/div>\n<\/div>"], "items": [{"t": "frq", "n": "1", "m": 2, "sk": ["الفكرة الرئيسة"], "q": "حدِّد الفكرة الرئيسة للنص.", "key": "<p>الدعوة إلى السعي والحركة والارتحال في طلب الرزق والعُلا، وبيان أنّ الجمود يُفسد الإنسان ويُضيّع قيمته.<\/p>"}, {"t": "frq", "n": "2", "m": 2, "sk": ["الشعور السائد"], "q": "وضِّح الشعور السائد في النص مع الدليل.", "key": "<p>الشعور السائد: الحماسة والتفاؤل والحثّ على العمل.<\/p><p>الدليل: «سافِرْ تجِدْ عِوَضًا»، و«وانْصَبْ فإنّ لذيذَ العيش في النَّصَب».<\/p>"}, {"t": "frq", "n": "3", "m": 2, "sk": ["الصورة الشعرية"], "q": "وضِّح الصورة الشعرية في الشطر الأول من البيت الخامس: «والتِّبْرُ كالتُّرْبِ مُلقًى في أماكنِه».", "key": "<p>شبّه الشاعرُ الذهبَ (التِّبر) وهو ملقًى في مكانه بالتراب، والأداة «الكاف» (تشبيه مرسل).<\/p><p>سرّ جمالها: التوضيح؛ فالنفيس لا تظهر قيمتُه ما دام في مكانه، فإذا انتقل وصُقل عرف الناسُ قدره، وكذلك الإنسان.<\/p>"}, {"t": "frq", "n": "4", "m": 2, "sk": ["شرح بيتين"], "q": "اشرح البيتين الثاني والثالث بأسلوبك.", "key": "<p>يقول الشاعر إنّ الماء إذا ركد في مكانه فسد وتغيّر طعمه، فإذا جرى صار عذبًا طيبًا؛ وكذلك الأسد لا يظفر بفريسته إلا إذا ترك عرينه وخرج، والسهم لا يصيب هدفه إلا إذا فارق القوس.<\/p><p>فالحركة والسعي سرّ النجاح، والجمود سبب الفساد والضعف.<\/p>"}, {"t": "frq", "n": "5", "m": 2, "sk": ["الربط بقول آخر"], "q": "قال تعالى: ﴿هُوَ الَّذِي جَعَلَ لَكُمُ الْأَرْضَ ذَلُولًا فَامْشُوا فِي مَنَاكِبِهَا وَكُلُوا مِنْ رِزْقِهِ﴾. اربط بين الآية والنص، محدِّدًا وجه الاتفاق.", "key": "<p>تتّفق الآية مع البيت الأول: «سافِرْ تجِدْ عِوَضًا عمّن تفارقُه ... وانصَبْ فإنّ لذيذَ العيش في النَّصَب» في الدعوة إلى السعي في الأرض والعمل لطلب الرزق وعدم القعود.<\/p>"}], "map": {"root": "النص الشعري", "sub": "الجزء الورقي · 10 درجات", "cards": [{"t": "المهارات التي يقيسها السؤال", "n": "", "rows": [["الفكرة الرئيسة"], ["الشعور السائد"], ["الصورة الشعرية"], ["شرح بيتين"], ["الربط بقول آخر"]]}, {"t": "مفاتيح من أسئلة النموذج", "n": "", "rows": [["حدِّد الفكرة الرئيسة للنص.", "الدعوة إلى السعي والحركة والارتحال في طلب الرزق والعُلا، وبيان أنّ الجمود يُفسد الإنسان ويُضيّع قيمته."], ["وضِّح الشعور السائد في النص مع الدليل.", "الشعور السائد: الحماسة والتفاؤل والحثّ على العمل. الدليل: «سافِرْ تجِدْ عِوَضًا»، و«وانْصَبْ فإنّ لذيذَ العيش في النَّصَب»."], ["وضِّح الصورة الشعرية في الشطر الأول من البيت الخامس: «والتِّبْرُ كالتُّرْبِ مُلقًى في أماك", "شبّه الشاعرُ الذهبَ (التِّبر) وهو ملقًى في مكانه بالتراب، والأداة «الكاف» (تشبيه مرسل). سرّ جمالها: التوضيح؛ فالنفيس لا تظهر قيمتُ"], ["اشرح البيتين الثاني والثالث بأسلوبك.", "يقول الشاعر إنّ الماء إذا ركد في مكانه فسد وتغيّر طعمه، فإذا جرى صار عذبًا طيبًا؛ وكذلك الأسد لا يظفر بفريسته إلا إذا ترك عرينه وخ"], ["قال تعالى: ﴿هُوَ الَّذِي جَعَلَ لَكُمُ الْأَرْضَ ذَلُولًا فَامْشُوا فِي مَنَاكِبِهَا وَكُل", "تتّفق الآية مع البيت الأول: «سافِرْ تجِدْ عِوَضًا عمّن تفارقُه ... وانصَبْ فإنّ لذيذَ العيش في النَّصَب» في الدعوة إلى السعي في ال"]]}, {"t": "خطوات الإجابة الذكية", "n": "", "rows": [["اقرأ الأبيات كاملة مرتين، واستعن بمعاني المفردات."], ["حدّد الفكرة العامة ثم فكرة كل بيت."], ["ابحث عن العاطفة ودليلها من الألفاظ."], ["استخرج الصورة البلاغية واشرح أثرها."], ["في أسئلة النحو: حدّد موقع الكلمة ثم علامتها."]]}]}}, {"id": "b2", "title": "النحو: الحال والتمييز ونصب المضارع", "qnum": "السؤال الثاني", "tag": "الجزء الورقي · 10 درجات", "lead": "اقرأ الفقرة الآتية، ثم أجب", "icon": "🧩", "passages": ["<div class=\"text-box\"><p>زارَ طلابُ الصفِّ الثامنِ معرضَ الابتكارِ، وكان عددُهم خمسةً وعشرين طالبًا. دخلوا القاعةَ مبتهجين، وتجوّلوا بين الأجنحةِ كي يتعرّفوا أحدثَ الاختراعات. ووقفَ المشرفُ أمامَهم مبتسمًا، وقال: «لن يسعى العالمُ إلى المستقبلِ إلا بعقولٍ تُبدع؛ فاحرصوا على أن تتعلّموا كلَّ يومٍ شيئًا جديدًا». وعاد الطلابُ إلى مدرستِهم وقد امتلأت قلوبُهم حماسًا.<\/p><\/div>"], "items": [{"t": "frq", "n": "6", "m": 2, "sk": ["استخراج تمييز"], "q": "استخرِج من الفقرة تمييزًا.", "key": "<p>«طالبًا» في: خمسةً وعشرين طالبًا (تمييز عدد).<\/p><p>أو «حماسًا» في: امتلأت قلوبُهم حماسًا (تمييز نسبة).<\/p>"}, {"t": "frq", "n": "7", "m": 2, "sk": ["استخراج حال مفردة"], "q": "استخرِج من الفقرة حالًا مفردة.", "key": "<p>«مبتهجين» في: دخلوا القاعةَ مبتهجين.<\/p><p>أو «مبتسمًا» في: ووقف المشرفُ أمامَهم مبتسمًا.<\/p>"}, {"t": "frq", "n": "8", "m": 2, "sk": ["استخراج مضارع منصوب"], "q": "استخرِج من الفقرة فعلًا مضارعًا منصوبًا.", "key": "<p>«يتعرّفوا» (منصوب بـ«كي»)، أو «يسعى» (منصوب بـ«لن»)، أو «تتعلّموا» (منصوب بـ«أن»).<\/p>"}, {"t": "frq", "n": "9", "m": 2, "sk": ["علامة إعراب المضارع"], "q": "بيِّن علامة إعراب الفعل في: «لن يسعى».", "key": "<p>فعل مضارع منصوب بـ«لن»، وعلامة نصبه <b>الفتحة المقدّرة<\/b> على الألف منع من ظهورها التعذّر.<\/p>"}, {"t": "frq", "n": "10", "m": 2, "sk": ["علامة إعراب المضارع"], "q": "بيِّن علامة إعراب الفعل في: «كي يتعرّفوا».", "key": "<p>فعل مضارع منصوب بـ«كي»، وعلامة نصبه <b>حذف النون<\/b>؛ لأنه من الأفعال الخمسة، والواو ضمير في محل رفع فاعل.<\/p>"}], "map": {"root": "النحو: الحال\nوالتمييز ونصب\nالمضارع", "sub": "الجزء الورقي · 10 درجات", "cards": [{"t": "الحال", "n": "السؤال 7", "rows": [["<b>تعريفها:<\/b> اسم منصوب يبيّن هيئة الفاعل أو المفعول به وقت حدوث الفعل، ويُسأل عنه بـ«كيف؟». مثال: عاد الجندُ <u>منتصرين<\/u>."], ["<b>صاحب الحال:<\/b> الاسم الذي تبيّن الحالُ هيئته (فاعل أو مفعول به)، ويكون غالبًا معرفة."], ["<b>أنواعها:<\/b> ① مفردة: كلمة واحدة (شربتُ الماءَ <u>باردًا<\/u>). ② جملة فعلية أو اسمية (أقبل الصغيرُ <u>يضحك<\/u> / مشى <u>وهو يغنّي<\/u>). ③ شبه جملة: جار ومجرور أو ظرف (رأيتُ الهلالَ <u>بين السحاب<\/u>)."], ["<b>إعرابها:<\/b> حال منصوبة وعلامة نصبها الفتحة، أو الياء في جمع المذكر السالم والمثنى (منتصرِين)، والكسرة في جمع المؤنث السالم (مبتسماتٍ). والجملة وشبه الجملة: في محل نصب حال."], ["<b>انتبه:<\/b> النعت يتبع المنعوت (جاء الطالبُ المجتهدُ)، أما الحال فمنصوبة دائمًا وتبيّن الهيئة (جاء الطالبُ مجتهدًا)."]]}, {"t": "التمييز", "n": "السؤال 6", "rows": [["<b>تعريفه:<\/b> اسم نكرة منصوب يأتي لإزالة الإبهام (الغموض) عن كلمة أو جملة قبله، ويُسأل عنه بـ«ماذا؟» أو «من أيّ شيء؟»."], ["<b>مواضعه:<\/b> ① بعد الأعداد من 11 إلى 99: في الفصل خمسة عشر <u>طالبًا<\/u>. ② بعد الأوزان والمقاييس والمساحات: اشتريتُ كيلو <u>لحمًا<\/u>، مترًا <u>حريرًا<\/u>. ③ بعد اسم التفضيل (أفعل): محمدٌ أغزرُ <u>علمًا<\/u>. ④ بعد الفعل (ازداد) ونحوه: ازدادت <u>تواضعًا<\/u>. ⑤ بعد «كم» الاستفهامية: كم <u>صفحةً<\/u> قرأتَ؟ ⑥ أساليب مشهورة: لله درُّه <u>شجاعًا<\/u>!، طِبْ <u>نفسًا<\/u>."], ["<b>إعرابه:<\/b> تمييز منصوب وعلامة نصبه الفتحة الظاهرة."], ["<b>التمييز أم الحال؟:<\/b> الحال تُجيب عن «كيف؟» وتصف هيئة (عاد مسرورًا)، والتمييز يُجيب عن «ماذا؟/من أيّ جهة؟» ويُزيل إبهامًا (امتلأ سرورًا)."], ["<b>انتبه:<\/b> الاسم المجرور بالإضافة بعد العدد ليس تمييزًا منصوبًا: «آلاف الكتب»، «ثلاث ساعات»."]]}, {"t": "نصب الفعل المضارع", "n": "الأسئلة 8", "rows": [["<b>متى يُنصب؟:<\/b> إذا دخل عليه حرف من حروف النصب: أنْ، لنْ، كي، لام التعليل، حتّى، فاء السببية."], ["<b>معاني الأدوات:<\/b> أنْ: مصدرية (أحبّ أن أقرأ) · لنْ: نفي المستقبل (لن أتأخر) · كي ولام التعليل: التعليل (ذاكرتُ كي أنجح / لأستعير) · حتّى: الغاية (ذاكر حتى تنجح) · فاء السببية: ما قبلها سبب لما بعدها (اجتهد فتنجحَ)."], ["<b>علامات النصب:<\/b> ① الفتحة الظاهرة: صحيح الآخر (لن يكتبَ) والمعتل بالواو أو الياء (أن يدعوَ، لن يرميَ). ② الفتحة المقدّرة للتعذّر: المعتل بالألف (لن يسعى، لن يرضى). ③ حذف النون: الأفعال الخمسة (لن يتأخروا، كي تتفوّقا، أن تفهمي)."], ["<b>انتبه:<\/b> المضارع الذي لم تسبقه أداة نصب أو جزم مرفوع: يدرسُ، يدرسون (ثبوت النون). و«لم» و«لا» الناهية تجزمان ولا تنصبان."]]}, {"t": "المهارات التي يقيسها السؤال", "n": "", "rows": [["استخراج تمييز"], ["استخراج حال مفردة"], ["استخراج مضارع منصوب"], ["علامة إعراب المضارع"]]}]}}, {"id": "b3", "title": "البلاغة: التشبيه", "qnum": "السؤال الثالث", "tag": "الجزء الورقي · 5 درجات", "lead": "إنشاء جمل تتضمن تشبيهًا", "icon": "🎨", "passages": [], "items": [{"t": "frq", "n": "11", "m": 2.5, "sk": ["تشبيه مرسل"], "q": "أنشِئ جملةً تتضمّن تشبيهًا مرسلًا عن العلم.", "key": "<p>«العلمُ كالنورِ يُضيء دروبَ الحياة».<\/p><p>(المشبّه: العلم، المشبّه به: النور، الأداة: الكاف، وجه الشبه: الإضاءة والهداية) — وسُمّي مرسلًا لذكر الأداة.<\/p>"}, {"t": "frq", "n": "12", "m": 2.5, "sk": ["تشبيه مؤكّد"], "q": "أنشِئ جملةً تتضمّن تشبيهًا مؤكّدًا عن الأم.", "key": "<p>«الأمُّ شمعةٌ تحترق لتُضيء لأبنائها».<\/p><p>(المشبّه: الأم، المشبّه به: شمعة، حُذفت الأداة) — وسُمّي مؤكّدًا لحذف الأداة، فيصير المشبّه كأنه المشبّه به نفسه.<\/p>"}], "map": {"root": "البلاغة: التشبيه", "sub": "الجزء الورقي · 5 درجات", "cards": [{"t": "التشبيه المرسل والمؤكّد", "n": "السؤالان 11", "rows": [["<b>التشبيه:<\/b> عقد مقارنة بين شيئين يشتركان في صفة، بأداة ظاهرة أو محذوفة."], ["<b>أركانه:<\/b> المشبّه (العلمُ) · أداة التشبيه (كـ) · المشبّه به (النورِ) · وجه الشبه (في الهداية). وأدواته: الكاف، كأنّ، مثل، شِبه، يشبه، يماثل…"], ["<b>المرسل:<\/b> ما ذُكرت فيه الأداة: المعلمُ <u>كـ<\/u>الشمعة يضيء للآخرين · الجنودُ <u>مثلُ<\/u> الأسود في الشجاعة."], ["<b>المؤكَّد:<\/b> ما حُذفت منه الأداة: المعلمُ شمعةٌ يضيء للآخرين · الجنودُ أسودٌ في الشجاعة. وجماله: حذف الأداة يجعل المشبّه والمشبّه به كأنهما شيء واحد؛ فيقوى المعنى ويتأكد."], ["<b>طريقة الإنشاء:<\/b> اختر شيئًا (مشبّه) + شيئًا مشهورًا بصفة (مشبّه به) + الصفة المشتركة ← ثم اذكر الأداة للمرسل، أو احذفها للمؤكَّد."]]}, {"t": "المهارات التي يقيسها السؤال", "n": "", "rows": [["تشبيه مرسل"], ["تشبيه مؤكّد"]]}, {"t": "مفاتيح من أسئلة النموذج", "n": "", "rows": [["أنشِئ جملةً تتضمّن تشبيهًا مرسلًا عن العلم.", "«العلمُ كالنورِ يُضيء دروبَ الحياة». (المشبّه: العلم، المشبّه به: النور، الأداة: الكاف، وجه الشبه: الإضاءة والهداية) — وسُمّي مرسل"], ["أنشِئ جملةً تتضمّن تشبيهًا مؤكّدًا عن الأم.", "«الأمُّ شمعةٌ تحترق لتُضيء لأبنائها». (المشبّه: الأم، المشبّه به: شمعة، حُذفت الأداة) — وسُمّي مؤكّدًا لحذف الأداة، فيصير المشبّه "]]}]}}, {"id": "b4", "title": "الكتابة", "qnum": "السؤال الرابع", "tag": "الجزء الورقي · 15 درجة", "lead": "اختر موضوعًا واحدًا، واكتب فيه في حدود (150 – 200) كلمة", "icon": "✍️", "passages": [], "items": [{"t": "task", "n": "13", "m": 15, "sk": ["الكتابة"], "q": "اختر موضوعًا واحدًا، واكتب فيه في حدود (150 – 200) كلمة:<div class=\"choice\"><div><b>① نصّ تفسيري:<\/b> «كيف نحافظ على المياه في حياتنا اليومية؟»<\/div><div><b>② نصّ سردي:<\/b> «موقفٌ تعلّمتُ منه قيمةَ الأمانة».<\/div><\/div>\n<div class=\"lines\" style=\"--h:224px\"><\/div>", "key": "<p><b>نموذج (نص تفسيري): كيف نحافظ على المياه؟<\/b><\/p><p>هل تعلم أنّ قطرة الماء التي نهدرها كلّ يوم قد تكون حياةً لإنسانٍ آخر؟ الماءُ أساسُ الحياة، وبلادُنا تعتمد على تحلية مياه البحر بتكلفةٍ كبيرة؛ لذلك صار الحفاظُ عليه واجبًا على كلّ فرد.<\/p><p>أولًا: الترشيد في البيت؛ فإغلاقُ الصنبور أثناء تنظيف الأسنان يوفّر لترات كثيرة يوميًا، واستخدام الدلو بدل الخرطوم في غسل السيارة يقلّل الهدر. ثانيًا: إصلاح التسرّبات فورًا؛ لأنّ تسرّبًا صغيرًا قد يُضيّع مئات اللترات في الشهر. ثالثًا: الريّ الذكي؛ كاستخدام الريّ بالتنقيط وسقي النباتات في الصباح الباكر أو المساء حتى لا يتبخّر الماء.<\/p><p>وهكذا يتبيّن أنّ المحافظة على الماء تبدأ بعاداتٍ بسيطة، فإذا التزم بها كلُّ واحد منّا ضمنّا مستقبلًا آمنًا لأجيالنا.<\/p>\n<p><b>عناصر النص السردي (للموضوع الثاني):<\/b> مقدمة تحدد الزمان والمكان والشخصيات — حدث يتأزّم (عُثر على محفظة فيها مال) — صراع داخلي (أأحتفظ بها أم أعيدها؟) — ذروة وحلّ (إعادتها لصاحبها) — خاتمة تبيّن الدرس المستفاد، مع حوار قصير ووصف للمشاعر.<\/p>\n<table class=\"rub\"><tr><th>المعيار<\/th><th>ما يُنظر إليه<\/th><\/tr><tr><td>المحتوى<\/td><td>أفكار واضحة مرتبطة بالموضوع، مدعومة بأمثلة<\/td><\/tr><tr><td>التنظيم<\/td><td>مقدمة وعرض وخاتمة، وروابط مناسبة (أولًا، لذلك، وهكذا)<\/td><\/tr><tr><td>اللغة<\/td><td>سلامة النحو والإملاء وعلامات الترقيم، وتنوّع الأساليب<\/td><\/tr><tr><td>الطول<\/td><td>150 – 200 كلمة<\/td><\/tr><\/table>"}], "map": {"root": "الكتابة", "sub": "الجزء الورقي · 15 درجة", "cards": [{"t": "المهارات التي يقيسها السؤال", "n": "", "rows": [["الكتابة"]]}, {"t": "خطوات الإجابة الذكية", "n": "", "rows": [["اقرأ الموضوع وحدّد المطلوب ونوع الكتابة."], ["خطّط: مقدمة، عرض في فقرات، خاتمة."], ["ادعم أفكارك بالأدلة والأمثلة."], ["استخدم أدوات الربط وعلامات الترقيم."], ["راجع الإملاء والنحو وعدد الكلمات المطلوب."]]}]}}, {"id": "b5", "title": "النص السردي", "qnum": "السؤال الخامس", "tag": "الجزء الإلكتروني · 30 درجة", "lead": "اقرأ القصة الآتية، ثم اختر الإجابة الصحيحة", "icon": "📖", "passages": ["<div class=\"text-box\"><div class=\"ttl\">ومضةٌ في العاصفة<\/div>\n<p><span class=\"pno\">1<\/span>في قريةٍ ساحليةٍ صغيرةٍ على شاطئ الفجيرة، كان سالمٌ يقضي عطلتَه عند جدِّه؛ يستيقظ مع الفجر ليرافقه إلى المرفأ، ويساعده في ترتيب الشِّباك. وكان العمُّ راشد، جارُهم الصيّادُ العجوز، يملك قاربًا قديمًا يعتزّ به، ويردّد دائمًا: «البحرُ لا يُعطي إلا مَن صبرَ عليه».<\/p>\n<p><span class=\"pno\">2<\/span>وفي صباحٍ غائم، حذّرت الأرصادُ من رياحٍ نشطةٍ وارتفاعٍ في الموج، فقرّر الصيادون ألّا يُبحروا. لكنّ العمَّ راشد خرج وحده ليجمع شِباكًا تركها قرب الصخور البعيدة، وقال واثقًا: «ساعةٌ وأعود قبل أن يشتدّ الهواء».<\/p>\n<p><span class=\"pno\">3<\/span>مرّت الساعةُ، ثم أخرى، ولم يعد القارب. وقف سالمٌ على الرصيف يحدّق في الأفق، وقلبُه يخفق كجناحِ طائرٍ مذعور. أسرع إلى جدّه، فاتّصل الجدُّ بخفر السواحل، وجمع الصيادين.<\/p>\n<p><span class=\"pno\">4<\/span>تردّد بعضُهم قائلين: «الموجُ عالٍ، ولن نستطيع الاقتراب». فتذكّر سالمٌ مصباحَ الإشارة الذي علّمه جدُّه استعماله، فحمله وصعد إلى أعلى الصخرة المطلّة على البحر، وراح يُرسل ومضاتِه نحو الصخور البعيدة.<\/p>\n<p><span class=\"pno\">5<\/span>وبعد دقائقَ ثقيلة، لاحت ومضةٌ ضعيفةٌ تُجيب. صاح سالم: «إنه هناك!». فانطلق قاربُ خفر السواحل نحو الضوء، وعاد بعد قليل يجرّ قاربَ العمِّ راشد الذي تعطّل محرّكه.<\/p>\n<p><span class=\"pno\">6<\/span>نزل العمُّ راشد مبتلَّ الثياب، فاحتضن سالمًا طويلًا وقال: «اليومَ عرفتُ أنّ البحرَ يُعطي مَن صبرَ عليه، ومَن كان معه جارٌ وفيّ». ومنذ ذلك اليوم صار سالمٌ يحمل المصباحَ في حقيبته كلّما زار جدَّه، كأنّه يحمل أمانةً لا تفارقه.<\/p>\n<\/div>"], "items": [{"t": "mcq", "n": "14", "m": 3, "sk": ["الحدث الرئيس"], "q": "الحدث الرئيس في القصة:", "o": ["رحلة سالم مع جدّه إلى المرفأ", "إنقاذ العمّ راشد بعد تعطّل قاربه في العاصفة بفضل فطنة سالم", "تحذير الأرصاد من ارتفاع الموج", "شراء العمّ راشد قاربًا جديدًا"], "a": 1, "key": "ما بُنيت عليه القصة كلها هو إنقاذ العمّ راشد."}, {"t": "mcq", "n": "15", "m": 3, "sk": ["أول حدث"], "q": "أوّل حدث في القصة:", "o": ["خروج العمّ راشد إلى الصخور البعيدة", "اتّصال الجدّ بخفر السواحل", "قضاء سالم عطلته عند جدّه ومرافقته إلى المرفأ", "صعود سالم إلى أعلى الصخرة"], "a": 2, "key": "الفقرة الأولى تبدأ بعطلة سالم عند جدّه."}, {"t": "mcq", "n": "16", "m": 3, "sk": ["صفة الشخصية"], "q": "صفة سالم كما تظهر في القصة:", "o": ["التردّد والخوف من المغامرة", "الأنانية وحبّ الظهور", "سرعة البديهة وحسن التصرّف", "اللامبالاة بما يحدث حوله"], "a": 2, "key": "تذكّر المصباح وتصرّف بسرعة حين تردّد الكبار."}, {"t": "mcq", "n": "17", "m": 3, "sk": ["دلالة موقف"], "q": "صعودُ سالم الصخرةَ وإرسالُه ومضات المصباح يدلّ على:", "o": ["أنه أراد اللعب بالمصباح", "حسن استثماره ما تعلّمه في موقف صعب", "رغبته في مخالفة الصيادين", "خوفه من البقاء على الرصيف"], "a": 1, "key": "وظّف ما علّمه جدّه."}, {"t": "mcq", "n": "18", "m": 3, "sk": ["دلالة عبارة"], "q": "«وقلبُه يخفق كجناحِ طائرٍ مذعور» تدلّ على:", "o": ["شدّة الخوف والقلق على العمّ راشد", "فرحه بالعطلة", "حبّه للطيور البحرية", "تعبه من الوقوف طويلًا"], "a": 0, "key": "التشبيه يصوّر اضطراب القلب من الخوف."}, {"t": "mcq", "n": "19", "m": 3, "sk": ["المكان"], "q": "دارت أحداث القصة في:", "o": ["مدينة صحراوية", "قرية جبلية", "قرية ساحلية على شاطئ الفجيرة", "ميناء تجاري كبير"], "a": 2, "key": "«قرية ساحلية صغيرة على شاطئ الفجيرة»."}, {"t": "mcq", "n": "20", "m": 3, "sk": ["تعليل التصرّفات"], "q": "خرج العمّ راشد إلى البحر رغم التحذير؛ لأنه:", "o": ["أراد سباق الصيادين", "ضلّ طريقه إلى المرفأ", "أراد أن يجمع شباكًا تركها قرب الصخور واثقًا من عودته سريعًا", "كان يبحث عن سالم"], "a": 2, "key": "«خرج وحده ليجمع شباكًا… وقال واثقًا: ساعة وأعود»."}, {"t": "mcq", "n": "21", "m": 3, "sk": ["مآل الصراع"], "q": "انتهى الصراع في القصة بـ:", "o": ["غرق قارب العمّ راشد", "عودة العمّ راشد سالمًا بعد أن قطَر خفرُ السواحل قاربه", "بقاء العمّ راشد عند الصخور حتى الصباح", "إصلاح العمّ راشد المحرّك وحده"], "a": 1, "key": "«عاد بعد قليل يجرّ قارب العمّ راشد»."}, {"t": "mcq", "n": "22", "m": 3, "sk": ["المرادف"], "q": "مرادف كلمة «لاحت» في الفقرة (5):", "o": ["اختفت", "ظهرت", "انطفأت", "ابتعدت"], "a": 1, "key": "لاح الشيء: ظهر وبدا."}, {"t": "mcq", "n": "23", "m": 3, "sk": ["الدلالة الإيحائية"], "q": "توحي عبارة «كأنّه يحمل أمانةً لا تفارقه» بـ:", "o": ["ثِقَل الحقيبة على سالم", "شعور سالم بالمسؤولية واستعداده الدائم لمساعدة الآخرين", "رغبته في بيع المصباح", "خوفه من البحر بعد الحادثة"], "a": 1, "key": "المصباح صار رمزًا للمسؤولية والاستعداد."}], "map": {"root": "النص السردي", "sub": "الجزء الإلكتروني · 30 درجة", "cards": [{"t": "المهارات التي يقيسها السؤال", "n": "", "rows": [["الحدث الرئيس"], ["أول حدث"], ["صفة الشخصية"], ["دلالة موقف"], ["دلالة عبارة"], ["المكان"], ["تعليل التصرّفات"]]}, {"t": "مفاتيح من أسئلة النموذج", "n": "", "rows": [["الحدث الرئيس في القصة:", "إنقاذ العمّ راشد بعد تعطّل قاربه في العاصفة بفضل فطنة سالم"], ["أوّل حدث في القصة:", "قضاء سالم عطلته عند جدّه ومرافقته إلى المرفأ"], ["صفة سالم كما تظهر في القصة:", "سرعة البديهة وحسن التصرّف"], ["صعودُ سالم الصخرةَ وإرسالُه ومضات المصباح يدلّ على:", "حسن استثماره ما تعلّمه في موقف صعب"], ["«وقلبُه يخفق كجناحِ طائرٍ مذعور» تدلّ على:", "شدّة الخوف والقلق على العمّ راشد"], ["دارت أحداث القصة في:", "قرية ساحلية على شاطئ الفجيرة"]]}, {"t": "خطوات الإجابة الذكية", "n": "", "rows": [["حدّد عناصر القصة: الشخصيات، الزمان، المكان، الحدث."], ["ميّز الحدث المحوري من الأحداث الثانوية."], ["تتبّع العقدة والحل وتحوّل الشخصية."], ["انتبه للتقنيات: الحوار، الوصف، الاسترجاع."], ["استنتج المغزى والقيمة من سلوك الشخصيات."]]}]}}, {"id": "b6", "title": "النص المعلوماتي", "qnum": "السؤال السادس", "tag": "الجزء الإلكتروني · 30 درجة", "lead": "اقرأ النص الآتي، ثم اختر الإجابة الصحيحة", "icon": "📰", "passages": ["<div class=\"text-box\"><div class=\"ttl\">النخلة… شجرةُ الحياة في الإمارات<\/div>\n<p><span class=\"pno\">1<\/span>تُعدّ النخلةُ من أقدم الأشجار التي عرفها الإنسانُ في شبه الجزيرة العربية، وقد ارتبطت بحياة أهل الإمارات منذ آلاف السنين؛ فكانت مصدرًا للغذاء والظلّ ومواد البناء، حتى سمّاها الأجدادُ «شجرةَ الحياة».<\/p>\n<p><span class=\"pno\">2<\/span>ويُقصد بـ«الأمن الغذائي» قدرةُ الدولة على توفير غذاءٍ كافٍ وآمنٍ لسكانها في جميع الأوقات. وتُسهم النخلة في تحقيقه؛ لأنّ تمرَها غنيٌّ بالسكريات والألياف والمعادن، ويمكن تخزينُه مدةً طويلةً دون أن يفسد.<\/p>\n<p><span class=\"pno\">3<\/span>وتضمّ دولةُ الإمارات أكثرَ من أربعين مليون نخلة، تُنتج قرابةَ مئتي صنفٍ من التمور، مثل: الخلاص والخنيزي واللولو. وتُنتج النخلةُ الواحدة في المتوسط ما بين ستين ومئة كيلوغرامٍ من التمر في الموسم.<\/p>\n<p><span class=\"pno\">4<\/span>غير أنّ النخيلَ يواجه تحدياتٍ عدّة، أبرزُها سوسةُ النخيل الحمراء التي تحفر داخل الجذع حتى تُميت الشجرة، إضافةً إلى ملوحة التربة وقلّة مياه الريّ. لذلك تستخدم المزارعُ الحديثةُ الريَّ بالتنقيط كي تقلّلَ استهلاكَ المياه، وتراقب النخيلَ بأجهزة استشعارٍ ترصد الإصابةَ مبكرًا.<\/p>\n<p><span class=\"pno\">5<\/span>وتحتفي الدولةُ بالنخلة في مهرجاناتٍ سنويةٍ مثل مهرجان ليوا للرطب، وتمنح جوائزَ لأفضل المزارعين؛ لتحافظَ على هذا الإرث وتنقلَه إلى الأجيال القادمة. فالنخلةُ ليست شجرةً فحسب، بل هي جزءٌ من هويّة الإمارات.<\/p>\n<\/div>"], "items": [{"t": "mcq", "n": "24", "m": 3, "sk": ["الفكرة الرئيسة"], "q": "الفكرة الرئيسة للنص:", "o": ["أنواع التمور في العالم", "مكانة النخلة في حياة الإمارات وسُبل الحفاظ عليها", "طرق الريّ الحديثة", "مهرجانات التراث الشعبي"], "a": 1, "key": "النص يعرض أهمية النخلة وتحدياتها وطرق حمايتها."}, {"t": "mcq", "n": "25", "m": 3, "sk": ["المقصود بمفهوم"], "q": "المقصود بـ«الأمن الغذائي»:", "o": ["زراعة النخيل في كل بيت", "قدرة الدولة على توفير غذاء كافٍ وآمن لسكانها في جميع الأوقات", "حماية المزارع من السرقة", "تصدير التمور إلى الخارج"], "a": 1, "key": "تعريف صريح في الفقرة الثانية."}, {"t": "mcq", "n": "26", "m": 3, "sk": ["معلومة رقمية"], "q": "يبلغ عدد النخيل في دولة الإمارات:", "o": ["أكثر من أربعين مليون نخلة", "نحو مئتي نخلة", "ستين مليون نخلة", "مئة ألف نخلة"], "a": 0, "key": "«أكثر من أربعين مليون نخلة»."}, {"t": "mcq", "n": "27", "m": 3, "sk": ["معلومات صريحة"], "q": "تمرُ النخلة غنيٌّ بـ:", "o": ["الدهون والأملاح", "البروتين والفيتامينات فقط", "السكريات والألياف والمعادن", "الماء والنشويات"], "a": 2, "key": "«غنيٌّ بالسكريات والألياف والمعادن»."}, {"t": "mcq", "n": "28", "m": 3, "sk": ["نصب المضارع"], "q": "الفعل المضارع المنصوب في الفقرة (4):", "o": ["تحفرُ", "يواجهُ", "تقلّلَ", "تراقبُ"], "a": 2, "key": "«كي تقلّلَ»: فعل مضارع منصوب بـ«كي» وعلامة نصبه الفتحة الظاهرة."}, {"t": "mcq", "n": "29", "m": 3, "sk": ["أسباب ظاهرة"], "q": "من أسباب تهديد النخيل كما ورد في النص:", "o": ["كثرة الأمطار", "سوسة النخيل الحمراء", "قلّة المزارعين", "برودة الطقس"], "a": 1, "key": "«أبرزها سوسة النخيل الحمراء»."}, {"t": "mcq", "n": "30", "m": 3, "sk": ["الغرض من الإحصاءات"], "q": "الغرض من الأرقام الواردة في الفقرة (3):", "o": ["تسلية القارئ", "إبراز ضخامة ثروة النخيل في الإمارات وتنوّعها", "المقارنة بين الإمارات ودول العالم", "بيان أسعار التمور"], "a": 1, "key": "الأرقام تُبرز حجم الثروة وتنوعها."}, {"t": "mcq", "n": "31", "m": 3, "sk": ["الفقرة التي تتضمّن فكرة"], "q": "الفقرة التي تتحدّث عن احتفاء الدولة بالنخلة:", "o": ["الثانية", "الثالثة", "الرابعة", "الخامسة"], "a": 3, "key": "الفقرة الخامسة: المهرجانات والجوائز."}, {"t": "mcq", "n": "32", "m": 3, "sk": ["معلومات صريحة"], "q": "سمّى الأجدادُ النخلةَ «شجرةَ الحياة»؛ لأنها:", "o": ["تعيش آلاف السنين", "كانت مصدرًا للغذاء والظلّ ومواد البناء", "تنمو في الصحراء فقط", "تُثمر طوال العام"], "a": 1, "key": "«فكانت مصدرًا للغذاء والظل ومواد البناء»."}, {"t": "mcq", "n": "33", "m": 3, "sk": ["الفقرة التي تتضمّن فكرة"], "q": "الفقرة التي تتضمّن طرق مواجهة التحديات التي تواجه النخيل:", "o": ["الأولى", "الثانية", "الرابعة", "الخامسة"], "a": 2, "key": "الفقرة الرابعة: الريّ بالتنقيط وأجهزة الاستشعار."}], "map": {"root": "النص المعلوماتي", "sub": "الجزء الإلكتروني · 30 درجة", "cards": [{"t": "المهارات التي يقيسها السؤال", "n": "", "rows": [["الفكرة الرئيسة"], ["المقصود بمفهوم"], ["معلومة رقمية"], ["معلومات صريحة"], ["نصب المضارع"], ["أسباب ظاهرة"], ["الغرض من الإحصاءات"]]}, {"t": "مفاتيح من أسئلة النموذج", "n": "", "rows": [["الفكرة الرئيسة للنص:", "مكانة النخلة في حياة الإمارات وسُبل الحفاظ عليها"], ["المقصود بـ«الأمن الغذائي»:", "قدرة الدولة على توفير غذاء كافٍ وآمن لسكانها في جميع الأوقات"], ["يبلغ عدد النخيل في دولة الإمارات:", "أكثر من أربعين مليون نخلة"], ["تمرُ النخلة غنيٌّ بـ:", "السكريات والألياف والمعادن"], ["الفعل المضارع المنصوب في الفقرة (4):", "تقلّلَ"], ["من أسباب تهديد النخيل كما ورد في النص:", "سوسة النخيل الحمراء"]]}, {"t": "خطوات الإجابة الذكية", "n": "", "rows": [["حدّد الفكرة الرئيسة من العنوان والمقدمة."], ["ميّز الأفكار الداعمة والأمثلة والإحصاءات."], ["تعرّف إلى هدف الكاتب وبنية النص."], ["افرق بين الحقيقة والرأي."], ["عُد إلى الفقرة المذكورة في السؤال قبل الاختيار."]]}]}}], "auto": 60, "written": 40.0, "classic": "classic/emirati-g8-t1-m1.html"};
+const L=['أ','ب','ج','د','هـ'];
+const mk=m=>!m?'':m===1?'درجة':m===2?'درجتان':m+' درجات';
+document.getElementById('hCrest').textContent=D.crest||'';document.getElementById('hTitle').textContent=D.title||'نموذج امتحان استرشادي';document.getElementById('hSub').textContent=D.sub||'';
+document.getElementById('hTable').innerHTML=D.table||'';document.getElementById('hRules').innerHTML=(D.rules||[]).map(r=>'<li>'+r+'</li>').join('');
+document.getElementById('hStats').innerHTML=D.secs.map(s=>'<span>'+s.icon+' '+s.title+(s.tag?' · '+s.tag.replace(/^.*·\s*/,''):'')+'</span>').join('');
+document.getElementById('classic').href=D.classic;
+const Q=[];D.secs.forEach((s,si)=>s.items.forEach(it=>{it.sec=si;it.pick=null;it.show=false;it.txt='';
+ if(it.t==='mcq'&&it.o.length>2){const n=it.o.length,ord=[...Array(n).keys()];const P=/(مما سبق|ما سبق|كلاهما|جميع ما|لا شيء)/;const f=ord.filter(i=>!P.test(it.o[i])),p=ord.filter(i=>P.test(it.o[i]));for(let i=f.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[f[i],f[j]]=[f[j],f[i]];}const o2=f.concat(p),o=it.o.slice();it.o=o2.map(k=>o[k]);it.a=o2.indexOf(it.a);}
+ Q.push(it);}));
+let lesson=0,cur=Q.findIndex(x=>x.sec===0),view='quiz';
+const idsOf=si=>Q.map((x,i)=>x.sec===si?i:-1).filter(i=>i>=0);
+function drawLessons(){const el=document.getElementById('lessons');el.innerHTML=D.secs.map((s,i)=>{const ids=idsOf(i);const done=ids.length&&ids.every(k=>isDone(Q[k]));const mm=ids.reduce((a,k)=>a+(Q[k].m||0),0);
+  return '<button type="button" aria-pressed="'+(i===lesson)+'" class="'+(done?'done':'')+'" title="'+s.title+'"><i aria-hidden="true">'+s.icon+'</i><b>'+s.title+'</b><small>'+(s.qnum||'')+(mm?' · '+mm+' د':'')+'</small></button>';}).join('');
+ [...el.children].forEach((b,i)=>b.onclick=()=>{lesson=i;cur=idsOf(i)[0];draw();if(view==='review')drawMap();});
+ const act=el.children[lesson];if(act&&act.scrollIntoView)act.scrollIntoView({block:'nearest',inline:'center'});
+ const s=D.secs[lesson],ids=idsOf(lesson),ok=ids.filter(k=>Q[k].pick!=null&&Q[k].pick===Q[k].a).length,an=ids.filter(k=>isDone(Q[k])).length;
+ document.getElementById('lessonhead').innerHTML=s.icon+' '+(s.qnum?s.qnum+': ':'')+s.title+'<span>'+an+' / '+ids.length+' مُنجز'+(ids.some(k=>Q[k].t==='mcq'||Q[k].t==='tf')?' · الصحيح '+ok:'')+'</span>';
+ document.getElementById('passBox').innerHTML=s.passages.length?'<details class="passage" open><summary>📄 النص · اقرأه قبل الإجابة (اضغط لطيّه أو فتحه)</summary><div class="pbody">'+(s.lead?'<p style="color:#55606a;font-family:inherit">'+s.lead+'</p>':'')+s.passages.join('')+'</div></details>':(s.lead?'<p class="lessonhead" style="font-size:.95rem">'+s.lead+'</p>':'');}
+const isDone=it=>it.t==='mcq'||it.t==='tf'?it.pick!=null:!!(it.txt&&it.txt.trim())||it.show;
+function drawNav(){const nav=document.getElementById('nav'),ids=idsOf(lesson);nav.innerHTML=ids.map(i=>{const it=Q[i];let c=i===cur?'cur ':'';if(it.t==='mcq'||it.t==='tf'){if(it.pick!=null)c+=it.pick===it.a?'ok':'no';}else if(isDone(it))c+='wr';return '<button type="button" class="'+c+'">'+it.n+'</button>';}).join('');[...nav.children].forEach((b,x)=>b.onclick=()=>{cur=ids[x];draw();});}
+function cardHTML(it,live){const s=D.secs[it.sec];let h='<div class="ctop"><div class="meta"><b>'+it.n+'</b>'+(it.sk||[]).slice(0,2).map(x=>'<span>'+x+'</span>').join('')+'<span>'+(it.t==='mcq'?'اختيار من متعدد':it.t==='tf'?'صح وخطأ':it.t==='task'?'كتابة':'سؤال مقالي')+'</span></div><span style="display:flex;align-items:center">'+(it.m?'<span class="mk">'+mk(it.m)+'</span>':'')+(live?'<button type="button" class="qkey" aria-pressed="'+(!!it.show)+'" title="نموذج الإجابة" aria-label="إظهار إجابة هذا البند">🔑</button>':'')+'</span></div>';
+ if(it.t==='mcq'||it.t==='tf'){h+='<div class="qtext">'+(it.t==='tf'?'ضع علامة (✓) أو (✗): ':'')+it.q+'</div><p class="ask">اختر الإجابة الصحيحة:</p><div class="opts">';
+  it.o.forEach((t,j)=>{let c='';if((it.pick!=null||it.show)&&live){if(j===it.a)c=' right';else if(j===it.pick)c=' wrong';}h+='<button type="button" class="opt'+c+'" data-j="'+j+'"'+((it.pick!=null||it.show)&&live?' disabled':'')+'><span class="l">'+(it.t==='tf'?(j?'✗':'✓'):L[j])+'</span><span>'+t+'</span></button>';});h+='</div>';
+  if(live&&(it.pick!=null||it.show))h+='<div class="fb on">'+(it.pick==null?'🔑 <b>الإجابة الصحيحة: '+(it.t==='tf'?it.o[it.a]:L[it.a])+'.</b> ':it.pick===it.a?'✅ <b>إجابة صحيحة.</b> ':'❌ <b>الإجابة الصحيحة: '+(it.t==='tf'?it.o[it.a]:L[it.a]+' — '+it.o[it.a])+'.</b> ')+(it.key||'')+'</div>';}
+ else{h+='<div class="qtext html">'+it.q+'</div>';if(live){h+='<textarea class="wbox'+(it.t==='task'?' xl':'')+'" placeholder="اكتب إجابتك هنا…">'+(it.txt||'').replace(/</g,'&lt;')+'</textarea>'+(it.t==='task'?'<p class="ask" id="wc">عدد الكلمات: '+(it.txt.trim()?it.txt.trim().split(/\s+/).length:0)+'</p>':'');
+   h+='<div class="fb'+(it.show?' on':'')+'">🔑 '+(it.key||'—')+'</div>';}}
+ return h;}
+function draw(){const it=Q[cur];lesson=it.sec;let h=cardHTML(it,true);
+ const pos=idsOf(lesson).indexOf(cur)+1,tot=idsOf(lesson).length;
+ h+='<div class="ctl"><button class="btn" id="prev" '+(cur===0?'disabled':'')+'>→ السابق</button><span style="align-self:center;font-weight:700">البند '+pos+' من '+tot+' في هذا السؤال</span>'+(cur<Q.length-1?'<button class="btn pri" id="next">التالي ←</button>':'<button class="btn pri" id="finish">إنهاء وعرض الدرجة</button>')+'</div>';
+ const card=document.getElementById('card');card.innerHTML=h;
+ card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(it.pick!=null||it.show)return;it.pick=+b.dataset.j;draw();});
+ const ta=card.querySelector('textarea');if(ta)ta.oninput=()=>{it.txt=ta.value;const w=document.getElementById('wc');if(w)w.textContent='عدد الكلمات: '+(ta.value.trim()?ta.value.trim().split(/\s+/).length:0);drawNav();};
+ const qk=card.querySelector('.qkey');if(qk)qk.onclick=()=>{it.show=!it.show;draw();};
+ const p=document.getElementById('prev');if(p)p.onclick=()=>{cur--;draw();};
+ const n=document.getElementById('next');if(n)n.onclick=()=>{const was=lesson;cur++;draw();if(Q[cur].sec!==was)document.getElementById('lessonhead').scrollIntoView({behavior:'smooth'});};
+ const f=document.getElementById('finish');if(f)f.onclick=finish;
+ drawNav();drawLessons();}
+function finish(){const A=Q.filter(it=>it.t==='mcq'||it.t==='tf');const s=A.reduce((a,it)=>a+(it.pick===it.a?it.m:0),0);
+ document.getElementById('score').textContent=s+' / '+D.auto;
+ document.getElementById('scoreNote').textContent='الصحيح '+A.filter(it=>it.pick===it.a).length+' من '+A.length+' بندًا موضوعيًا. الأسئلة المقالية والكتابة ('+D.written+' درجة) تُقيَّم بمقارنة إجابتك بالإجابة النموذجية 🔑.';
+ document.getElementById('result').classList.add('on');document.getElementById('result').scrollIntoView({behavior:'smooth'});}
+document.getElementById('again').onclick=()=>{Q.forEach(it=>{it.pick=null;it.show=false;it.txt='';});cur=0;document.getElementById('result').classList.remove('on');draw();scrollTo({top:0,behavior:'smooth'});};
+document.getElementById('keyBody').innerHTML=D.secs.map((s,si)=>'<tr><td colspan="5" style="background:#e5f3f0;text-align:right;font-family:El Messiri,serif">'+s.icon+' '+(s.qnum?s.qnum+': ':'')+s.title+'</td></tr>'+Q.filter(it=>it.sec===si).map(it=>'<tr><td>'+it.n+'</td><td>'+(it.sk||[]).join('<br>')+'</td><td>'+(it.t==='mcq'?L[it.a]:it.t==='tf'?(it.a?'✗':'✓'):'مقالي')+'</td><td>'+(it.t==='mcq'?it.o[it.a]:it.t==='tf'?it.o[it.a]:(it.key||''))+'</td><td>'+(it.m||'')+'</td></tr>').join('')).join('');
+document.getElementById('all').innerHTML=D.secs.map((s,si)=>'<h2 style="font-family:El Messiri,serif;color:#0b3d3a;margin:14px 0 6px">'+s.icon+' '+(s.qnum?s.qnum+': ':'')+s.title+'</h2>'+(s.passages.length?'<div class="passage"><div class="pbody" style="max-height:none">'+s.passages.join('')+'</div></div>':'')+Q.filter(it=>it.sec===si).map(it=>'<article class="card">'+cardHTML(it,false)+'</article>').join('')).join('');
+/* ===== خرائط المراجعة ===== */
+const AR=['١','٢','٣','٤','٥','٦','٧','٨','٩','١٠','١١','١٢'];
+function mmCard(c,n,side){return '<section class="mm-card k'+(n%8+1)+'" data-side="'+side+'"><h4><span class="mm-n">'+AR[n]+'</span>'+c.t+'<span class="mm-ic">'+(c.n?'<small style="font-size:.7rem;opacity:.85">'+c.n+'</small>':'')+'</span></h4><div class="mm-body">'+c.rows.map(r=>'<div class="mm-row"><div class="mm-l"><span>'+r[0]+'</span></div>'+(r[1]?'<span class="mm-e">'+r[1]+'</span>':'')+'</div>').join('')+'</div></section>';}
+const ROOT='<svg viewBox="0 0 230 230" aria-hidden="true"><defs><radialGradient id="rg" cx="40%" cy="30%"><stop offset="0" stop-color="#17908a"/><stop offset="1" stop-color="#063534"/></radialGradient><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8dc8e"/><stop offset=".5" stop-color="#c08a1e"/><stop offset="1" stop-color="#f3cf74"/></linearGradient></defs><g transform="translate(115 115)"><rect x="-86" y="-86" width="172" height="172" rx="14" fill="url(#rg)" stroke="url(#gg)" stroke-width="5"/><rect x="-86" y="-86" width="172" height="172" rx="14" transform="rotate(45)" fill="url(#rg)" stroke="url(#gg)" stroke-width="5"/><circle r="76" fill="url(#rg)" stroke="url(#gg)" stroke-width="2"/><circle r="70" fill="none" stroke="rgba(248,220,142,.45)" stroke-dasharray="2 5"/></g></svg>';
+function drawMap(){const s=D.secs[lesson],m=s.map,box=document.getElementById('mapBox');if(!m){box.innerHTML='<div class="empty">لا توجد خريطة لهذا السؤال.</div>';return;}
+ const cs=m.cards,rest=cs.slice(2),pairs=[];for(let i=0;i+1<rest.length;i+=2)pairs.push([rest[i],rest[i+1]]);const odd=rest.length%2?rest[rest.length-1]:null;
+ let h='<div class="mm" id="mm"><svg class="mm-links" id="mmLinks" width="100%" height="100%"></svg><div class="mm-ttl"><small>مراجعة الامتحان · مهارات '+(s.qnum||'')+'</small><b>'+s.icon+' '+s.title+'</b></div><div class="mm-grid">';
+ h+=mmCard(cs[0],0,'r')+'<div class="mm-ctr mm-ctr1"><div class="mm-root" id="mmRoot">'+ROOT+'<div class="mm-rt"><b>'+m.root.replace(/\n/g,'<br>')+'</b><span>'+(m.sub||'')+'</span></div></div></div>'+(cs[1]?mmCard(cs[1],1,'l'):'<div></div>');
+ pairs.forEach((p,i)=>{h+=mmCard(p[0],cs.indexOf(p[0]),'r')+'<div class="mm-ctr">'+(i===0&&odd?mmCard(odd,cs.indexOf(odd),'c'):'')+'</div>'+mmCard(p[1],cs.indexOf(p[1]),'l');});
+ if(!pairs.length&&odd)h+='<div></div><div class="mm-ctr">'+mmCard(odd,cs.indexOf(odd),'c')+'</div><div></div>';
+ h+='</div><div class="mm-key">🔑 <em>تذكّر:</em> اقرأ السؤال جيدًا، وحدّد المهارة التي يقيسها، ثم طبّق خطواتها كما في الخريطة.</div></div>';
+ box.innerHTML=h;requestAnimationFrame(links);}
+function links(){const mm=document.getElementById('mm');if(!mm)return;const svg=document.getElementById('mmLinks');
+ if(getComputedStyle(mm.querySelector('.mm-grid')).gridTemplateColumns.split(' ').length<3){svg.innerHTML='';return;}
+ const R=mm.getBoundingClientRect(),rr=document.getElementById('mmRoot').getBoundingClientRect(),cx=rr.left+rr.width/2-R.left,cy=rr.top+rr.height/2-R.top;let d='<defs>',o='';
+ mm.querySelectorAll('.mm-card').forEach((c,i)=>{const b=c.getBoundingClientRect(),col=getComputedStyle(c).getPropertyValue('--c').trim(),sd=c.dataset.side;
+  if(sd==='c'){const x=b.left+b.width/2-R.left,y=b.top-R.top;o+='<path d="M'+(cx-8)+' '+(cy+92)+' L'+(cx+8)+' '+(cy+92)+' L'+(x+2)+' '+y+' L'+(x-2)+' '+y+'Z" fill="'+col+'" opacity=".8"/>';return;}
+  const r=sd==='r',x=(r?b.left:b.right)-R.left,y=b.top-R.top+22,sx=cx+(r?88:-88),sy=cy+(y-cy)*.12,mx=(sx+x)/2;
+  d+='<linearGradient id="mg'+i+'" x1="'+sx+'" y1="0" x2="'+x+'" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#c08a1e"/><stop offset="1" stop-color="'+col+'"/></linearGradient>';
+  o+='<path d="M'+sx+' '+(sy-9)+' C'+mx+' '+(sy-9)+', '+mx+' '+(y-2)+', '+x+' '+(y-2)+' L'+x+' '+(y+2)+' C'+mx+' '+(y+2)+', '+mx+' '+(sy+9)+', '+sx+' '+(sy+9)+'Z" fill="url(#mg'+i+')" opacity=".9"/><circle cx="'+x+'" cy="'+y+'" r="6" fill="#fff" stroke="'+col+'" stroke-width="3"/>';});
+ svg.innerHTML=d+'</defs>'+o;}
+addEventListener('resize',()=>requestAnimationFrame(links));
+const tabs=[...document.querySelectorAll('.tabsbar button')];
+function tab(t){if(t==='print'){document.body.classList.remove('print-map');window.print();return;}view=t;tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));document.getElementById('quizView').hidden=t!=='quiz';document.getElementById('keyView').hidden=t!=='key';document.getElementById('reviewView').hidden=t!=='review';if(t==='review')drawMap();}
+tabs.forEach(b=>b.onclick=()=>tab(b.dataset.t));
+const kf=document.getElementById('keyfab');kf.onclick=()=>{const on=document.getElementById('keyView').hidden;tab(on?'key':'quiz');document.getElementById('keyfabT').textContent=on?'العودة إلى الحل':'نموذج الإجابة';scrollTo({top:0,behavior:'smooth'});};
+document.getElementById('toKey').onclick=()=>{tab('key');scrollTo({top:0,behavior:'smooth'});};
+document.getElementById('goSolve').onclick=()=>{tab('quiz');document.getElementById('quizView').scrollIntoView({behavior:'smooth'});};
+document.getElementById('printMap').onclick=()=>{document.body.classList.add('print-map');setTimeout(()=>{window.print();document.body.classList.remove('print-map');},300);};
+if(window.self!==window.top){kf.style.display='none';const kb=document.createElement('button');kb.setAttribute('role','tab');kb.dataset.t='key';kb.setAttribute('aria-selected','false');kb.textContent='🔑 نموذج الإجابة';document.querySelector('.tabsbar').appendChild(kb);tabs.push(kb);kb.onclick=()=>tab('key');}
+draw();
+</script></body></html>
