@@ -37306,6 +37306,46 @@ html body .lib-book-on .lx-lesson [data-testid]:has(>[data-lib-hidden])>* {
 .mp-acts__links a:hover {
   filter: brightness(1.12);
 }
+.tch-namebtn {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-weight: 800;
+  color: #0b5d5b;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.tch-sp {
+  padding: 16px;
+  overflow: auto;
+  color: #06323d;
+}
+.tch-sp h3 {
+  margin: 16px 0 4px;
+  font-weight: 900;
+  color: #0b5d5b;
+}
+.tch-sp ul {
+  margin: 0;
+  padding-inline-start: 20px;
+}
+.tch-sp__stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(120px,1fr));
+  gap: 10px;
+}
+.tch-sp__stats div {
+  background: #fffdf7;
+  border: 1px solid #d4a032;
+  border-radius: 16px;
+  padding: 12px;
+  text-align: center;
+}
+.tch-sp__stats b {
+  display: block;
+  font-size: 1.5rem;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
