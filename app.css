@@ -37109,6 +37109,114 @@ header.platform-header .lib-user {
     grid-template-columns: 1fr !important;
   }
 }
+.lib-book__index[data-open="false"] {
+  display: none;
+}
+@media screen and (min-width:740px) {
+  .grade-lesson-frame:has(>.lib-book) {
+    display: grid !important;
+    grid-template-columns: 210px minmax(0,1fr);
+    column-gap: 18px;
+    align-items: start;
+  }
+  .grade-lesson-frame:has(>.lib-book)>* {
+    grid-column: 2;
+    min-width: 0;
+    margin-top: 0 !important;
+    margin-bottom: 18px;
+  }
+  .grade-lesson-frame:has(>.lib-book)>.lx-head {
+    grid-column: 1/-1;
+    grid-row: 1;
+  }
+  .grade-lesson-frame:has(>.lib-book)>.lib-book {
+    grid-column: 1;
+    grid-row: 2/span 40;
+    align-self: start;
+    position: relative !important;
+    top: auto !important;
+    margin: 0 !important;
+    padding: 8px !important;
+    border-radius: 20px !important;
+    background: linear-gradient(135deg,#073b3a,#0b5d5b) !important;
+    border: 1px solid rgba(246,210,122,.35) !important;
+    box-shadow: 0 14px 30px -20px rgba(7,59,58,.7) !important;
+  }
+  .grade-lesson-frame:has(>.lib-book)>.lib-book .lib-book__bar,.grade-lesson-frame:has(>.lib-book)>.lib-book .lib-book__progress,.grade-lesson-frame:has(>.lib-book)>.lib-book .lib-book__dots {
+    display: none !important;
+  }
+  .grade-lesson-frame:has(>.lib-book)>.lib-book .lib-book__index {
+    display: flex !important;
+    flex-direction: column;
+    gap: 6px;
+    margin: 0 !important;
+    padding: 0 !important;
+    list-style: none;
+    background: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    position: static !important;
+    max-height: none !important;
+  }
+  .grade-lesson-frame:has(>.lib-book)>.lib-book .lib-book__index li {
+    margin: 0;
+  }
+  .grade-lesson-frame:has(>.lib-book)>.lib-book .lib-book__index button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 46px;
+    padding: 0 12px;
+    border: 0 !important;
+    border-radius: 14px;
+    background: transparent !important;
+    color: #e3f3ef !important;
+    font-weight: 800;
+    text-align: right;
+  }
+  .grade-lesson-frame:has(>.lib-book)>.lib-book .lib-book__index button span {
+    display: grid;
+    place-items: center;
+    min-width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: rgba(246,215,122,.18);
+    color: #f6d77a;
+    font-size: .8rem;
+  }
+  .grade-lesson-frame:has(>.lib-book)>.lib-book .lib-book__index button[data-active="true"] {
+    background: linear-gradient(135deg,#c08a1e,#d4a032) !important;
+    color: #2b1d02 !important;
+  }
+  .grade-lesson-frame:has(>.lib-book)>.lib-book .lib-book__index button[data-active="true"] span {
+    background: #2b1d02;
+    color: #f6d77a;
+  }
+  .grade-lesson-frame:has(>.lib-book)>.lib-book .lib-book__nav {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    margin-top: 10px;
+    padding: 0 !important;
+    background: none !important;
+    border: 0 !important;
+  }
+  .grade-lesson-frame:has(>.lib-book)>.lib-book .lib-book__turn {
+    flex: 1;
+    min-height: 40px;
+    border-radius: 12px;
+  }
+}
+.grade-lesson-frame:has(>.lib-book)>.lesson-ink-key {
+  display: none !important;
+}
+.lx-lesson .rounded-3xl,.lx-lesson .rounded-2xl {
+  border-color: #d6b06a !important;
+}
+.lx-lesson h2,.lx-lesson h3 {
+  font-family: "El Messiri",serif;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
