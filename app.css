@@ -6047,6 +6047,9 @@
   .pt-12 {
     padding-top: calc(var(--spacing) * 12);
   }
+  .pt-14 {
+    padding-top: calc(var(--spacing) * 14);
+  }
   .pr-1 {
     padding-right: var(--spacing);
   }
@@ -37253,6 +37256,20 @@ html body .lib-book-on .lx-lesson [data-testid]:has(>[data-lib-hidden]) {
 }
 html body .lib-book-on .lx-lesson [data-testid]:has(>[data-lib-hidden])>* {
   margin-bottom: 18px;
+}
+.hk-frame {
+  height: calc(100dvh - 92px);
+  min-height: 520px;
+  border-radius: 26px;
+  overflow: hidden;
+  background: linear-gradient(180deg,#fbf6e8,#f3ead2);
+  box-shadow: 0 0 0 1px #8a6414,0 0 0 4px #d4a032,0 0 0 5px #f6d77a,0 0 0 7px #a87b1c,0 24px 50px -24px rgba(7,59,58,.55);
+}
+.hk-frame iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
 }
 @property --tw-border-spacing-x {
   syntax: "<length>";
