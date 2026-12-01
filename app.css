@@ -35507,20 +35507,20 @@ header.platform-header .lib-user {
   --atq-gold2: #d4a032;
   --atq-gold-ink: #2b1d02;
 }
-:is(.qbg-tabs,.qbh-switch,.ex-modes,[data-slot="tabs-list"]:not(.grade-lesson-page[data-skill-color] *)) {
+:is(.qbg-tabs,.qbh-switch,.ex-modes,.t2-tabs,[data-slot="tabs-list"]:not(.grade-lesson-page[data-skill-color] *)) {
   background: linear-gradient(135deg,var(--atq-teal-d),var(--atq-teal)) !important;
   border: 1px solid rgba(246,210,122,.35) !important;
   box-shadow: 0 10px 24px rgba(7,59,58,.22) !important;
 }
-:is(.qbg-tabs,.qbh-switch,.ex-modes) button:not([data-on="true"]),[data-slot="tabs-list"]:not(.grade-lesson-page[data-skill-color] *) [data-slot="tabs-trigger"]:not([data-state="active"]) {
+:is(.qbg-tabs,.qbh-switch,.ex-modes,.t2-tabs) button:not([data-on="true"]),[data-slot="tabs-list"]:not(.grade-lesson-page[data-skill-color] *) [data-slot="tabs-trigger"]:not([data-state="active"]) {
   color: #e3f3ef !important;
   background: transparent !important;
   border-color: transparent !important;
 }
-:is(.qbg-tabs,.qbh-switch,.ex-modes) button:not([data-on="true"]):hover,[data-slot="tabs-list"]:not(.grade-lesson-page[data-skill-color] *) [data-slot="tabs-trigger"]:not([data-state="active"]):hover {
+:is(.qbg-tabs,.qbh-switch,.ex-modes,.t2-tabs) button:not([data-on="true"]):hover,[data-slot="tabs-list"]:not(.grade-lesson-page[data-skill-color] *) [data-slot="tabs-trigger"]:not([data-state="active"]):hover {
   background: rgba(255,255,255,.1) !important;
 }
-:is(.qbg-tabs,.qbh-switch,.ex-modes) button[data-on="true"],[data-slot="tabs-list"]:not(.grade-lesson-page[data-skill-color] *) [data-slot="tabs-trigger"][data-state="active"],.mx-chip[data-on="true"] {
+:is(.qbg-tabs,.qbh-switch,.ex-modes,.t2-tabs) button[data-on="true"],[data-slot="tabs-list"]:not(.grade-lesson-page[data-skill-color] *) [data-slot="tabs-trigger"][data-state="active"],.mx-chip[data-on="true"] {
   background: linear-gradient(135deg,var(--atq-gold1),var(--atq-gold2)) !important;
   color: var(--atq-gold-ink) !important;
   border-color: #f6d27a !important;
@@ -36367,6 +36367,10 @@ header.platform-header .lib-user {
     justify-content: flex-start;
     min-height: 46px;
   }
+}
+.t2-tabs button[data-on="true"] {
+  background: linear-gradient(135deg,var(--atq-gold1),var(--atq-gold2)) !important;
+  color: var(--atq-gold-ink) !important;
 }
 @property --tw-border-spacing-x {
   syntax: "<length>";
