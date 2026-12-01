@@ -37206,6 +37206,8 @@ header.platform-header .lib-user {
     flex: 1;
     min-height: 40px;
     border-radius: 12px;
+    font-size: .85rem;
+    white-space: nowrap;
   }
 }
 .grade-lesson-frame:has(>.lib-book)>.lesson-ink-key {
