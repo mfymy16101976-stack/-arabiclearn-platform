@@ -37287,6 +37287,25 @@ html body .lib-book-on .lx-lesson [data-testid]:has(>[data-lib-hidden])>* {
 .tl-fixed-iframe {
   border-radius: 24px;
 }
+.mp-acts__links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(150px,1fr));
+  gap: 10px;
+}
+.mp-acts__links a {
+  display: block;
+  text-align: center;
+  padding: 14px 12px;
+  border-radius: 16px;
+  background: linear-gradient(135deg,#0b5d5b,#073b3a);
+  color: #f6d77a;
+  font-weight: 800;
+  border: 1px solid #d4a032;
+  text-decoration: none;
+}
+.mp-acts__links a:hover {
+  filter: brightness(1.12);
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
