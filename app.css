@@ -35199,7 +35199,7 @@ header.platform-header .lib-user {
   }
 }
 .rm .rm-panel {
-  background: radial-gradient(circle at 85% 0%,rgba(214,176,106,.22),transparent 45%),linear-gradient(160deg,#4e3423 0%,#6f4e37 55%,#45301f 100%) !important;
+  background: radial-gradient(circle at 85% 0%,rgba(214,176,106,.22),transparent 45%),linear-gradient(160deg,#6b4c36 0%,#8a6a52 55%,#62462f 100%) !important;
   border: 2px solid #d6b06a !important;
   border-top: 6px solid #d6b06a !important;
 }
@@ -35246,7 +35246,7 @@ header.platform-header .lib-user {
   font-size: 1.6rem;
 }
 :root {
-  --mc-bg: radial-gradient(circle at 85% 0%,rgba(214,176,106,.22),transparent 45%),linear-gradient(160deg,#4e3423 0%,#6f4e37 55%,#45301f 100%);
+  --mc-bg: radial-gradient(circle at 85% 0%,rgba(214,176,106,.22),transparent 45%),linear-gradient(160deg,#6b4c36 0%,#8a6a52 55%,#62462f 100%);
   --mc-gold: #d6b06a;
   --mc-ink: #fff8ec;
   --mc-opt: #fffaf0;
