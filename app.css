@@ -36523,7 +36523,7 @@ header.platform-header .lib-user {
   justify-content: flex-start;
   margin: 10px 0;
 }
-.bac-switch a {
+.bac-switch a,.bac-switch button {
   display: inline-flex;
   align-items: center;
   gap: 6px;
