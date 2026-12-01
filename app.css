@@ -36372,6 +36372,12 @@ header.platform-header .lib-user {
   background: linear-gradient(135deg,var(--atq-gold1),var(--atq-gold2)) !important;
   color: var(--atq-gold-ink) !important;
 }
+.exm-progress {
+  position: relative !important;
+  top: auto !important;
+  z-index: 1;
+  margin-bottom: 12px;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
