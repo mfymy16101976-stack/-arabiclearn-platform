@@ -36339,22 +36339,22 @@ header.platform-header .lib-user {
   }
 }
 @media screen and (min-width:980px) {
-  .t2 {
+  .t2:has(>.t2-tabs:not(.lib-book__hidden-tabs)) {
     display: grid;
     grid-template-columns: 200px minmax(0,1fr);
     column-gap: 18px;
     align-items: start;
   }
-  .t2>* {
+  .t2:has(>.t2-tabs:not(.lib-book__hidden-tabs))>* {
     grid-column: 2;
     min-width: 0;
   }
-  .t2>.t2-hero {
+  .t2:has(>.t2-tabs:not(.lib-book__hidden-tabs))>.t2-hero {
     grid-column: 1/-1;
   }
-  .t2>.t2-tabs {
+  .t2>.t2-tabs:not(.lib-book__hidden-tabs) {
     grid-column: 1;
-    grid-row: 2/span 8;
+    grid-row: 1/span 30;
     align-self: start;
     position: sticky;
     top: 84px;
@@ -36368,9 +36368,9 @@ header.platform-header .lib-user {
     min-height: 46px;
   }
 }
-.t2-tabs button[data-on="true"] {
-  background: linear-gradient(135deg,var(--atq-gold1),var(--atq-gold2)) !important;
-  color: var(--atq-gold-ink) !important;
+.t2 .t2-tabs button[role="tab"][aria-selected="true"][data-on="true"],.grade-lesson-page .t2 .t2-tabs button[role="tab"][aria-selected="true"] {
+  background: linear-gradient(135deg,#c08a1e,#d4a032) !important;
+  color: #2b1d02 !important;
 }
 .exm-progress {
   position: relative !important;
@@ -36509,6 +36509,14 @@ header.platform-header .lib-user {
   .ex-brand__logo span {
     box-shadow: 0 0 0 3px #fff,0 0 0 5px #c08a1e,0 10px 22px rgba(0,0,0,.2) !important;
   }
+}
+.grade-lesson-page .t2 .t2-tabs {
+  background: linear-gradient(135deg,#073b3a,#0b5d5b) !important;
+  border: 1px solid rgba(246,210,122,.35) !important;
+}
+.grade-lesson-page .t2 .t2-tabs button[role="tab"]:not([aria-selected="true"]) {
+  background: transparent !important;
+  color: #e3f3ef !important;
 }
 @property --tw-border-spacing-x {
   syntax: "<length>";
