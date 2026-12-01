@@ -27095,9 +27095,13 @@ button.ex-opt:hover:not(:disabled) {
     grid-template-columns: repeat(7,minmax(0,1fr)) !important;
   }
 }
-html.gold-frame-on,html.gold-frame-on body {
+html.gold-frame-on:has(.home-fixed),html.gold-frame-on:has(.home-fixed) body {
   overflow: hidden;
   height: 100%;
+}
+html.gold-frame-on:not(:has(.home-fixed)),html.gold-frame-on:not(:has(.home-fixed)) body {
+  overflow-y: auto !important;
+  height: auto !important;
 }
 html.home-fixed-on #atqan-print-date-control {
   display: none !important;
