@@ -37219,6 +37219,41 @@ header.platform-header .lib-user {
 .lx-lesson h2,.lx-lesson h3 {
   font-family: "El Messiri",serif;
 }
+.lx-lesson--hidden {
+  display: none !important;
+}
+.grade-lesson-frame:has(>.lib-book)>.lx-specialmap {
+  grid-column: 2;
+}
+.lx-lesson header:has(>.lib-book__hidden-tabs),.lx-lesson header:has(>*>.lib-book__hidden-tabs) {
+  display: none !important;
+}
+.lx-lesson [data-testid]>header:first-child:not(:has([role="tab"])),.lx-lesson [data-testid]>section:first-child:has(h1,h2):not(:has([role="tab"])),.lx-lesson article>div.lesson-inner-hero,.lx-lesson .lesson-inner-hero {
+  display: none !important;
+}
+.lib-book-on .lesson-ink-key,.lib-book-on .uae-reading-key {
+  display: none !important;
+}
+@media screen {
+  .lib-book-on [data-lib-hidden] {
+    display: none !important;
+  }
+}
+.lx-lesson :is(header,section,div):not([data-testid]):not(.lx-lesson):has(>[data-lib-hidden]):has(h1,h2):not(:has([data-testid])),.lx-lesson :is(header,section,div):not([data-testid]):not(.lx-lesson):has(>*>[data-lib-hidden]):has(h1,h2):not(:has([data-testid])) {
+  display: none !important;
+}
+.lib-book-on .uae-activity-toolbar {
+  display: none !important;
+}
+html body .lib-book-on .lx-lesson [data-lib-hidden][role="tablist"],html body .lib-book-on .lx-lesson [data-lib-hidden] {
+  display: none !important;
+}
+html body .lib-book-on .lx-lesson [data-testid]:has(>[data-lib-hidden]) {
+  display: block !important;
+}
+html body .lib-book-on .lx-lesson [data-testid]:has(>[data-lib-hidden])>* {
+  margin-bottom: 18px;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
