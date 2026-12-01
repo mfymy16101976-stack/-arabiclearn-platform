@@ -133,6 +133,14 @@ tr:nth-child(even) td{background:#fdf9ef}
  .hero,.qtext,.opt,th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
  @page{size:A4;margin:12mm}
 }
+/* القائمة رأسية على يمين النموذج في الشاشات العريضة */
+@media screen and (min-width:980px){
+.wrap{max-width:1200px;display:grid;grid-template-columns:205px minmax(0,1fr);column-gap:18px;align-items:start}
+.wrap>*{grid-column:2;min-width:0}
+.wrap>.hero,.wrap>.foot{grid-column:1/-1}
+.wrap>.tabsbar{grid-column:1;grid-row:2/span 8;align-self:start;position:sticky;top:14px;flex-direction:column;margin:14px 0 0}
+.wrap>.tabsbar button{flex:none;min-height:48px;text-align:right;padding:0 14px}
+}
 </style></head><body><div class="wrap">
 <header class="hero">
  <div class="lestop"><div class="lestop-t">🧭 دروس الامتحان · اضغط أيقونة الدرس لحل أسئلته · مرّر الشريط لرؤية بقية الدروس ⟵</div><div class="lessons" id="lessons"></div></div>
@@ -204,7 +212,7 @@ function drawLessons(){const el=document.getElementById('lessons');el.innerHTML=
  const g=LES[lesson];const ok=g.items.filter(k=>Q[k].pick===Q[k].a).length,an=g.items.filter(k=>Q[k].pick!=null).length;
  document.getElementById('lessonhead').innerHTML='الدرس '+(lesson+1)+': '+g.t+'<span>'+an+' / '+g.items.length+' مُجاب · الصحيح '+ok+'</span>';}
 const nav=document.getElementById('nav'),card=document.getElementById('card');
-function drawNav(){const ids=LES[lesson].items;nav.innerHTML=ids.map(i=>Q[i]).map((it,x)=>{const i=ids[x];return '<button type="button" class="'+(i===cur?'cur ':'')+(it.pick==null?'':(it.pick===it.a?'ok':'no'))+'" aria-label="السؤال '+it.n+'">'+it.n+'</button>';}).join('');[...nav.children].forEach((b,x)=>b.onclick=()=>{cur=ids[x];draw();const c=document.getElementById('card');if(c){const r=c.getBoundingClientRect();if(r.top<0||r.top>innerHeight*0.6)c.scrollIntoView({block:'start',behavior:'smooth'});}});}
+function drawNav(){const ids=LES[lesson].items;nav.innerHTML=ids.map(i=>Q[i]).map((it,x)=>{const i=ids[x];return '<button type="button" class="'+(i===cur?'cur ':'')+(it.pick==null?'':(it.pick===it.a?'ok':'no'))+'" aria-label="السؤال '+it.n+'">'+it.n+'</button>';}).join('');[...nav.children].forEach((b,x)=>b.onclick=()=>{cur=ids[x];draw();const c=document.getElementById('card');if(c){let t=c.getBoundingClientRect().top,H=innerHeight;try{const fe=window.frameElement;if(fe){t+=fe.getBoundingClientRect().top;H=window.top.innerHeight;}}catch(e){}if(t<0||t>H*0.6)c.scrollIntoView({block:'start',behavior:'smooth'});}});}
 function cardHTML(it,live){let h='<div class="ctop"><div class="meta"><b>'+it.n+'</b><span>'+it.les+'</span><span>'+it.out+'</span></div><span style="display:flex;align-items:center"><span class="mk">'+mk(it.m)+'</span>'+(live?'<button type="button" class="qkey" aria-pressed="'+(!!it.show)+'" title="نموذج الإجابة" aria-label="إظهار إجابة هذا السؤال">🔑</button>':'')+'</span></div>';
  h+='<div class="qtext">'+it.q+'</div><p class="ask">اختر الإجابة الصحيحة:</p><div class="opts">';
  it.o.forEach((t,j)=>{let c='';if((it.pick!=null||it.show)&&live){if(j===it.a)c=' right';else if(j===it.pick)c=' wrong';}h+='<button type="button" class="opt'+c+'" data-j="'+j+'"'+(it.pick!=null&&live?' disabled':'')+'><span class="l">'+L[j]+'</span><span>'+t+'</span></button>';});

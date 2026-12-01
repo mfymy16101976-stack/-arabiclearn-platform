@@ -177,6 +177,14 @@ details.struct ul{margin:8px 0 4px;padding-inline-start:20px;font-size:.9rem;lin
 .text-box .ttl{text-align:center;margin:4px 0 8px;font:700 1.15rem "El Messiri",serif;color:#0b3d3a}
 .qtext .rub{width:100%;margin-top:8px}
 .k6{--c:#7a3e22;--c2:#9c5a36;--s:#f7ebe3}.k7{--c:#20586a;--c2:#2f7890;--s:#e5f1f5}.k8{--c:#6b5a1e;--c2:#8c7a2e;--s:#f4f0de}
+/* القائمة رأسية على يمين النموذج في الشاشات العريضة */
+@media screen and (min-width:980px){
+.wrap{max-width:1200px;display:grid;grid-template-columns:205px minmax(0,1fr);column-gap:18px;align-items:start}
+.wrap>*{grid-column:2;min-width:0}
+.wrap>.hero,.wrap>.foot{grid-column:1/-1}
+.wrap>.tabsbar{grid-column:1;grid-row:2/span 8;align-self:start;position:sticky;top:14px;flex-direction:column;margin:14px 0 0}
+.wrap>.tabsbar button{flex:none;min-height:48px;text-align:right;padding:0 14px}
+}
 .mm-ttl b{font-size:1.35rem}.skillsec{margin-top:4px}
 .mm-e{font-family:Amiri,"Noto Naskh Arabic",serif}</style></head><body><div class="wrap">
 <header class="hero">

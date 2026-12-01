@@ -36272,6 +36272,102 @@ header.platform-header .lib-user {
   border-radius: 999px;
   font-weight: 800;
 }
+.ex-layout {
+  display: grid;
+  grid-template-columns: 210px minmax(0,1fr);
+  gap: 18px;
+  align-items: start;
+}
+.ex-layout>.ex-toolbar {
+  position: sticky;
+  top: 84px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  margin: 0;
+  padding: 12px;
+  border-radius: 22px;
+}
+.ex-layout>.ex-toolbar .ex-modes {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  width: 100%;
+  border-radius: 18px;
+  padding: 8px;
+}
+.ex-layout>.ex-toolbar .ex-modes button {
+  justify-content: flex-start;
+  width: 100%;
+  min-height: 46px;
+  padding: 0 14px;
+  border-radius: 14px;
+}
+.ex-layout>.ex-toolbar .ex-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+.ex-layout>.ex-toolbar .ex-actions .ex-btn {
+  width: 100%;
+  justify-content: flex-start;
+}
+.ex-main {
+  min-width: 0;
+}
+@media (max-width:760px) {
+  .ex-layout {
+    grid-template-columns: 1fr;
+  }
+  .ex-layout>.ex-toolbar {
+    position: static;
+  }
+  .ex-layout>.ex-toolbar .ex-modes {
+    flex-direction: row;
+    flex-wrap: wrap;
+  }
+  .ex-layout>.ex-toolbar .ex-modes button {
+    width: auto;
+  }
+}
+@media print {
+  .ex-layout {
+    display: block;
+  }
+}
+@media screen and (min-width:980px) {
+  .t2 {
+    display: grid;
+    grid-template-columns: 200px minmax(0,1fr);
+    column-gap: 18px;
+    align-items: start;
+  }
+  .t2>* {
+    grid-column: 2;
+    min-width: 0;
+  }
+  .t2>.t2-hero {
+    grid-column: 1/-1;
+  }
+  .t2>.t2-tabs {
+    grid-column: 1;
+    grid-row: 2/span 8;
+    align-self: start;
+    position: sticky;
+    top: 84px;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    overflow: visible;
+  }
+  .t2>.t2-tabs button {
+    width: 100%;
+    justify-content: flex-start;
+    min-height: 46px;
+  }
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
