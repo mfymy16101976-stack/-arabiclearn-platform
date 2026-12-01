@@ -37258,8 +37258,8 @@ html body .lib-book-on .lx-lesson [data-testid]:has(>[data-lib-hidden])>* {
   margin-bottom: 18px;
 }
 .hk-frame {
-  height: calc(100dvh - 92px);
-  min-height: 520px;
+  scroll-margin-top: 62px;
+  margin: 6px 4px;
   border-radius: 26px;
   overflow: hidden;
   background: linear-gradient(180deg,#fbf6e8,#f3ead2);
@@ -37267,9 +37267,21 @@ html body .lib-book-on .lx-lesson [data-testid]:has(>[data-lib-hidden])>* {
 }
 .hk-frame iframe {
   width: 100%;
-  height: 100%;
+  height: calc(100dvh - 90px);
+  min-height: 520px;
   border: 0;
   display: block;
+}
+.tl-fixed-frame {
+  border: 0;
+  padding: 0;
+  border-radius: 26px;
+  background: linear-gradient(180deg,#fbf6e8,#f3ead2);
+  box-shadow: 0 0 0 1px #8a6414,0 0 0 4px #d4a032,0 0 0 5px #f6d77a,0 0 0 7px #a87b1c,0 24px 50px -24px rgba(7,59,58,.55);
+  margin: 8px 6px;
+}
+.tl-fixed-iframe {
+  border-radius: 24px;
 }
 @property --tw-border-spacing-x {
   syntax: "<length>";
