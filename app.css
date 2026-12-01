@@ -36378,6 +36378,25 @@ header.platform-header .lib-user {
   z-index: 1;
   margin-bottom: 12px;
 }
+@media screen {
+  .ex {
+    max-width: 1360px !important;
+    width: 100%;
+  }
+  main.lib-wrap.lib-page:has(.ex) {
+    max-width: 1400px !important;
+    padding-left: 14px !important;
+    padding-right: 14px !important;
+  }
+  .ex-layout {
+    grid-template-columns: 200px minmax(0,1fr);
+    gap: 16px;
+  }
+  .ex-layout>.ex-toolbar {
+    position: relative !important;
+    top: auto !important;
+  }
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
