@@ -211,7 +211,7 @@ function links(){document.querySelectorAll('#mapBox .mm').forEach(mm=>{const svg
   o+='<path d="M'+sx+' '+(sy-9)+' C'+mx+' '+(sy-9)+', '+mx+' '+(y-2)+', '+x+' '+(y-2)+' L'+x+' '+(y+2)+' C'+mx+' '+(y+2)+', '+mx+' '+(sy+9)+', '+sx+' '+(sy+9)+'Z" fill="url(#mg'+K+'_'+i+')" opacity=".9"/><circle cx="'+x+'" cy="'+y+'" r="6" fill="#fff" stroke="'+col+'" stroke-width="3"/>';});
  svg.innerHTML=d+'</defs>'+o;});}
 
-function drawLessons(){const el=document.getElementById('lessons');el.innerHTML=SK.map((s,i)=>'<button type="button" aria-pressed="'+(i===lesson)+'"><i aria-hidden="true">'+s.icon+'</i><b>'+s.t+'</b><small>'+s.maps.length+' خرائط</small></button>').join('');
+function drawLessons(){const el=document.getElementById('lessons');el.innerHTML=SK.map((s,i)=>'<button type="button" aria-pressed="'+(i===lesson)+'"><i aria-hidden="true">'+s.icon+'</i><b>'+s.t+'</b><small>'+NM(s.maps.length)+'</small></button>').join('');
  [...el.children].forEach((b,i)=>b.onclick=()=>{lesson=i;draw();const t=document.getElementById('lessonhead');let y=t.getBoundingClientRect().top;try{const fe=window.frameElement;if(fe){y+=fe.getBoundingClientRect().top;}}catch(e){}t.scrollIntoView({behavior:'smooth',block:'start'});});}
 function draw(){const s=SK[lesson];drawLessons();document.getElementById('lessonhead').innerHTML=s.icon+' '+s.t+'<span>'+s.s+' · '+NM(s.maps.length)+' · مرّر لأسفل</span>';
  document.getElementById('mapBox').innerHTML=s.maps.map((m,k)=>oneMap({qnum:'',icon:s.icon,title:s.t},Object.assign({kicker:'مراجعة مهارات الامتحان · '+s.t+' · الخريطة '+AR[k]},m),k)).join('');requestAnimationFrame(links);}
