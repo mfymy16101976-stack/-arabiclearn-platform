@@ -37366,6 +37366,15 @@ html body .lib-book-on .lx-lesson [data-testid]:has(>[data-lib-hidden])>* {
   background: linear-gradient(135deg,#0b5d5b,#073b3a);
   color: #f6d77a;
 }
+.tch-cursel {
+  font: inherit;
+  font-weight: 700;
+  padding: 6px 8px;
+  border-radius: 10px;
+  border: 1px solid #d4a032;
+  background: #fffdf7;
+  color: #0b5d5b;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
