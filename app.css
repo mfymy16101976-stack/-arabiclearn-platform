@@ -37346,6 +37346,26 @@ html body .lib-book-on .lx-lesson [data-testid]:has(>[data-lib-hidden])>* {
   display: block;
   font-size: 1.5rem;
 }
+.lgn-curr {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 8px;
+  margin-bottom: 6px;
+}
+.lgn-curr button {
+  padding: 12px 6px;
+  border-radius: 14px;
+  border: 2px solid #d4a032;
+  background: #fffdf7;
+  color: #0b5d5b;
+  font: inherit;
+  font-weight: 800;
+  cursor: pointer;
+}
+.lgn-curr button[data-on="true"] {
+  background: linear-gradient(135deg,#0b5d5b,#073b3a);
+  color: #f6d77a;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
