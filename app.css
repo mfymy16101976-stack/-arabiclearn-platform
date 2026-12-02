@@ -37528,6 +37528,95 @@ html body .lib-book-on .lx-lesson [data-testid]:has(>[data-lib-hidden])>* {
   font-size: 1.1rem;
   cursor: pointer;
 }
+.bac-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill,minmax(250px,1fr));
+  gap: 18px;
+  padding: 6px 2px 30px;
+}
+.bac-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-radius: 24px;
+  background: #fffdf7;
+  border: 2px solid #d6b06a;
+  box-shadow: 0 12px 26px -14px rgba(7,59,58,.45);
+  overflow: hidden;
+  text-decoration: none;
+  color: #073b3a;
+  transition: transform .15s;
+}
+.bac-card:hover {
+  transform: translateY(-4px);
+}
+.bac-card__top {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  height: 96px;
+  padding: 0 16px;
+  background: linear-gradient(135deg,#0b5d5b,#073b3a);
+  overflow: hidden;
+}
+.bac-card__art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: .25;
+}
+.bac-card__icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: rgba(255,255,255,.18);
+  color: #f6d77a;
+}
+.bac-card__t {
+  margin: 6px 16px 0;
+  font-size: 1.25rem;
+  font-weight: 900;
+}
+.bac-card__d {
+  margin: 0 16px;
+  color: #4b6663;
+  line-height: 1.7;
+  flex: 1;
+}
+.bac-card__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 6px 16px 16px;
+  font-weight: 800;
+}
+.bac-card__foot em {
+  font-style: normal;
+  color: #8a5a0a;
+  font-size: .85rem;
+}
+.bac-card__go {
+  background: linear-gradient(135deg,#c08a1e,#d4a032);
+  color: #2b1d02;
+  border-radius: 999px;
+  padding: 8px 16px;
+}
+@media screen {
+  .lib-page-shell {
+    height: 100dvh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior: contain;
+  }
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
