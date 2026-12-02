@@ -251,6 +251,14 @@ body.fx .mainv>.hero{margin-top:0}body.fx .hero #hCrest,body.fx .hero #hTitle,bo
 .chc header{display:flex;gap:10px;align-items:center;padding:12px 14px;background:linear-gradient(135deg,#073b3a,#0b5d5b);color:#fff}
 .chc header i{font-style:normal;font-size:1.8rem}.chc header b{display:block;font:700 1.08rem "El Messiri",serif;color:#f6d77a}.chc header small{color:#cfe9e5}
 .chc .bd{padding:12px 14px;line-height:1.9}.chc .bd p{margin:0 0 8px}.chc .ev{padding:8px 10px;border-radius:12px;background:#fffaf0;border:1px solid #e8dcc0;font-family:Amiri,serif;font-size:1.08rem;color:#4a2f1a}
+.gv{position:relative;display:grid;grid-template-columns:140px minmax(0,1fr);gap:48px;align-items:center;margin:12px 0}
+.gv-c{width:130px;height:130px;border-radius:50%;display:grid;place-items:center;text-align:center;font:700 1.15rem/1.5 "El Messiri",serif;color:#fff;background:radial-gradient(circle at 30% 25%,#14807a,#073b3a);border:4px solid #d4a032;box-shadow:0 10px 24px rgba(7,59,58,.35);position:relative;z-index:1}
+.gv-a .gv-c{background:radial-gradient(circle at 30% 25%,#d4a032,#8a5a0a)}
+.gv-b{display:grid;gap:10px;position:relative;z-index:1}
+.gv-n{padding:10px 14px;border-radius:16px;background:#fffaf0;border:2px solid #d6b06a;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+.gv-n b{display:block;font:700 1.05rem "El Messiri",serif;color:#073b3a}.gv-n p{margin:4px 0;line-height:1.7;font-size:.92rem}.gv-n small{display:block;color:#6b4c36;font-weight:700}
+.gv-l{position:absolute;inset:0;pointer-events:none;overflow:visible}.gv-l path{fill:none;stroke:#d4a032;stroke-width:2.5;stroke-linecap:round}
+@media screen and (max-width:700px){.gv{grid-template-columns:84px minmax(0,1fr);gap:26px}.gv-c{width:80px;height:80px;font-size:.85rem}}
 .vals{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
 .val{padding:16px;border-radius:20px;background:linear-gradient(180deg,#fffaf0,#f7ecd4);border:2px solid #d6b06a;box-shadow:inset 0 0 0 4px #fffaf0}
 .val i{font-style:normal;font-size:2rem}.val h4{margin:6px 0;font:700 1.2rem "El Messiri",serif;color:#6b4c36}.val p{margin:0 0 8px;line-height:1.85;color:#2b1d12}.val small{display:block;padding:6px 10px;border-radius:10px;background:#fff;border:1px dashed #c08a1e;color:#6b4c36}
@@ -301,7 +309,7 @@ html,body{height:100%;margin:0;overflow:hidden;background:transparent}
  <h2 class="sec-t" style="margin-top:22px">✍️ الكاتب: جمال الغيطاني</h2><ul class="pts" id="auth"></ul><div class="quote" id="authform" style="margin-top:14px"></div></section>
 <section class="view" id="v-explain"><h2 class="sec-t">📖 الحكاية محطةً محطة</h2><div class="stations" id="stations"></div><article class="stcard" id="st"></article></section>
 <section class="view" id="v-chars"><h2 class="sec-t">👥 الشخصيات</h2><div class="chars" id="chars"></div></section>
-<section class="view" id="v-values"><h2 class="sec-t">💎 القيم المستنبطة</h2><div class="vals" id="vals"></div><h2 class="sec-t" style="margin-top:24px">🎨 السمات الفنية</h2><div class="art" id="art"></div></section>
+<section class="view" id="v-values"><h2 class="sec-t">💎 خريطة القيم المستنبطة</h2><div id="mmv"></div><h2 class="sec-t" style="margin-top:28px">🎨 خريطة السمات الفنية</h2><div id="mma"></div></section>
 <section class="view" id="v-vocab"><h2 class="sec-t">📚 المفردات</h2><p class="hint">اضغط البطاقة لترى المعنى</p><div class="vgrid" id="vgrid"></div></section>
 <section class="view" id="v-drill"><h2 class="sec-t">⚖️ وثيقة أم شهادة أم أسطورة؟</h2><p class="hint">صنّف كل دليل في الحكاية، ثم اقرأ التعليل.</p><div class="cls" id="cls"></div><div id="clsres" class="quote" style="margin-top:12px;display:none"></div>
  <h2 class="sec-t" style="margin-top:26px">🧩 رتّب محطات البحث</h2><p class="hint">استخدم الأسهم لترتيب المحطات كما وردت في الحكاية.</p><div class="ord" id="ord"></div><div style="margin-top:10px"><button class="btn pri" id="ordchk">تحقق من الترتيب</button> <span id="ordmsg" style="font-weight:700"></span></div></section>
@@ -335,7 +343,7 @@ document.getElementById('ttl').textContent=D.title;document.getElementById('intr
 document.getElementById('chips').innerHTML=['📖 صفحات الكتاب '+D.pages[0]+'–'+D.pages[1],'🎯 '+D.outcomes.length+' نواتج','📍 '+D.explain.length+' محطات','👥 '+D.chars.length+' شخصيات','✅ '+D.quizR.length+' سؤالًا'].map(x=>'<span>'+x+'</span>').join('');
 const V=[['goals','🎯 الأهداف والكاتب'],['explain','📖 الحكاية'],['chars','👥 الشخصيات'],['values','💎 القيم والفن'],['vocab','📚 المفردات'],['drill','🧩 تدريبات'],['map','🧠 الخريطة الذهنية'],['harvest','🌾 حصاد قراءتي'],['quiz','✅ اختبر نفسك']];
 const tabs=document.getElementById('tabs');tabs.innerHTML=V.map(v=>'<button role="tab" data-v="'+v[0]+'">'+v[1]+'</button>').join('');
-function show(v){V.forEach(x=>document.getElementById('v-'+x[0]).classList.toggle('on',x[0]===v));[...tabs.children].forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));if(v==='map')drawM();document.getElementById('mainv').scrollTop=0;}
+function show(v){V.forEach(x=>document.getElementById('v-'+x[0]).classList.toggle('on',x[0]===v));[...tabs.children].forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));if(v==='map')drawM();if(v==='values')setTimeout(gvDraw,60);document.getElementById('mainv').scrollTop=0;}
 [...tabs.children].forEach(b=>b.onclick=()=>show(b.dataset.v));
 document.getElementById('goals').innerHTML=D.outcomes.map((o,i)=>'<div class="goal"><b>'+AR[i]+'</b><span>'+o+'</span></div>').join('');
 document.getElementById('auth').innerHTML=D.author.points.map(x=>'<li>'+x+'</li>').join('');document.getElementById('authform').textContent=D.author.form;
@@ -343,8 +351,10 @@ let si=0;function drawSt(){const st=document.getElementById('stations');st.inner
  const e=D.explain[si];document.getElementById('st').innerHTML='<header><small>المحطة '+(si+1)+' من '+D.explain.length+'</small><h3>'+e.ic+' '+e.title+'</h3></header><div class="bd">'+(e.quote&&e.quote.length?'<div class="quote">«'+e.quote.join('<br>')+'»</div>':'')+'<p style="margin:0">'+e.body+'</p>'+(e.points?'<p style="margin:14px 0 0;font-weight:700;color:#0b5d5b">🔎 ماذا نفهم؟</p><ul class="pts">'+e.points.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'')+'<div class="stnav"><button class="btn" '+(si?'':'disabled')+' onclick="si--;drawSt()">→ السابقة</button><button class="btn pri" '+(si<D.explain.length-1?'':'disabled')+' onclick="si++;drawSt()">التالية ←</button></div></div>';}
 drawSt();
 document.getElementById('chars').innerHTML=D.chars.map(c=>'<article class="chc"><header><i>'+c.ic+'</i><div><b>'+c.name+'</b><small>'+c.role+'</small></div></header><div class="bd"><p>'+c.t+'</p><div class="ev">'+c.e+'</div></div></article>').join('');
-document.getElementById('vals').innerHTML=D.values.map(v=>'<article class="val"><i>'+v.ic+'</i><h4>'+v.t+'</h4><p>'+v.x+'</p><small>الشاهد: '+v.s+'</small></article>').join('');
-document.getElementById('art').innerHTML=D.arts.map(a=>'<div><b>'+a.t+':</b> '+a.x+'</div>').join('');
+function gvb(id,center,items,tone){const el=document.getElementById(id);el.className='gv '+tone;el.innerHTML='<svg class="gv-l" aria-hidden="true"></svg><div class="gv-c">'+center+'</div><div class="gv-b">'+items.map(v=>'<div class="gv-n" tabindex="0"><b>'+(v.ic?v.ic+' ':'')+v.t+'</b><p>'+v.x+'</p>'+(v.s?'<small>الشاهد: '+v.s+'</small>':'')+'</div>').join('')+'</div>';}
+function gvDraw(){document.querySelectorAll('.gv').forEach(el=>{const sv=el.querySelector('.gv-l'),c=el.querySelector('.gv-c');if(!sv||!c||!el.offsetWidth)return;const R=el.getBoundingClientRect(),C=c.getBoundingClientRect();const x1=C.left-R.left,y1=C.top-R.top+C.height/2;let h='';el.querySelectorAll('.gv-n').forEach(n=>{const N=n.getBoundingClientRect();const x2=N.right-R.left,y2=N.top-R.top+N.height/2,xm=(x1+x2)/2;h+='<path d="M'+x1+' '+y1+' C'+xm+' '+y1+','+xm+' '+y2+','+x2+' '+y2+'" />';});sv.setAttribute('width',R.width);sv.setAttribute('height',R.height);sv.innerHTML=h;});}
+gvb('mmv','💎<br>القيم',D.values,'gv-v');gvb('mma','🎨<br>السمات الفنية',D.arts,'gv-a');
+window.addEventListener('resize',gvDraw);
 document.getElementById('vgrid').innerHTML=D.vocab.map(v=>'<div class="vc" onclick="this.classList.toggle(\'flip\')"><div><div class="f">'+v.w+'</div><div class="b">'+v.m+'</div></div></div>').join('');
 const CN=['ثابت بوثيقة','مرجّح بشهادة','أسطورة / غير مثبت'];let cs=D.classify.map(x=>({...x,p:null}));
 function drawCls(){document.getElementById('cls').innerHTML=cs.map((x,i)=>'<div class="clsq'+(x.p==null?'':x.p===x.c?' ok':' no')+'"><p>'+(i+1)+'. '+x.s+'</p><div class="ch">'+CN.map((n,j)=>'<button data-i="'+i+'" data-j="'+j+'" '+(x.p!=null?'disabled':'')+'>'+n+'</button>').join('')+'</div>'+(x.p!=null?'<div class="why">'+(x.p===x.c?'✅ أحسنت. ':'❌ الصحيح: <b>'+CN[x.c]+'</b>. ')+x.w+'</div>':'')+'</div>').join('');
