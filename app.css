@@ -37386,6 +37386,110 @@ html body .lib-book-on .lx-lesson [data-testid]:has(>[data-lib-hidden])>* {
   font-weight: 900;
   color: #0b5d5b;
 }
+.tch-sp__sub {
+  margin: 0 0 10px;
+  color: #4b6663;
+  font-weight: 700;
+}
+.tch-needs {
+  margin: 0;
+  padding-inline-start: 20px;
+  color: #8a4b00;
+  font-weight: 700;
+}
+.tch-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+.tch-rows li {
+  display: grid;
+  grid-template-columns: 1fr 120px 56px;
+  gap: 10px;
+  align-items: center;
+  background: #fffdf7;
+  border: 1px solid #ecdcae;
+  border-radius: 12px;
+  padding: 8px 12px;
+}
+.tch-rows--q li {
+  grid-template-columns: 1fr;
+}
+.tch-rows small {
+  display: block;
+  color: #6b7f7c;
+  font-weight: 600;
+}
+.tch-bar {
+  display: block;
+  height: 10px;
+  border-radius: 99px;
+  background: #e6efed;
+  overflow: hidden;
+}
+.tch-bar i {
+  display: block;
+  height: 100%;
+  background: #0b8a6b;
+}
+.tch-bar i[data-low="true"] {
+  background: #d4a032;
+}
+.tch-paper {
+  background: #fffdf7;
+  border: 1px solid #ecdcae;
+  border-radius: 12px;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+}
+.tch-paper summary {
+  font-weight: 800;
+  cursor: pointer;
+  color: #0b5d5b;
+}
+.tch-paper ol {
+  margin: 8px 0 0;
+  padding-inline-start: 22px;
+  display: grid;
+  gap: 8px;
+}
+.tch-paper li[data-ok="true"] b {
+  color: #0b8a6b;
+}
+.tch-paper li[data-ok="false"] b {
+  color: #b4491a;
+}
+.tch-paper small {
+  display: block;
+  color: #6b7f7c;
+  font-weight: 600;
+}
+.tch-modal {
+  max-height: none !important;
+  min-height: 0 !important;
+  bottom: 0 !important;
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 3000 !important;
+  display: flex !important;
+  flex-direction: column !important;
+  background: #f6faf9 !important;
+  max-width: none !important;
+  width: auto !important;
+  height: auto !important;
+  border-radius: 0 !important;
+  overflow: hidden !important;
+}
+.tch-modal>.tch-sp,.tch-modal>.lsr__list {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+}
+.tch-modal .tch-sp {
+  padding: 16px clamp(12px,4vw,48px);
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
