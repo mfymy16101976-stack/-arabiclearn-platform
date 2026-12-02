@@ -37375,6 +37375,12 @@ html body .lib-book-on .lx-lesson [data-testid]:has(>[data-lib-hidden])>* {
   background: #fffdf7;
   color: #0b5d5b;
 }
+.tch-table th,.tch-table td {
+  padding-inline: 8px;
+}
+.tch-cursel {
+  max-width: 150px;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
