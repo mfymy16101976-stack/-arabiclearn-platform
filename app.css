@@ -37490,6 +37490,44 @@ html body .lib-book-on .lx-lesson [data-testid]:has(>[data-lib-hidden])>* {
 .tch-modal .tch-sp {
   padding: 16px clamp(12px,4vw,48px);
 }
+.ss-bar {
+  position: fixed;
+  z-index: 2500;
+  inset-inline: 12px;
+  bottom: 76px;
+  margin-inline: auto;
+  max-width: 520px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 18px;
+  background: linear-gradient(135deg,#073b3a,#0b5d5b);
+  color: #f6d77a;
+  border: 2px solid #d4a032;
+  box-shadow: 0 14px 34px rgba(0,0,0,.35);
+  font-weight: 800;
+}
+.ss-bar span {
+  flex: 1;
+}
+.ss-bar__go {
+  background: linear-gradient(135deg,#c08a1e,#d4a032);
+  color: #2b1d02;
+  border: 0;
+  border-radius: 999px;
+  padding: 8px 18px;
+  font: inherit;
+  font-weight: 900;
+  cursor: pointer;
+}
+.ss-bar__x {
+  background: none;
+  border: 0;
+  color: #f6d77a;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
