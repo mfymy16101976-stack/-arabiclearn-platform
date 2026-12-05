@@ -1,0 +1,384 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>عبقرية عمر — شرح تفاعلي</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=El+Messiri:wght@600;700&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#0b5d5b;--teal-d:#073b3a;--gold:#d6b06a;--gold2:#c08a1e;--ink:#fff8ec;--opt:#fffaf0;--optb:#e8dcc0;--sky:#e6f4ff;--skyb:#8cc8ee;
+ --coffee:radial-gradient(circle at 85% 0%,rgba(214,176,106,.22),transparent 45%),linear-gradient(160deg,#6b4c36 0%,#8a6a52 55%,#62462f 100%)}
+*{box-sizing:border-box}
+body{margin:0;background:#f4efe3;font-family:"Noto Naskh Arabic",Tahoma,serif;color:#1f2937}
+.wrap{max-width:980px;margin:0 auto;padding:14px 14px 40px}
+.hero{border-radius:24px;padding:18px 22px;background:linear-gradient(135deg,var(--teal-d),var(--teal));color:#eaf6f3;box-shadow:0 18px 34px -24px rgba(7,59,58,.8);border:2px solid rgba(214,176,106,.55)}
+.hero small{display:block;color:#f6d77a;font:700 .9rem "El Messiri",serif}
+.hero h1{margin:4px 0 2px;font:700 1.6rem "El Messiri",serif;color:#fff}
+.hero p{margin:0;font-size:.95rem;opacity:.9}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.stats span{padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(246,215,122,.45);font-weight:700;font-size:.85rem}
+.student{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px;align-items:center;margin-top:12px;padding:8px 12px;border-radius:16px;background:linear-gradient(90deg,#fff7e3,#fff,#e9f6f2);border:1.5px solid #ecd9a6;color:#0b3d3a;font-weight:700}
+.student input{width:100%;padding:8px 12px;border-radius:12px;border:1px solid #cfe3dd;font:inherit;background:#fff}
+@media(max-width:640px){.student{grid-template-columns:1fr}}
+.tabsbar{display:flex;gap:8px;margin:14px 0 10px;padding:6px;border-radius:18px;background:linear-gradient(135deg,var(--teal-d),var(--teal));border:1px solid rgba(246,210,122,.35)}
+.tabsbar button{flex:1;padding:10px;border:0;border-radius:14px;background:transparent;color:#e3f3ef;font:700 1rem "El Messiri",serif;cursor:pointer}
+.tabsbar button[aria-selected="true"]{background:linear-gradient(135deg,#c08a1e,#d4a032);color:#2b1d02;box-shadow:0 6px 16px rgba(192,138,30,.35)}
+.nav{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.nav button{width:38px;height:38px;border-radius:50%;border:2px solid #d9c9a3;background:#fff;color:#4e3423;font:700 .95rem "El Messiri",serif;cursor:pointer}
+.nav button.cur{border-color:var(--gold2);background:#fff3d6;transform:scale(1.08)}
+.nav button.ok{background:#16a34a;border-color:#16a34a;color:#fff}
+.nav button.no{background:#b45309;border-color:#b45309;color:#fff}
+.nav button.ans{background:#e8dcc0}
+.card{border-radius:22px;padding:16px 20px 20px;background:var(--coffee);border:2px solid var(--gold);border-top:6px solid var(--gold);color:var(--ink);box-shadow:0 18px 36px -24px rgba(45,25,10,.7)}
+.ctop{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between}
+.ctop .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ctop .meta b{display:grid;place-items:center;min-width:34px;height:34px;padding:0 8px;border-radius:999px;background:var(--gold);color:#3b2416;font:700 1rem "El Messiri",serif}
+.ctop .meta span{padding:2px 10px;border-radius:999px;border:1px solid rgba(214,176,106,.55);color:#f6d77a;font-size:.8rem;font-weight:700}
+.ctop .mk{padding:3px 12px;border-radius:999px;background:#fff3d6;color:#6b4c10;font-weight:800;font-size:.85rem}
+.qtext{margin:14px 0 0;padding:16px 18px;border-radius:18px;background:linear-gradient(180deg,#eef8ff,#dcefff);border:2px solid var(--skyb);color:#0b2540;font:700 clamp(1.15rem,2.2vw,1.45rem)/1.95 Amiri,"Noto Naskh Arabic",serif;text-align:center}
+.qtext .ayah-in{display:block;margin-top:6px;color:#0b5d5b;font-size:1.08em}
+.ask{margin:14px 2px 8px;color:var(--ink);font-weight:700}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:640px){.opts{grid-template-columns:1fr}}
+.opt{display:flex;align-items:center;gap:12px;min-height:62px;padding:10px 14px;border-radius:14px;background:var(--opt);border:2px solid var(--optb);color:#1f2a44;font:700 1.02rem/1.7 "Noto Naskh Arabic",serif;text-align:right;cursor:pointer;box-shadow:0 4px 10px -6px rgba(0,0,0,.35);transition:transform .15s,border-color .15s}
+.opt:hover:not(:disabled){border-color:var(--gold);transform:translateY(-2px)}
+.opt .l{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#f3ead6;color:#6b4c10;font:700 .95rem "El Messiri",serif;border:1.5px solid #d9c9a3}
+.opt.right{border-color:#16a34a;background:#f0fdf4;color:#14532d}.opt.right .l{background:#16a34a;color:#fff;border-color:#16a34a}
+.opt.wrong{border-color:#b45309;background:#fff7ed;color:#7c2d12}.opt.wrong .l{background:#b45309;color:#fff;border-color:#b45309}
+.opt:disabled{cursor:default}
+.fb{display:none;margin-top:12px;padding:10px 14px;border-radius:14px;background:#fffbeb;border-inline-start:5px solid var(--gold2);color:#3b2a10;line-height:1.9}
+.fb.on{display:block}
+.fb b{color:#0b5d5b}
+.ctl{display:flex;gap:8px;justify-content:space-between;margin-top:14px}
+.btn{padding:10px 18px;border-radius:999px;border:2px solid var(--gold);background:transparent;color:var(--ink);font:700 .95rem "El Messiri",serif;cursor:pointer}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.pri{background:linear-gradient(135deg,#c08a1e,#d4a032);color:#2b1d02;border-color:#f6d27a}
+.btn.teal{background:var(--teal);color:#fff;border-color:var(--teal)}
+.result{display:none;border-radius:22px;padding:20px;background:linear-gradient(135deg,var(--teal-d),var(--teal));color:#fff;text-align:center;border:2px solid var(--gold)}
+.result.on{display:block}
+.result .big{font:700 2.4rem "El Messiri",serif;color:#f8dc8e}
+.keybox{margin-top:14px;background:#fff;border-radius:18px;border:2px solid #d9c9a3;overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th{background:var(--teal);color:#fff;font-family:"El Messiri",serif;padding:8px}
+td{border-top:1px solid #eee3c9;padding:8px;vertical-align:top;line-height:1.8}
+td:nth-child(1),td:nth-child(3),td:nth-child(5){text-align:center;white-space:nowrap;font-weight:800}
+td small{color:#555}
+tr:nth-child(even) td{background:#fdf9ef}
+.foot{margin-top:16px;text-align:center;color:#6b5a3a;font-weight:700;font-size:.9rem}
+
+/* ===== خرائط مراجعة الامتحان ===== */
+.mm{position:relative;margin:4px 0 14px;padding:22px 18px 18px;border-radius:26px;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#fffdf6 0%,#faf5e7 55%,#f1e8d2 100%);box-shadow:0 26px 50px -36px rgba(40,30,10,.55),inset 0 0 0 2px #c9a45a,inset 0 0 0 9px #fbf7ec,inset 0 0 0 10px #c9a45a}
+.mm-links{position:absolute;inset:0;pointer-events:none;z-index:1}
+.mm-ttl{position:relative;z-index:2;text-align:center;margin-bottom:16px}
+.mm-ttl small{display:block;font:600 .85rem "El Messiri",serif;color:#9a7a33}
+.mm-ttl b{font:700 1.3rem "El Messiri",serif;color:#0b3f3d}
+.mm-grid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,.72fr) minmax(0,1fr);gap:24px 30px;align-items:start}
+.mm-ctr{display:grid;gap:16px;align-content:start}.mm-ctr1{align-self:center}
+.mm-root{position:relative;margin:auto;width:220px;height:220px;display:grid;place-items:center}
+.mm-root svg{position:absolute;inset:0}
+.mm-rt{position:relative;text-align:center;max-width:145px}
+.mm-rt b{display:block;font:700 1.15rem/1.45 "El Messiri",serif;color:#f8dc8e}
+.mm-rt span{display:block;font:500 .72rem "El Messiri",serif;color:#cfe9e4;margin-top:2px}
+.mm-card{position:relative;background:rgba(255,255,255,.95);border-radius:18px;box-shadow:0 14px 30px -18px rgba(30,25,10,.55),0 0 0 1px rgba(201,164,90,.45);overflow:hidden}
+.mm-card h4{margin:0;display:flex;align-items:center;gap:10px;padding:9px 14px;font:700 1.02rem "El Messiri",serif;color:#fff;background:linear-gradient(135deg,var(--c2),var(--c))}
+.mm-n{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;background:#fbf3dc;color:var(--c);font-size:.85rem}
+.mm-ic{margin-inline-start:auto}
+.mm-body{padding:4px 14px 8px}
+.mm-row{padding:6px 0;border-bottom:1px dashed rgba(0,0,0,.09)}.mm-row:last-child{border-bottom:0}
+.mm-l{display:flex;align-items:center;gap:8px;font-size:.95rem;color:#222;line-height:1.65}
+.mm-l:before{content:"";flex:none;width:7px;height:7px;transform:rotate(45deg);background:var(--c)}
+.mm-l b{color:var(--c)}
+.mm-m{margin-inline-start:auto;flex:none;max-width:52%;padding:1px 10px;border-radius:999px;background:var(--s);color:var(--c);font-size:.78rem;font-weight:700;text-align:center}
+.mm-i{flex:none;width:22px;height:22px;padding:0;border-radius:50%;border:1.5px solid var(--c);background:#fff;color:var(--c);font:700 .72rem "El Messiri",serif;cursor:pointer}
+.mm-l>span:first-child+.mm-i{margin-inline-start:auto}
+.mm-row.open .mm-i{background:var(--c);color:#fff}
+.mm-e{display:block;margin:2px 15px 0 0;font-family:Amiri,serif;font-size:1.02rem;color:#6b4c10;line-height:1.75}
+.mm-d{display:none;margin:6px 15px 2px 0;padding:7px 10px;border-radius:10px;background:var(--s);border-right:3px solid var(--c);font-size:.86rem;line-height:1.75}
+.mm-row.open .mm-d{display:block}
+.k1{--c:#0b5d5b;--c2:#127a76;--s:#e5f3f0}.k2{--c:#1e3f6e;--c2:#2d5a94;--s:#e7eef8}.k3{--c:#8a5a14;--c2:#b07a22;--s:#faf1df}.k4{--c:#4a3b6b;--c2:#655391;--s:#eeebf6}.k5{--c:#3e5f2a;--c2:#587f3c;--s:#ecf3e4}
+.mm-warn{padding:10px 12px;border-radius:16px;background:#fff7e3;border:2px solid #c08a1e;text-align:center}
+.mm-warn h5{margin:0 0 6px;font:700 .95rem "El Messiri",serif;color:#8a5a14}
+.mm-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mm-two div{padding:6px;border-radius:10px;font-size:.84rem;line-height:1.6}
+.mm-two div:first-child{background:#fbf1dc;color:#6b4c10}.mm-two div:last-child{background:#eeebf6;color:#4a3b6b}.mm-two b{display:block}
+.mm-key{position:relative;z-index:2;max-width:620px;margin:14px auto 0;padding:11px 16px;border-radius:16px;text-align:center;background:linear-gradient(135deg,#073b3a,#0b5d5b);color:#eaf6f3;font-weight:600;line-height:1.8}
+.mm-key em{font-style:normal;color:#f8dc8e}
+.mm-go{display:flex;justify-content:center;gap:10px;margin-top:4px}
+@media(max-width:900px){.mm-grid{grid-template-columns:1fr}.mm-ctr1{order:-1}.mm-root{width:190px;height:190px}}
+@media print{body.print-map #quizView,body.print-map .hero,body.print-map .foot,body.print-map #all{display:none!important}body.print-map #reviewView{display:block!important}body.print-map .mm-d{display:block}body.print-map .mm-i,body.print-map .mm-go{display:none}.mm,.mm-card,.mm-key{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+#all{display:none}
+.lessons{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;padding:4px 2px 8px}
+.lessons button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 12px;border-radius:16px;border:2px solid #d9c9a3;background:#fff;color:#0b3d3a;font:700 .92rem "El Messiri",serif;cursor:pointer;text-align:right}
+.lessons button small{font:600 .75rem "Noto Naskh Arabic",serif;color:#8a6a1f}
+.lessons button[aria-pressed="true"]{background:linear-gradient(135deg,var(--teal-d),var(--teal));color:#fff;border-color:var(--gold2)}
+.lessons button[aria-pressed="true"] small{color:#f6d77a}
+.lessons button.done{border-color:#16a34a}
+.lestop{margin:-4px -6px 14px;padding:10px;border-radius:18px;background:rgba(255,255,255,.06);border:1px dashed rgba(246,215,122,.5)}
+.lestop-t{margin:0 4px 8px;font:700 .9rem "El Messiri",serif;color:#f6d77a}
+.lessons{display:flex!important;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 2px 12px!important;scrollbar-width:thin;scrollbar-color:#d4a032 rgba(255,255,255,.15)}.lessons::-webkit-scrollbar{height:8px}.lessons::-webkit-scrollbar-thumb{background:#d4a032;border-radius:99px}.lessons::-webkit-scrollbar-track{background:rgba(255,255,255,.12);border-radius:99px}.lessons button{flex:0 0 132px;scroll-snap-align:start}
+.lessons button{align-items:center!important;text-align:center!important;min-height:104px;padding:8px 6px!important;background:rgba(255,255,255,.95)!important}
+.lessons button i{display:grid;place-items:center;width:46px;height:46px;margin-bottom:4px;border-radius:50%;font-style:normal;font-size:1.45rem;background:linear-gradient(135deg,#fff3d6,#f3dfae);border:2px solid #d4a032;box-shadow:0 4px 10px -6px rgba(0,0,0,.4)}
+.lessons button b{font:700 .8rem/1.5 "El Messiri",serif;color:#0b3d3a}
+.lessons button small{font-size:.68rem!important}
+.lessons button[aria-pressed="true"]{background:linear-gradient(135deg,#c08a1e,#d4a032)!important;border-color:#f6d27a!important}
+.lessons button[aria-pressed="true"] b,.lessons button[aria-pressed="true"] small{color:#2b1d02!important}
+.lessons button[aria-pressed="true"] i{background:#073b3a;border-color:#f6d27a}
+.lessons button.done i::after{content:"✓";position:absolute;margin:-34px -34px 0 0;width:18px;height:18px;border-radius:50%;background:#16a34a;color:#fff;font-size:.7rem;display:grid;place-items:center}
+.lessons button i{position:relative}
+.unitlbl{margin:10px 2px 2px;font:700 .85rem "El Messiri",serif;color:#8a5a14}
+.keyfab{position:fixed;left:18px;bottom:18px;z-index:20;display:flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;border:2px solid #f6d27a;background:linear-gradient(135deg,#c08a1e,#d4a032);color:#2b1d02;font:700 1rem "El Messiri",serif;box-shadow:0 12px 26px -10px rgba(120,80,10,.7);cursor:pointer}
+.keyfab span{font-size:1.3rem}
+.qkey{margin-inline-start:6px;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:2px solid var(--gold);background:rgba(255,255,255,.08);color:#f6d77a;font-size:1rem;cursor:pointer}
+.qkey[aria-pressed="true"]{background:var(--gold);color:#3b2416}
+.lessonhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 2px 8px;color:#0b3d3a;font:700 1.05rem "El Messiri",serif}
+.lessonhead span{font:700 .85rem "Noto Naskh Arabic",serif;color:#8a6a1f}
+@media print{.keyfab,.lessons,.unitlbl,.lessonhead{display:none!important}}
+@media print{
+ body{background:#fff}.tabsbar,.nav,.ctl,#single,.result .btn,.noprint{display:none!important}
+ #all{display:block!important}.card{break-inside:avoid;margin-bottom:10px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .hero,.qtext,.opt,th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ @page{size:A4;margin:12mm}
+}
+
+.hero h2{margin:2px 0 0;font:700 1.05rem "El Messiri",serif;color:#cfe9e4}
+details.struct{margin-top:10px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(246,215,122,.35);padding:6px 12px}
+details.struct summary{cursor:pointer;font:700 .9rem "El Messiri",serif;color:#f6d77a}
+details.struct table{background:#fff;color:#1f2937;border-radius:10px;overflow:hidden;margin-top:8px}
+details.struct ul{margin:8px 0 4px;padding-inline-start:20px;font-size:.9rem;line-height:1.9}
+.passage{margin:0 0 12px;border-radius:20px;border:2px solid #8cc8ee;background:linear-gradient(180deg,#f3faff,#e3f2fd);overflow:hidden}
+.passage>summary{cursor:pointer;padding:10px 16px;background:#cfe9fb;color:#0b2540;font:700 1rem "El Messiri",serif;list-style:none}
+.passage>summary::-webkit-details-marker{display:none}
+.passage .pbody{padding:12px 18px;max-height:62vh;overflow:auto;color:#0b2540;font-family:Amiri,"Noto Naskh Arabic",serif;font-size:1.12rem;line-height:2.05}
+.text-box h3{text-align:center;margin:4px 0;font:700 1.25rem "El Messiri",serif;color:#0b3d3a}
+.text-box .by{text-align:center;color:#55606a;font-size:.95rem;margin-bottom:8px}
+.text-box p{text-align:justify;margin:8px 0}
+.pno{display:inline-grid;place-items:center;min-width:22px;height:22px;margin-inline-end:6px;border-radius:6px;border:1px solid #0b5d5b;color:#0b5d5b;font:700 .75rem "El Messiri",serif;vertical-align:3px}
+.poem{display:grid;gap:6px;max-width:680px;margin:6px auto}
+.verse{display:grid;grid-template-columns:26px 1fr 1fr;column-gap:28px;align-items:baseline}
+.passage .pbody .verse span{text-align:center!important}
+.verse .n{font:700 .75rem "El Messiri",serif;color:#7a8a90;text-align:center}
+.verse span:nth-child(2),.verse span:nth-child(3){text-align:center;text-align-last:center;word-spacing:normal;letter-spacing:normal;white-space:normal}
+@media(max-width:600px){.verse{grid-template-columns:22px 1fr}.verse span:nth-child(3){grid-column:2;padding-inline-start:24px}.verse span{text-align-last:auto!important}}
+.gloss{margin-top:12px;border-top:1px dashed #9fc3d8;padding-top:8px;font-family:"Noto Naskh Arabic",serif;font-size:.92rem}
+.gloss h4{margin:0 0 4px;color:#0b5d5b;font:700 .9rem "El Messiri",serif}
+.gloss dl{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 14px}
+.gloss dt{display:inline;font-weight:700}.gloss dt::after{content:": "}.gloss dd{display:inline;margin:0;color:#475569}
+@media(max-width:700px){.gloss dl{grid-template-columns:1fr 1fr}}
+.qtext.html{text-align:right;font-size:1.12rem}
+.qtext .stem{margin:0;font-weight:700}
+.qtext .quote,.qtext .ayah{display:block;margin:6px 0;color:#0b5d5b;text-align:center}
+.qtext table{background:#fff;margin-top:8px}
+.qtext .choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+@media(max-width:640px){.qtext .choice{grid-template-columns:1fr}}
+.qtext .topic{background:#fff;border:1px solid #bfdcef;border-radius:12px;padding:10px 12px;font-size:1rem;line-height:1.9}
+.qtext .topic h3{margin:0;color:#0b5d5b;font:700 1.05rem "El Messiri",serif}.qtext .topic .tag{font-size:.8rem;color:#8a6a1f}
+.qtext ul{margin:6px 0;padding-inline-start:20px}
+.wbox{width:100%;min-height:130px;margin-top:10px;padding:10px 14px;border-radius:14px;border:2px solid #e8dcc0;background:#fffaf0;font:600 1.02rem/2 "Noto Naskh Arabic",serif;color:#1f2a44;resize:vertical}
+.wbox.xl{min-height:320px}
+.wbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.nav button.wr{background:#e8dcc0;border-color:#c9b07a}
+.tagbad{display:inline-block;margin-inline-start:6px;padding:1px 8px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(214,176,106,.55);color:#f6d77a;font-size:.75rem}
+.classic{display:inline-block;margin-top:8px;color:#0b5d5b;font-weight:700}
+.empty{padding:20px;text-align:center;color:#6b5a3a;font-weight:700}
+.text-box .ttl{text-align:center;margin:4px 0 8px;font:700 1.15rem "El Messiri",serif;color:#0b3d3a}
+.qtext .rub{width:100%;margin-top:8px}
+.wmodels{margin-top:12px;display:grid;gap:10px}.wm-h{color:#7a5414;font-family:"El Messiri",serif;font-size:1.05rem}
+.wm{border:2px solid #d6b06a;border-radius:16px;background:linear-gradient(180deg,#fffdf6,#fff6e2);overflow:hidden}
+.wm>summary{cursor:pointer;padding:10px 14px;font:700 1rem "El Messiri",serif;color:#073b3a;background:linear-gradient(135deg,#e3f5f2,#c9ebe5);list-style:none}
+.wm>summary::-webkit-details-marker{display:none}.wm>summary::before{content:"📄 "}
+.wm[open]>summary{border-bottom:1px solid #d6b06a}
+.wm p{margin:0;padding:6px 16px;text-indent:1.6em;text-align:justify;font-family:Amiri,"Noto Naskh Arabic",serif;font-size:1.12rem;line-height:2.05;color:#1f2a44}
+.wm p:last-child{padding-bottom:14px}
+.k6{--c:#7a3e22;--c2:#9c5a36;--s:#f7ebe3}.k7{--c:#20586a;--c2:#2f7890;--s:#e5f1f5}.k8{--c:#6b5a1e;--c2:#8c7a2e;--s:#f4f0de}
+/* القائمة رأسية على يمين النموذج في الشاشات العريضة */
+@media screen and (min-width:740px){
+.wrap{max-width:1400px;display:grid;grid-template-columns:205px minmax(0,1fr);column-gap:18px;align-items:start}
+.wrap>*{grid-column:2;min-width:0}
+.wrap>.hero,.wrap>.foot{grid-column:1/-1}
+.wrap>.tabsbar{grid-column:1;grid-row:2/span 8;align-self:start;position:relative;flex-direction:column;margin:14px 0 0}
+.wrap>.tabsbar button{flex:none;min-height:48px;text-align:right;padding:0 14px}
+}
+
+/* إطار ثابت: شريط عنوان + قائمة رأسية ثابتان، والمحتوى يتمرّر داخليًّا (للشاشة فقط) */
+@media screen{
+html:has(body.fx),body.fx{height:100%;margin:0;overflow:hidden}
+body.fx .wrap{box-sizing:border-box;height:100vh;max-width:none;margin:0;padding:10px 12px;display:grid;grid-template-columns:205px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:14px;overflow:hidden}
+body.fx .wrap{align-items:stretch!important}body.fx .wrap>*{grid-column:auto}
+body.fx .fxbar{grid-column:1/-1;grid-row:1;display:flex;align-items:center;gap:14px;padding:8px 20px;border-radius:20px;background:radial-gradient(circle at 12% 20%,rgba(255,255,255,.6),transparent 40%),linear-gradient(135deg,#e3f5f2,#bfe6e0 55%,#a6dad3);color:#073b3a;box-shadow:0 0 0 1px #8a6414,0 0 0 3px #d4a032,0 0 0 4px #f6d77a,0 0 0 6px #a87b1c,inset 0 0 0 4px rgba(255,255,255,.55),inset 0 0 0 5px #c08a1e}
+body.fx .fxbar b{font:700 1.25rem "El Messiri",serif;white-space:nowrap}
+body.fx .fxbar small{font-size:.9rem;color:#24524f;line-height:1.5}
+body.fx .fxbar i{font-style:normal;font:700 .8rem "El Messiri",serif;padding:3px 12px;border-radius:999px;background:#0b5d5b;color:#f6d77a;white-space:nowrap}
+body.fx .wrap>.tabsbar{grid-column:1;grid-row:2;margin:12px 0 0;overflow-y:auto;flex-direction:column;align-self:stretch;position:relative}
+body.fx .wrap>.tabsbar button{flex:none;min-height:46px;text-align:right;padding:0 14px}
+body.fx .wrap>.mainv{align-self:stretch!important;height:100%;grid-column:2;grid-row:2;min-width:0;min-height:0;overflow-y:auto;overflow-x:hidden;margin-top:12px;padding:2px 6px 26px 8px;scrollbar-width:thin;scrollbar-color:#c08a1e transparent;overscroll-behavior:contain}
+body.fx .mainv>.hero{margin-top:0}body.fx .hero #hCrest,body.fx .hero #hTitle,body.fx .hero #hSub{display:none}
+@media (max-width:739px){body.fx .wrap{grid-template-columns:150px minmax(0,1fr);column-gap:8px}body.fx .wrap>.tabsbar button{font-size:.88rem;padding:0 8px;min-height:42px}body.fx .fxbar small{display:none}}
+@media (max-width:520px){body.fx .wrap{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr)}body.fx .wrap>.tabsbar{grid-row:2;flex-direction:row;overflow-x:auto;overflow-y:hidden;margin:6px 0}body.fx .wrap>.tabsbar button{white-space:nowrap}body.fx .wrap>.mainv{grid-column:1;grid-row:3}}
+}
+
+.lhead{position:relative;overflow:hidden;margin:6px;padding:22px 26px;border-radius:24px;background:radial-gradient(circle at 12% 20%,rgba(255,255,255,.6),transparent 40%),linear-gradient(135deg,#e3f5f2,#bfe6e0 55%,#a6dad3);box-shadow:0 0 0 1px #8a6414,0 0 0 4px #d4a032,0 0 0 5px #f6d77a,0 0 0 7px #a87b1c,0 20px 40px -20px rgba(11,93,91,.5),inset 0 0 0 5px rgba(255,255,255,.55),inset 0 0 0 6.5px #c08a1e;color:#073b3a}
+.lhead .kick{display:inline-block;padding:3px 12px;border-radius:999px;background:#0b5d5b;color:#f6d77a;font:700 .85rem "El Messiri",serif}
+.lhead h1{margin:8px 0 2px;font:700 2rem "El Messiri",serif;color:#073b3a}
+.lhead h1::after{content:"";display:block;width:220px;height:3px;margin-top:6px;background:linear-gradient(90deg,#d4a032,#f6d77a,transparent)}
+.lhead p{margin:8px 0 0;font-size:1.05rem;line-height:1.9;color:#24524f;max-width:900px}
+.lhead .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.lhead .chips span{padding:3px 12px;border-radius:999px;border:1px solid #c08a1e;background:rgba(255,255,255,.6);font-weight:700;font-size:.85rem}
+.view{display:none}.view.on{display:block}
+.sec-t{margin:4px 0 12px;font:700 1.35rem "El Messiri",serif;color:#073b3a;display:flex;align-items:center;gap:8px}.sec-t::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,#d6b06a,transparent)}
+.goals{display:grid;gap:10px}.goal{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-radius:16px;background:#fff;border:1px solid #d9e6e1;border-inline-start:5px solid #c08a1e;font-size:1.08rem;line-height:1.8}
+.goal b{display:grid;place-items:center;min-width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,#0b5d5b,#17908a);color:#f6d77a;font-family:"El Messiri",serif}
+.manu{position:relative;padding:26px 30px;border-radius:22px;background:radial-gradient(circle at 50% 0,rgba(255,255,255,.7),transparent 60%),linear-gradient(180deg,#fffaf0,#f7ecd4);border:2px solid #d6b06a;box-shadow:inset 0 0 0 6px #fffaf0,inset 0 0 0 7px rgba(192,138,30,.45),0 14px 30px -20px rgba(78,52,35,.5)}
+.manu h3{text-align:center;margin:0 0 14px;font:700 1.5rem "El Messiri",serif;color:#6b4c36}
+.manu h3::before,.manu h3::after{content:" ❁ ";color:#c08a1e}
+.vrs{display:grid;gap:8px;max-width:880px;margin:0 auto}
+.vr{display:grid;grid-template-columns:30px 1fr 1fr;column-gap:30px;align-items:baseline;padding:6px 8px;border-radius:12px;font-family:Amiri,serif;font-size:1.35rem;color:#2b1d12;transition:.2s}
+.vr:hover{background:rgba(214,176,106,.18)}.vr i{font:700 .8rem "El Messiri",serif;color:#a0835a;font-style:normal;text-align:center}
+.vr span{text-align:center}
+.stations{display:flex;gap:10px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:thin}
+.stations button{flex:0 0 150px;display:grid;justify-items:center;gap:6px;padding:12px 8px;border-radius:18px;border:2px solid #e3d3ad;background:#fff;cursor:pointer;font:700 .95rem "El Messiri",serif;color:#073b3a}
+.stations button i{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#f6d77a,#c08a1e);color:#2b1d02;font:700 1.2rem "El Messiri",serif;font-style:normal;box-shadow:0 0 0 3px #fff,0 0 0 5px #d6b06a}
+.stations button[aria-pressed=true]{background:linear-gradient(135deg,#073b3a,#0b5d5b);color:#f6d77a;border-color:#d6b06a}
+.stcard{border-radius:24px;overflow:hidden;background:#fff;border:2px solid #d6b06a;box-shadow:0 18px 36px -24px rgba(7,59,58,.6)}
+.stcard header{padding:18px 22px;background:linear-gradient(135deg,#073b3a,#0b5d5b 60%,#17908a);color:#fff}
+.stcard header small{color:#f6d77a;font-weight:700}.stcard header h3{margin:4px 0 0;font:700 1.5rem "El Messiri",serif}
+.stcard .bd{padding:18px 22px;font-size:1.15rem;line-height:2;color:#1f2a44}
+.quote{margin:0 0 14px;padding:14px 18px;border-radius:16px;background:linear-gradient(180deg,#eef8ff,#dcefff);border:2px solid #8cc8ee;text-align:center;font-family:Amiri,serif;font-size:1.3rem;color:#0b2540}
+.pts{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}.pts li{padding:10px 14px;border-radius:12px;background:#f6fbfa;border:1px solid #d4ebe7}.pts li::before{content:"◆ ";color:#c08a1e}
+.stnav{display:flex;justify-content:space-between;margin-top:14px}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.vc{perspective:800px;height:130px;cursor:pointer}.vc>div{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}.vc.flip>div{transform:rotateY(180deg)}
+.vc .f,.vc .b{position:absolute;inset:0;display:grid;place-items:center;padding:12px;border-radius:18px;backface-visibility:hidden;text-align:center}
+.vc .f{background:linear-gradient(135deg,#073b3a,#0b5d5b);color:#f6d77a;font:700 1.5rem Amiri,serif;border:2px solid #d6b06a}
+.vc .b{transform:rotateY(180deg);background:#fffaf0;border:2px solid #d6b06a;color:#2b1d12;font-size:1rem;line-height:1.7}
+.hint{color:#6b5a3a;font-size:.9rem;margin:-4px 0 10px}
+
+.wrap>.tabsbar{grid-row:2/span 14}
+.chars{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.chc{border-radius:20px;background:#fff;border:2px solid #e3d3ad;overflow:hidden;box-shadow:0 12px 26px -22px rgba(78,52,35,.6)}
+.chc header{display:flex;gap:10px;align-items:center;padding:12px 14px;background:linear-gradient(135deg,#073b3a,#0b5d5b);color:#fff}
+.chc header i{font-style:normal;font-size:1.8rem}.chc header b{display:block;font:700 1.08rem "El Messiri",serif;color:#f6d77a}.chc header small{color:#cfe9e5}
+.chc .bd{padding:12px 14px;line-height:1.9}.chc .bd p{margin:0 0 8px}.chc .ev{padding:8px 10px;border-radius:12px;background:#fffaf0;border:1px solid #e8dcc0;font-family:Amiri,serif;font-size:1.08rem;color:#4a2f1a}
+.gv{position:relative;display:grid;grid-template-columns:140px minmax(0,1fr);gap:48px;align-items:center;margin:12px 0}
+.gv-c{width:130px;height:130px;border-radius:50%;display:grid;place-items:center;text-align:center;font:700 1.15rem/1.5 "El Messiri",serif;color:#fff;background:radial-gradient(circle at 30% 25%,#14807a,#073b3a);border:4px solid #d4a032;box-shadow:0 10px 24px rgba(7,59,58,.35);position:relative;z-index:1}
+.gv-a .gv-c{background:radial-gradient(circle at 30% 25%,#d4a032,#8a5a0a)}
+.gv-b{display:grid;gap:10px;position:relative;z-index:1}
+.gv-n{padding:10px 14px;border-radius:16px;background:#fffaf0;border:2px solid #d6b06a;box-shadow:0 4px 10px rgba(0,0,0,.08)}
+.gv-n b{display:block;font:700 1.05rem "El Messiri",serif;color:#073b3a}.gv-n p{margin:4px 0;line-height:1.7;font-size:.92rem}.gv-n small{display:block;color:#6b4c36;font-weight:700}
+.gv-l{position:absolute;inset:0;pointer-events:none;overflow:visible}.gv-l path{fill:none;stroke:#d4a032;stroke-width:2.5;stroke-linecap:round}
+@media screen and (max-width:700px){.gv{grid-template-columns:84px minmax(0,1fr);gap:26px}.gv-c{width:80px;height:80px;font-size:.85rem}}
+.vals{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.val{padding:16px;border-radius:20px;background:linear-gradient(180deg,#fffaf0,#f7ecd4);border:2px solid #d6b06a;box-shadow:inset 0 0 0 4px #fffaf0}
+.val i{font-style:normal;font-size:2rem}.val h4{margin:6px 0;font:700 1.2rem "El Messiri",serif;color:#6b4c36}.val p{margin:0 0 8px;line-height:1.85;color:#2b1d12}.val small{display:block;padding:6px 10px;border-radius:10px;background:#fff;border:1px dashed #c08a1e;color:#6b4c36}
+.art{display:grid;gap:10px;margin-top:16px}.art div{padding:12px 16px;border-radius:14px;background:#fff;border:1px solid #d9e6e1;border-inline-start:5px solid #0b5d5b;line-height:1.85}.art b{color:#073b3a;font-family:"El Messiri",serif}
+.cls{display:grid;gap:14px}
+.clsq{border-radius:22px;padding:14px 18px 18px;background:linear-gradient(160deg,#1a8fae 0%,#0e6f8e 55%,#0a4f6c 100%);border:2px solid #d6b06a;border-top:6px solid #d6b06a;box-shadow:0 18px 36px -24px rgba(5,40,60,.8);color:#fff}
+.clsq .ct{display:flex;align-items:center;gap:8px}.clsq .ct b{display:grid;place-items:center;min-width:34px;height:34px;padding:0 8px;border-radius:999px;background:#d6b06a;color:#3b2416;font:700 1rem "El Messiri",serif}
+.clsq .ct span{padding:2px 10px;border-radius:999px;border:1px solid rgba(246,215,122,.6);color:#f6d77a;font-size:.8rem;font-weight:700}
+.clsq .qt{margin:12px 0 0;padding:14px 16px;border-radius:18px;background:linear-gradient(180deg,#eef8ff,#dcefff);border:2px solid #9ccbe6;color:#0b2540;font:700 clamp(1.05rem,2.2vw,1.3rem)/1.9 Amiri,"Noto Naskh Arabic",serif;text-align:center}
+.clsq .sel{display:block;width:100%;margin-top:12px;min-height:54px;padding:10px 14px;border-radius:14px;border:2px solid #d9c9a3;background:#fffdf7 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='10'%3E%3Cpath d='M1 1l7 7 7-7' fill='none' stroke='%230b5d5b' stroke-width='2.5'/%3E%3C/svg%3E") no-repeat left 14px center;-webkit-appearance:none;appearance:none;color:#1f2a44;font:700 1.05rem "Noto Naskh Arabic",serif;cursor:pointer}
+.clsq .sel:disabled{opacity:1;cursor:default}
+.clsq.ok .sel{border-color:#16a34a;background-color:#f0fdf4;color:#14532d}.clsq.no .sel{border-color:#b45309;background-color:#fff7ed;color:#7c2d12}
+.clsq .why{margin-top:10px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.95);font-size:.98rem;line-height:1.8;color:#24524f}
+.ord{display:grid;gap:8px;max-width:640px}.ord div{display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:14px;background:#fff;border:2px solid #e3d3ad;font:700 1.05rem "El Messiri",serif;color:#073b3a}
+.ord div span{flex:1}.ord button{border:0;width:34px;height:34px;border-radius:10px;background:#0b5d5b;color:#f6d77a;font-size:1.1rem;cursor:pointer}
+.ord.done div{border-color:#2e9a6d;background:#f1fbf6}
+.hv{margin-bottom:14px;border-radius:18px;border:2px solid #e3d3ad;background:#fff;overflow:hidden}.hv>h3{margin:0;padding:10px 16px;background:linear-gradient(135deg,#6b4c36,#8a6a52);color:#f6d77a;font:700 1.15rem "El Messiri",serif}
+.hq{border-top:1px solid #efe4c8}.hq summary{cursor:pointer;padding:12px 16px;font-weight:700;line-height:1.8;color:#2b1d12}.hq .an{padding:0 16px 14px;line-height:1.95;color:#1f2a44}.hq .an::before{content:"الإجابة النموذجية: ";font-weight:700;color:#0b5d5b}
+.wm{padding:16px 18px;border-radius:18px;background:#fffaf0;border:2px solid #d6b06a;line-height:2;font-family:Amiri,serif;font-size:1.2rem;color:#2b1d12}
+.crit{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:6px}.crit li::before{content:"☑ ";color:#0b5d5b}
+.btn:disabled{opacity:.5;cursor:default}
+.btn:not(.pri):not(.teal){color:#073b3a!important;-webkit-text-fill-color:#073b3a!important;background:#fffdf7}
+.btn.sm{padding:6px 14px}
+@media screen and (min-width:560px) and (max-width:739px){
+.wrap{max-width:1400px;display:grid;grid-template-columns:150px minmax(0,1fr);column-gap:10px;align-items:start}
+.wrap>*{grid-column:2;min-width:0}
+.wrap>.hero,.wrap>.foot{grid-column:1/-1}
+.wrap>.tabsbar{grid-column:1;grid-row:2/span 14;align-self:start;position:relative;flex-direction:column;margin:14px 0 0}
+.wrap>.tabsbar button{flex:none;min-height:46px;text-align:right;padding:0 10px;font-size:.9rem}
+}
+
+/* صفحة ثابتة بارتفاع الإطار: ترويسة + قائمة رأسية ثابتتان، والمحتوى يتمرّر */
+html,body{height:100%;margin:0;overflow:hidden;background:transparent}
+.wrap{box-sizing:border-box;height:100vh;max-width:none!important;margin:0;padding:10px 12px 10px!important;display:grid!important;grid-template-columns:205px minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr);column-gap:14px;align-items:stretch!important;overflow:hidden}
+.wrap>.hero{grid-column:1/-1!important;grid-row:1}
+.wrap>.tabsbar{grid-column:1!important;grid-row:2!important;margin:10px 0 0!important;overflow-y:auto;flex-direction:column;align-self:stretch!important;position:relative}
+.wrap>.tabsbar button{flex:none;min-height:46px;text-align:right;padding:0 14px}
+.wrap>.mainv{grid-column:2!important;grid-row:2;min-width:0;min-height:0;overflow-y:auto;overflow-x:hidden;margin-top:10px;padding:2px 6px 24px 8px;scroll-behavior:smooth;scrollbar-width:thin;scrollbar-color:#c08a1e transparent;overscroll-behavior:contain}
+.mainv .foot{text-align:center;margin:20px 0 0}
+.lhead{margin:0!important;padding:12px 22px!important}
+.lhead h1{font-size:1.55rem!important;margin:4px 0 0!important}
+.lhead h1::after{margin-top:3px!important;height:2px!important}
+.lhead p{margin:4px 0 0!important;font-size:.95rem!important;line-height:1.7!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.lhead .chips{margin-top:6px!important}.lhead .chips span{padding:1px 10px!important;font-size:.78rem!important}
+.lhead .kick{font-size:.78rem!important;padding:2px 10px!important}
+@media screen and (max-width:739px){.wrap{grid-template-columns:150px minmax(0,1fr)!important;column-gap:8px}.wrap>.tabsbar button{font-size:.88rem;padding:0 8px;min-height:42px}.lhead p{display:none}}
+@media screen and (max-width:520px){.wrap{grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto minmax(0,1fr)}.wrap>.tabsbar{grid-row:2!important;flex-direction:row;overflow-x:auto;overflow-y:hidden;margin:6px 0!important}.wrap>.tabsbar button{white-space:nowrap}.wrap>.mainv{grid-column:1!important;grid-row:3}}
+</style></head><body><div class="wrap">
+<header class="hero" style="background:none;box-shadow:none;border:0;padding:0"><div class="lhead"><span class="kick">البكالوريا المصرية · «من روائع الأدب العربي» · نص أدبي تحليلي · دراسة شخصية</span><h1 id="ttl"></h1><p id="intro"></p><div class="chips" id="chips"></div></div></header>
+<div class="tabsbar" role="tablist" id="tabs"></div>
+<main class="mainv" id="mainv"><section class="view" id="v-goals"><h2 class="sec-t">🎯 نواتج التعلّم</h2><div class="goals" id="goals"></div>
+ <h2 class="sec-t" style="margin-top:22px">✍️ الكاتب: عباس محمود العقاد</h2><ul class="pts" id="auth"></ul><div class="quote" id="authform" style="margin-top:14px"></div></section>
+<section class="view" id="v-explain"><h2 class="sec-t">📖 الحكاية محطةً محطة</h2><div class="stations" id="stations"></div><article class="stcard" id="st"></article></section>
+<section class="view" id="v-chars"><h2 class="sec-t">👥 الشخصيات</h2><div class="chars" id="chars"></div></section>
+<section class="view" id="v-values"><h2 class="sec-t">💎 خريطة القيم المستنبطة</h2><div id="mmv"></div><h2 class="sec-t" style="margin-top:28px">🎨 خريطة السمات الفنية</h2><div id="mma"></div></section>
+<section class="view" id="v-vocab"><h2 class="sec-t">📚 المفردات</h2><p class="hint">اضغط البطاقة لترى المعنى</p><div class="vgrid" id="vgrid"></div></section>
+<section class="view" id="v-drill"><h2 class="sec-t">⚖️ أي عنصر من عناصر العبقرية؟</h2><p class="hint">اختر العنصر الذي تعبّر عنه العبارة: قوة الشخصية، أم وضوح المبدأ، أم حضور الضمير؟ ثم اقرأ التعليل.</p><div class="cls" id="cls"></div><div id="clsres" class="quote" style="margin-top:12px;display:none"></div>
+ <h2 class="sec-t" style="margin-top:26px">🧩 رتّب مراحل شخصية عمر</h2><p class="hint">استخدم الأسهم لترتيب مراحل تحليل العقاد لشخصية عمر.</p><div class="ord" id="ord"></div><div style="margin-top:10px"><button class="btn pri" id="ordchk">تحقق من الترتيب</button> <span id="ordmsg" style="font-weight:700"></span></div></section>
+<section class="view" id="v-map"><div id="mapBox"></div></section>
+<section class="view" id="v-harvest"><h2 class="sec-t">🌾 حصاد قراءتي (أسئلة الكتاب بإجابات نموذجية)</h2><p class="hint">فكّر في إجابتك أولًا ثم افتح الإجابة النموذجية.</p><div id="hv"></div>
+ <h2 class="sec-t" style="margin-top:20px">✍️ أطبّق: نموذج كتابة</h2><p style="line-height:1.9;font-weight:700" id="wtask"></p><div class="wm" id="wmodel"></div><ul class="crit" id="crit"></ul></section>
+<section class="view" id="v-quiz"><h2 class="sec-t">✅ اختبر نفسك</h2><div class="nav" id="nav"></div><article class="card" id="card"></article></section>
+<p class="foot">شرح تفاعلي لحكاية «عبقرية عمر» · إعداد المعلم: محمد السيد محمد</p></main></div>
+<script>
+const D={"title": "عبقرية عمر — عباس محمود العقاد", "short": "عبقرية عمر", "kicker": "نص أدبي تحليلي · دراسة شخصية", "authorname": "عباس محمود العقاد", "intro": "لا يسأل العقاد: ماذا فعل عمر؟ بل يسأل: كيف كان عمر؟ وما الذي جعله يفعل ما فعل؟ رحلة إلى سرّ العظمة: كيف يجتمع الحزم والعدل والرحمة في نفس واحدة؟", "pages": [94, 103], "outcomes": ["أتتبّع مراحل شخصية عمر: قوة قبل الإسلام، ثم تحوّل اتجاه القوة نحو الحق.", "أحلّل مفهوم العدل عند عمر وصلته بالضمير والمسؤولية.", "أصف القيادة القريبة من الناس: الدواوين، التفقد، البساطة، الحزم والرحمة.", "أفسّر ما يراه العقاد سرًّا للعبقرية: قوة الشخصية ووضوح المبدأ وحضور الضمير.", "أستنتج القيم: العدل، المسؤولية، التوازن، القدوة، الشورى.", "أوازن بين مفهوم القيادة في «عبقرية عمر» و«وا إسلاماه»."], "author": {"name": "عباس محمود العقاد", "points": ["أديب ومفكر وشاعر مصري، من أعمدة الأدب العربي في القرن العشرين، وُلد في أسوان عام 1889م وتوفي عام 1964م.", "لم ينل من التعليم النظامي إلا الشهادة الابتدائية، فبنى نفسه بالتعلّم الذاتي حتى صار موسوعة؛ وكان يرى القراءة «حياة أكثر من حياة واحدة».", "شارك في تأسيس مدرسة «الديوان» لتجديد الأدب، ودخل السجن دفاعًا عن حريته ومبادئه.", "نال جائزة الدولة التقديرية، ورفض الدكتوراه الفخرية لاعتزازه باسمه وجهده.", "من أعماله سلسلة «العبقريات» ومنها «عبقرية محمد» و«عبقرية عمر»، و«التفكير فريضة إسلامية»."], "form": "«عبقرية عمر» دراسة أدبية تحليلية في سيرة الفاروق عمر بن الخطاب، من سلسلة «العبقريات». فصولها تشمل: تقديم، عبقري، رجل ممتاز إسلامه، عمر والدولة الإسلامية، عمر والحكومة العصرية، عمر والصحابة، ثقافة عمر، عمر في بيته، مفتاح شخصيته، صورة مجملة. والمنهج: لا يكتفي العقاد بسرد التاريخ بل يفهم الإنسان وراء الحدث."}, "explain": [{"ic": "🔍", "title": "لماذا كتب العقاد عن عمر؟", "quote": ["ما الذي جعل عمر يفعل ما فعل؟"], "body": "لم يكن العقاد ممن يكتفون بسرد الوقائع، بل مفكرًا يحاول فهم الإنسان وراء الحدث وسرّ بقاء بعض الشخصيات في التاريخ. يرى أن الأحداث لا تفسّر نفسها وأن فهم التاريخ يكون بفهم طبائع الرجال الذين صنعوه؛ ولذلك لم يسأل: ماذا فعل عمر؟ بل: كيف كان عمر؟ فاقترب من داخله: طريقة تفكيره، والقوة التي تحرك قراراته، والضمير الذي يوجّه سلوكه.", "points": ["الغاية: اكتشاف «سر العظمة».", "العظمة: هل هي في القوة وحدها أم في طريقة استخدامها؟"]}, {"ic": "🌱", "title": "عمر قبل أن يكون عظيمًا", "quote": ["العظمة لا تعني أن يولد الإنسان كاملًا"], "body": "لم يولد عمر عظيمًا كما عرفه الناس، بل نشأ في بيئة تقوم على القوة والهيبة والانتماء للقبيلة، وكان منذ شبابه قوي الشخصية واضح الرأي لا يعرف التردد إذا اقتنع. وهذه القوة نفسها جعلته في البداية يقف موقفًا شديدًا من الدعوة الجديدة؛ إذ لم يكن من طبيعته أن يغيّر رأيه بسهولة أو يتخلى عما يراه صوابًا دون قناعة.", "points": ["العظمة تُبنى بالشجاعة على تغيير النفس.", "القوة الأولى كانت مادة العبقرية لا ضدها."]}, {"ic": "💡", "title": "اللحظة التي تغيّر فيها كل شيء", "quote": ["لم ينتصر العناد بل انتصرت الحقيقة"], "body": "جاءت لحظة قصيرة في ظاهرها لكنها نقطة تحول: لم تكن منصبًا ولا انتصارًا بل فكرة دخلت عقله وقلبه معًا. حين سمع شيئًا من القرآن توقّف، فقد كان فيه صدق وقوة ووضوح جعلته يعيد التفكير في كل ما كان يؤمن به. ولم تمنعه قوته من تغيير موقفه بل كانت هي التي قادته إلى الصواب. وبعد إسلامه لم يفقد قوته بل تغيّر اتجاهها: قوة في نصرة الحق بعد أن كانت في مقاومته.", "points": ["في لحظات الصدق تتحول الحقيقة إلى قوة.", "العبقرية قدرة الإنسان على توجيه نفسه حين يكتشف الصواب."]}, {"ic": "⚖️", "title": "العدل: الصفة التي لخّصت شخصيته", "quote": ["هل كان عمر عادلًا لأنه حاكم، أم حاكمًا لأنه عادل؟"], "body": "إذا ذُكر عمر كفت الناس كلمة واحدة هي العدل، لكن العقاد يتوقف عندها ليفهم معناها: لم يكن العدل حادثة عارضة بل طبيعة راسخة لا تتغير بتغير الظروف، وكان جزءًا من تكوينه قبل الخلافة؛ فلم يكن يرضى أن يرى ظلمًا ويسكت. ولم يقم عدله على القوانين وحدها بل على إحساس داخلي لا يقبل الظلم.", "points": ["العدل طبيعة قبل أن يكون نظامًا.", "لا يتبع الناس بل يتبع ما يراه صوابًا."]}, {"ic": "🏛️", "title": "حين أصبح مسؤولًا: عدل بلا تمييز", "quote": ["الحق لا يتغير بتغير الأشخاص"], "body": "حين تولى الخلافة لم يرَ فيها مكانة يفتخر بها بل مسؤولية ثقيلة عن كل إنسان في دولته؛ فلم يكن يسأل: ماذا أريد؟ بل: ماذا يجب أن يكون؟ وعدله شامل لا يفرّق بين الناس بقوة أو نسب أو مكانة. وفي موقف يكشف ذلك اعتدى ابن أحد الولاة على إنسان ضعيف ظنًّا أن مكانته تحميه، فنظر عمر إلى الفعل لا إلى الاسم وأعاد الحق إلى صاحبه. وكان دائم الخوف من التقصير ويرى أن العدل يحتاج متابعة مستمرة لا قرارات فقط.", "points": ["الضمير يجعل العدل يتحقق لا يُعلَن فقط.", "القانون لا يُطبَّق على الضعيف وحده."]}, {"ic": "🧭", "title": "القائد القريب: إدارة دولة واسعة", "quote": ["القيادة ليست مكانًا بعيدًا بل مسؤولية قريبة"], "body": "اتسعت الدولة في عهد عمر اتساعًا كبيرًا فلم يتعامل معه انتصارًا فقط بل مسؤولية: نظّم شؤون الدولة وأنشأ الدواوين وحدّد نظامًا لإدارة المال، واختار ولاته بعناية وراقب أداءهم. والقيادة عنده لا تقوم على السيطرة بل على الفهم؛ فكان يخرج ليتفقد أحوال الناس ويرى الحياة كما هي لا كما تُعرض عليه. ويمثل إنشاء الدواوين خطوة مبكرة نحو دولة منظمة تعتمد على النظام لا على الاجتهاد الفردي.", "points": ["يرى بنفسه ويسمع بنفسه.", "التقارير وحدها لا تكفي لمعرفة الواقع."]}, {"ic": "🤲", "title": "الحزم والرحمة: بساطة لا تُفقد الهيبة", "quote": ["الحزم يحفظ النظام والرحمة تحفظ إنسانية المجتمع"], "body": "خرج عمر يومًا يتفقد الناس فوجد أسرة تعاني الجوع وأمًّا تُسكت أطفالها بوهم الطعام، فلم يكتفِ بالأمر والتوجيه بل حمل بنفسه ما يسد حاجتهم وشارك في إعداد الطعام. وكان حازمًا في الحق رحيمًا بالناس، ويرى العقاد أن الجمع بينهما من أهم أسرار القيادة. وظل يعيش بسيطًا رغم اتساع الدولة، فزادت البساطة هيبته لأن الناس رأوا فيه صدقًا لا صورة حاكم.", "points": ["القائد الناجح يعرف متى يكون حازمًا ومتى رحيمًا.", "قيمة القائد بما يقدمه من عدل وخدمة لا بما يملك."]}, {"ic": "🧩", "title": "سر العبقرية: ثلاثة عناصر وتوازن", "quote": ["قوة الشخصية، ووضوح المبدأ، وحضور الضمير"], "body": "يرى العقاد أن العبقرية ليست ذكاءً وحده ولا قوة وحدها بل تكامل: العقل والإرادة والضمير. فعمر قوي لا يعرف التردد إذا تبين الحق، لكنها قوة لا عناد فيها فهو مستعد لتغيير رأيه؛ وعقله يستشير غيره لأن الرأي الواحد قد يخطئ؛ وضميره يشعر أن كل قرار سيُحاسَب عليه. ولو غلبت القوة وحدها لصارت قسوة، ولو غلبت الرحمة وحدها لصارت ضعفًا. وبقي أثره لأنه استعمل قوته في خدمة الحق وجعل السلطة وسيلة للعدل. فعدله لم يكن شعارًا بل سلوكًا يوميًّا.", "points": ["التوازن بين الصفات هو السر.", "ينتهي الحديث عن عمر ويبدأ السؤال: كيف نكون عادلين؟"]}], "chars": [{"ic": "🦁", "name": "عمر بن الخطاب", "role": "الفاروق: القوة التي تخدم الحق", "t": "قوي الشخصية واضح المبدأ، يغيّر اتجاه قوته حين يعرف الحق، عادل بلا تمييز، قريب من الناس، حازم رحيم، بسيط الحياة.", "e": "«لم يكن ضعيفًا فيضل بل كان قويًّا فيرجع إلى الصواب»."}, {"ic": "✍️", "name": "العقاد (الكاتب المحلل)", "role": "المفكر الباحث عن سر العظمة", "t": "لا يسرد الوقائع بل يسأل عن الإنسان وراء الحدث، ويرى أن فهم التاريخ بفهم طبائع الرجال.", "e": "«ما الذي جعل عمر يفعل ما فعل؟»"}, {"ic": "🧑‍🦯", "name": "الضعيف المعتدى عليه", "role": "ميزان العدل", "t": "إنسان ضعيف اعتدى عليه ابن أحد الولاة؛ بموقفه يتحقق أن العدل لا يخضع لقوة ولا سلطة.", "e": "«أعاد الحق إلى صاحبه»."}, {"ic": "👪", "name": "الأسرة الجائعة", "role": "ميزان الرحمة", "t": "أم تُسكت أطفالها بوهم الطعام، فتكشف حمل عمر بنفسه ما يسد حاجتهم.", "e": "«شارك في إعداد الطعام لهم»."}, {"ic": "🏛️", "name": "الولاة", "role": "اختبار المحاسبة", "t": "يختارهم عمر بعناية ويراقب أداءهم، ولا يسمح لأحد منهم أن يستغل سلطته.", "e": "«مسؤول عن أفعالهم كما هو مسؤول عن أفعاله»."}], "values": [{"ic": "⚖️", "t": "العدل أساس الحكم", "x": "عدل شامل لا يتغير بتغير الأشخاص أو الظروف.", "s": "«نظر إلى الفعل لا إلى اسم الفاعل»"}, {"ic": "🛡️", "t": "قوة المبدأ", "x": "التمسك بما يراه صوابًا لا خوفًا من الناس ولا طمعًا في رضاهم.", "s": "«لم يكن يتبع الناس بل يتبع ما يراه صوابًا»"}, {"ic": "📋", "t": "المسؤولية في القيادة", "x": "الحكم مسؤولية ثقيلة عن كل إنسان لا مكانة يُفتخر بها.", "s": "«ماذا يجب أن يكون؟»"}, {"ic": "💞", "t": "التوازن بين الحزم والرحمة", "x": "الحزم يحفظ النظام والرحمة تحفظ إنسانية المجتمع.", "s": "«حازمًا في الحق رحيمًا بالناس»"}, {"ic": "🗣️", "t": "الشورى وفتح العقل", "x": "الرأي الواحد قد يخطئ والمشاورة تقود إلى الصواب.", "s": "«يستشير من حوله»"}, {"ic": "🌟", "t": "القدوة", "x": "عظيم لا لمنصبه بل لشخصيته؛ نموذج يُحتذى في كل زمان.", "s": "«عاش العدل ولم يكتفِ بقوله»"}], "arts": [{"t": "الدراسة الأدبية التحليلية", "x": "لا سرد خطي للحياة بل غوص في الشخصية وتفسير دوافعها: «كيف كان عمر؟»"}, {"t": "أسلوب السؤال والاستنتاج", "x": "يبدأ بسؤال يشغل القارئ ثم يقوده إلى الخلاصة: هل كان عادلًا لأنه حاكم أم حاكمًا لأنه عادل؟"}, {"t": "التقسيم إلى عناصر واضحة", "x": "قوة الشخصية، وضوح المبدأ، حضور الضمير: ثلاثة أركان ثم تفصيل وتوازن."}, {"t": "المواقف الشاهدة", "x": "يدعّم الفكرة بمواقف: ابن الوالي المعتدي، والأسرة الجائعة."}, {"t": "اللغة الفكرية الرصينة والمقابلة", "x": "جمل متوازنة ومقابلات: الحزم/الرحمة، القوة/القسوة، الرحمة/الضعف."}], "vocab": [{"w": "العبقرية", "m": "تكامل نادر في الصفات يجعل صاحبه متميزًا."}, {"w": "الفاروق", "m": "لقب عمر لأنه فرّق بين الحق والباطل."}, {"w": "الدواوين", "m": "سجلات ومؤسسات تنظّم شؤون الدولة والمال والجند."}, {"w": "الولاة", "m": "من يعيّنهم الحاكم لإدارة الأقاليم."}, {"w": "الضمير", "m": "الإحساس الداخلي الذي يحاسب الإنسان على فعله."}, {"w": "الحزم", "m": "الجدّ في الأمر وعدم التهاون فيه."}, {"w": "التفقد", "m": "تتبّع الأحوال وتعرّفها بالنظر المباشر."}, {"w": "التعلم الذاتي", "m": "أن يتعلم الإنسان بنفسه دون مدرسة نظامية."}, {"w": "الديوان", "m": "مدرسة أدبية تجديدية شارك العقاد في تأسيسها."}, {"w": "المبدأ", "m": "قاعدة ثابتة يلتزم بها الإنسان في سلوكه."}], "cls": {"t": "أي عنصر من عناصر العبقرية؟", "h": "اختر العنصر الذي تعبّر عنه العبارة: قوة الشخصية، أم وضوح المبدأ، أم حضور الضمير؟ ثم اقرأ التعليل.", "ch": ["قوة الشخصية", "وضوح المبدأ", "حضور الضمير"], "q": "أي عنصر تمثّله هذه العبارة؟"}, "classify": [{"s": "لم يكن يعرف التردد إذا تبين له الحق.", "c": 0, "w": "حسم وقوة إرادة."}, {"s": "نظر إلى الفعل لا إلى مكانة الفاعل وأعاد الحق إلى صاحبه.", "c": 1, "w": "مبدأ ثابت: الناس سواء أمام الحق."}, {"s": "كان دائم الخوف من التقصير ويشعر أن كل ظلم يقع في دولته هو مسؤول عنه.", "c": 2, "w": "ضمير حي يحاسبه."}, {"s": "لم يكن يتراجع خوفًا من الناس.", "c": 0, "w": "قوة شخصية لا يخيفها الناس."}, {"s": "لم يكن عدله قائمًا على القوانين وحدها بل على إحساس داخلي لا يقبل الظلم.", "c": 2, "w": "الضمير مصدر العدل."}, {"s": "كان لا يتبع الناس بل يتبع ما يراه صوابًا.", "c": 1, "w": "وضوح المبدأ."}, {"s": "كان يشعر أن كل قرار يتخذه سيحاسب عليه.", "c": 2, "w": "حضور الضمير."}, {"s": "كان يقول لا تمييز بين قوي وضعيف أمام الحق.", "c": 1, "w": "مبدأ المساواة أمام العدل."}], "ordt": {"t": "رتّب مراحل شخصية عمر", "h": "استخدم الأسهم لترتيب مراحل تحليل العقاد لشخصية عمر.", "ok": "✅ ترتيب صحيح: قوة قبل الإسلام، فلحظة التحول، فالعدل، فالقيادة بحزم ورحمة، فسر العبقرية.", "bad": "❌ حاول مرة أخرى: ابدأ بما قبل الإسلام وانتهِ بسر العبقرية.", "perm": [2, 4, 0, 3, 1]}, "order": ["قوة الشخصية قبل أن يكون عظيمًا", "لحظة التحول وسماع القرآن", "العدل صفة تلخّص شخصيته", "قيادة بحزم ورحمة وبساطة", "سر العبقرية: توازن القوة والمبدأ والضمير"], "map": {"root": "عبقرية\nعمر", "cards": [{"t": "الكتاب والكاتب", "n": "✍️", "rows": [["دراسة أدبية تحليلية للعقاد", ""], ["من سلسلة «العبقريات»", ""], ["الغاية: سر العظمة", ""]]}, {"t": "التحول", "n": "🔄", "rows": [["قوة قبل الإسلام", ""], ["لحظة سماع القرآن", ""], ["قوة في نصرة الحق", ""]]}, {"t": "العدل", "n": "⚖️", "rows": [["طبيعة راسخة", ""], ["بلا تمييز", ""], ["مسنود بالضمير", ""]]}, {"t": "القيادة", "n": "🧭", "rows": [["الدواوين وإدارة المال", ""], ["التفقد بنفسه", ""], ["حزم ورحمة وبساطة", ""]]}, {"t": "سر العبقرية", "n": "🧩", "rows": [["قوة الشخصية", ""], ["وضوح المبدأ", ""], ["حضور الضمير", ""]]}, {"t": "الفن", "n": "🎨", "rows": [["الدراسة التحليلية", ""], ["السؤال والاستنتاج", ""], ["المواقف الشاهدة", ""]]}]}, "harvest": [{"g": "أولًا: أفكّر", "qs": [{"q": "تتبّع ملامح شخصية عمر كما ظهرت في النص: ما الصفات الواضحة؟ وكيف انعكست على الحكم والتعامل مع الناس؟", "a": "قوة الشخصية ووضوح المبدأ وحضور الضمير. وانعكست في عدل بلا تمييز ومحاسبة الولاة، وفي تفقد أحوال الناس وإنشاء الدواوين، وفي الجمع بين الحزم والرحمة والعيش ببساطة تزيد الهيبة."}]}, {"g": "ثانيًا: أتأمل", "qs": [{"q": "كيف تكون القوة وسيلة للعدل لا أداة للظلم؟ وما الذي يجعل الإنسان حازمًا وعادلًا معًا؟", "a": "إذا كانت القوة مرتبطة بالبحث عن الصواب والضمير والمسؤولية لا بالهوى والعناد. ويجمع الإنسان بين الحزم والعدل حين يثبت على مبدأ واضح ويستشير ويراجع نفسه ويرحم الضعيف."}]}, {"g": "ثالثًا: أناقش", "qs": [{"q": "هل يعتمد العدل على القوانين وحدها أم على شخصية من يطبقها أيضًا؟", "a": "رأي نموذجي: القوانين ضرورية لكنها لا تكفي؛ فالعدل عند عمر قام على إحساس داخلي لا يقبل الظلم. القانون يحتاج مطبِّقًا عادلًا ذا ضمير وإلا صار حبرًا على ورق."}]}, {"g": "رابعًا: أوظّف", "qs": [{"q": "وازن بين «وا إسلاماه» و«عبقرية عمر» من حيث مفهوم القيادة وسمات القائد.", "a": "في «وا إسلاماه» تتشكل القيادة بالقرار والفعل في مواجهة الخطر، ويتحول الخوف إلى إرادة جماعية؛ وفي «عبقرية عمر» القيادة عدل ومسؤولية وقرب من الناس وتوازن بين الحزم والرحمة. ويتفق القائدان في الثبات على المبدأ والخضوع للحق وتحمل المسؤولية ومشاركة الناس. ويختلف التركيز: قطز قائد أزمة وعمر قائد دولة."}]}], "write_model": {"task": "اكتب فقرة (60–80 كلمة) تبيّن فيها كيف تكون عادلًا في موقف يومي (في الفصل أو البيت أو الفريق) مستلهمًا شخصية عمر.", "text": "في فريق المدرسة اتفق زملائي على تفضيل صديقنا في اختيار المهام، فرفضت وقلت: الحق لا يتغير بتغير الأشخاص. وزعت المهام بحسب القدرة، واستمعت إلى رأي الجميع قبل القرار، وراجعت نفسي حين تبين لي خطأ. فالعدل ليس شعارًا نقوله بل سلوك نعيشه، يبدأ من ضمير يحاسبنا قبل أن يحاسبنا أحد.", "criteria": ["أذكر موقفًا يوميًّا واضحًا.", "أوظّف فكرة من النص (الضمير أو عدم التمييز).", "أبيّن سلوكًا عمليًّا.", "أختم بحكمة موجزة."]}, "key": "العظمة ليست في المنصب بل في الشخصية: قوة تخدم الحق، ومبدأ واضح، وضمير حيّ، وتوازن بين الحزم والرحمة.", "quiz": [{"q": "ما السؤال الذي طرحه العقاد عن عمر؟", "o": ["ما الذي جعله يفعل ما فعل؟", "كم عدد الفتوحات؟", "من أين جاء؟", "متى وُلد؟"], "w": "لم يسأل ماذا فعل بل كيف كان، ليفهم السر."}, {"q": "كيف كانت قوة عمر قبل الإسلام؟", "o": ["قوة شخصية جعلته شديدًا لا يغيّر رأيه بسهولة", "ضعف وتردد", "غياب الرأي", "خوف من القبيلة"], "w": "ثم تغيّر اتجاه القوة لا مقدارها."}, {"q": "ما سبب تحوّله بحسب النص؟", "o": ["سماعه شيئًا من القرآن وتوقفه أمام صدقه ووضوحه", "طمعه في الحكم", "ضغط الناس", "حادثة قتال"], "w": "انتصرت الحقيقة لا العناد."}, {"q": "ماذا تغيّر في قوة عمر بعد إسلامه؟", "o": ["اتجاهها إلى نصرة الحق", "قلّت", "اختفت", "صارت ضعفًا"], "w": "لم يفقد قوته بل وجّهها."}, {"q": "ما الذي يميز عدله؟", "o": ["أنه شامل لا يتغير بتغير الأشخاص ومصدره إحساس داخلي", "أنه يعتمد على المال", "أنه خاص بقبيلته", "أنه يتبع الأقوياء"], "w": "لم يقم على القوانين وحدها."}, {"q": "ماذا فعل مع ابن الوالي المعتدي؟", "o": ["نظر إلى الفعل لا الاسم وأعاد الحق إلى صاحبه", "عفا عنه لمكانة أبيه", "أخفى القضية", "عاقب الضعيف"], "w": "رسالة: الحق لا يتغير بتغير الأشخاص."}, {"q": "ما معنى «الدواوين» في إدارة عمر؟", "o": ["نظام منظم لإدارة المال وشؤون الدولة", "قصور الولاة", "ساحات القتال", "مدارس"], "w": "خطوة مبكرة نحو دولة منظمة."}, {"q": "ماذا يدل موقف الأسرة الجائعة؟", "o": ["جمعه بين المسؤولية والرحمة والعمل بنفسه", "ضعفه", "حبه للظهور", "تهاونه"], "w": "حمل بنفسه ما يسد حاجتهم وشارك في إعداد الطعام."}, {"q": "ما العناصر الثلاثة لعبقرية عمر عند العقاد؟", "o": ["قوة الشخصية ووضوح المبدأ وحضور الضمير", "المال والجاه والنسب", "الذكاء والحظ والسلاح", "الصبر والهدوء والكرم"], "w": "وإذا غاب أحدها اختل الميزان."}, {"q": "لماذا بقي أثر عمر؟", "o": ["لأنه جعل السلطة وسيلة للعدل وعاش عدله سلوكًا يوميًّا", "لاتساع دولته فقط", "لكثرة الجيوش", "لمنصبه"], "w": "عظمته في شخصيته لا في منصبه."}], "quizR": [{"q": "ما السؤال الذي طرحه العقاد عن عمر؟", "options": ["من أين جاء؟", "متى وُلد؟", "كم عدد الفتوحات؟", "ما الذي جعله يفعل ما فعل؟"], "correct": 3, "why": "لم يسأل ماذا فعل بل كيف كان، ليفهم السر."}, {"q": "كيف كانت قوة عمر قبل الإسلام؟", "options": ["قوة شخصية جعلته شديدًا لا يغيّر رأيه بسهولة", "خوف من القبيلة", "غياب الرأي", "ضعف وتردد"], "correct": 0, "why": "ثم تغيّر اتجاه القوة لا مقدارها."}, {"q": "ما سبب تحوّله بحسب النص؟", "options": ["سماعه شيئًا من القرآن وتوقفه أمام صدقه ووضوحه", "طمعه في الحكم", "ضغط الناس", "حادثة قتال"], "correct": 0, "why": "انتصرت الحقيقة لا العناد."}, {"q": "ماذا تغيّر في قوة عمر بعد إسلامه؟", "options": ["صارت ضعفًا", "اختفت", "اتجاهها إلى نصرة الحق", "قلّت"], "correct": 2, "why": "لم يفقد قوته بل وجّهها."}, {"q": "ما الذي يميز عدله؟", "options": ["أنه خاص بقبيلته", "أنه يتبع الأقوياء", "أنه يعتمد على المال", "أنه شامل لا يتغير بتغير الأشخاص ومصدره إحساس داخلي"], "correct": 3, "why": "لم يقم على القوانين وحدها."}, {"q": "ماذا فعل مع ابن الوالي المعتدي؟", "options": ["أخفى القضية", "عفا عنه لمكانة أبيه", "نظر إلى الفعل لا الاسم وأعاد الحق إلى صاحبه", "عاقب الضعيف"], "correct": 2, "why": "رسالة: الحق لا يتغير بتغير الأشخاص."}, {"q": "ما معنى «الدواوين» في إدارة عمر؟", "options": ["مدارس", "قصور الولاة", "نظام منظم لإدارة المال وشؤون الدولة", "ساحات القتال"], "correct": 2, "why": "خطوة مبكرة نحو دولة منظمة."}, {"q": "ماذا يدل موقف الأسرة الجائعة؟", "options": ["جمعه بين المسؤولية والرحمة والعمل بنفسه", "تهاونه", "ضعفه", "حبه للظهور"], "correct": 0, "why": "حمل بنفسه ما يسد حاجتهم وشارك في إعداد الطعام."}, {"q": "ما العناصر الثلاثة لعبقرية عمر عند العقاد؟", "options": ["المال والجاه والنسب", "قوة الشخصية ووضوح المبدأ وحضور الضمير", "الذكاء والحظ والسلاح", "الصبر والهدوء والكرم"], "correct": 1, "why": "وإذا غاب أحدها اختل الميزان."}, {"q": "لماذا بقي أثر عمر؟", "options": ["لمنصبه", "لاتساع دولته فقط", "لأنه جعل السلطة وسيلة للعدل وعاش عدله سلوكًا يوميًّا", "لكثرة الجيوش"], "correct": 2, "why": "عظمته في شخصيته لا في منصبه."}]};const L=['أ','ب','ج','د'];
+const AR=['١','٢','٣','٤','٥','٦','٧','٨','٩','١٠','١١','١٢'];
+function mmCard(c,n,side){return '<section class="mm-card k'+(n%8+1)+'" data-side="'+side+'"><h4><span class="mm-n">'+AR[n]+'</span>'+c.t+'<span class="mm-ic">'+(c.n?'<small style="font-size:.7rem;opacity:.85">'+c.n+'</small>':'')+'</span></h4><div class="mm-body">'+c.rows.map(r=>'<div class="mm-row"><div class="mm-l"><span>'+r[0]+'</span></div>'+(r[1]?'<span class="mm-e">'+r[1]+'</span>':'')+'</div>').join('')+'</div></section>';}
+const ROOT='<svg viewBox="0 0 230 230" aria-hidden="true"><defs><radialGradient id="rg" cx="40%" cy="30%"><stop offset="0" stop-color="#17908a"/><stop offset="1" stop-color="#063534"/></radialGradient><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8dc8e"/><stop offset=".5" stop-color="#c08a1e"/><stop offset="1" stop-color="#f3cf74"/></linearGradient></defs><g transform="translate(115 115)"><rect x="-86" y="-86" width="172" height="172" rx="14" fill="url(#rg)" stroke="url(#gg)" stroke-width="5"/><rect x="-86" y="-86" width="172" height="172" rx="14" transform="rotate(45)" fill="url(#rg)" stroke="url(#gg)" stroke-width="5"/><circle r="76" fill="url(#rg)" stroke="url(#gg)" stroke-width="2"/><circle r="70" fill="none" stroke="rgba(248,220,142,.45)" stroke-dasharray="2 5"/></g></svg>';
+function oneMap(s,m,k){const cs=m.cards,rest=cs.slice(2),pairs=[];for(let i=0;i+1<rest.length;i+=2)pairs.push([rest[i],rest[i+1]]);const odd=rest.length%2?rest[rest.length-1]:null;
+ let h='<div class="mm" data-k="'+k+'"'+(k?' style="margin-top:22px"':'')+'><svg class="mm-links" width="100%" height="100%"></svg><div class="mm-ttl"><small>'+(m.kicker||('مراجعة الامتحان · مهارات '+(s.qnum||'')))+'</small><b>'+(m.title||(s.icon+' '+s.title))+'</b></div><div class="mm-grid">';
+ h+=mmCard(cs[0],0,'r')+'<div class="mm-ctr mm-ctr1"><div class="mm-root">'+ROOT+'<div class="mm-rt"><b>'+m.root.replace(/\n/g,'<br>')+'</b><span>'+(m.sub||'')+'</span></div></div></div>'+(cs[1]?mmCard(cs[1],1,'l'):'<div></div>');
+ pairs.forEach((p,i)=>{h+=mmCard(p[0],cs.indexOf(p[0]),'r')+'<div class="mm-ctr">'+(i===0&&odd?mmCard(odd,cs.indexOf(odd),'c'):'')+'</div>'+mmCard(p[1],cs.indexOf(p[1]),'l');});
+ if(!pairs.length&&odd)h+='<div></div><div class="mm-ctr">'+mmCard(odd,cs.indexOf(odd),'c')+'</div><div></div>';
+ h+='</div><div class="mm-key">🔑 <em>تذكّر:</em> '+(m.key||'اقرأ السؤال جيدًا، وحدّد المهارة التي يقيسها، ثم طبّق خطواتها كما في الخريطة.')+'</div></div>';return h;}
+function links(){document.querySelectorAll('#mapBox .mm').forEach(mm=>{const svg=mm.querySelector('.mm-links'),K=mm.dataset.k;
+ if(getComputedStyle(mm.querySelector('.mm-grid')).gridTemplateColumns.split(' ').length<3){svg.innerHTML='';return;}
+ const R=mm.getBoundingClientRect(),rr=mm.querySelector('.mm-root').getBoundingClientRect(),cx=rr.left+rr.width/2-R.left,cy=rr.top+rr.height/2-R.top;let d='<defs>',o='';
+ mm.querySelectorAll('.mm-card').forEach((c,i)=>{const b=c.getBoundingClientRect(),col=getComputedStyle(c).getPropertyValue('--c').trim(),sd=c.dataset.side;
+  if(sd==='c'){const x=b.left+b.width/2-R.left,y=b.top-R.top;o+='<path d="M'+(cx-8)+' '+(cy+92)+' L'+(cx+8)+' '+(cy+92)+' L'+(x+2)+' '+y+' L'+(x-2)+' '+y+'Z" fill="'+col+'" opacity=".8"/>';return;}
+  const r=sd==='r',x=(r?b.left:b.right)-R.left,y=b.top-R.top+22,sx=cx+(r?88:-88),sy=cy+(y-cy)*.12,mx=(sx+x)/2;
+  d+='<linearGradient id="mg'+K+'_'+i+'" x1="'+sx+'" y1="0" x2="'+x+'" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#c08a1e"/><stop offset="1" stop-color="'+col+'"/></linearGradient>';
+  o+='<path d="M'+sx+' '+(sy-9)+' C'+mx+' '+(sy-9)+', '+mx+' '+(y-2)+', '+x+' '+(y-2)+' L'+x+' '+(y+2)+' C'+mx+' '+(y+2)+', '+mx+' '+(sy+9)+', '+sx+' '+(sy+9)+'Z" fill="url(#mg'+K+'_'+i+')" opacity=".9"/><circle cx="'+x+'" cy="'+y+'" r="6" fill="#fff" stroke="'+col+'" stroke-width="3"/>';});
+ svg.innerHTML=d+'</defs>'+o;});}
+
+document.getElementById('ttl').textContent=D.title;document.getElementById('intro').textContent=D.intro;
+document.getElementById('chips').innerHTML=['📖 صفحات الكتاب '+D.pages[0]+'–'+D.pages[1],'🎯 '+D.outcomes.length+' نواتج','📍 '+D.explain.length+' محطات','👥 '+D.chars.length+' شخصيات','✅ '+D.quizR.length+' سؤالًا'].map(x=>'<span>'+x+'</span>').join('');
+const V=[['goals','🎯 الأهداف والكاتب'],['explain','📖 الحكاية'],['chars','👥 الشخصيات'],['values','💎 القيم والفن'],['vocab','📚 المفردات'],['drill','🧩 تدريبات'],['map','🧠 الخريطة الذهنية'],['harvest','🌾 حصاد قراءتي'],['quiz','✅ اختبر نفسك']];
+const tabs=document.getElementById('tabs');tabs.innerHTML=V.map(v=>'<button role="tab" data-v="'+v[0]+'">'+v[1]+'</button>').join('');
+function show(v){V.forEach(x=>document.getElementById('v-'+x[0]).classList.toggle('on',x[0]===v));[...tabs.children].forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));if(v==='map')drawM();if(v==='values')setTimeout(gvDraw,60);document.getElementById('mainv').scrollTop=0;}
+[...tabs.children].forEach(b=>b.onclick=()=>show(b.dataset.v));
+document.getElementById('goals').innerHTML=D.outcomes.map((o,i)=>'<div class="goal"><b>'+AR[i]+'</b><span>'+o+'</span></div>').join('');
+document.getElementById('auth').innerHTML=D.author.points.map(x=>'<li>'+x+'</li>').join('');document.getElementById('authform').textContent=D.author.form;
+let si=0;function drawSt(){const st=document.getElementById('stations');st.innerHTML=D.explain.map((e,i)=>'<button aria-pressed="'+(i===si)+'"><i>'+e.ic+'</i>'+e.title+'</button>').join('');[...st.children].forEach((b,i)=>b.onclick=()=>{si=i;drawSt()});
+ const e=D.explain[si];document.getElementById('st').innerHTML='<header><small>المحطة '+(si+1)+' من '+D.explain.length+'</small><h3>'+e.ic+' '+e.title+'</h3></header><div class="bd">'+(e.quote&&e.quote.length?'<div class="quote">«'+e.quote.join('<br>')+'»</div>':'')+'<p style="margin:0">'+e.body+'</p>'+(e.points?'<p style="margin:14px 0 0;font-weight:700;color:#0b5d5b">🔎 ماذا نفهم؟</p><ul class="pts">'+e.points.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'')+'<div class="stnav"><button class="btn" '+(si?'':'disabled')+' onclick="si--;drawSt()">→ السابقة</button><button class="btn pri" '+(si<D.explain.length-1?'':'disabled')+' onclick="si++;drawSt()">التالية ←</button></div></div>';}
+drawSt();
+document.getElementById('chars').innerHTML=D.chars.map(c=>'<article class="chc"><header><i>'+c.ic+'</i><div><b>'+c.name+'</b><small>'+c.role+'</small></div></header><div class="bd"><p>'+c.t+'</p><div class="ev">'+c.e+'</div></div></article>').join('');
+function gvb(id,center,items,tone){const el=document.getElementById(id);el.className='gv '+tone;el.innerHTML='<svg class="gv-l" aria-hidden="true"></svg><div class="gv-c">'+center+'</div><div class="gv-b">'+items.map(v=>'<div class="gv-n" tabindex="0"><b>'+(v.ic?v.ic+' ':'')+v.t+'</b><p>'+v.x+'</p>'+(v.s?'<small>الشاهد: '+v.s+'</small>':'')+'</div>').join('')+'</div>';}
+function gvDraw(){document.querySelectorAll('.gv').forEach(el=>{const sv=el.querySelector('.gv-l'),c=el.querySelector('.gv-c');if(!sv||!c||!el.offsetWidth)return;const R=el.getBoundingClientRect(),C=c.getBoundingClientRect();const x1=C.left-R.left,y1=C.top-R.top+C.height/2;let h='';el.querySelectorAll('.gv-n').forEach(n=>{const N=n.getBoundingClientRect();const x2=N.right-R.left,y2=N.top-R.top+N.height/2,xm=(x1+x2)/2;h+='<path d="M'+x1+' '+y1+' C'+xm+' '+y1+','+xm+' '+y2+','+x2+' '+y2+'" />';});sv.setAttribute('width',R.width);sv.setAttribute('height',R.height);sv.innerHTML=h;});}
+gvb('mmv','💎<br>القيم',D.values,'gv-v');gvb('mma','🎨<br>السمات الفنية',D.arts,'gv-a');
+window.addEventListener('resize',gvDraw);
+document.getElementById('vgrid').innerHTML=D.vocab.map(v=>'<div class="vc" onclick="this.classList.toggle(\'flip\')"><div><div class="f">'+v.w+'</div><div class="b">'+v.m+'</div></div></div>').join('');
+const CN=D.cls.ch;let cs=D.classify.map(x=>({...x,p:null}));
+function drawCls(){document.getElementById('cls').innerHTML=cs.map((x,i)=>'<div class="clsq'+(x.p==null?'':x.p===x.c?' ok':' no')+'"><div class="ct"><b>'+(i+1)+'</b><span>'+D.cls.q+'</span></div><div class="qt">'+x.s+'</div><select class="sel" data-i="'+i+'" aria-label="اختر التصنيف" '+(x.p!=null?'disabled':'')+'><option value="" disabled '+(x.p==null?'selected':'')+'>اختر التصنيف ▾</option>'+CN.map((n,j)=>'<option value="'+j+'"'+(x.p===j?' selected':'')+'>'+n+'</option>').join('')+'</select>'+(x.p!=null?'<div class="why">'+(x.p===x.c?'✅ أحسنت. ':'❌ الصحيح: <b>'+CN[x.c]+'</b>. ')+x.w+'</div>':'')+'</div>').join('');
+ document.querySelectorAll('#cls select').forEach(b=>b.onchange=()=>{cs[+b.dataset.i].p=+b.value;drawCls()});
+ const done=cs.filter(x=>x.p!=null).length,ok=cs.filter(x=>x.p===x.c).length,r=document.getElementById('clsres');r.style.display=done===cs.length?'block':'none';r.textContent='نتيجتك: '+ok+' من '+cs.length+(ok===cs.length?' — ممتاز! ميّزت بين الوثيقة والشهادة والأسطورة.':' — راجع تعليلات ما أخطأت فيه.');}
+drawCls();
+let od=D.order.map((t,i)=>({t,i}));const rr=D.ordt.perm;od=rr.map(i=>od[i]);
+function drawOrd(c){document.getElementById('ord').className='ord'+(c?' done':'');document.getElementById('ord').innerHTML=od.map((o,k)=>'<div><b>'+(k+1)+'</b><span>'+o.t+'</span><button data-k="'+k+'" data-d="-1">▲</button><button data-k="'+k+'" data-d="1">▼</button></div>').join('');
+ document.querySelectorAll('#ord button').forEach(b=>b.onclick=()=>{const k=+b.dataset.k,d=+b.dataset.d;if(k+d<0||k+d>=od.length)return;[od[k],od[k+d]]=[od[k+d],od[k]];document.getElementById('ordmsg').textContent='';drawOrd(false)});}
+drawOrd(false);
+document.getElementById('ordchk').onclick=()=>{const ok=od.every((o,k)=>o.i===k);document.getElementById('ordmsg').textContent=ok?D.ordt.ok:D.ordt.bad;drawOrd(ok);};
+function drawM(){const m={root:D.map.root,sub:D.authorname,kicker:'الخريطة الذهنية للحكاية',title:'🧠 '+D.title,cards:D.map.cards,key:D.key};
+ document.getElementById('mapBox').innerHTML=oneMap({qnum:'',icon:'🧠',title:D.title},m,0);requestAnimationFrame(links);}
+addEventListener('resize',()=>requestAnimationFrame(links));
+document.getElementById('hv').innerHTML=D.harvest.map(g=>'<div class="hv"><h3>'+g.g+'</h3>'+g.qs.map(q=>'<details class="hq"><summary>'+q.q+'</summary><div class="an">'+q.a+'</div></details>').join('')+'</div>').join('');
+document.getElementById('wtask').textContent=D.write_model.task;document.getElementById('wmodel').textContent=D.write_model.text;document.getElementById('crit').innerHTML='<li style="font-weight:700;list-style:none">معايير الجودة:</li>'+D.write_model.criteria.map(c=>'<li>'+c+'</li>').join('');
+const Q=D.quizR.map(q=>({...q,pick:null}));let cur=0;
+function drawQ(){const nav=document.getElementById('nav');nav.innerHTML=Q.map((q,i)=>'<button class="'+(i===cur?'cur ':'')+(q.pick==null?'':q.pick===q.correct?'ok':'no')+'">'+(i+1)+'</button>').join('');[...nav.children].forEach((b,i)=>b.onclick=()=>{cur=i;drawQ()});
+ const q=Q[cur];let h='<div class="ctop"><div class="meta"><b>'+(cur+1)+'</b><span>اختيار من متعدد</span></div></div><div class="qtext">'+q.q+'</div><p class="ask">اختر الإجابة الصحيحة:</p><div class="opts">'+q.options.map((o,j)=>'<button class="opt'+(q.pick!=null?(j===q.correct?' right':j===q.pick?' wrong':''):'')+'" data-j="'+j+'" '+(q.pick!=null?'disabled':'')+'><span class="l">'+L[j]+'</span><span>'+o+'</span></button>').join('')+'</div>';
+ if(q.pick!=null)h+='<div class="fb on">'+(q.pick===q.correct?'✅ <b>أحسنت.</b> ':'❌ <b>الصحيح: '+L[q.correct]+'.</b> ')+q.why+'</div>';
+ const c=document.getElementById('card');c.innerHTML=h;c.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{q.pick=+b.dataset.j;drawQ()});}
+drawQ();show('goals');
+</script></body></html>
