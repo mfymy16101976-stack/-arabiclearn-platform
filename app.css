@@ -1320,6 +1320,9 @@
   .min-h-40 {
     min-height: calc(var(--spacing) * 40);
   }
+  .min-h-56 {
+    min-height: calc(var(--spacing) * 56);
+  }
   .min-h-\[11rem\] {
     min-height: 11rem;
   }
@@ -7768,17 +7771,8 @@
     -webkit-user-select: text;
     user-select: text;
   }
-  .\[backface-visibility\:hidden\] {
-    backface-visibility: hidden;
-  }
   .\[image-rendering\:auto\] {
     image-rendering: auto;
-  }
-  .\[perspective\:1000px\] {
-    perspective: 1000px;
-  }
-  .\[transform-style\:preserve-3d\] {
-    transform-style: preserve-3d;
   }
   .group-focus-within\/menu-item\:opacity-100:is(:where(.group\/menu-item):focus-within *) {
     opacity: 100%;
