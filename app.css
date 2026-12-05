@@ -37659,6 +37659,44 @@ html body .lib-book-on .lx-lesson [data-testid]:has(>[data-lib-hidden])>* {
   background: #c08a1e;
   border-radius: 8px;
 }
+.lib-toc__grid {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  gap: 16px !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  padding: 6px 4px 22px;
+  scrollbar-width: auto;
+  scrollbar-color: #c08a1e #f3ecd9;
+}
+.lib-toc__grid>.lib-toc__card {
+  flex: 0 0 min(340px,84vw);
+  scroll-snap-align: start;
+}
+.lib-toc__grid::-webkit-scrollbar {
+  height: 10px;
+}
+.lib-toc__grid::-webkit-scrollbar-track {
+  background: #f3ecd9;
+  border-radius: 8px;
+}
+.lib-toc__grid::-webkit-scrollbar-thumb {
+  background: #c08a1e;
+  border-radius: 8px;
+}
+.lib-toc__lessons {
+  touch-action: pan-y;
+  scrollbar-width: auto !important;
+}
+@media print {
+  .lib-toc__grid {
+    display: block !important;
+    overflow: visible;
+  }
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
