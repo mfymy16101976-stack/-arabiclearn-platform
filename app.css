@@ -37630,6 +37630,35 @@ html body .lib-book-on .lx-lesson [data-testid]:has(>[data-lib-hidden])>* {
   background: #c08a1e;
   border-radius: 8px;
 }
+.bac-cards {
+  display: flex !important;
+  flex-wrap: nowrap;
+  gap: 16px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
+  padding: 6px 4px 22px;
+  scrollbar-width: auto;
+  scrollbar-color: #c08a1e #f3ecd9;
+}
+.bac-cards>.bac-card {
+  flex: 0 0 min(290px,82vw);
+  scroll-snap-align: start;
+  align-self: stretch;
+}
+.bac-cards::-webkit-scrollbar {
+  height: 10px;
+}
+.bac-cards::-webkit-scrollbar-track {
+  background: #f3ecd9;
+  border-radius: 8px;
+}
+.bac-cards::-webkit-scrollbar-thumb {
+  background: #c08a1e;
+  border-radius: 8px;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
