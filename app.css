@@ -37611,6 +37611,25 @@ html body .lib-book-on .lx-lesson [data-testid]:has(>[data-lib-hidden])>* {
     overscroll-behavior: contain;
   }
 }
+.bac-card__list {
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-y;
+  overscroll-behavior: contain;
+  scrollbar-width: auto;
+  scrollbar-color: #c08a1e #f3ecd9;
+  padding-inline-end: 4px;
+}
+.bac-card__list::-webkit-scrollbar {
+  width: 8px;
+}
+.bac-card__list::-webkit-scrollbar-track {
+  background: #f3ecd9;
+  border-radius: 8px;
+}
+.bac-card__list::-webkit-scrollbar-thumb {
+  background: #c08a1e;
+  border-radius: 8px;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
