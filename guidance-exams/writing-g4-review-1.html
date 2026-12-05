@@ -1,0 +1,244 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مراجعة الكتابة (النص الوصفي) – الصف الرابع</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=El+Messiri:wght@600;700&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#0b5d5b;--teal-d:#073b3a;--gold:#d6b06a;--gold2:#c08a1e;--ink:#fff8ec;--opt:#fffaf0;--optb:#e8dcc0;--sky:#e6f4ff;--skyb:#8cc8ee;
+ --coffee:radial-gradient(circle at 85% 0%,rgba(214,176,106,.22),transparent 45%),linear-gradient(160deg,#6b4c36 0%,#8a6a52 55%,#62462f 100%)}
+*{box-sizing:border-box}
+body{margin:0;background:#f4efe3;font-family:"Noto Naskh Arabic",Tahoma,serif;color:#1f2937}
+.wrap{max-width:980px;margin:0 auto;padding:14px 14px 40px}
+.hero{border-radius:24px;padding:18px 22px;background:linear-gradient(135deg,var(--teal-d),var(--teal));color:#eaf6f3;box-shadow:0 18px 34px -24px rgba(7,59,58,.8);border:2px solid rgba(214,176,106,.55)}
+.hero small{display:block;color:#f6d77a;font:700 .9rem "El Messiri",serif}
+.hero h1{margin:4px 0 2px;font:700 1.6rem "El Messiri",serif;color:#fff}
+.hero p{margin:0;font-size:.95rem;opacity:.9}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.stats span{padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(246,215,122,.45);font-weight:700;font-size:.85rem}
+.student{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px;align-items:center;margin-top:12px;padding:8px 12px;border-radius:16px;background:linear-gradient(90deg,#fff7e3,#fff,#e9f6f2);border:1.5px solid #ecd9a6;color:#0b3d3a;font-weight:700}
+.student input{width:100%;padding:8px 12px;border-radius:12px;border:1px solid #cfe3dd;font:inherit;background:#fff}
+@media(max-width:640px){.student{grid-template-columns:1fr}}
+.tabsbar{display:flex;gap:8px;margin:14px 0 10px;padding:6px;border-radius:18px;background:linear-gradient(135deg,var(--teal-d),var(--teal));border:1px solid rgba(246,210,122,.35)}
+.tabsbar button{flex:1;padding:10px;border:0;border-radius:14px;background:transparent;color:#e3f3ef;font:700 1rem "El Messiri",serif;cursor:pointer}
+.tabsbar button[aria-selected="true"]{background:linear-gradient(135deg,#c08a1e,#d4a032);color:#2b1d02;box-shadow:0 6px 16px rgba(192,138,30,.35)}
+.nav{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.nav button{width:38px;height:38px;border-radius:50%;border:2px solid #d9c9a3;background:#fff;color:#4e3423;font:700 .95rem "El Messiri",serif;cursor:pointer}
+.nav button.cur{border-color:var(--gold2);background:#fff3d6;transform:scale(1.08)}
+.nav button.ok{background:#16a34a;border-color:#16a34a;color:#fff}
+.nav button.no{background:#b45309;border-color:#b45309;color:#fff}
+.nav button.ans{background:#e8dcc0}
+.card{border-radius:22px;padding:16px 20px 20px;background:var(--coffee);border:2px solid var(--gold);border-top:6px solid var(--gold);color:var(--ink);box-shadow:0 18px 36px -24px rgba(45,25,10,.7)}
+.ctop{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between}
+.ctop .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ctop .meta b{display:grid;place-items:center;min-width:34px;height:34px;padding:0 8px;border-radius:999px;background:var(--gold);color:#3b2416;font:700 1rem "El Messiri",serif}
+.ctop .meta span{padding:2px 10px;border-radius:999px;border:1px solid rgba(214,176,106,.55);color:#f6d77a;font-size:.8rem;font-weight:700}
+.ctop .mk{padding:3px 12px;border-radius:999px;background:#fff3d6;color:#6b4c10;font-weight:800;font-size:.85rem}
+.qtext{margin:14px 0 0;padding:16px 18px;border-radius:18px;background:linear-gradient(180deg,#eef8ff,#dcefff);border:2px solid var(--skyb);color:#0b2540;font:700 clamp(1.15rem,2.2vw,1.45rem)/1.95 Amiri,"Noto Naskh Arabic",serif;text-align:center}
+.qtext .ayah-in{display:block;margin-top:6px;color:#0b5d5b;font-size:1.08em}
+.ask{margin:14px 2px 8px;color:var(--ink);font-weight:700}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:640px){.opts{grid-template-columns:1fr}}
+.opt{display:flex;align-items:center;gap:12px;min-height:62px;padding:10px 14px;border-radius:14px;background:var(--opt);border:2px solid var(--optb);color:#1f2a44;font:700 1.02rem/1.7 "Noto Naskh Arabic",serif;text-align:right;cursor:pointer;box-shadow:0 4px 10px -6px rgba(0,0,0,.35);transition:transform .15s,border-color .15s}
+.opt:hover:not(:disabled){border-color:var(--gold);transform:translateY(-2px)}
+.opt .l{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#f3ead6;color:#6b4c10;font:700 .95rem "El Messiri",serif;border:1.5px solid #d9c9a3}
+.opt.right{border-color:#16a34a;background:#f0fdf4;color:#14532d}.opt.right .l{background:#16a34a;color:#fff;border-color:#16a34a}
+.opt.wrong{border-color:#b45309;background:#fff7ed;color:#7c2d12}.opt.wrong .l{background:#b45309;color:#fff;border-color:#b45309}
+.opt:disabled{cursor:default}
+.fb{display:none;margin-top:12px;padding:10px 14px;border-radius:14px;background:#fffbeb;border-inline-start:5px solid var(--gold2);color:#3b2a10;line-height:1.9}
+.fb.on{display:block}
+.fb b{color:#0b5d5b}
+.ctl{display:flex;gap:8px;justify-content:space-between;margin-top:14px}
+.btn{padding:10px 18px;border-radius:999px;border:2px solid var(--gold);background:transparent;color:var(--ink);font:700 .95rem "El Messiri",serif;cursor:pointer}
+.btn.pri{background:linear-gradient(135deg,#c08a1e,#d4a032);color:#2b1d02;border-color:#f6d27a}
+.btn.teal{background:var(--teal);color:#fff;border-color:var(--teal)}
+.result{display:none;border-radius:22px;padding:20px;background:linear-gradient(135deg,var(--teal-d),var(--teal));color:#fff;text-align:center;border:2px solid var(--gold)}
+.result.on{display:block}
+.result .big{font:700 2.4rem "El Messiri",serif;color:#f8dc8e}
+.keybox{margin-top:14px;background:#fff;border-radius:18px;border:2px solid #d9c9a3;overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th{background:var(--teal);color:#fff;font-family:"El Messiri",serif;padding:8px}
+td{border-top:1px solid #eee3c9;padding:8px;vertical-align:top;line-height:1.8}
+td:nth-child(1),td:nth-child(3),td:nth-child(5){text-align:center;white-space:nowrap;font-weight:800}
+td small{color:#555}
+tr:nth-child(even) td{background:#fdf9ef}
+.foot{margin-top:16px;text-align:center;color:#6b5a3a;font-weight:700;font-size:.9rem}
+
+/* ===== خرائط مراجعة الامتحان ===== */
+.mm{position:relative;margin:4px 0 14px;padding:22px 18px 18px;border-radius:26px;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#fffdf6 0%,#faf5e7 55%,#f1e8d2 100%);box-shadow:0 26px 50px -36px rgba(40,30,10,.55),inset 0 0 0 2px #c9a45a,inset 0 0 0 9px #fbf7ec,inset 0 0 0 10px #c9a45a}
+.mm-links{position:absolute;inset:0;pointer-events:none;z-index:1}
+.mm-ttl{position:relative;z-index:2;text-align:center;margin-bottom:16px}
+.mm-ttl small{display:block;font:600 .85rem "El Messiri",serif;color:#9a7a33}
+.mm-ttl b{font:700 1.3rem "El Messiri",serif;color:#0b3f3d}
+.mm-grid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,.72fr) minmax(0,1fr);gap:24px 30px;align-items:start}
+.mm-ctr{display:grid;gap:16px;align-content:start}.mm-ctr1{align-self:center}
+.mm-root{position:relative;margin:auto;width:220px;height:220px;display:grid;place-items:center}
+.mm-root svg{position:absolute;inset:0}
+.mm-rt{position:relative;text-align:center;max-width:145px}
+.mm-rt b{display:block;font:700 1.15rem/1.45 "El Messiri",serif;color:#f8dc8e}
+.mm-rt span{display:block;font:500 .72rem "El Messiri",serif;color:#cfe9e4;margin-top:2px}
+.mm-card{position:relative;background:rgba(255,255,255,.95);border-radius:18px;box-shadow:0 14px 30px -18px rgba(30,25,10,.55),0 0 0 1px rgba(201,164,90,.45);overflow:hidden}
+.mm-card h4{margin:0;display:flex;align-items:center;gap:10px;padding:9px 14px;font:700 1.02rem "El Messiri",serif;color:#fff;background:linear-gradient(135deg,var(--c2),var(--c))}
+.mm-n{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;background:#fbf3dc;color:var(--c);font-size:.85rem}
+.mm-ic{margin-inline-start:auto}
+.mm-body{padding:4px 14px 8px}
+.mm-row{padding:6px 0;border-bottom:1px dashed rgba(0,0,0,.09)}.mm-row:last-child{border-bottom:0}
+.mm-l{display:flex;align-items:center;gap:8px;font-size:.95rem;color:#222;line-height:1.65}
+.mm-l:before{content:"";flex:none;width:7px;height:7px;transform:rotate(45deg);background:var(--c)}
+.mm-l b{color:var(--c)}
+.mm-m{margin-inline-start:auto;flex:none;max-width:52%;padding:1px 10px;border-radius:999px;background:var(--s);color:var(--c);font-size:.78rem;font-weight:700;text-align:center}
+.mm-i{flex:none;width:22px;height:22px;padding:0;border-radius:50%;border:1.5px solid var(--c);background:#fff;color:var(--c);font:700 .72rem "El Messiri",serif;cursor:pointer}
+.mm-l>span:first-child+.mm-i{margin-inline-start:auto}
+.mm-row.open .mm-i{background:var(--c);color:#fff}
+.mm-e{display:block;margin:2px 15px 0 0;font-family:Amiri,serif;font-size:1.02rem;color:#6b4c10;line-height:1.75}
+.mm-d{display:none;margin:6px 15px 2px 0;padding:7px 10px;border-radius:10px;background:var(--s);border-right:3px solid var(--c);font-size:.86rem;line-height:1.75}
+.mm-row.open .mm-d{display:block}
+.k1{--c:#0b5d5b;--c2:#127a76;--s:#e5f3f0}.k2{--c:#1e3f6e;--c2:#2d5a94;--s:#e7eef8}.k3{--c:#8a5a14;--c2:#b07a22;--s:#faf1df}.k4{--c:#4a3b6b;--c2:#655391;--s:#eeebf6}.k5{--c:#3e5f2a;--c2:#587f3c;--s:#ecf3e4}
+.mm-warn{padding:10px 12px;border-radius:16px;background:#fff7e3;border:2px solid #c08a1e;text-align:center}
+.mm-warn h5{margin:0 0 6px;font:700 .95rem "El Messiri",serif;color:#8a5a14}
+.mm-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mm-two div{padding:6px;border-radius:10px;font-size:.84rem;line-height:1.6}
+.mm-two div:first-child{background:#fbf1dc;color:#6b4c10}.mm-two div:last-child{background:#eeebf6;color:#4a3b6b}.mm-two b{display:block}
+.mm-key{position:relative;z-index:2;max-width:620px;margin:14px auto 0;padding:11px 16px;border-radius:16px;text-align:center;background:linear-gradient(135deg,#073b3a,#0b5d5b);color:#eaf6f3;font-weight:600;line-height:1.8}
+.mm-key em{font-style:normal;color:#f8dc8e}
+.mm-go{display:flex;justify-content:center;gap:10px;margin-top:4px}
+@media(max-width:900px){.mm-grid{grid-template-columns:1fr}.mm-ctr1{order:-1}.mm-root{width:190px;height:190px}}
+@media print{body.print-map #quizView,body.print-map .hero,body.print-map .foot,body.print-map #all{display:none!important}body.print-map #reviewView{display:block!important}body.print-map .mm-d{display:block}body.print-map .mm-i,body.print-map .mm-go{display:none}.mm,.mm-card,.mm-key{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+#all{display:none}
+.lessons{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;padding:4px 2px 8px}
+.lessons button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 12px;border-radius:16px;border:2px solid #d9c9a3;background:#fff;color:#0b3d3a;font:700 .92rem "El Messiri",serif;cursor:pointer;text-align:right}
+.lessons button small{font:600 .75rem "Noto Naskh Arabic",serif;color:#8a6a1f}
+.lessons button[aria-pressed="true"]{background:linear-gradient(135deg,var(--teal-d),var(--teal));color:#fff;border-color:var(--gold2)}
+.lessons button[aria-pressed="true"] small{color:#f6d77a}
+.lessons button.done{border-color:#16a34a}
+.lestop{margin:-4px -6px 14px;padding:10px;border-radius:18px;background:rgba(255,255,255,.06);border:1px dashed rgba(246,215,122,.5)}
+.lestop-t{margin:0 4px 8px;font:700 .9rem "El Messiri",serif;color:#f6d77a}
+.lessons{display:flex!important;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 2px 12px!important;scrollbar-width:thin;scrollbar-color:#d4a032 rgba(255,255,255,.15)}.lessons::-webkit-scrollbar{height:8px}.lessons::-webkit-scrollbar-thumb{background:#d4a032;border-radius:99px}.lessons::-webkit-scrollbar-track{background:rgba(255,255,255,.12);border-radius:99px}.lessons button{flex:0 0 132px;scroll-snap-align:start}
+.lessons button{align-items:center!important;text-align:center!important;min-height:104px;padding:8px 6px!important;background:rgba(255,255,255,.95)!important}
+.lessons button i{display:grid;place-items:center;width:46px;height:46px;margin-bottom:4px;border-radius:50%;font-style:normal;font-size:1.45rem;background:linear-gradient(135deg,#fff3d6,#f3dfae);border:2px solid #d4a032;box-shadow:0 4px 10px -6px rgba(0,0,0,.4)}
+.lessons button b{font:700 .8rem/1.5 "El Messiri",serif;color:#0b3d3a}
+.lessons button small{font-size:.68rem!important}
+.lessons button[aria-pressed="true"]{background:linear-gradient(135deg,#c08a1e,#d4a032)!important;border-color:#f6d27a!important}
+.lessons button[aria-pressed="true"] b,.lessons button[aria-pressed="true"] small{color:#2b1d02!important}
+.lessons button[aria-pressed="true"] i{background:#073b3a;border-color:#f6d27a}
+.lessons button.done i::after{content:"✓";position:absolute;margin:-34px -34px 0 0;width:18px;height:18px;border-radius:50%;background:#16a34a;color:#fff;font-size:.7rem;display:grid;place-items:center}
+.lessons button i{position:relative}
+.unitlbl{margin:10px 2px 2px;font:700 .85rem "El Messiri",serif;color:#8a5a14}
+.keyfab{position:fixed;left:18px;bottom:18px;z-index:20;display:flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;border:2px solid #f6d27a;background:linear-gradient(135deg,#c08a1e,#d4a032);color:#2b1d02;font:700 1rem "El Messiri",serif;box-shadow:0 12px 26px -10px rgba(120,80,10,.7);cursor:pointer}
+.keyfab span{font-size:1.3rem}
+.qkey{margin-inline-start:6px;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:2px solid var(--gold);background:rgba(255,255,255,.08);color:#f6d77a;font-size:1rem;cursor:pointer}
+.qkey[aria-pressed="true"]{background:var(--gold);color:#3b2416}
+.lessonhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 2px 8px;color:#0b3d3a;font:700 1.05rem "El Messiri",serif}
+.lessonhead span{font:700 .85rem "Noto Naskh Arabic",serif;color:#8a6a1f}
+@media print{.keyfab,.lessons,.unitlbl,.lessonhead{display:none!important}}
+@media print{
+ body{background:#fff}.tabsbar,.nav,.ctl,#single,.result .btn,.noprint{display:none!important}
+ #all{display:block!important}.card{break-inside:avoid;margin-bottom:10px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .hero,.qtext,.opt,th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ @page{size:A4;margin:12mm}
+}
+/* القائمة رأسية على يمين النموذج في الشاشات العريضة */
+@media screen and (min-width:740px){
+.wrap{max-width:1400px;display:grid;grid-template-columns:205px minmax(0,1fr);column-gap:18px;align-items:start}
+.wrap>*{grid-column:2;min-width:0}
+.wrap>.hero,.wrap>.foot{grid-column:1/-1}
+.wrap>.tabsbar{grid-column:1;grid-row:2/span 8;align-self:start;position:relative;flex-direction:column;margin:14px 0 0}
+.wrap>.tabsbar button{flex:none;min-height:48px;text-align:right;padding:0 14px}
+}
+</style></head><body><div class="wrap">
+<header class="hero">
+ <div class="lestop"><div class="lestop-t">🧭 أقسام المراجعة · اضغط أيقونة القسم لحل أسئلته · مرّر الشريط لرؤية بقية الدروس ⟵</div><div class="lessons" id="lessons"></div></div>
+ <small>مراجعة تفاعلية · الفصل الدراسي الأول 2026 – 2027</small>
+ <h1>مراجعة الكتابة (النص الوصفي) · الصف الرابع</h1>
+ <p>وصف مكان · وصف شخصية · وصف مشاعر · أدوات الوصف وتحرير النص</p>
+ <div class="stats"><span>4 أقسام</span><span>50 سؤالًا</span><span>لكل سؤال درجتان</span><span>100 درجة</span></div>
+ <div class="student"><span>① بيانات الطالب</span><input placeholder="اكتب اسمك الثلاثي" aria-label="اسم الطالب"><input placeholder="الصف والشعبة" aria-label="الشعبة"></div>
+</header>
+<div class="tabsbar noprint" role="tablist">
+ <button role="tab" aria-selected="true" data-t="quiz">الحل التفاعلي</button>
+ <button role="tab" aria-selected="false" data-t="review">🧠 مراجعة الدرس</button>
+ <button role="tab" aria-selected="false" data-t="print">طباعة النموذج</button>
+</div>
+<section id="quizView">
+ <div class="lessonhead" id="lessonhead"></div>
+ <div class="nav" id="nav" aria-label="أرقام الأسئلة"></div>
+ <div id="single"><article class="card" id="card"></article></div>
+ <div class="result" id="result"><div>درجتك</div><div class="big" id="score"></div><p id="scoreNote"></p>
+  <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn pri" id="toKey">عرض نموذج الإجابة</button><button class="btn" id="again">إعادة المحاولة</button></div></div>
+</section>
+<section id="reviewView" hidden><div id="mapBox"></div><div class="mm-go noprint"><button class="btn pri" id="goSolve" style="color:#2b1d02">✍️ حل أسئلة هذا الدرس</button><button class="btn" id="printMap" style="color:#4e3423;border-color:#c08a1e">🖨️ طباعة الخريطة</button></div></section>
+<section id="keyView" hidden>
+ <div class="lessonhead">🔑 نموذج الإجابة <span>الإجابات الصحيحة مع التعليل لجميع الأسئلة</span></div>
+ <div class="keybox"><table><thead><tr><th>السؤال</th><th>الدرس · ناتج التعلم</th><th>الإجابة</th><th>الإجابة الصحيحة والتعليل</th><th>الدرجة</th></tr></thead><tbody id="keyBody"></tbody>
+ <tfoot><tr><td colspan="4" style="text-align:center;font-weight:800">المجموع</td><td>100</td></tr></tfoot></table></div>
+</section>
+<section id="all"></section>
+<button class="keyfab noprint" id="keyfab" type="button" aria-label="نموذج الإجابة"><span>🔑</span><b id="keyfabT">نموذج الإجابة</b></button>
+<p class="foot">إعداد المعلم: محمد السيد محمد</p>
+</div>
+<script>
+const L=['أ','ب','ج','د'];
+const Q=[{"n": 1, "les": "وصف مكان", "out": "يتعرّف النص الوصفي", "m": 2, "q": "النص الوصفي هو النص الذي:", "o": ["يرسم صورة بالكلمات لمكان أو شخص أو شعور", "يحكي أحداثًا مرتبة بالزمن", "يقنع القارئ برأي", "يعطي خطوات عمل"], "a": 0, "ex": "الوصف يجعل القارئ كأنه يرى ويسمع ويشعر بما نصفه."}, {"n": 2, "les": "وصف مكان", "out": "يرتّب الفقرات", "m": 2, "q": "أفضل ترتيب لنص وصف مكان:", "o": ["مقدمة، ثم عرض (وصف التفاصيل)، ثم خاتمة", "خاتمة، ثم مقدمة، ثم عرض", "عرض فقط دون مقدمة", "مقدمة ثم مقدمة أخرى"], "a": 0, "ex": "يبدأ الكاتب بتعريف المكان، ثم يصف تفاصيله، ثم يختم بشعوره أو دعوة لزيارته."}, {"n": 3, "les": "وصف مكان", "out": "يكتب المقدمة", "m": 2, "q": "أنسب مقدمة لوصف حديقة الحيوان:", "o": ["زرتُ مع أسرتي حديقة الحيوان في يوم جميل، فرأيت فيها ما أسعدني.", "الحيوانات كثيرة.", "لا أحب الذهاب إلى أي مكان.", "ذهبتُ ثم رجعتُ."], "a": 0, "ex": "المقدمة تذكر المكان ومن ذهب معي والوقت وتشوّق القارئ."}, {"n": 4, "les": "وصف مكان", "out": "يوظّف الحواس", "m": 2, "q": "الجملة التي تعتمد على حاسة السمع في وصف الشاطئ:", "o": ["أسمعُ صوتَ الأمواج وهي تضرب الصخور.", "أرى الرمال الذهبية.", "ألمسُ الماء البارد.", "أشمُّ رائحة الملح."], "a": 0, "ex": "الحواس الخمس تغني الوصف: البصر والسمع والشم واللمس والذوق."}, {"n": 5, "les": "وصف مكان", "out": "يوظّف الحواس", "m": 2, "q": "الجملة التي تعتمد على حاسة الشم:", "o": ["تفوح من الحديقة رائحة الزهور العطرة.", "تلمع الشمس في السماء.", "يعلو صوت الطيور.", "الرمل ناعم تحت قدمي."], "a": 0, "ex": "(تفوح رائحة) تدل على الشم."}, {"n": 6, "les": "وصف مكان", "out": "يختار الصفة", "m": 2, "q": "الصفة الأنسب لرمال الشاطئ:", "o": ["ناعمة", "عالية", "مرّة", "مسرعة"], "a": 0, "ex": "نصف الرمال بأنها ناعمة أو ذهبية أو دافئة."}, {"n": 7, "les": "وصف مكان", "out": "يختار الصفة", "m": 2, "q": "الصفة الأنسب لمياه البحر الهادئ:", "o": ["صافية زرقاء", "حارّة مرّة", "مظلمة عالية", "جافّة"], "a": 0, "ex": "اللون والصفاء من صفات مياه البحر."}, {"n": 8, "les": "وصف مكان", "out": "يربط الجمل", "m": 2, "q": "الأداة المناسبة لإضافة تفصيل جديد: (رأيت الأسود، ... رأيت الزرافة الطويلة):", "o": ["ثم", "لكنّ", "لأن", "ولو"], "a": 0, "ex": "(ثم) و(بعد ذلك) و(كما) تربط التفاصيل وترتبها."}, {"n": 9, "les": "وصف مكان", "out": "يحدّد الموقع", "m": 2, "q": "العبارة التي تحدّد موقع المكان:", "o": ["تقع الحديقة في وسط المدينة بين الأشجار", "الحديقة جميلة جدًا", "أحبّ اللعب فيها", "زرتها أمس"], "a": 0, "ex": "ذكر الموقع (تقع... بين... قرب...) من عناصر وصف المكان."}, {"n": 10, "les": "وصف مكان", "out": "يصحّح الأسلوب", "m": 2, "q": "أي الجملتين أجمل وصفًا؟", "o": ["الشاطئ واسع تتلألأ على رماله أشعة الشمس.", "الشاطئ كبير.", "الشاطئ موجود.", "رأيت الشاطئ."], "a": 0, "ex": "التفاصيل (واسع، تتلألأ، أشعة الشمس) تجعل الوصف حيًّا."}, {"n": 11, "les": "وصف مكان", "out": "يكتب الخاتمة", "m": 2, "q": "أنسب خاتمة لوصف مكان:", "o": ["عدتُ سعيدًا وتمنّيت أن أزور المكان مرة أخرى.", "وبهذا أنتهي من الرياضيات.", "ثم بدأت درس العلوم.", "لم أزر المكان."], "a": 0, "ex": "الخاتمة تذكر الشعور أو الانطباع أو الدعوة إلى الزيارة."}, {"n": 12, "les": "وصف مكان", "out": "يتّبع التعليمات", "m": 2, "q": "إذا حدّدت الوزارة موضوع (وصف حديقة الحيوان) فالأفضل أن:", "o": ["ألتزم بالموضوع وأصف حديقة الحيوان فقط", "أكتب عن البحر", "أكتب قصة طويلة", "أكتب عن أي مكان أحبه"], "a": 0, "ex": "الالتزام بالموضوع المحدد شرط أساسي في الدرجة."}, {"n": 13, "les": "وصف مكان", "out": "يختار الأنسب", "m": 2, "q": "من التفاصيل المناسبة لوصف حديقة الحيوان:", "o": ["الأقفاص والحيوانات والأشجار والزوّار", "السبورة والمعلم", "السيارات في الشارع فقط", "الكتب والحقيبة"], "a": 0, "ex": "نختار تفاصيل من المكان نفسه."}, {"n": 14, "les": "وصف شخصية", "out": "يتعرّف العناصر", "m": 2, "q": "عند وصف شخصية نصف:", "o": ["الشكل الخارجي والصفات الداخلية", "المكان فقط", "الزمان فقط", "الحوادث فقط"], "a": 0, "ex": "الشكل: الطول واللون والملابس. والصفات: كرم، صدق، شجاعة."}, {"n": 15, "les": "وصف شخصية", "out": "يصنّف الصفات", "m": 2, "q": "الصفة التي تصف الشكل الخارجي:", "o": ["طويل القامة", "كريم", "صادق", "متواضع"], "a": 0, "ex": "طول القامة صفة ظاهرة، أما الكرم والصدق فصفات داخلية."}, {"n": 16, "les": "وصف شخصية", "out": "يصنّف الصفات", "m": 2, "q": "الصفة التي تصف الخُلق (الصفات الداخلية):", "o": ["أمينة", "سوداء الشعر", "قصيرة", "نحيفة"], "a": 0, "ex": "الأمانة من الأخلاق."}, {"n": 17, "les": "وصف شخصية", "out": "يكتب المقدمة", "m": 2, "q": "أنسب مقدمة لوصف معلّمي:", "o": ["معلّمي رجل فاضل، أحبّه كلُّ طلابه لطيبته وعلمه.", "رأيتُ سيارة.", "أنا أحب الغداء.", "المدرسة بعيدة."], "a": 0, "ex": "المقدمة تعرّف بالشخصية وتشوّق لوصفها."}, {"n": 18, "les": "وصف شخصية", "out": "يوظّف التشبيه", "m": 2, "q": "التشبيه الجميل لوصف كرم الجدّ:", "o": ["يده كالسحابة تُعطي دون انتظار", "يده طويلة", "يده في جيبه", "يده باردة"], "a": 0, "ex": "التشبيه يربط الصفة بصورة قريبة من الذهن."}, {"n": 19, "les": "وصف شخصية", "out": "يربط الصفة بالدليل", "m": 2, "q": "الجملة التي تدلّ على صدق الصديق:", "o": ["لا يكذب أبدًا، وإذا أخطأ اعترف بخطئه.", "يلبس ثيابًا جديدة.", "يسكن قريبًا.", "يحب الشاي."], "a": 0, "ex": "الدليل من التصرّف يقوّي الصفة."}, {"n": 20, "les": "وصف شخصية", "out": "يختار الصفة المناسبة", "m": 2, "q": "الصفة الأنسب للأم: (تهتمّ بنا وتسهر علينا):", "o": ["حنونة", "غاضبة", "كسولة", "بخيلة"], "a": 0, "ex": "السلوك يدل على صفة الحنان."}, {"n": 21, "les": "وصف شخصية", "out": "يرتّب الوصف", "m": 2, "q": "من الأفضل في وصف الشخصية أن أبدأ بـ:", "o": ["التعريف بها ثم وصف شكلها ثم صفاتها", "الخاتمة", "أخلاقها فقط", "اسم المدينة"], "a": 0, "ex": "الترتيب يجعل النص منظمًا وواضحًا."}, {"n": 22, "les": "وصف شخصية", "out": "يتجنّب الخطأ", "m": 2, "q": "أي جملة غير مناسبة في وصف شخصية محبوبة؟", "o": ["هو متكبّر لا يحب أحدًا ومع ذلك أحبّه الجميع", "هو طيّب القلب", "هو مبتسم دائمًا", "هو يساعد الجميع"], "a": 0, "ex": "الجملة الأولى تناقض نفسها."}, {"n": 23, "les": "وصف شخصية", "out": "يكتب الخاتمة", "m": 2, "q": "أنسب خاتمة لوصف شخصية:", "o": ["إنه قدوتي، وأتمنّى أن أكون مثله.", "هذا كل شيء عن الشاطئ.", "وانتهى الدرس.", "لا أعرفه."], "a": 0, "ex": "الخاتمة تعبّر عن الإعجاب بالشخصية."}, {"n": 24, "les": "وصف شخصية", "out": "يستخدم الضمائر", "m": 2, "q": "الضمير المناسب عند وصف أختي:", "o": ["هي", "هو", "هما", "هم"], "a": 0, "ex": "المفرد المؤنث نستخدم له (هي)."}, {"n": 25, "les": "وصف شخصية", "out": "يختار الأنسب", "m": 2, "q": "من صفات الجندي الذي يحمي الوطن:", "o": ["شجاع", "كسول", "خائف", "مهمل"], "a": 0, "ex": "الجندي يوصف بالشجاعة والإخلاص."}, {"n": 26, "les": "وصف شخصية", "out": "يصحّح الأسلوب", "m": 2, "q": "الصياغة الأفضل:", "o": ["جدّي مسنٌّ وقور، يجلس بيننا فتعلو البسمة وجوهنا.", "جدي موجود.", "جدي كبير.", "رأيت جدي."], "a": 0, "ex": "التفصيل والصورة يثريان الوصف."}, {"n": 27, "les": "وصف مشاعر", "out": "يتعرّف المشاعر", "m": 2, "q": "من الكلمات التي تعبّر عن شعور:", "o": ["الفرح", "النافذة", "الطاولة", "القلم"], "a": 0, "ex": "المشاعر: فرح، حزن، خوف، غضب، حب، فخر."}, {"n": 28, "les": "وصف مشاعر", "out": "يصف الفرح", "m": 2, "q": "الجملة المعبّرة عن الفرح:", "o": ["كاد قلبي يطير من السعادة عندما نجحتُ.", "أغلقتُ الباب.", "ذهبتُ إلى الصف.", "أكلتُ الغداء."], "a": 0, "ex": "الوصف بالتعبير الجسدي (قلبي يطير) يقوّي الشعور."}, {"n": 29, "les": "وصف مشاعر", "out": "يصف الحزن", "m": 2, "q": "الجملة المعبّرة عن الحزن:", "o": ["دمعت عيناي حين ودّعتُ صديقي.", "ضحكتُ عاليًا.", "قفزتُ فرحًا.", "غنّيتُ."], "a": 0, "ex": "الدموع علامة الحزن."}, {"n": 30, "les": "وصف مشاعر", "out": "يصف الخوف", "m": 2, "q": "الجملة المعبّرة عن الخوف:", "o": ["ارتجفت يداي وخفق قلبي بسرعة.", "ابتسمتُ للجميع.", "جلستُ مرتاحًا.", "شعرتُ بالنعاس."], "a": 0, "ex": "الارتجاف وسرعة الخفقان علامتا الخوف."}, {"n": 31, "les": "وصف مشاعر", "out": "يصف الفخر", "m": 2, "q": "شعور من رفع علم الإمارات:", "o": ["فخر واعتزاز", "خوف", "ملل", "غضب"], "a": 0, "ex": "العلم رمز للوطن، فنشعر بالفخر."}, {"n": 32, "les": "وصف مشاعر", "out": "يوظّف التشبيه", "m": 2, "q": "التشبيه الأنسب للسعادة:", "o": ["كنتُ كالطير الذي يحلّق في السماء", "كنتُ كالحجر", "كنتُ كالظلام", "كنتُ كالسكين"], "a": 0, "ex": "التشبيه بالطير يدل على الخفة والسعادة."}, {"n": 33, "les": "وصف مشاعر", "out": "يرتّب النص", "m": 2, "q": "في نص وصف المشاعر نذكر:", "o": ["الموقف الذي سبّب الشعور ثم أثره علينا", "الشعور فقط بكلمة واحدة", "اسم المدرسة فقط", "التاريخ فقط"], "a": 0, "ex": "يكتمل النص بذكر السبب والتعبير الجسدي والخاتمة."}, {"n": 34, "les": "وصف مشاعر", "out": "يختار المضاد", "m": 2, "q": "ضد (الفرح):", "o": ["الحزن", "السرور", "البهجة", "الابتهاج"], "a": 0, "ex": "الحزن ضد الفرح."}, {"n": 35, "les": "وصف مشاعر", "out": "يكتب المقدمة", "m": 2, "q": "أنسب مقدمة لوصف شعوري يوم تكريمي:", "o": ["لن أنسى ذلك اليوم الذي كُرّمتُ فيه أمام زملائي.", "الساعة في الحائط.", "أنا أكتب الدرس.", "ذهبتُ إلى السوق."], "a": 0, "ex": "تذكر المقدمة الموقف الذي سبّب الشعور."}, {"n": 36, "les": "وصف مشاعر", "out": "يستخدم الأسلوب", "m": 2, "q": "الجملة الأقوى تعبيرًا:", "o": ["غمرتني السعادة حتى شعرتُ أن الدنيا كلها ابتسمت لي.", "أنا سعيد.", "فرحتُ.", "كنتُ مبسوطًا."], "a": 0, "ex": "الصور والتشبيهات تقوّي الشعور."}, {"n": 37, "les": "وصف مشاعر", "out": "يكتب الخاتمة", "m": 2, "q": "أنسب خاتمة لنص وصف الخوف:", "o": ["وحين هدأت الأمور عاد الاطمئنان إلى قلبي.", "وانتهى درس اللغة.", "ذهبت إلى النوم.", "لا أخاف."], "a": 0, "ex": "الخاتمة تبيّن النهاية وتأثيرها."}, {"n": 38, "les": "وصف مشاعر", "out": "يصحّح الخطأ", "m": 2, "q": "الجملة السليمة لغويًا:", "o": ["شعرتُ بالفرح عندما فازت مدرستي.", "شعرتُ بالفرحُ عندما فازتْ مدرستي.", "شعرتُ بفرحاً عندما فاز مدرستي.", "شعرتُ بالفرحِ عندما فازا مدرستي."], "a": 0, "ex": "حرف الجر (بـ) يجرّ الاسم بعده."}, {"n": 39, "les": "أدوات الوصف وتحرير النص", "out": "يتعرّف الصفة", "m": 2, "q": "الصفة في: «رأيتُ زهرةً جميلةً»:", "o": ["جميلةً", "رأيتُ", "زهرةً", "لا توجد صفة"], "a": 0, "ex": "الصفة تأتي بعد الموصوف وتوافقه."}, {"n": 40, "les": "أدوات الوصف وتحرير النص", "out": "يوافق الصفة", "m": 2, "q": "الصفة المناسبة لكلمة (حديقة):", "o": ["واسعة", "واسع", "واسعون", "واسعين"], "a": 0, "ex": "الصفة تُطابق الموصوف في التذكير والتأنيث والإفراد."}, {"n": 41, "les": "أدوات الوصف وتحرير النص", "out": "يستخدم الروابط", "m": 2, "q": "رابط يدل على الترتيب:", "o": ["أولًا", "لكنّ", "لأنّ", "رغم"], "a": 0, "ex": "أولًا، ثم، بعد ذلك، أخيرًا تُنظّم النص."}, {"n": 42, "les": "أدوات الوصف وتحرير النص", "out": "يستخدم الروابط", "m": 2, "q": "رابط يدل على السبب:", "o": ["لأنّ", "ثم", "أخيرًا", "أيضًا"], "a": 0, "ex": "(لأنّ) تذكر السبب."}, {"n": 43, "les": "أدوات الوصف وتحرير النص", "out": "يوظّف التشبيه", "m": 2, "q": "في «الأمواج كالجبال» أداة التشبيه:", "o": ["الكاف", "الأمواج", "الجبال", "لا توجد"], "a": 0, "ex": "أركان التشبيه: المشبّه والمشبّه به والأداة."}, {"n": 44, "les": "أدوات الوصف وتحرير النص", "out": "يصحّح الإملاء", "m": 2, "q": "الكتابة الصحيحة:", "o": ["هذه حديقة كبيرة", "هاذه حديقة كبيرة", "هذه حديقه كبيره", "هاذا حديقة كبيرة"], "a": 0, "ex": "(هذه) بلا ألف بعد الهاء، والتاء المربوطة في (حديقة) و(كبيرة)."}, {"n": 45, "les": "أدوات الوصف وتحرير النص", "out": "يستخدم علامات الترقيم", "m": 2, "q": "العلامة المناسبة في نهاية الجملة الخبرية:", "o": ["النقطة (.)", "علامة الاستفهام", "علامة التعجب فقط", "الفاصلة المنقوطة"], "a": 0, "ex": "النقطة تنهي الجملة الخبرية."}, {"n": 46, "les": "أدوات الوصف وتحرير النص", "out": "يستخدم علامات الترقيم", "m": 2, "q": "العلامة التي تدل على التعجّب في: «ما أجمل الشاطئ»:", "o": ["!", "؟", "،", "."], "a": 0, "ex": "علامة التعجّب بعد جملة التعجّب."}, {"n": 47, "les": "أدوات الوصف وتحرير النص", "out": "يراجع النص", "m": 2, "q": "بعد الانتهاء من الكتابة يجب أن:", "o": ["أراجع الإملاء وعلامات الترقيم وأتأكد من الموضوع", "أسلّم دون مراجعة", "أغيّر الموضوع", "أكتب الاسم فقط"], "a": 0, "ex": "المراجعة تحسّن الدرجة."}, {"n": 48, "les": "أدوات الوصف وتحرير النص", "out": "يعدّ الفقرات", "m": 2, "q": "عدد الفقرات المناسب لنص وصفي في الصف الرابع:", "o": ["ثلاث فقرات: مقدمة وعرض وخاتمة", "فقرة واحدة من كلمة", "عشر فقرات", "لا فقرات"], "a": 0, "ex": "التقسيم الثلاثي يظهر ترتيب الأفكار."}, {"n": 49, "les": "أدوات الوصف وتحرير النص", "out": "يتجنّب الأخطاء", "m": 2, "q": "الجملة المكتوبة بخطّ منظّم وبلا تكرار مملّ:", "o": ["رأيتُ الأسد والفيل والزرافة في الحديقة", "رأيتُ رأيتُ رأيتُ رأيتُ", "الحديقة الحديقة الحديقة", "الأسد الأسد"], "a": 0, "ex": "نتجنّب تكرار الكلمة نفسها."}, {"n": 50, "les": "أدوات الوصف وتحرير النص", "out": "يستخدم المحسّنات", "m": 2, "q": "من الجمل التي استخدمت الصورة الجميلة:", "o": ["الشمس تبتسم لنا من وراء السحاب", "الشمس في السماء", "الشمس حارّة", "الشمس مدوّرة"], "a": 0, "ex": "الصورة الخيالية (تبتسم) تزيّن الأسلوب."}];
+Q.forEach(it=>{const ord=[0,1,2,3];for(let i=3;i>0;i--){const j=Math.floor(Math.random()*(i+1));[ord[i],ord[j]]=[ord[j],ord[i]];}const o=it.o.slice();it.o=ord.map(k=>o[k]);it.a=ord.indexOf(0);it.pick=null;});
+const mk=m=>m===2?'درجتان':m+' درجات';
+const ICON={'وصف مكان':'🏖️','وصف شخصية':'🧍','وصف مشاعر':'💛','أدوات الوصف وتحرير النص':'✒️'};
+const LES=[];Q.forEach(it=>{let g=LES.find(x=>x.t===it.les);if(!g){g={t:it.les,u:'الفصل الأول',items:[]};LES.push(g);}g.items.push(Q.indexOf(it));});
+let lesson=0,cur=0,showKey=false;
+const MAPS={"وصف مكان": {"root": "وصف\nمكان", "sub": "الدرس الأول", "cards": [{"t": "بناء النص", "ic": "🧱", "rows": [["**المقدمة**", "التعريف بالمكان + مع من ذهبت + متى", "", "زرتُ مع أسرتي حديقة الحيوان في صباح يوم جميل."], ["**العرض**", "وصف التفاصيل مرتّبة", "", "الموقع ← الداخل ← ما فيه ← الناس"], ["**الخاتمة**", "الشعور والانطباع", "", "عدتُ سعيدًا وتمنّيتُ زيارتها مرة أخرى."]]}, {"t": "الحواس الخمس", "ic": "👁️", "rows": [["**البصر**", "أرى أشجارًا خضراء وأسودًا تتمشّى", "", ""], ["**السمع**", "أسمع زئير الأسد وتغريد الطيور", "", ""], ["**الشم**", "تفوح رائحة الزهور", "", ""], ["**اللمس**", "الرمال ناعمة ودافئة", "", ""]]}, {"t": "نموذج: شاطئ البحر", "ic": "🏖️", "rows": [["**مقدمة**", "ذهبتُ مع أصدقائي إلى شاطئ البحر في يوم مشمس.", "", ""], ["**عرض**", "رمال ذهبية ناعمة، وأمواج زرقاء تتكسّر على الصخور، ونسيم عليل، وأطفال يبنون قصورًا من الرمل.", "", ""], ["**خاتمة**", "ما أجمل البحر! عدتُ وقلبي يمتلئ سعادة.", "", ""]]}, {"t": "نموذج: حديقة حيوان", "ic": "🦁", "rows": [["**مقدمة**", "تقع الحديقة وسط المدينة، وقد زرتها مع أسرتي.", "", ""], ["**عرض**", "رأيتُ الأسد القوي، والزرافة الطويلة، والقرد الذي يقفز بين الأشجار، وسمعتُ أصواتًا مختلفة.", "", ""], ["**خاتمة**", "شكرتُ أبي على هذه الرحلة الممتعة.", "", ""]]}], "warn": {"t": "انتبه!", "a": ["افعل", "التزم بالمكان المحدّد ورتّب التفاصيل"], "b": ["لا تفعل", "تكتب قصة بدل الوصف"]}, "key": "مقدمة تعرّف بالمكان، وعرض بالتفاصيل والحواس، وخاتمة بالشعور."}, "وصف شخصية": {"root": "وصف\nشخصية", "sub": "الدرس الثاني", "cards": [{"t": "ماذا نصف؟", "ic": "🧍", "rows": [["**الشكل**", "الطول · لون الشعر · الملابس · الابتسامة", "", ""], ["**الصفات الداخلية**", "الكرم · الصدق · الشجاعة · الحنان", "", ""], ["**الدليل**", "موقف يثبت الصفة", "", "يساعد الجميع ولا ينتظر شكرًا."]]}, {"t": "بناء النص", "ic": "🧱", "rows": [["**المقدمة**", "من هي الشخصية وما علاقتي بها", "", "جدّي رجل وقور أحبّه كثيرًا."], ["**العرض**", "الشكل ثم الأخلاق مع أدلة", "", ""], ["**الخاتمة**", "الإعجاب والدعاء", "", "هو قدوتي في الحياة."]]}, {"t": "نموذج: أمي", "ic": "👩", "rows": [["**مقدمة**", "أمي أجمل ما في حياتي.", "", ""], ["**عرض**", "وجهها مشرق وابتسامتها دافئة، وهي حنونة تسهر علينا إذا مرضنا.", "", ""], ["**خاتمة**", "حفظها الله لنا.", "", ""]]}, {"t": "تشبيهات جاهزة", "ic": "✨", "rows": [["**كرمه**", "كالبحر في عطائه", "", ""], ["**شجاعته**", "كالأسد في إقدامه", "", ""], ["**حنانها**", "كالنسيم الدافئ", "", ""]]}], "warn": {"t": "انتبه!", "a": ["اربط", "كل صفة بدليل من التصرّف"], "b": ["تجنّب", "التناقض مثل: شجاع وجبان"]}, "key": "شكل + أخلاق + دليل، ثم مقدمة وخاتمة."}, "وصف مشاعر": {"root": "وصف\nمشاعر", "sub": "الدرس الثالث", "cards": [{"t": "أنواع المشاعر", "ic": "💛", "rows": [["**الفرح**", "سعادة · بهجة · سرور", "", ""], ["**الحزن**", "أسى · ألم · دمع", "", ""], ["**الخوف**", "رعب · ارتجاف · قلق", "", ""], ["**الفخر**", "اعتزاز · شموخ", "", ""]]}, {"t": "كيف أصف؟", "ic": "🧠", "rows": [["**السبب**", "الموقف الذي سبّب الشعور", "", ""], ["**الجسد**", "دمعت عيناي · خفق قلبي", "", ""], ["**التشبيه**", "كنتُ كالطير الذي يحلّق", "", ""]]}, {"t": "نموذج: فرح النجاح", "ic": "🏆", "rows": [["**مقدمة**", "لن أنسى يوم أعلنوا نتيجتي.", "", ""], ["**عرض**", "كاد قلبي يطير من الفرح، وعانقتُ أمي، وشعرتُ أن الدنيا ابتسمت لي.", "", ""], ["**خاتمة**", "حمدتُ الله وعزمتُ على الاجتهاد.", "", ""]]}, {"t": "نموذج: الخوف", "ic": "🌙", "rows": [["**مقدمة**", "انقطع النور فجأة في الليل.", "", ""], ["**عرض**", "ارتجفت يداي وخفق قلبي بسرعة.", "", ""], ["**خاتمة**", "وعاد النور فعاد الاطمئنان إلى قلبي.", "", ""]]}], "warn": {"t": "انتبه!", "a": ["اذكر", "الموقف + أثر الشعور"], "b": ["لا تكتفِ", "بكلمة (فرحتُ)"]}, "key": "سبب الشعور + تعبير بالجسد + تشبيه + خاتمة."}, "أدوات الوصف وتحرير النص": {"root": "أدوات\nالوصف", "sub": "الدرس الرابع", "cards": [{"t": "الصفات", "ic": "🎨", "rows": [["**المطابقة**", "تُطابق الموصوف تذكيرًا وتأنيثًا", "", "حديقةٌ واسعةٌ · شاطئٌ جميلٌ"]]}, {"t": "روابط الجمل", "ic": "🔗", "rows": [["**الترتيب**", "أولًا · ثم · بعد ذلك · أخيرًا", "", ""], ["**السبب**", "لأنّ", "", ""], ["**الإضافة**", "كما · أيضًا", "", ""]]}, {"t": "علامات الترقيم", "ic": "✒️", "rows": [["**النقطة (.)**", "نهاية الجملة الخبرية", "", ""], ["**الفاصلة (،)**", "بين الصفات والجمل", "", ""], ["**التعجّب (!)**", "ما أجمل الشاطئ!", "", ""]]}, {"t": "قائمة المراجعة", "ic": "✅", "rows": [["**الموضوع**", "التزمت بما حدّدته الوزارة", "", ""], ["**البناء**", "مقدمة + عرض + خاتمة", "", ""], ["**الإملاء**", "همزات · تاء مربوطة · ألف لينة", "", ""], ["**الخط**", "واضح ومرتّب", "", ""]]}], "warn": {"t": "قبل التسليم", "a": ["راجع", "الإملاء والترقيم"], "b": ["لا تُسلّم", "بلا مراجعة"]}, "key": "صفات + روابط + ترقيم + مراجعة نهائية."}};
+const AR=['١','٢','٣','٤','٥','٦'];
+const rich=s=>s.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
+function mmCard(c,n,side){return '<section class="mm-card k'+(n%5+1)+'" data-side="'+side+'"><h4><span class="mm-n">'+AR[n]+'</span>'+c.t+'<span class="mm-ic">'+c.ic+'</span></h4><div class="mm-body">'+c.rows.map(r=>'<div class="mm-row"><div class="mm-l"><span>'+rich(r[0])+'</span>'+(r[2]?'<span class="mm-m">'+r[2]+'</span>':'')+(r[3]?'<button type="button" class="mm-i" aria-label="التعريف">؟</button>':'')+'</div>'+(r[1]?'<span class="mm-e">'+r[1]+'</span>':'')+(r[3]?'<div class="mm-d">'+r[3]+'</div>':'')+'</div>').join('')+'</div></section>';}
+const ROOT='<svg viewBox="0 0 230 230" aria-hidden="true"><defs><radialGradient id="rg" cx="40%" cy="30%"><stop offset="0" stop-color="#17908a"/><stop offset="1" stop-color="#063534"/></radialGradient><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8dc8e"/><stop offset=".5" stop-color="#c08a1e"/><stop offset="1" stop-color="#f3cf74"/></linearGradient></defs><g transform="translate(115 115)"><rect x="-86" y="-86" width="172" height="172" rx="14" fill="url(#rg)" stroke="url(#gg)" stroke-width="5"/><rect x="-86" y="-86" width="172" height="172" rx="14" transform="rotate(45)" fill="url(#rg)" stroke="url(#gg)" stroke-width="5"/><circle r="76" fill="url(#rg)" stroke="url(#gg)" stroke-width="2"/><circle r="70" fill="none" stroke="rgba(248,220,142,.45)" stroke-dasharray="2 5"/></g></svg>';
+function drawMap(){const g=LES[lesson],m=MAPS[g.t];const box=document.getElementById('mapBox');if(!m){box.innerHTML='';return;}
+ const cs=m.cards,rest=cs.slice(2),pairs=[];for(let i=0;i+1<rest.length;i+=2)pairs.push([rest[i],rest[i+1]]);const odd=rest.length%2?rest[rest.length-1]:null;
+ const W='<div class="mm-warn"><h5>⚠️ '+m.warn.t+'</h5><div class="mm-two"><div><b>'+m.warn.a[0]+'</b>'+m.warn.a[1]+'</div><div><b>'+m.warn.b[0]+'</b>'+m.warn.b[1]+'</div></div></div>';
+ let h='<div class="mm" id="mm"><svg class="mm-links" id="mmLinks" width="100%" height="100%"></svg><div class="mm-ttl"><small>مراجعة الدرس · '+(lesson+1)+'</small><b>'+(ICON[g.t]||'')+' '+g.t+'</b></div><div class="mm-grid">';
+ h+=mmCard(cs[0],0,'r')+'<div class="mm-ctr mm-ctr1"><div class="mm-root" id="mmRoot">'+ROOT+'<div class="mm-rt"><b>'+m.root.replace(/\n/g,'<br>')+'</b><span>'+m.sub+'</span></div></div></div>'+(cs[1]?mmCard(cs[1],1,'l'):'<div></div>');
+ if(pairs.length)pairs.forEach((p,i)=>{h+=mmCard(p[0],cs.indexOf(p[0]),'r')+'<div class="mm-ctr">'+(i===0?W+(odd?mmCard(odd,cs.indexOf(odd),'c'):''):'')+'</div>'+mmCard(p[1],cs.indexOf(p[1]),'l');});
+ else h+='<div></div><div class="mm-ctr">'+W+(odd?mmCard(odd,cs.indexOf(odd),'c'):'')+'</div><div></div>';
+ h+='</div><div class="mm-key">🔑 <em>الخلاصة:</em> '+m.key+'</div></div>';
+ box.innerHTML=h;box.querySelectorAll('.mm-i').forEach(b=>b.onclick=()=>{b.closest('.mm-row').classList.toggle('open');links();});
+ requestAnimationFrame(links);}
+function links(){const mm=document.getElementById('mm');if(!mm)return;const svg=document.getElementById('mmLinks');
+ if(getComputedStyle(mm.querySelector('.mm-grid')).gridTemplateColumns.split(' ').length<3){svg.innerHTML='';return;}
+ const R=mm.getBoundingClientRect(),rr=document.getElementById('mmRoot').getBoundingClientRect(),cx=rr.left+rr.width/2-R.left,cy=rr.top+rr.height/2-R.top;let d='<defs>',o='';
+ mm.querySelectorAll('.mm-card').forEach((c,i)=>{const b=c.getBoundingClientRect(),col=getComputedStyle(c).getPropertyValue('--c').trim(),sd=c.dataset.side;
+  if(sd==='c'){const x=b.left+b.width/2-R.left,y=b.top-R.top;o+='<path d="M'+(cx-8)+' '+(cy+92)+' L'+(cx+8)+' '+(cy+92)+' L'+(x+2)+' '+y+' L'+(x-2)+' '+y+'Z" fill="'+col+'" opacity=".8"/>';return;}
+  const r=sd==='r',x=(r?b.left:b.right)-R.left,y=b.top-R.top+22,sx=cx+(r?88:-88),sy=cy+(y-cy)*.18,mx=(sx+x)/2;
+  d+='<linearGradient id="mg'+i+'" x1="'+sx+'" y1="0" x2="'+x+'" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#c08a1e"/><stop offset="1" stop-color="'+col+'"/></linearGradient>';
+  o+='<path d="M'+sx+' '+(sy-9)+' C'+mx+' '+(sy-9)+', '+mx+' '+(y-2)+', '+x+' '+(y-2)+' L'+x+' '+(y+2)+' C'+mx+' '+(y+2)+', '+mx+' '+(sy+9)+', '+sx+' '+(sy+9)+'Z" fill="url(#mg'+i+')" opacity=".9"/><circle cx="'+x+'" cy="'+y+'" r="6" fill="#fff" stroke="'+col+'" stroke-width="3"/>';});
+ svg.innerHTML=d+'</defs>'+o;}
+addEventListener('resize',()=>requestAnimationFrame(links));
+
+function drawLessons(){const el=document.getElementById('lessons');el.innerHTML=LES.map((g,i)=>{const done=g.items.every(k=>Q[k].pick!=null);const nums=g.items.map(k=>Q[k].n);return '<button type="button" aria-pressed="'+(i===lesson)+'" class="'+(done?'done':'')+'" title="'+g.t+'"><i aria-hidden="true">'+(ICON[g.t]||'📘')+'</i><b>'+g.t.replace(/ –.*$/,'').replace(' وضوابطه في الإسلام','')+'</b><small>البنود '+nums[0]+(nums.length>1?'–'+nums[nums.length-1]:'')+' · '+g.items.reduce((a,k)=>a+Q[k].m,0)+' د</small></button>';}).join('');
+ [...el.children].forEach((b,i)=>b.onclick=()=>{lesson=i;cur=LES[i].items[0];draw();if(typeof view!=='undefined'&&view==='review')drawMap();});
+ const act=el.children[lesson];if(act){const a=act.getBoundingClientRect(),bb=el.getBoundingClientRect();el.scrollBy({left:(a.left+a.width/2)-(bb.left+bb.width/2),behavior:'smooth'});}
+ const g=LES[lesson];const ok=g.items.filter(k=>Q[k].pick===Q[k].a).length,an=g.items.filter(k=>Q[k].pick!=null).length;
+ document.getElementById('lessonhead').innerHTML='الدرس '+(lesson+1)+': '+g.t+'<span>'+an+' / '+g.items.length+' مُجاب · الصحيح '+ok+'</span>';}
+const nav=document.getElementById('nav'),card=document.getElementById('card');
+function drawNav(){const ids=LES[lesson].items;nav.innerHTML=ids.map(i=>Q[i]).map((it,x)=>{const i=ids[x];return '<button type="button" class="'+(i===cur?'cur ':'')+(it.pick==null?'':(it.pick===it.a?'ok':'no'))+'" aria-label="السؤال '+it.n+'">'+it.n+'</button>';}).join('');[...nav.children].forEach((b,x)=>b.onclick=()=>{cur=ids[x];draw();const c=document.getElementById('card');if(c){let t=c.getBoundingClientRect().top,H=innerHeight;try{const fe=window.frameElement;if(fe){t+=fe.getBoundingClientRect().top;H=window.top.innerHeight;}}catch(e){}if(t<0||t>H*0.6)c.scrollIntoView({block:'start',behavior:'smooth'});}});}
+function cardHTML(it,live){let h='<div class="ctop"><div class="meta"><b>'+it.n+'</b><span>'+it.les+'</span><span>'+it.out+'</span></div><span style="display:flex;align-items:center"><span class="mk">'+mk(it.m)+'</span>'+(live?'<button type="button" class="qkey" aria-pressed="'+(!!it.show)+'" title="نموذج الإجابة" aria-label="إظهار إجابة هذا السؤال">🔑</button>':'')+'</span></div>';
+ h+='<div class="qtext">'+it.q+'</div><p class="ask">اختر الإجابة الصحيحة:</p><div class="opts">';
+ it.o.forEach((t,j)=>{let c='';if((it.pick!=null||it.show)&&live){if(j===it.a)c=' right';else if(j===it.pick)c=' wrong';}h+='<button type="button" class="opt'+c+'" data-j="'+j+'"'+(it.pick!=null&&live?' disabled':'')+'><span class="l">'+L[j]+'</span><span>'+t+'</span></button>';});
+ h+='</div>';return h;}
+function draw(){const it=Q[cur];let h=cardHTML(it,true);
+ h+='<div class="fb'+(it.pick!=null||it.show?' on':'')+'">'+(it.pick==null?'🔑 <b>الإجابة الصحيحة: '+L[it.a]+'.</b> ':it.pick===it.a?'✅ <b>إجابة صحيحة.</b> ':'❌ <b>الإجابة الصحيحة: '+L[it.a]+'.</b> ')+it.ex+'</div>';
+ h+='<div class="ctl"><button class="btn" id="prev" '+(cur===0?'disabled':'')+'>→ السابق</button><span style="align-self:center;font-weight:700">سؤال '+(cur+1)+' من '+Q.length+'</span>'+(cur<Q.length-1?'<button class="btn pri" id="next">التالي ←</button>':'<button class="btn pri" id="finish">إنهاء وعرض الدرجة</button>')+'</div>';
+ card.innerHTML=h;
+ card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(it.pick!=null||it.show)return;it.pick=+b.dataset.j;draw();});
+ const qk=card.querySelector('.qkey');if(qk)qk.onclick=()=>{it.show=!it.show;draw();};
+ const p=document.getElementById('prev');if(p)p.onclick=()=>{cur--;lesson=LES.findIndex(g=>g.items.includes(cur));draw();};
+ const n=document.getElementById('next');if(n)n.onclick=()=>{cur++;lesson=LES.findIndex(g=>g.items.includes(cur));draw();};
+ const f=document.getElementById('finish');if(f)f.onclick=finish;
+ drawNav();drawLessons();}
+function finish(){const s=Q.reduce((a,it)=>a+(it.pick===it.a?it.m:0),0),ans=Q.filter(it=>it.pick!=null).length;
+ document.getElementById('score').textContent=s+' / 100';document.getElementById('scoreNote').textContent='أجبت عن '+ans+' من 50 سؤالًا، والصحيح منها '+Q.filter(it=>it.pick===it.a).length+'.';
+ document.getElementById('result').classList.add('on');document.getElementById('result').scrollIntoView({behavior:'smooth'});}
+document.getElementById('again').onclick=()=>{Q.forEach(it=>{it.pick=null;it.show=false;});cur=0;lesson=0;document.getElementById('result').classList.remove('on');draw();scrollTo({top:0,behavior:'smooth'});};
+document.getElementById('keyBody').innerHTML=Q.map(it=>'<tr><td>'+it.n+'</td><td>'+it.les+'<br><small>'+it.out+'</small></td><td>'+L[it.a]+'</td><td>'+it.o[it.a]+'<br><small>'+it.ex+'</small></td><td>'+it.m+'</td></tr>').join('');
+document.getElementById('all').innerHTML=Q.map(it=>'<article class="card">'+cardHTML(it,false)+'</article>').join('');
+const tabs=[...document.querySelectorAll('.tabsbar button')];
+let view='quiz';function tab(t){if(t==='print'){document.body.classList.remove('print-map');window.print();return;}view=t;tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));document.getElementById('quizView').hidden=t!=='quiz';document.getElementById('keyView').hidden=t!=='key';document.getElementById('reviewView').hidden=t!=='review';if(t==='review')drawMap();}
+tabs.forEach(b=>b.onclick=()=>tab(b.dataset.t));
+const kf=document.getElementById('keyfab');kf.onclick=()=>{const on=document.getElementById('keyView').hidden;tab(on?'key':'quiz');document.getElementById('keyfabT').textContent=on?'العودة إلى الحل':'نموذج الإجابة';scrollTo({top:0,behavior:'smooth'});};
+document.getElementById('toKey').onclick=()=>{tab('key');scrollTo({top:0,behavior:'smooth'});};
+document.getElementById('goSolve').onclick=()=>{tab('quiz');document.getElementById('quizView').scrollIntoView({behavior:'smooth'});};
+document.getElementById('printMap').onclick=()=>{document.body.classList.add('print-map');document.querySelectorAll('.mm-row').forEach(r=>r.classList.add('open'));setTimeout(()=>{window.print();document.body.classList.remove('print-map');},300);};
+draw();
+</script></body></html>
