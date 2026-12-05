@@ -1,0 +1,12 @@
+/* حجم خط موحّد لبنك الأسئلة (على الشاشة فقط؛ الطباعة كما هي) */
+@media screen{
+.qtext,.qtext.html,.passage .pbody,.text-box p,.wm p,.tx-part{font-weight:700!important;font-size:clamp(1.35rem,2.6vw,1.6rem)!important;line-height:2.1!important}
+.qtext .topic,.qtext .stem,.qtext ul,.qtext table{font-size:1em!important}
+.verse span{font-weight:700;font-size:clamp(1.35rem,2.6vw,1.6rem)}
+.opt{font-size:clamp(1.2rem,2.2vw,1.4rem)!important;line-height:1.9!important}
+.ask,.fb,.tx-act ol{font-size:1.25rem!important;line-height:2!important}
+.wbox{font-size:1.25rem!important;font-weight:700!important}
+.text-box .ttl{font-size:1.4rem!important}.text-box h3{font-size:1.45rem!important}
+.gloss{font-size:1.1rem!important}
+.mm-l{font-size:1.12rem!important}.mm-e{font-size:1.25rem!important;font-weight:700}.mm-d{font-size:1.05rem!important}.mm-key{font-size:1.15rem}
+}

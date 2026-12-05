@@ -141,7 +141,60 @@ tr:nth-child(even) td{background:#fdf9ef}
 .wrap>.tabsbar{grid-column:1;grid-row:2/span 8;align-self:start;position:relative;flex-direction:column;margin:14px 0 0}
 .wrap>.tabsbar button{flex:none;min-height:48px;text-align:right;padding:0 14px}
 }
-</style></head><body><div class="wrap">
+
+/* ===== نصوص للتدريب ===== */
+.tx-intro{margin:0 0 12px;padding:12px 18px;font-size:1.2rem;border-radius:16px;background:linear-gradient(135deg,#073b3a,#0b5d5b);color:#eaf6f3;line-height:1.9;border:1.5px solid rgba(214,176,106,.6)}
+.tx-intro b{color:#f8dc8e}
+.tx-card{margin-bottom:14px}
+.tx-ttl{display:flex;align-items:center;gap:10px;margin:0 0 10px;font:700 1.45rem "El Messiri",serif;color:#f8dc8e}
+.tx-ttl i{font-style:normal;display:grid;place-items:center;min-width:34px;height:34px;padding:0 8px;border-radius:999px;background:var(--gold);color:#3b2416;font-size:.95rem}
+.tx-part{margin-top:10px;padding:12px 16px;border-radius:16px;background:var(--opt);border:2px solid var(--optb);color:#1f2a44;font:700 clamp(1.35rem,2.6vw,1.6rem)/2.1 Amiri,"Noto Naskh Arabic",serif}
+.tx-part b.tag{display:inline-block;margin-inline-end:10px;padding:0 14px;border-radius:999px;font:700 1.05rem/2 "El Messiri",serif;color:#fff;vertical-align:middle}
+.tx-part.p1 b.tag{background:#0b5d5b}.tx-part.p2 b.tag{background:#1e3f6e}.tx-part.p3 b.tag{background:#8a5a14}
+.tx-part.p1{border-inline-start:6px solid #0b5d5b}.tx-part.p2{border-inline-start:6px solid #1e3f6e}.tx-part.p3{border-inline-start:6px solid #8a5a14}
+.tx-act ol{margin:6px 0 0;padding-inline-start:26px;line-height:2.1;font-size:1.25rem;font-weight:700}
+.tx-act li{margin-bottom:6px}
+.tx-act .qkey{display:inline-grid;vertical-align:middle;width:30px;height:30px;font-size:.85rem}
+.tx-act .fb{margin-top:6px;font-size:1.15rem}
+.tx-frame{margin-top:6px;padding:10px 14px;border-radius:14px;background:rgba(255,255,255,.08);border:1px dashed rgba(246,215,122,.6)}
+.tx-frame div{line-height:2.1}.tx-frame em{font-style:normal;color:#f6d77a;font-weight:800}
+.tx-words{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.tx-words span{padding:3px 12px;border-radius:999px;background:#fff3d6;color:#6b4c10;font-weight:700;font-size:1.05rem}
+@media print{body.print-texts .wrap>*:not(#textsView){display:none!important}body.print-texts #textsView{display:block!important}body.print-texts .tx-all{display:block!important}body.print-texts .tx-one,body.print-texts #txLessons,body.print-texts .mm-go{display:none!important}body.print-texts .fb{display:block}body.print-texts .qkey{display:none}.tx-card,.tx-part,.tx-intro,.tx-part b.tag{-webkit-print-color-adjust:exact;print-color-adjust:exact}.tx-card{break-inside:avoid}}
+.tx-all{display:none}
+
+/* ===== ورقة الكتابة ===== */
+.ws{border-radius:22px;padding:16px 18px 20px;background:var(--coffee);border:2px solid var(--gold);border-top:6px solid var(--gold);color:var(--ink)}
+.ws h3{margin:0 0 10px;font:700 1.45rem "El Messiri",serif;color:#f8dc8e}
+.ws-lbl{display:block;margin:12px 0 6px;font:700 1.15rem "El Messiri",serif;color:#f6d77a}
+.ws-topics{display:flex;flex-wrap:wrap;gap:8px}
+.ws-topics button{padding:8px 14px;border-radius:999px;border:2px solid #d9c9a3;background:#fffaf0;color:#4e3423;font:700 1.05rem "Noto Naskh Arabic",serif;cursor:pointer}
+.ws-topics button[aria-pressed="true"]{background:linear-gradient(135deg,#c08a1e,#d4a032);border-color:#f6d27a;color:#2b1d02}
+.ws-in{width:100%;padding:10px 14px;border-radius:14px;border:2px solid #e8dcc0;background:#fffaf0;color:#1f2a44;font:700 1.25rem "Noto Naskh Arabic",serif}
+.ws-plan{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media(max-width:700px){.ws-plan{grid-template-columns:1fr}}
+.ws-plan div{padding:8px 12px;border-radius:14px;background:rgba(255,255,255,.08);border:1px dashed rgba(246,215,122,.6);line-height:1.9;font-size:1.08rem}
+.ws-plan b{display:block;color:#f6d77a;font-family:"El Messiri",serif}
+.ws-paper{position:relative;margin-top:6px;padding:14px 16px 10px;border-radius:16px;background:#fffdf6;border:2px solid #d6b06a;box-shadow:inset 0 0 0 6px #fbf7ec}
+.ws-paper .hd{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:6px;color:#0b3d3a;font:700 1.05rem "Noto Naskh Arabic",serif}
+.ws-paper .hd span{border-bottom:1.5px dotted #b9a274;padding-bottom:2px}
+.ws-paper .tp{margin:4px 0 8px;text-align:center;font:700 1.35rem "El Messiri",serif;color:#073b3a}
+.ws-ta{display:block;width:100%;min-height:calc(2.4em * 12 + 6px);padding:0 8px;border:0;outline:0;resize:vertical;background:transparent repeating-linear-gradient(to bottom,transparent 0,transparent calc(2.4em - 1.5px),#9fb8c9 calc(2.4em - 1.5px),#9fb8c9 2.4em);background-attachment:local;color:#1f2a44;font:700 clamp(1.35rem,2.6vw,1.6rem)/2.4em Amiri,"Noto Naskh Arabic",serif;font-size:clamp(1.35rem,2.6vw,1.6rem);line-height:2.4em}
+.ws-meta{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-top:8px;color:#f6d77a;font-weight:700}
+.ws-words{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.ws-words button{padding:3px 12px;border-radius:999px;border:0;background:#fff3d6;color:#6b4c10;font:700 1.05rem "Noto Naskh Arabic",serif;cursor:pointer}
+.ws-check{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.ws-check label{display:flex;align-items:flex-start;gap:10px;padding:8px 12px;border-radius:12px;background:var(--opt);color:#1f2a44;font:700 1.12rem/1.8 "Noto Naskh Arabic",serif;cursor:pointer}
+.ws-check input{width:22px;height:22px;margin-top:6px;accent-color:#0b5d5b;flex:none}
+.ws-print{display:none}
+@media print{body.print-ws .wrap>*:not(#wsView){display:none!important}body.print-ws #wsView{display:block!important}body.print-ws .ws-screen{display:none!important}body.print-ws .ws-print{display:block!important}body.print-ws .wrap{padding:0!important;display:block!important}body.print-ws #wsView>.lessonhead{display:none!important}
+.ws-print{font-family:Arial,"Noto Naskh Arabic",sans-serif;color:#000}
+.ws-print .pf{border:2px solid #000;border-radius:10px;padding:7mm 8mm}
+.ws-print h2{margin:0 0 4mm;text-align:center;font-size:18pt}
+.ws-print .hd{display:grid;grid-template-columns:1fr 1fr;gap:6mm;margin-bottom:4mm;font-size:13pt;font-weight:700}
+.ws-print .tp{margin:0 0 3mm;font-size:15pt;font-weight:700;text-align:center}
+.ws-print .ln{height:10.5mm;border-bottom:1.2px solid #666;font-size:15pt;font-weight:700;line-height:10.5mm;white-space:pre-wrap;overflow:hidden}
+.ws-print .ck{margin-top:4mm;font-size:11.5pt;line-height:1.7;columns:2;column-gap:6mm}.ws-print .ck b{column-span:all;display:block}
+.ws-print .ft{margin-top:4mm;text-align:center;font-size:11pt;font-weight:700}}
+</style><link rel="stylesheet" href="bank-font.css?v=1"></head><body><div class="wrap">
 <header class="hero">
  <div class="lestop"><div class="lestop-t">🧭 أقسام المراجعة · اضغط أيقونة القسم لحل أسئلته · مرّر الشريط لرؤية بقية الدروس ⟵</div><div class="lessons" id="lessons"></div></div>
  <small>مراجعة تفاعلية · الفصل الدراسي الأول 2026 – 2027</small>
@@ -153,7 +206,7 @@ tr:nth-child(even) td{background:#fdf9ef}
 <div class="tabsbar noprint" role="tablist">
  <button role="tab" aria-selected="true" data-t="quiz">الحل التفاعلي</button>
  <button role="tab" aria-selected="false" data-t="review">🧠 مراجعة الدرس</button>
- <button role="tab" aria-selected="false" data-t="print">طباعة النموذج</button>
+ <button role="tab" aria-selected="false" data-t="texts">📖 نصوص للتدريب</button><button role="tab" aria-selected="false" data-t="ws">📝 ورقة الكتابة</button><button role="tab" aria-selected="false" data-t="print">طباعة النموذج</button>
 </div>
 <section id="quizView">
  <div class="lessonhead" id="lessonhead"></div>
@@ -163,6 +216,37 @@ tr:nth-child(even) td{background:#fdf9ef}
   <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn pri" id="toKey">عرض نموذج الإجابة</button><button class="btn" id="again">إعادة المحاولة</button></div></div>
 </section>
 <section id="reviewView" hidden><div id="mapBox"></div><div class="mm-go noprint"><button class="btn pri" id="goSolve" style="color:#2b1d02">✍️ حل أسئلة هذا الدرس</button><button class="btn" id="printMap" style="color:#4e3423;border-color:#c08a1e">🖨️ طباعة الخريطة</button></div></section>
+<section id="textsView" hidden>
+ <div class="lessonhead">📖 نصوص وصفية للتدريب <span>مقدمة · عرض · خاتمة</span></div>
+ <div class="lessons" id="txLessons"></div>
+ <div class="tx-one" id="txOne"></div>
+ <div class="tx-all" id="txAll"></div>
+ <div class="mm-go noprint"><button class="btn pri" id="printTexts" style="color:#2b1d02">🖨️ طباعة النصوص</button></div>
+</section>
+<section id="wsView" hidden>
+ <div class="lessonhead">📝 ورقة الكتابة <span>اكتب موضوعك هنا أو اطبع الورقة واكتب عليها</span></div>
+ <div class="ws ws-screen">
+  <h3>✍️ أكتب نصًّا وصفيًّا</h3>
+  <span class="ws-lbl">① اختر الموضوع:</span>
+  <div class="ws-topics" id="wsTopics"></div>
+  <input class="ws-in" id="wsTopic" style="margin-top:8px" aria-label="عنوان الموضوع" placeholder="أو اكتب عنوان موضوعك هنا">
+  <span class="ws-lbl">② خطّط لموضوعك:</span>
+  <div class="ws-plan" id="wsPlan"></div>
+  <span class="ws-lbl">③ كلمات تساعدك (اضغط الكلمة لإضافتها):</span>
+  <div class="ws-words" id="wsWords"></div>
+  <span class="ws-lbl">④ اكتب موضوعك في حدود سبعة أسطر:</span>
+  <div class="ws-paper">
+   <div class="hd"><span>الاسم: <b id="wsName"></b></span><span>الصف: <b id="wsClass"></b></span></div>
+   <div class="tp" id="wsTitle">عنوان الموضوع</div>
+   <textarea class="ws-ta" id="wsText" aria-label="ورقة الكتابة" placeholder="ابدأ بمقدمة تمهّد للموصوف..."></textarea>
+  </div>
+  <div class="ws-meta"><span id="wsCount">0 كلمة</span><span id="wsSaved"></span></div>
+  <span class="ws-lbl">⑤ راجع موضوعك قبل التسليم:</span>
+  <ul class="ws-check" id="wsCheck"></ul>
+  <div class="mm-go noprint" style="margin-top:14px;flex-wrap:wrap"><button class="btn pri" id="wsPrint" style="color:#2b1d02">🖨️ طباعة الورقة</button><button class="btn" id="wsBlank">📄 طباعة ورقة فارغة</button><button class="btn" id="wsClear">🗑️ مسح ما كتبت</button></div>
+ </div>
+ <div class="ws-print" id="wsPrintBox"></div>
+</section>
 <section id="keyView" hidden>
  <div class="lessonhead">🔑 نموذج الإجابة <span>الإجابات الصحيحة مع التعليل لجميع الأسئلة</span></div>
  <div class="keybox"><table><thead><tr><th>السؤال</th><th>الدرس · ناتج التعلم</th><th>الإجابة</th><th>الإجابة الصحيحة والتعليل</th><th>الدرجة</th></tr></thead><tbody id="keyBody"></tbody>
@@ -240,11 +324,67 @@ document.getElementById('again').onclick=()=>{Q.forEach(it=>{it.pick=null;it.sho
 document.getElementById('keyBody').innerHTML=Q.map(it=>'<tr><td>'+it.n+'</td><td>'+it.les+'<br><small>'+it.out+'</small></td><td>'+L[it.a]+'</td><td>'+it.o[it.a]+'<br><small>'+it.ex+'</small></td><td>'+it.m+'</td></tr>').join('');
 document.getElementById('all').innerHTML=Q.map(it=>'<article class="card">'+cardHTML(it,false)+'</article>').join('');
 const tabs=[...document.querySelectorAll('.tabsbar button')];
-let view='quiz';function tab(t){if(t==='print'){document.body.classList.remove('print-map');window.print();return;}view=t;tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));document.getElementById('quizView').hidden=t!=='quiz';document.getElementById('keyView').hidden=t!=='key';document.getElementById('reviewView').hidden=t!=='review';if(t==='review')drawMap();}
+let view='quiz';function tab(t){if(t==='print'){document.body.classList.remove('print-map');window.print();return;}view=t;tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));document.getElementById('quizView').hidden=t!=='quiz';document.getElementById('keyView').hidden=t!=='key';document.getElementById('reviewView').hidden=t!=='review';var _tv=document.getElementById('textsView');if(_tv)_tv.hidden=t!=='texts';var _ws=document.getElementById('wsView');if(_ws)_ws.hidden=t!=='ws';if(t==='review')drawMap();}
 tabs.forEach(b=>b.onclick=()=>tab(b.dataset.t));
 const kf=document.getElementById('keyfab');kf.onclick=()=>{const on=document.getElementById('keyView').hidden;tab(on?'key':'quiz');document.getElementById('keyfabT').textContent=on?'العودة إلى الحل':'نموذج الإجابة';scrollTo({top:0,behavior:'smooth'});};
 document.getElementById('toKey').onclick=()=>{tab('key');scrollTo({top:0,behavior:'smooth'});};
 document.getElementById('goSolve').onclick=()=>{tab('quiz');document.getElementById('quizView').scrollIntoView({behavior:'smooth'});};
 document.getElementById('printMap').onclick=()=>{document.body.classList.add('print-map');document.querySelectorAll('.mm-row').forEach(r=>r.classList.add('open'));setTimeout(()=>{window.print();document.body.classList.remove('print-map');},300);};
 draw();
+</script>
+<script>
+const TX=[{"t": "وصف مكان", "ic": "🏖️", "tip": "أذكر اسم المكان، ثم أصف ما فيه مستخدمًا حواسّي، وأختم بشعوري نحوه.", "words": ["واسع", "نظيف", "هادئ", "جميل", "مرتّب", "أرى", "أسمع", "أشمّ", "ألمس", "كأنّه لوحة"], "texts": [{"t": "حديقة الحيّ", "p": ["في حيِّنا حديقةٌ جميلة، أذهب إليها مع أسرتي كلَّ يوم جمعة.", "في الحديقة أشجارٌ عالية خضراء، وأزهارٌ ملوّنة كأنّها لوحةٌ جميلة. وفي وسطها نافورةٌ يتطاير ماؤها مثل حبّات اللؤلؤ. أسمع زقزقة العصافير فوق الأغصان، وأشمّ رائحة الورد الطيّبة. وفي ركن الحديقة ألعابٌ يلعب عليها الأطفال وهم يضحكون.", "أحبُّ حديقة الحيّ كثيرًا، فهي مكانٌ هادئ أفرح فيه وألعب، وأحافظ على نظافتها دائمًا."]}, {"t": "صفّي", "p": ["صفّي هو بيتي الثاني، أقضي فيه وقتًا ممتعًا مع معلّمي وزملائي.", "صفّي واسعٌ ونظيف، نوافذه كبيرة يدخل منها نور الشمس. في مقدّمته سبّورةٌ ذكيّة نتعلّم عليها دروسًا رائعة. والمقاعد مرتّبة في صفوف، وعلى الجدار لوحاتٌ ملوّنة رسمناها بأيدينا. وفي الركن مكتبةٌ صغيرة فيها قصصٌ مفيدة.", "أحبُّ صفّي لأنّني أتعلّم فيه أشياء جديدة كلَّ يوم، وأحرص على أن يبقى نظيفًا ومرتّبًا."]}], "qs": [["ما المكان الذي وصفه الكاتب في النص (1)؟", "حديقة الحيّ."], ["أكمل: أسمع في الحديقة ……………، وأشمّ ……………", "أسمع زقزقة العصافير، وأشمّ رائحة الورد الطيّبة."], ["استخرج من النص (1) تشبيهًا.", "أزهارٌ ملوّنة كأنّها لوحةٌ جميلة / ماؤها مثل حبّات اللؤلؤ."], ["اكتب صفتين لصفّ الكاتب في النص (2).", "واسع، نظيف (ويقبل: مرتّب)."]], "task": "صِف مكانًا تحبّه (بيتك، مدرستك، السوق، البحر) في ثلاث فقرات:", "frame": ["من الأماكن التي أحبّها ……………", "فيه …………… وأرى …………… وأسمع ……………", "أحبُّ هذا المكان لأنّ ……………"]}, {"t": "وصف شخصية", "ic": "🧍", "tip": "أذكر من هي الشخصية، ثم أصف شكلها (الوجه، الصوت، الملابس)، ثم أخلاقها، وأذكر موقفًا يدلّ عليها، وأختم بشعوري نحوها.", "words": ["طيّب", "كريم", "صادق", "مجتهد", "صبور", "مؤدّب", "وجهه", "صوته", "عيناه", "مثل القمر"], "texts": [{"t": "أمّي", "p": ["أمّي أغلى إنسانٍ في حياتي، وهي القلب الذي يجمع أسرتنا.", "وجهُ أمّي مشرقٌ مثل القمر، وابتسامتها لا تفارقها. صوتها هادئٌ وحنون، إذا نادتني شعرت بالأمان. أمّي نشيطةٌ تعمل طوال اليوم من أجلنا، وهي صبورةٌ تساعدني في حلّ واجباتي. وعندما مرضتُ في الشتاء الماضي سهرت بجانبي طوال الليل حتى شفيت.", "أحبُّ أمّي حبًّا كبيرًا، وأدعو الله أن يحفظها لنا، وسأظلّ بارًّا بها طوال حياتي."]}, {"t": "صديقي سالم", "p": ["لي صديقٌ في الصفّ اسمه سالم، وهو أقرب أصدقائي إلى قلبي.", "سالم طويل القامة، عيناه سوداوان لامعتان، وشعره قصير مرتّب. هو مجتهدٌ في دروسه، ومؤدّبٌ مع معلّميه وزملائه. سالم كريمٌ يحبّ مساعدة الآخرين؛ ففي يومٍ نسيتُ قلمي، فأعطاني قلمه وهو يبتسم. وهو صادقٌ لا يكذب أبدًا.", "أنا سعيدٌ بصداقة سالم، فالصديق الطيّب مثل الكنز الثمين."]}], "qs": [["صنّف صفات سالم في النص (2) إلى: صفات الشكل، وصفات الأخلاق.", "الشكل: طويل القامة، عيناه سوداوان لامعتان، شعره قصير مرتّب. الأخلاق: مجتهد، مؤدّب، كريم، صادق."], ["ما الموقف الذي يدلّ على كرم سالم؟", "أعطى صديقه قلمه حين نسي قلمه وهو يبتسم."], ["استخرج من النص (1) تشبيهًا يصف وجه الأم.", "وجهُ أمّي مشرقٌ مثل القمر."]], "task": "صِف شخصًا تحبّه (أبوك، جدّك، معلّمك، صديقك) في ثلاث فقرات:", "frame": ["من أحبّ الناس إلى قلبي ……………", "شكله …………… وأخلاقه …………… وأتذكّر موقفًا ……………", "أحبّه لأنّ ……………"]}, {"t": "وصف مشاعر", "ic": "💛", "tip": "أذكر الموقف الذي حدث، ثم أصف ما شعرت به وما حدث لجسمي (قلبي، يداي، عيناي، وجهي)، وكيف تغيّر شعوري، وأختم بما تعلّمته.", "words": ["فرحت", "سعدت", "خفت", "قلقت", "اطمأننت", "قلبي يدقّ", "طرت من الفرح", "دمعت عيناي", "كالعصفور"], "texts": [{"t": "فرحتي بالعيد", "p": ["العيد يومٌ سعيد ننتظره كلَّ عام، وفي صباحه أشعر بفرحةٍ كبيرة.", "استيقظت مبكّرًا وقلبي يرقص من الفرح. لبستُ ملابسي الجديدة، وذهبت مع أبي إلى صلاة العيد، وأنا أسمع التكبيرات فيمتلئ قلبي سعادة. وبعد الصلاة زرنا جدّي وجدّتي، فاحتضناني، وأعطاني جدّي العيديّة، فطرتُ من الفرح كالعصفور. ولعبت مع أبناء عمّي، وكانت ضحكاتنا تملأ البيت.", "ما أجمل العيد! فهو يجمع الأهل، ويملأ القلوب بالمحبّة والفرح."]}, {"t": "أوّل يومٍ في المدرسة الجديدة", "p": ["انتقلت هذا العام إلى مدرسةٍ جديدة، وفي اليوم الأول شعرت بالخوف والقلق.", "وقفتُ عند باب الصفّ وقلبي يدقّ بسرعة، ويداي باردتان. لم أكن أعرف أحدًا، فجلست وحيدًا صامتًا. ثمّ اقترب منّي زميلٌ وقال: «أهلًا بك، هل تريد أن تجلس معي؟». فابتسمتُ، وشعرت كأنّ حِملًا ثقيلًا نزل عن ظهري. وفي الاستراحة لعبنا معًا، فذهب خوفي، وجاءت مكانه الفرحة.", "تعلّمت من هذا اليوم أنّ الكلمة الطيّبة تُذهب الخوف، وصرت أرحّب بكلّ طالبٍ جديد في صفّي."]}], "qs": [["ما الشعور الذي وصفه الكاتب في النص (1)؟ وما الشعور في بداية النص (2)؟", "النص (1): الفرح. بداية النص (2): الخوف والقلق."], ["استخرج من النص (2) علامتين في الجسم تدلّان على الخوف.", "قلبي يدقّ بسرعة، ويداي باردتان."], ["كيف تغيّر شعور الكاتب في النص (2)؟ ولماذا؟", "تغيّر من الخوف إلى الفرح؛ لأنّ زميلًا رحّب به ولعبا معًا في الاستراحة."]], "task": "صِف شعورك في موقفٍ مررت به (نجاحك في الامتحان، فوزك في مسابقة، زيارة مكانٍ جديد) في ثلاث فقرات:", "frame": ["في يومٍ من الأيام ……………", "شعرتُ …………… وكان قلبي …………… ثم ……………", "تعلّمت من هذا الموقف ……………"]}];
+const TXN=['أولًا','ثانيًا','ثالثًا'],PT=['المقدمة','العرض','الخاتمة'];
+let txI=0;
+function txHTML(g,gi){let h='<div class="tx-intro"><b>أتذكّر:</b> '+g.tip+'<div class="tx-words">'+g.words.map(w=>'<span>'+w+'</span>').join('')+'</div></div>';
+ g.texts.forEach((x,k)=>{h+='<article class="card tx-card"><h3 class="tx-ttl"><i>النص ('+(k+1)+')</i>'+x.t+'</h3>'+x.p.map((p,j)=>'<div class="tx-part p'+(j+1)+'"><b class="tag">'+PT[j]+'</b>'+p+'</div>').join('')+'</article>';});
+ h+='<article class="card tx-card tx-act"><h3 class="tx-ttl"><i>✍️</i>نشاط تدريبي ('+g.t+')</h3><ol>'+g.qs.map((q,k)=>'<li>'+q[0]+' <button type="button" class="qkey" aria-pressed="false" title="الإجابة" aria-label="إظهار الإجابة">🔑</button><div class="fb"><b>الإجابة:</b> '+q[1]+'</div></li>').join('')+
+  '<li><b>اكتب:</b> '+g.task+'<div class="tx-frame">'+g.frame.map((l,j)=>'<div><em>'+PT[j]+':</em> '+l+'</div>').join('')+'</div></li></ol></article>';return h;}
+function txBind(root){root.querySelectorAll('.tx-act .qkey').forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);b.nextElementSibling.classList.toggle('on',on);});}
+function drawTexts(){const el=document.getElementById('txLessons');
+ el.innerHTML=TX.map((g,i)=>'<button type="button" aria-pressed="'+(i===txI)+'"><i aria-hidden="true">'+g.ic+'</i><b>'+g.t+'</b><small>نصّان + نشاط</small></button>').join('');
+ [...el.children].forEach((b,i)=>b.onclick=()=>{txI=i;drawTexts();});
+ const one=document.getElementById('txOne');one.innerHTML=txHTML(TX[txI],txI);txBind(one);}
+document.getElementById('txAll').innerHTML=TX.map((g,i)=>'<div class="lessonhead">'+TXN[i]+': '+g.t+'</div>'+txHTML(g,i)).join('');
+document.getElementById('printTexts').onclick=()=>{document.body.classList.add('print-texts');window.print();};
+addEventListener('afterprint',()=>document.body.classList.remove('print-texts'));
+drawTexts();
+</script>
+<script>
+(function(){
+const TOP=[
+ {t:'شاطئ البحر',k:'وصف مكان',plan:['أذكر المكان ومتى زرته.','أصف الرمال والأمواج والسماء والناس، مستخدمًا حواسّي (أرى، أسمع، أشمّ، ألمس).','أختم بشعوري نحو المكان.'],w:['الرمال الذهبية','الأمواج الزرقاء','النسيم العليل','صوت الأمواج','كأنّ البحر مرآة','أشعر بالراحة']},
+ {t:'أمّي الحبيبة',k:'وصف شخصية',plan:['أعرّف بالشخصية ومكانتها عندي.','أصف شكلها، ثم صفاتها وأخلاقها، ثم موقفًا يدلّ عليها.','أختم بشعوري نحوها ودعائي لها.'],w:['وجهها المشرق','ابتسامتها الحانية','صبورة','كريمة','كأنّها شمعة تضيء','أحبّها كثيرًا']},
+ {t:'فرحتي بالنجاح',k:'وصف مشاعر',plan:['أذكر الموقف الذي شعرت فيه بالفرح.','أصف ما حدث، وأصف شعوري ونبضات قلبي وما فعلته.','أختم بما تعلّمته من هذا الموقف.'],w:['قفز قلبي فرحًا','دموع الفرح','شعرت بالفخر','كأنّني أطير','عانقت أمّي','الحمد لله']}
+];
+const CK=['كتبت مقدمة تمهّد للموصوف وتشوّق القارئ.','وصفت بالتفصيل في العرض مستخدمًا حواسّي.','استخدمت تشبيهًا واحدًا على الأقل (كأنّ، مثل).','ربطت الجمل بأدوات الربط (و، ثمّ، كما، أيضًا).','ختمت الموضوع بشعوري أو رأيي.','راعيت علامات الترقيم والإملاء وجمال الخط.','كتبت في حدود سبعة أسطر.'];
+const $=id=>document.getElementById(id),K='ws-g4-';
+const ls={get:k=>{try{return localStorage.getItem(K+k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(K+k,v)}catch(e){}}};
+let ti=+(ls.get('ti')||0);
+const ins=document.querySelectorAll('.student input');
+function sync(){$('wsName').textContent=ins[0]?.value||'';$('wsClass').textContent=ins[1]?.value||'';$('wsTitle').textContent=$('wsTopic').value.trim()||'عنوان الموضوع';}
+function drawT(){$('wsTopics').innerHTML=TOP.map((x,i)=>'<button type="button" aria-pressed="'+(i===ti)+'">'+x.k+': '+x.t+'</button>').join('');
+ [...$('wsTopics').children].forEach((b,i)=>b.onclick=()=>{ti=i;ls.set('ti',i);$('wsTopic').value=TOP[i].t;ls.set('topic',TOP[i].t);drawT();sync();});
+ const x=TOP[ti];$('wsPlan').innerHTML=['المقدمة','العرض','الخاتمة'].map((p,i)=>'<div><b>'+p+'</b>'+x.plan[i]+'</div>').join('');
+ $('wsWords').innerHTML=x.w.map(w=>'<button type="button">'+w+'</button>').join('');
+ [...$('wsWords').children].forEach(b=>b.onclick=()=>{const ta=$('wsText'),a=ta.selectionStart??ta.value.length;const v=ta.value,pre=v.slice(0,a),add=(pre&&!/\s$/.test(pre)?' ':'')+b.textContent+' ';ta.value=pre+add+v.slice(a);ta.focus();ta.selectionStart=ta.selectionEnd=a+add.length;save();});}
+function count(){const n=$('wsText').value.trim().split(/\s+/).filter(Boolean).length;$('wsCount').textContent=n+(n>2&&n<11?' كلمات':' كلمة');}
+let st;function save(){count();ls.set('text',$('wsText').value);clearTimeout(st);$('wsSaved').textContent='✓ حُفظ ما كتبت على هذا الجهاز';st=setTimeout(()=>$('wsSaved').textContent='',2000);}
+$('wsCheck').innerHTML=CK.map((c,i)=>'<li><label><input type="checkbox" data-i="'+i+'">'+c+'</label></li>').join('');
+const ckv=JSON.parse(ls.get('ck')||'[]');$('wsCheck').querySelectorAll('input').forEach(c=>{c.checked=!!ckv[c.dataset.i];c.onchange=()=>{ls.set('ck',JSON.stringify([...$('wsCheck').querySelectorAll('input')].map(x=>x.checked)));};});
+$('wsTopic').value=ls.get('topic')||TOP[ti].t;$('wsText').value=ls.get('text')||'';
+$('wsTopic').oninput=()=>{ls.set('topic',$('wsTopic').value);sync();};$('wsText').oninput=save;ins.forEach(i=>i.addEventListener('input',sync));
+function esc(t){return t.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));}
+function lines(text){// تقسيم النص إلى أسطر تقريبية لطباعتها على الورقة المسطّرة
+ const out=[];text.split('\n').forEach(par=>{let cur='';par.split(/\s+/).filter(Boolean).forEach(w=>{if((cur+' '+w).trim().length>62){out.push(cur);cur=w;}else cur=(cur+' '+w).trim();});out.push(cur);});
+ while(out.length&&!out[out.length-1])out.pop();return out;}
+function pr(blank){sync();const t=blank?[]:lines($('wsText').value);const n=Math.max(13,t.length+2);let L='';for(let i=0;i<n;i++)L+='<div class="ln">'+esc(t[i]||'')+'</div>';
+ const nm=blank?'':esc(ins[0]?.value||''),cl=blank?'':esc(ins[1]?.value||''),tp=esc($('wsTopic').value.trim());
+ $('wsPrintBox').innerHTML='<div class="pf"><h2>ورقة الكتابة · النص الوصفي · الصف الرابع</h2><div class="hd"><span>اسم الطالب: '+(nm||'...............................')+'</span><span>الصف والشعبة: '+(cl||'..............')+'</span></div><div class="tp">الموضوع: '+(tp||'...........................................')+'</div>'+L+'<div class="ck"><b>أراجع موضوعي:</b><br>'+CK.map(c=>'☐ '+c).join('<br>')+'</div><div class="ft">إعداد المعلم: محمد السيد محمد</div></div>';
+ document.body.classList.add('print-ws');setTimeout(()=>{window.print();document.body.classList.remove('print-ws');},250);}
+$('wsPrint').onclick=()=>pr(false);$('wsBlank').onclick=()=>pr(true);
+$('wsClear').onclick=()=>{if(!$('wsText').value||confirmClear()){$('wsText').value='';save();}};
+function confirmClear(){const b=$('wsClear');if(b.dataset.sure){delete b.dataset.sure;b.textContent='🗑️ مسح ما كتبت';return true;}b.dataset.sure=1;b.textContent='⚠️ اضغط مرة أخرى للتأكيد';setTimeout(()=>{delete b.dataset.sure;b.textContent='🗑️ مسح ما كتبت';},3000);return false;}
+drawT();sync();count();
+})();
 </script></body></html>
