@@ -33266,7 +33266,7 @@ html.gold-frame-on #atqan-print-date-control {
 }
 .ufy-fab {
   position: fixed;
-  left: 16px;
+  right: 16px;
   bottom: 86px;
   z-index: 61;
   display: inline-flex;
