@@ -38135,9 +38135,3 @@ html body .lib-book-on .lx-lesson [data-testid]:has(>[data-lib-hidden])>* {
     }
   }
 }
-/* بنك الأسئلة: حجم خط موحّد للأسئلة والنصوص والاختيارات */
-@media screen{
-.qbg h4.leading-8,.qbg .whitespace-pre-line.leading-8{font-family:Amiri,"Noto Naskh Arabic",serif!important;font-weight:700!important;font-size:clamp(1.35rem,2.6vw,1.6rem)!important;line-height:2.1!important}
-.qbg .atqan-option{font-size:clamp(1.2rem,2.2vw,1.4rem)!important;line-height:1.9!important}
-.qbg .atqan-option *{font-size:inherit}
-}
