@@ -37785,6 +37785,69 @@ html body .lib-book-on .lx-lesson [data-testid]:has(>[data-lib-hidden])>* {
   white-space: nowrap;
   font-size: 1.02rem;
 }
+.tch-hero {
+  background: #0a3a38 !important;
+  border-radius: 20px !important;
+  border: 1px solid #c9a24a;
+  box-shadow: 0 14px 30px -20px rgba(10,58,56,.8);
+}
+.tch-hero small {
+  color: #e6c46a !important;
+  letter-spacing: .3px;
+}
+.tch-hero__act button {
+  background: #c9a24a;
+  color: #241a05 !important;
+  border: 0 !important;
+}
+.tch-hero__act button:last-child {
+  background: transparent;
+  color: #f3e7c4 !important;
+  border: 1.5px solid #c9a24a !important;
+}
+.tch-stats div {
+  background: #fff !important;
+  border: 1px solid #e4dcc6 !important;
+  border-top: 4px solid #0f766e !important;
+  border-radius: 16px !important;
+  box-shadow: 0 8px 18px -16px rgba(10,58,56,.6);
+}
+.tch-stats div:nth-child(2) {
+  border-top-color: #c9a24a !important;
+}
+.tch-stats div:nth-child(3) {
+  border-top-color: #1e3f6e !important;
+}
+.tch-stats div:nth-child(4) {
+  border-top-color: #6b8f3a !important;
+}
+.tch-stats b {
+  color: #0a3a38 !important;
+}
+.tch-table thead th {
+  background: #0a3a38 !important;
+  color: #f3e7c4 !important;
+}
+.tch-table tbody tr:nth-child(even) {
+  background: #faf7ef;
+}
+.tch-table tbody tr:hover {
+  background: #eef6f4;
+}
+.tch-pts {
+  color: #8a5a14 !important;
+}
+.tch-mini {
+  background: #0f766e !important;
+  color: #fff !important;
+  border: 0 !important;
+  border-radius: 10px !important;
+}
+.tch-tabs.lgn-tabs button[data-on="true"] {
+  background: #0a3a38 !important;
+  box-shadow: 0 8px 16px -10px #0a3a38 !important;
+  border-bottom: 3px solid #c9a24a;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
