@@ -37932,6 +37932,31 @@ html body .lib-book-on .lx-lesson [data-testid]:has(>[data-lib-hidden])>* {
     justify-content: space-around;
   }
 }
+.live-fab {
+  position: fixed;
+  left: 16px;
+  bottom: 150px;
+  z-index: 61;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: #0a3a38;
+  color: #f3e7c4;
+  border: 2px solid #c9a24a;
+  font: 900 1rem "Noto Naskh Arabic",sans-serif;
+  text-decoration: none;
+  box-shadow: 0 10px 22px -12px rgba(10,58,56,.8);
+}
+.live-fab::before {
+  content: "";
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: #e24b4a;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
