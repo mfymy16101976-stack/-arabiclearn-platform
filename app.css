@@ -38524,6 +38524,17 @@ main:has(.tch-hero) {
 .mp-panel .mp-card .mp-open {
   padding-bottom: 10px !important;
 }
+.mp-panel .mp-grid {
+  grid-template-columns: repeat(auto-fit,minmax(170px,1fr)) !important;
+}
+.mp-panel .lib-grid--rail.mp-rail>.mp-card,.mp-panel .mp-rail>.mp-card {
+  flex: 1 1 0 !important;
+  min-width: 170px;
+  max-width: none !important;
+}
+.mp-panel .lib-grid--rail.mp-rail,.mp-panel .mp-rail {
+  width: 100%;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
