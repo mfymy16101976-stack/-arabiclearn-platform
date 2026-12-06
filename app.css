@@ -38358,6 +38358,121 @@ main:has(.tch-hero) {
   flex: 1 1 auto;
   text-align: center;
 }
+.mp-panel .mp-grid {
+  grid-template-columns: repeat(auto-fill,minmax(240px,1fr));
+  gap: 16px;
+  align-items: stretch;
+}
+.mp-panel .mp-card {
+  display: flex;
+  flex-direction: column;
+  min-height: 250px;
+  border-radius: 20px;
+  background: #fff;
+  border: 2px solid #ead9ab;
+  box-shadow: 0 10px 22px -16px rgba(7,63,67,.6);
+  overflow: hidden;
+  transition: transform .2s,box-shadow .2s,border-color .2s;
+}
+.mp-panel .mp-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--c);
+  box-shadow: 0 16px 30px -16px rgba(7,63,67,.6);
+}
+.mp-panel .mp-card .mp-open {
+  flex: 1;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 0 0 14px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  transform: none;
+  text-align: right;
+}
+.mp-panel .mp-cardtop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  background: linear-gradient(135deg,var(--c),#073f43);
+  border-bottom: 3px solid #d6b06a;
+  margin-bottom: 6px;
+}
+.mp-panel .mp-cardtop .mp-cico {
+  width: 44px;
+  height: 44px;
+  border-radius: 14px;
+  background: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 23px;
+  box-shadow: 0 4px 10px rgba(0,0,0,.18);
+}
+.mp-panel .mp-cardtop .mp-num {
+  font-size: .85rem;
+  font-weight: 900;
+  color: #073f43;
+  background: #f6d77a;
+  border-radius: 999px;
+  padding: 3px 11px;
+}
+.mp-panel .mp-open b,.mp-panel .mp-open small,.mp-panel .mp-chip {
+  margin: 0 16px;
+}
+.mp-panel .mp-open b {
+  font-family: "El Messiri","Noto Naskh Arabic",serif;
+  font-size: 1.12rem;
+  line-height: 1.6;
+  color: #132131;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.mp-panel .mp-chip {
+  align-self: flex-start;
+  font-style: normal;
+  font-size: .75rem;
+  font-weight: 800;
+  padding: 2px 10px;
+  border-radius: 999px;
+  background: var(--c);
+  @supports (color: color-mix(in lab, red, red)) {
+    background: color-mix(in srgb,var(--c) 12%,#fff);
+  }
+  color: var(--c);
+}
+.mp-panel .mp-open small {
+  font-size: .86rem;
+  line-height: 1.7;
+  color: #64748b;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.mp-panel .mp-go {
+  margin: auto 16px 0;
+  align-self: flex-start;
+  background: var(--c);
+  color: #fff;
+  border-radius: 999px;
+  padding: 6px 16px;
+  font-size: .85rem;
+  box-shadow: 0 6px 12px -8px var(--c);
+}
+.mp-panel .mp-card .tl-extra {
+  padding: 0 16px 14px;
+  margin-top: -2px;
+}
+.mp-panel .mp-card:has(.tl-extra) {
+  border: 2px solid #ead9ab;
+  background: #fff;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
