@@ -38473,6 +38473,57 @@ main:has(.tch-hero) {
   border: 2px solid #ead9ab;
   background: #fff;
 }
+.mp-panel .mp-grid {
+  grid-template-columns: repeat(auto-fill,minmax(170px,1fr)) !important;
+  gap: 10px !important;
+}
+.mp-panel .mp-card {
+  min-height: 170px !important;
+  border-radius: 15px !important;
+}
+.mp-panel .mp-cardtop {
+  padding: 8px 11px !important;
+  margin-bottom: 3px !important;
+}
+.mp-panel .mp-cardtop .mp-cico {
+  width: 32px !important;
+  height: 32px !important;
+  border-radius: 10px !important;
+  font-size: 17px !important;
+}
+.mp-panel .mp-cardtop .mp-num {
+  font-size: .7rem !important;
+  padding: 2px 8px !important;
+}
+.mp-panel .mp-open b,.mp-panel .mp-open small,.mp-panel .mp-chip {
+  margin: 0 11px !important;
+}
+.mp-panel .mp-open b {
+  font-size: .92rem !important;
+  line-height: 1.5 !important;
+}
+.mp-panel .mp-open small {
+  font-size: .74rem !important;
+  line-height: 1.55 !important;
+  -webkit-line-clamp: 2 !important;
+}
+.mp-panel .mp-chip {
+  font-size: .66rem !important;
+}
+.mp-panel .mp-go {
+  margin: auto 11px 0 !important;
+  padding: 4px 11px !important;
+  font-size: .74rem !important;
+}
+.mp-panel .mp-card .tl-extra {
+  padding: 0 11px 10px !important;
+}
+.mp-panel .mp-card .tl-extra a {
+  font-size: .72rem !important;
+}
+.mp-panel .mp-card .mp-open {
+  padding-bottom: 10px !important;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
