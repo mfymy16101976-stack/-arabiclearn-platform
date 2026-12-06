@@ -38535,6 +38535,29 @@ main:has(.tch-hero) {
 .mp-panel .lib-grid--rail.mp-rail,.mp-panel .mp-rail {
   width: 100%;
 }
+.mp-panel .mp-grid {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  overflow-y: hidden;
+  gap: 12px !important;
+  padding: 4px 2px 14px;
+  scroll-snap-type: x proximity;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
+}
+.mp-panel .mp-grid>.mp-card {
+  flex: 1 0 200px !important;
+  max-width: 260px;
+  scroll-snap-align: start;
+}
+.mp-panel .mp-grid::-webkit-scrollbar {
+  height: 8px;
+}
+.mp-panel .mp-grid::-webkit-scrollbar-thumb {
+  background: #d6b06a;
+  border-radius: 99px;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
