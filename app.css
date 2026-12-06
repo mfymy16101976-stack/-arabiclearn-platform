@@ -37763,6 +37763,28 @@ html body .lib-book-on .lx-lesson [data-testid]:has(>[data-lib-hidden])>* {
   display: grid;
   gap: 6px;
 }
+.tch-tabs.lgn-tabs {
+  display: flex !important;
+  flex-wrap: nowrap;
+  gap: 6px;
+  max-width: none !important;
+  width: fit-content;
+  max-inline-size: 100%;
+  overflow-x: auto;
+  margin: 16px 0 14px !important;
+  padding: 6px;
+  border-radius: 18px;
+  background: #fff;
+  border: 1.5px solid #d9e6e2;
+  box-shadow: 0 8px 22px -16px rgba(11,61,58,.5);
+}
+.tch-tabs.lgn-tabs button {
+  flex: 0 0 auto;
+  height: 42px;
+  padding: 0 22px;
+  white-space: nowrap;
+  font-size: 1.02rem;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
