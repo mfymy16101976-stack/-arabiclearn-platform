@@ -38129,6 +38129,120 @@ main:has(.tch-hero) {
   border-radius: 999px !important;
   padding: 6px 16px !important;
 }
+.at {
+  padding: 18px 20px;
+}
+.at h3 {
+  font-family: Amiri,serif;
+  font-size: 1.6rem;
+  color: #0a3a38;
+  margin: 0;
+}
+.at h4 {
+  margin: 18px 0 6px;
+  color: #0a3a38;
+}
+.at-note {
+  color: #6b5a2e;
+  font-weight: 700;
+  margin: 4px 0 10px;
+}
+.at-pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.at-pick button {
+  padding: 7px 16px;
+  border-radius: 999px;
+  border: 1.5px solid #d9c9a3;
+  background: #fffaf0;
+  font: 800 1rem "Noto Naskh Arabic",sans-serif;
+  color: #4e3423;
+  cursor: pointer;
+}
+.at-pick button[data-on="true"] {
+  background: #0a3a38;
+  color: #f6dc8a;
+  border-color: #c9a24a;
+}
+.at-sep {
+  width: 2px;
+  height: 24px;
+  background: #d9c9a3;
+  margin: 0 6px;
+}
+.at-kpis {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.at-kpis div {
+  padding: 8px 14px;
+  border-radius: 14px;
+  background: #fbf5e4;
+  border: 1px solid #e1d3a8;
+  font-weight: 800;
+  display: grid;
+  justify-items: center;
+}
+.at-kpis b {
+  font-size: 1.4rem;
+  color: #0a3a38;
+}
+.at-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.at-msg {
+  color: #6b5a2e;
+  font-weight: 800;
+}
+.at-file {
+  position: relative;
+  cursor: pointer;
+  display: inline-block;
+}
+.at-file input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.at-tbl input {
+  width: 100%;
+  border: 1.5px solid #e6d7ae;
+  background: #fffbf0;
+  border-radius: 8px;
+  padding: 5px 6px;
+  font: 700 1rem inherit;
+}
+.at-name {
+  min-width: 210px;
+}
+.at-n {
+  width: 64px;
+  text-align: center;
+}
+.at-tot {
+  font-weight: 900;
+  color: #0a3a38;
+}
+.at-tot.low {
+  color: #b42318;
+}
+.at-chart {
+  overflow-x: auto;
+}
+.at-empty {
+  color: #6b5a2e;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
