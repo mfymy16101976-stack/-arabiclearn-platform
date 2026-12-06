@@ -38336,6 +38336,28 @@ main:has(.tch-hero) {
     flex-basis: 46% !important;
   }
 }
+.qbh-rail .qb-card .lib-card__body {
+  overflow-x: hidden !important;
+  touch-action: pan-y;
+}
+.qbh-rail .qb-card .lib-rows {
+  align-items: stretch;
+}
+.qbh-rail .qb-card .lib-row {
+  justify-content: center;
+  text-align: center;
+  transform: none !important;
+  transition: none !important;
+  width: 100%;
+  box-sizing: border-box;
+}
+.qbh-rail .qb-card .lib-row:hover,.qbh-rail .qb-card .lib-row:active {
+  transform: none !important;
+}
+.qbh-rail .qb-card .lib-row b {
+  flex: 1 1 auto;
+  text-align: center;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
