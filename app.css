@@ -38611,6 +38611,45 @@ main:has(.tch-hero) {
 .mp-panel .mp-card .mp-open,.mp-panel .mp-card .mp-open>b {
   margin-top: 0;
 }
+.mp-page .mp-wrap {
+  max-width: none !important;
+  width: 100% !important;
+  padding-inline: 14px !important;
+  min-height: 0 !important;
+}
+.mp-panel {
+  flex: none !important;
+  width: 100%;
+}
+.mp-panel .mp-grid {
+  flex: none !important;
+}
+.mp-panel .mp-grid>.mp-card {
+  flex: 0 0 clamp(210px,19vw,250px) !important;
+  max-width: none !important;
+  min-height: clamp(250px,38vh,330px) !important;
+}
+.mp-panel .mp-cardtop {
+  padding: 11px 13px !important;
+}
+.mp-panel .mp-cardtop .mp-cico {
+  width: 38px !important;
+  height: 38px !important;
+  font-size: 20px !important;
+}
+.mp-panel .mp-open b {
+  font-size: 1rem !important;
+  -webkit-line-clamp: 2 !important;
+}
+.mp-panel .mp-open small {
+  font-size: .8rem !important;
+  line-height: 1.65 !important;
+  -webkit-line-clamp: 3 !important;
+}
+.mp-panel .mp-go {
+  padding: 5px 14px !important;
+  font-size: .8rem !important;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
