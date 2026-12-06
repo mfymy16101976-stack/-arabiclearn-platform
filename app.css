@@ -37957,6 +37957,178 @@ html body .lib-book-on .lx-lesson [data-testid]:has(>[data-lib-hidden])>* {
   border-radius: 50%;
   background: #e24b4a;
 }
+.tch-hero {
+  position: relative;
+  overflow: hidden;
+  padding: 30px 34px !important;
+  border-radius: 26px !important;
+  background: radial-gradient(120% 140% at 85% 0%,#14625c 0%,#0a3a38 55%,#062624 100%) !important;
+  border: 2px solid #c9a24a !important;
+  box-shadow: 0 0 0 6px rgba(201,162,74,.18),0 24px 44px -24px rgba(6,38,36,.9) !important;
+}
+.tch-hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23c9a24a%22%20stroke-width%3D%221%22%20opacity%3D%22.55%22%3E%3Cpath%20d%3D%22M32%204l7%2017%2017-7-7%2017%2017%207-17%207%207%2017-17-7-7%2017-7-17-17%207%207-17-17-7%2017-7-7-17%2017%207z%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%226%22/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 64px 64px;
+  opacity: .35;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(270deg,#000 0%,transparent 70%);
+  mask-image: linear-gradient(270deg,#000 0%,transparent 70%);
+}
+.tch-hero::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 19px;
+  border: 1px solid rgba(230,196,106,.45);
+  pointer-events: none;
+}
+.tch-hero>* {
+  position: relative;
+  z-index: 1;
+}
+.tch-hero small {
+  display: inline-block;
+  padding: 2px 14px;
+  border-radius: 999px;
+  background: rgba(201,162,74,.18);
+  border: 1px solid rgba(230,196,106,.6);
+  color: #f0d27c !important;
+  font-size: .9rem;
+}
+.tch-hero h1 {
+  font-family: Amiri,"Noto Naskh Arabic",serif !important;
+  font-size: 2.5rem !important;
+  font-weight: 700;
+  color: #fff;
+  text-shadow: 0 2px 0 rgba(0,0,0,.25);
+  margin: 8px 0 4px !important;
+}
+.tch-hero h1::after {
+  content: "";
+  display: block;
+  width: 140px;
+  height: 3px;
+  margin-top: 8px;
+  border-radius: 3px;
+  background: linear-gradient(270deg,#e6c46a,transparent);
+}
+.tch-hero p {
+  font-family: Amiri,serif;
+  font-size: 1.15rem;
+  color: #cfe7e2 !important;
+}
+.tch-hero__act button {
+  box-shadow: 0 8px 16px -10px rgba(0,0,0,.7);
+}
+main:has(.tch-hero) {
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%230a3a38%22%20stroke-width%3D%221%22%20opacity%3D%22.22%22%3E%3Cpath%20d%3D%22M32%204l7%2017%2017-7-7%2017%2017%207-17%207%207%2017-17-7-7%2017-7-17-17%207%207-17-17-7%2017-7-7-17%2017%207z%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%226%22/%3E%3C/g%3E%3C/svg%3E") ,#f6f1e4;
+  background-size: 64px 64px,auto;
+}
+.tch-tabs.lgn-tabs {
+  border-radius: 999px !important;
+  border: 1.5px solid #c9a24a !important;
+  background: #fffaf0 !important;
+  box-shadow: 0 10px 24px -16px rgba(10,58,56,.6);
+}
+.tch-tabs.lgn-tabs button {
+  border-radius: 999px !important;
+  font-family: Amiri,"Noto Naskh Arabic",serif;
+  font-size: 1.15rem !important;
+}
+.tch-tabs.lgn-tabs button[data-on="true"] {
+  background: linear-gradient(135deg,#0f5b55,#0a3a38) !important;
+  color: #f6dc8a !important;
+  border-bottom: 0 !important;
+}
+.tch-stats div {
+  position: relative;
+  overflow: hidden;
+  border: 1.5px solid #e1d3a8 !important;
+  border-top: 5px solid #0f766e !important;
+  border-radius: 20px !important;
+  background: linear-gradient(180deg,#fffdf6,#f8f1dc) !important;
+}
+.tch-stats div::after {
+  content: "";
+  position: absolute;
+  inset-inline-start: -14px;
+  bottom: -14px;
+  width: 84px;
+  height: 84px;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23c9a24a%22%20stroke-width%3D%221%22%20opacity%3D%22.55%22%3E%3Cpath%20d%3D%22M32%204l7%2017%2017-7-7%2017%2017%207-17%207%207%2017-17-7-7%2017-7-17-17%207%207-17-17-7%2017-7-7-17%2017%207z%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%226%22/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 42px 42px;
+  opacity: .5;
+}
+.tch-stats div svg {
+  color: #b4872b;
+}
+.tch-stats b {
+  font-family: Amiri,serif;
+  font-size: 2.3rem !important;
+  color: #0a3a38 !important;
+}
+.tch-stats small {
+  font-family: Amiri,serif;
+  font-size: 1.02rem;
+  color: #6b5a2e !important;
+}
+.stc {
+  position: relative;
+  overflow: hidden;
+  border: 1.5px solid #e1d3a8 !important;
+  border-radius: 20px !important;
+  background: linear-gradient(180deg,#fffdf8,#fbf5e4) !important;
+}
+.stc::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 6px;
+  background: linear-gradient(180deg,#c9a24a,#0f766e);
+}
+.stc::after {
+  content: "";
+  position: absolute;
+  inset-inline-end: -18px;
+  top: -18px;
+  width: 90px;
+  height: 90px;
+  background: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%2264%22%20height%3D%2264%22%20viewBox%3D%220%200%2064%2064%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23c9a24a%22%20stroke-width%3D%221%22%20opacity%3D%22.55%22%3E%3Cpath%20d%3D%22M32%204l7%2017%2017-7-7%2017%2017%207-17%207%207%2017-17-7-7%2017-7-17-17%207%207-17-17-7%2017-7-7-17%2017%207z%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%226%22/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 45px 45px;
+  opacity: .35;
+  pointer-events: none;
+}
+.stc:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 28px -20px rgba(10,58,56,.8);
+}
+.stc__av {
+  width: 54px;
+  height: 54px;
+  border: 2px solid #c9a24a;
+  font-family: Amiri,serif !important;
+  font-size: 1.6rem !important;
+}
+.stc__name {
+  font-family: Amiri,serif !important;
+  font-size: 1.3rem !important;
+  color: #0a3a38;
+}
+.stc__nums b {
+  font-family: Amiri,serif;
+  font-size: 1.4rem;
+}
+.tch-mini {
+  background: linear-gradient(135deg,#0f766e,#0a3a38) !important;
+  color: #f6dc8a !important;
+  border: 1px solid #c9a24a !important;
+  border-radius: 999px !important;
+  padding: 6px 16px !important;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
