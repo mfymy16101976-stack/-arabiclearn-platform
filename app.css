@@ -37713,6 +37713,56 @@ html body .lib-book-on .lx-lesson [data-testid]:has(>[data-lib-hidden])>* {
     font-size: inherit;
   }
 }
+.live-ban {
+  position: fixed;
+  top: 64px;
+  right: 50%;
+  transform: translateX(50%);
+  z-index: 70;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  max-width: 94vw;
+  padding: 8px 18px;
+  border-radius: 16px;
+  background: #0b3d3a;
+  color: #fff;
+  font: 700 1.05rem "Noto Naskh Arabic",sans-serif;
+  box-shadow: 0 10px 24px -10px rgba(0,0,0,.6);
+  border: 2px solid #d4a032;
+}
+.live-ban a {
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: linear-gradient(135deg,#fde68a,#f59e0b);
+  color: #3a2a05;
+  font-weight: 900;
+  text-decoration: none;
+}
+.live-ban small {
+  color: #f6d77a;
+}
+.live-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(180px,1fr));
+  gap: 8px;
+  margin: 10px 0;
+}
+.live-form input {
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1.5px solid #d9c9a3;
+  font: inherit;
+}
+.live-list {
+  list-style: none;
+  padding: 0;
+  margin: 10px 0 0;
+  display: grid;
+  gap: 6px;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
