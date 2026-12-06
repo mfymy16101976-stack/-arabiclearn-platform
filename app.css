@@ -38290,6 +38290,52 @@ main:has(.tch-hero) {
   left: 12px;
   z-index: 3;
 }
+.qbh-rail>.qb-card {
+  flex-basis: clamp(170px,calc((100% - 64px)/5),210px) !important;
+  max-height: 340px;
+}
+.qbh-rail .qb-card .lib-card__band {
+  padding: 8px 10px;
+}
+.qbh-rail .qb-card .lib-card__gradename {
+  font-size: 15px !important;
+}
+.qbh-rail .qb-card .lib-card__body {
+  padding: 10px 8px 8px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+.qbh-rail .qb-card .lib-rows {
+  gap: 4px;
+  margin-top: 0;
+}
+.qbh-rail .qb-card .lib-row {
+  min-height: 34px;
+  padding: 5px 8px;
+  gap: 6px;
+}
+.qbh-rail .qb-card .lib-row b {
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+.qbh-rail .qb-card .lib-row__go {
+  font-size: 11px;
+}
+.qbh-rail .qb-card .lib-row__n {
+  transform: scale(.85);
+}
+@media (max-width:900px) {
+  .qbh-rail>.qb-card {
+    flex-basis: clamp(170px,calc((100% - 32px)/3),220px) !important;
+  }
+}
+@media (max-width:560px) {
+  .qbh-rail>.qb-card {
+    flex-basis: 46% !important;
+  }
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
