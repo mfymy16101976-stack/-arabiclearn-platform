@@ -38790,6 +38790,19 @@ main:has(.tch-hero) {
     font-size: 1.15rem !important;
   }
 }
+.live-fab {
+  position: absolute !important;
+  top: 6px !important;
+  bottom: auto !important;
+  left: 50% !important;
+  right: auto !important;
+  transform: translateX(-50%);
+  z-index: 40 !important;
+  height: 32px !important;
+  padding: 0 12px !important;
+  font-size: .85rem !important;
+  white-space: nowrap;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
