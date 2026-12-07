@@ -38977,6 +38977,29 @@ main:has(.tch-hero) {
     font-size: 1.25rem !important;
   }
 }
+.rooms,.live-sess {
+  width: 100% !important;
+  max-width: none !important;
+  margin-inline: 0 !important;
+  box-sizing: border-box;
+}
+.rooms-grid {
+  grid-template-columns: repeat(auto-fill,minmax(min(100%,280px),1fr));
+}
+@media (min-width:900px) {
+  .rooms-grid {
+    grid-template-columns: repeat(3,1fr);
+  }
+}
+.live-sess .live-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+  gap: 10px;
+  align-items: center;
+}
+.live-sess .live-form input {
+  height: 44px;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
