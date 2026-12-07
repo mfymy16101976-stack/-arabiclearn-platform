@@ -38808,6 +38808,18 @@ main:has(.tch-hero) {
   width: max-content;
   margin: 4px auto !important;
   z-index: auto !important;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.live-fab--drag {
+  position: fixed !important;
+  margin: 0 !important;
+  transform: none !important;
+  z-index: 60 !important;
+  right: auto !important;
+  bottom: auto !important;
 }
 @property --tw-border-spacing-x {
   syntax: "<length>";
