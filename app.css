@@ -38650,6 +38650,31 @@ main:has(.tch-hero) {
   padding: 5px 14px !important;
   font-size: .8rem !important;
 }
+.mp-panel .mp-card[data-grade] {
+  border-color: var(--gc) !important;
+  @supports (color: color-mix(in lab, red, red)) {
+    border-color: color-mix(in srgb,var(--gc) 45%,#ead9ab) !important;
+  }
+}
+.mp-panel .mp-card[data-grade] .mp-cardtop {
+  background: linear-gradient(135deg,var(--gc),var(--gc)) !important;
+  @supports (color: color-mix(in lab, red, red)) {
+    background: linear-gradient(135deg,var(--gc),color-mix(in srgb,var(--gc) 55%,#04202a)) !important;
+  }
+}
+.mp-panel .mp-card[data-grade] .mp-chip {
+  background: var(--gc) !important;
+  color: #fff !important;
+  font-weight: 900;
+  padding: 3px 13px;
+}
+.mp-panel .mp-card[data-grade] .mp-go {
+  background: var(--gc) !important;
+  box-shadow: 0 6px 12px -8px var(--gc);
+}
+.mp-panel .mp-card[data-grade]:hover {
+  border-color: var(--gc) !important;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
