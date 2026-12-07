@@ -1,0 +1,336 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>اللغة العربية · الصف الثاني عشر · المسار العام / المتقدم</title>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=El+Messiri:wght@600;700&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#0b5d5b;--teal-d:#073b3a;--gold:#d6b06a;--gold2:#c08a1e;--ink:#fff8ec;--opt:#fffaf0;--optb:#e8dcc0;--sky:#e6f4ff;--skyb:#8cc8ee;
+ --coffee:radial-gradient(circle at 85% 0%,rgba(214,176,106,.22),transparent 45%),linear-gradient(160deg,#6b4c36 0%,#8a6a52 55%,#62462f 100%)}
+*{box-sizing:border-box}
+body{margin:0;background:#f4efe3;font-family:"Noto Naskh Arabic",Tahoma,serif;color:#1f2937}
+.wrap{max-width:980px;margin:0 auto;padding:14px 14px 40px}
+.hero{border-radius:24px;padding:18px 22px;background:linear-gradient(135deg,var(--teal-d),var(--teal));color:#eaf6f3;box-shadow:0 18px 34px -24px rgba(7,59,58,.8);border:2px solid rgba(214,176,106,.55)}
+.hero small{display:block;color:#f6d77a;font:700 .9rem "El Messiri",serif}
+.hero h1{margin:4px 0 2px;font:700 1.6rem "El Messiri",serif;color:#fff}
+.hero p{margin:0;font-size:.95rem;opacity:.9}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.stats span{padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(246,215,122,.45);font-weight:700;font-size:.85rem}
+.student{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px;align-items:center;margin-top:12px;padding:8px 12px;border-radius:16px;background:linear-gradient(90deg,#fff7e3,#fff,#e9f6f2);border:1.5px solid #ecd9a6;color:#0b3d3a;font-weight:700}
+.student input{width:100%;padding:8px 12px;border-radius:12px;border:1px solid #cfe3dd;font:inherit;background:#fff}
+@media(max-width:640px){.student{grid-template-columns:1fr}}
+.tabsbar{display:flex;gap:8px;margin:14px 0 10px;padding:6px;border-radius:18px;background:linear-gradient(135deg,var(--teal-d),var(--teal));border:1px solid rgba(246,210,122,.35)}
+.tabsbar button{flex:1;padding:10px;border:0;border-radius:14px;background:transparent;color:#e3f3ef;font:700 1rem "El Messiri",serif;cursor:pointer}
+.tabsbar button[aria-selected="true"]{background:linear-gradient(135deg,#c08a1e,#d4a032);color:#2b1d02;box-shadow:0 6px 16px rgba(192,138,30,.35)}
+.nav{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.nav button{width:38px;height:38px;border-radius:50%;border:2px solid #d9c9a3;background:#fff;color:#4e3423;font:700 .95rem "El Messiri",serif;cursor:pointer}
+.nav button.cur{border-color:var(--gold2);background:#fff3d6;transform:scale(1.08)}
+.nav button.ok{background:#16a34a;border-color:#16a34a;color:#fff}
+.nav button.no{background:#b45309;border-color:#b45309;color:#fff}
+.nav button.ans{background:#e8dcc0}
+.card{border-radius:22px;padding:16px 20px 20px;background:var(--coffee);border:2px solid var(--gold);border-top:6px solid var(--gold);color:var(--ink);box-shadow:0 18px 36px -24px rgba(45,25,10,.7)}
+.ctop{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between}
+.ctop .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ctop .meta b{display:grid;place-items:center;min-width:34px;height:34px;padding:0 8px;border-radius:999px;background:var(--gold);color:#3b2416;font:700 1rem "El Messiri",serif}
+.ctop .meta span{padding:2px 10px;border-radius:999px;border:1px solid rgba(214,176,106,.55);color:#f6d77a;font-size:.8rem;font-weight:700}
+.ctop .mk{padding:3px 12px;border-radius:999px;background:#fff3d6;color:#6b4c10;font-weight:800;font-size:.85rem}
+.qtext{margin:14px 0 0;padding:16px 18px;border-radius:18px;background:linear-gradient(180deg,#eef8ff,#dcefff);border:2px solid var(--skyb);color:#0b2540;font:700 clamp(1.15rem,2.2vw,1.45rem)/1.95 Amiri,"Noto Naskh Arabic",serif;text-align:center}
+.qtext .ayah-in{display:block;margin-top:6px;color:#0b5d5b;font-size:1.08em}
+.ask{margin:14px 2px 8px;color:var(--ink);font-weight:700}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:640px){.opts{grid-template-columns:1fr}}
+.opt{display:flex;align-items:center;gap:12px;min-height:62px;padding:10px 14px;border-radius:14px;background:var(--opt);border:2px solid var(--optb);color:#1f2a44;font:700 1.02rem/1.7 "Noto Naskh Arabic",serif;text-align:right;cursor:pointer;box-shadow:0 4px 10px -6px rgba(0,0,0,.35);transition:transform .15s,border-color .15s}
+.opt:hover:not(:disabled){border-color:var(--gold);transform:translateY(-2px)}
+.opt .l{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#f3ead6;color:#6b4c10;font:700 .95rem "El Messiri",serif;border:1.5px solid #d9c9a3}
+.opt.right{border-color:#16a34a;background:#f0fdf4;color:#14532d}.opt.right .l{background:#16a34a;color:#fff;border-color:#16a34a}
+.opt.wrong{border-color:#b45309;background:#fff7ed;color:#7c2d12}.opt.wrong .l{background:#b45309;color:#fff;border-color:#b45309}
+.opt:disabled{cursor:default}
+.fb{display:none;margin-top:12px;padding:10px 14px;border-radius:14px;background:#fffbeb;border-inline-start:5px solid var(--gold2);color:#3b2a10;line-height:1.9}
+.fb.on{display:block}
+.fb b{color:#0b5d5b}
+.ctl{display:flex;gap:8px;justify-content:space-between;margin-top:14px}
+.btn{padding:10px 18px;border-radius:999px;border:2px solid var(--gold);background:transparent;color:var(--ink);font:700 .95rem "El Messiri",serif;cursor:pointer}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.pri{background:linear-gradient(135deg,#c08a1e,#d4a032);color:#2b1d02;border-color:#f6d27a}
+.btn.teal{background:var(--teal);color:#fff;border-color:var(--teal)}
+.result{display:none;border-radius:22px;padding:20px;background:linear-gradient(135deg,var(--teal-d),var(--teal));color:#fff;text-align:center;border:2px solid var(--gold)}
+.result.on{display:block}
+.result .big{font:700 2.4rem "El Messiri",serif;color:#f8dc8e}
+.keybox{margin-top:14px;background:#fff;border-radius:18px;border:2px solid #d9c9a3;overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th{background:var(--teal);color:#fff;font-family:"El Messiri",serif;padding:8px}
+td{border-top:1px solid #eee3c9;padding:8px;vertical-align:top;line-height:1.8}
+td:nth-child(1),td:nth-child(3),td:nth-child(5){text-align:center;white-space:nowrap;font-weight:800}
+td small{color:#555}
+tr:nth-child(even) td{background:#fdf9ef}
+.foot{margin-top:16px;text-align:center;color:#6b5a3a;font-weight:700;font-size:.9rem}
+
+/* ===== خرائط مراجعة الامتحان ===== */
+.mm{position:relative;margin:4px 0 14px;padding:22px 18px 18px;border-radius:26px;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#fffdf6 0%,#faf5e7 55%,#f1e8d2 100%);box-shadow:0 26px 50px -36px rgba(40,30,10,.55),inset 0 0 0 2px #c9a45a,inset 0 0 0 9px #fbf7ec,inset 0 0 0 10px #c9a45a}
+.mm-links{position:absolute;inset:0;pointer-events:none;z-index:1}
+.mm-ttl{position:relative;z-index:2;text-align:center;margin-bottom:16px}
+.mm-ttl small{display:block;font:600 .85rem "El Messiri",serif;color:#9a7a33}
+.mm-ttl b{font:700 1.3rem "El Messiri",serif;color:#0b3f3d}
+.mm-grid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,.72fr) minmax(0,1fr);gap:24px 30px;align-items:start}
+.mm-ctr{display:grid;gap:16px;align-content:start}.mm-ctr1{align-self:center}
+.mm-root{position:relative;margin:auto;width:220px;height:220px;display:grid;place-items:center}
+.mm-root svg{position:absolute;inset:0}
+.mm-rt{position:relative;text-align:center;max-width:145px}
+.mm-rt b{display:block;font:700 1.15rem/1.45 "El Messiri",serif;color:#f8dc8e}
+.mm-rt span{display:block;font:500 .72rem "El Messiri",serif;color:#cfe9e4;margin-top:2px}
+.mm-card{position:relative;background:rgba(255,255,255,.95);border-radius:18px;box-shadow:0 14px 30px -18px rgba(30,25,10,.55),0 0 0 1px rgba(201,164,90,.45);overflow:hidden}
+.mm-card h4{margin:0;display:flex;align-items:center;gap:10px;padding:9px 14px;font:700 1.02rem "El Messiri",serif;color:#fff;background:linear-gradient(135deg,var(--c2),var(--c))}
+.mm-n{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;background:#fbf3dc;color:var(--c);font-size:.85rem}
+.mm-ic{margin-inline-start:auto}
+.mm-body{padding:4px 14px 8px}
+.mm-row{padding:6px 0;border-bottom:1px dashed rgba(0,0,0,.09)}.mm-row:last-child{border-bottom:0}
+.mm-l{display:flex;align-items:center;gap:8px;font-size:.95rem;color:#222;line-height:1.65}
+.mm-l:before{content:"";flex:none;width:7px;height:7px;transform:rotate(45deg);background:var(--c)}
+.mm-l b{color:var(--c)}
+.mm-m{margin-inline-start:auto;flex:none;max-width:52%;padding:1px 10px;border-radius:999px;background:var(--s);color:var(--c);font-size:.78rem;font-weight:700;text-align:center}
+.mm-i{flex:none;width:22px;height:22px;padding:0;border-radius:50%;border:1.5px solid var(--c);background:#fff;color:var(--c);font:700 .72rem "El Messiri",serif;cursor:pointer}
+.mm-l>span:first-child+.mm-i{margin-inline-start:auto}
+.mm-row.open .mm-i{background:var(--c);color:#fff}
+.mm-e{display:block;margin:2px 15px 0 0;font-family:Amiri,serif;font-size:1.02rem;color:#6b4c10;line-height:1.75}
+.mm-d{display:none;margin:6px 15px 2px 0;padding:7px 10px;border-radius:10px;background:var(--s);border-right:3px solid var(--c);font-size:.86rem;line-height:1.75}
+.mm-row.open .mm-d{display:block}
+.k1{--c:#0b5d5b;--c2:#127a76;--s:#e5f3f0}.k2{--c:#1e3f6e;--c2:#2d5a94;--s:#e7eef8}.k3{--c:#8a5a14;--c2:#b07a22;--s:#faf1df}.k4{--c:#4a3b6b;--c2:#655391;--s:#eeebf6}.k5{--c:#3e5f2a;--c2:#587f3c;--s:#ecf3e4}
+.mm-warn{padding:10px 12px;border-radius:16px;background:#fff7e3;border:2px solid #c08a1e;text-align:center}
+.mm-warn h5{margin:0 0 6px;font:700 .95rem "El Messiri",serif;color:#8a5a14}
+.mm-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mm-two div{padding:6px;border-radius:10px;font-size:.84rem;line-height:1.6}
+.mm-two div:first-child{background:#fbf1dc;color:#6b4c10}.mm-two div:last-child{background:#eeebf6;color:#4a3b6b}.mm-two b{display:block}
+.mm-key{position:relative;z-index:2;max-width:620px;margin:14px auto 0;padding:11px 16px;border-radius:16px;text-align:center;background:linear-gradient(135deg,#073b3a,#0b5d5b);color:#eaf6f3;font-weight:600;line-height:1.8}
+.mm-key em{font-style:normal;color:#f8dc8e}
+.mm-go{display:flex;justify-content:center;gap:10px;margin-top:4px}
+@media(max-width:900px){.mm-grid{grid-template-columns:1fr}.mm-ctr1{order:-1}.mm-root{width:190px;height:190px}}
+@media print{body.print-map #quizView,body.print-map .hero,body.print-map .foot,body.print-map #all{display:none!important}body.print-map #reviewView{display:block!important}body.print-map .mm-d{display:block}body.print-map .mm-i,body.print-map .mm-go{display:none}.mm,.mm-card,.mm-key{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+#all{display:none}
+.lessons{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;padding:4px 2px 8px}
+.lessons button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 12px;border-radius:16px;border:2px solid #d9c9a3;background:#fff;color:#0b3d3a;font:700 .92rem "El Messiri",serif;cursor:pointer;text-align:right}
+.lessons button small{font:600 .75rem "Noto Naskh Arabic",serif;color:#8a6a1f}
+.lessons button[aria-pressed="true"]{background:linear-gradient(135deg,var(--teal-d),var(--teal));color:#fff;border-color:var(--gold2)}
+.lessons button[aria-pressed="true"] small{color:#f6d77a}
+.lessons button.done{border-color:#16a34a}
+.lestop{margin:-4px -6px 14px;padding:10px;border-radius:18px;background:rgba(255,255,255,.06);border:1px dashed rgba(246,215,122,.5)}
+.lestop-t{margin:0 4px 8px;font:700 .9rem "El Messiri",serif;color:#f6d77a}
+.lessons{display:flex!important;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 2px 12px!important;scrollbar-width:thin;scrollbar-color:#d4a032 rgba(255,255,255,.15)}.lessons::-webkit-scrollbar{height:8px}.lessons::-webkit-scrollbar-thumb{background:#d4a032;border-radius:99px}.lessons::-webkit-scrollbar-track{background:rgba(255,255,255,.12);border-radius:99px}.lessons button{flex:0 0 132px;scroll-snap-align:start}
+.lessons button{align-items:center!important;text-align:center!important;min-height:104px;padding:8px 6px!important;background:rgba(255,255,255,.95)!important}
+.lessons button i{display:grid;place-items:center;width:46px;height:46px;margin-bottom:4px;border-radius:50%;font-style:normal;font-size:1.45rem;background:linear-gradient(135deg,#fff3d6,#f3dfae);border:2px solid #d4a032;box-shadow:0 4px 10px -6px rgba(0,0,0,.4)}
+.lessons button b{font:700 .8rem/1.5 "El Messiri",serif;color:#0b3d3a}
+.lessons button small{font-size:.68rem!important}
+.lessons button[aria-pressed="true"]{background:linear-gradient(135deg,#c08a1e,#d4a032)!important;border-color:#f6d27a!important}
+.lessons button[aria-pressed="true"] b,.lessons button[aria-pressed="true"] small{color:#2b1d02!important}
+.lessons button[aria-pressed="true"] i{background:#073b3a;border-color:#f6d27a}
+.lessons button.done i::after{content:"✓";position:absolute;margin:-34px -34px 0 0;width:18px;height:18px;border-radius:50%;background:#16a34a;color:#fff;font-size:.7rem;display:grid;place-items:center}
+.lessons button i{position:relative}
+.unitlbl{margin:10px 2px 2px;font:700 .85rem "El Messiri",serif;color:#8a5a14}
+.keyfab{position:fixed;left:auto!important;right:18px!important;bottom:18px;z-index:20;display:flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;border:2px solid #f6d27a;background:linear-gradient(135deg,#c08a1e,#d4a032);color:#2b1d02;font:700 1rem "El Messiri",serif;box-shadow:0 12px 26px -10px rgba(120,80,10,.7);cursor:pointer}
+.keyfab span{font-size:1.3rem}
+.qkey{margin-inline-start:6px;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:2px solid var(--gold);background:rgba(255,255,255,.08);color:#f6d77a;font-size:1rem;cursor:pointer}
+.qkey[aria-pressed="true"]{background:var(--gold);color:#3b2416}
+.lessonhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 2px 8px;color:#0b3d3a;font:700 1.05rem "El Messiri",serif}
+.lessonhead span{font:700 .85rem "Noto Naskh Arabic",serif;color:#8a6a1f}
+@media print{.keyfab,.lessons,.unitlbl,.lessonhead{display:none!important}}
+@media print{
+ body{background:#fff}.tabsbar,.nav,.ctl,#single,.result .btn,.noprint{display:none!important}
+ #all{display:block!important}.card{break-inside:avoid;margin-bottom:10px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .hero,.qtext,.opt,th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ @page{size:A4;margin:12mm}
+}
+
+.hero h2{margin:2px 0 0;font:700 1.05rem "El Messiri",serif;color:#cfe9e4}
+details.struct{margin-top:10px;border-radius:14px;background:rgba(255,255,255,.08);border:1px solid rgba(246,215,122,.35);padding:6px 12px}
+details.struct summary{cursor:pointer;font:700 .9rem "El Messiri",serif;color:#f6d77a}
+details.struct table{background:#fff;color:#1f2937;border-radius:10px;overflow:hidden;margin-top:8px}
+details.struct ul{margin:8px 0 4px;padding-inline-start:20px;font-size:.9rem;line-height:1.9}
+.passage{margin:0 0 12px;border-radius:20px;border:2px solid #8cc8ee;background:linear-gradient(180deg,#f3faff,#e3f2fd);overflow:hidden}
+.passage>summary{cursor:pointer;padding:10px 16px;background:#cfe9fb;color:#0b2540;font:700 1rem "El Messiri",serif;list-style:none}
+.passage>summary::-webkit-details-marker{display:none}
+.passage .pbody{padding:12px 18px;max-height:62vh;overflow:auto;color:#0b2540;font-family:Amiri,"Noto Naskh Arabic",serif;font-size:1.12rem;line-height:2.05}
+.text-box h3{text-align:center;margin:4px 0;font:700 1.25rem "El Messiri",serif;color:#0b3d3a}
+.text-box .by{text-align:center;color:#55606a;font-size:.95rem;margin-bottom:8px}
+.text-box p{text-align:justify;margin:8px 0}
+.pno{display:inline-grid;place-items:center;min-width:22px;height:22px;margin-inline-end:6px;border-radius:6px;border:1px solid #0b5d5b;color:#0b5d5b;font:700 .75rem "El Messiri",serif;vertical-align:3px}
+.poem{display:grid;gap:6px;max-width:680px;margin:6px auto}
+.verse{display:grid;grid-template-columns:26px 1fr 1fr;column-gap:28px;align-items:baseline}
+.passage .pbody .verse span{text-align:center!important}
+.verse .n{font:700 .75rem "El Messiri",serif;color:#7a8a90;text-align:center}
+.verse span:nth-child(2),.verse span:nth-child(3){text-align:center;text-align-last:center;word-spacing:normal;letter-spacing:normal;white-space:normal}
+@media(max-width:600px){.verse{grid-template-columns:22px 1fr}.verse span:nth-child(3){grid-column:2;padding-inline-start:24px}.verse span{text-align-last:auto!important}}
+.gloss{margin-top:12px;border-top:1px dashed #9fc3d8;padding-top:8px;font-family:"Noto Naskh Arabic",serif;font-size:.92rem}
+.gloss h4{margin:0 0 4px;color:#0b5d5b;font:700 .9rem "El Messiri",serif}
+.gloss dl{margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 14px}
+.gloss dt{display:inline;font-weight:700}.gloss dt::after{content:": "}.gloss dd{display:inline;margin:0;color:#475569}
+@media(max-width:700px){.gloss dl{grid-template-columns:1fr 1fr}}
+.qtext.html{text-align:right;font-size:1.12rem}
+.qtext .stem{margin:0;font-weight:700}
+.qtext .quote,.qtext .ayah{display:block;margin:6px 0;color:#0b5d5b;text-align:center}
+.qtext table{background:#fff;margin-top:8px}
+.qtext .choice{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
+@media(max-width:640px){.qtext .choice{grid-template-columns:1fr}}
+.qtext .topic{background:#fff;border:1px solid #bfdcef;border-radius:12px;padding:10px 12px;font-size:1rem;line-height:1.9}
+.qtext .topic h3{margin:0;color:#0b5d5b;font:700 1.05rem "El Messiri",serif}.qtext .topic .tag{font-size:.8rem;color:#8a6a1f}
+.qtext ul{margin:6px 0;padding-inline-start:20px}
+.wbox{width:100%;min-height:130px;margin-top:10px;padding:10px 14px;border-radius:14px;border:2px solid #e8dcc0;background:#fffaf0;font:600 1.02rem/2 "Noto Naskh Arabic",serif;color:#1f2a44;resize:vertical}
+.wbox.xl{min-height:320px}
+.wbtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.nav button.wr{background:#e8dcc0;border-color:#c9b07a}
+.tagbad{display:inline-block;margin-inline-start:6px;padding:1px 8px;border-radius:999px;background:rgba(255,255,255,.12);border:1px solid rgba(214,176,106,.55);color:#f6d77a;font-size:.75rem}
+.classic{display:inline-block;margin-top:8px;color:#0b5d5b;font-weight:700}
+.empty{padding:20px;text-align:center;color:#6b5a3a;font-weight:700}
+.text-box .ttl{text-align:center;margin:4px 0 8px;font:700 1.15rem "El Messiri",serif;color:#0b3d3a}
+.qtext .rub{width:100%;margin-top:8px}
+.wmodels{margin-top:12px;display:grid;gap:10px}.wm-h{color:#7a5414;font-family:"El Messiri",serif;font-size:1.05rem}
+.wm{border:2px solid #d6b06a;border-radius:16px;background:linear-gradient(180deg,#fffdf6,#fff6e2);overflow:hidden}
+.wm>summary{cursor:pointer;padding:10px 14px;font:700 1rem "El Messiri",serif;color:#073b3a;background:linear-gradient(135deg,#e3f5f2,#c9ebe5);list-style:none}
+.wm>summary::-webkit-details-marker{display:none}.wm>summary::before{content:"📄 "}
+.wm[open]>summary{border-bottom:1px solid #d6b06a}
+.wm p{margin:0;padding:6px 16px;text-indent:1.6em;text-align:justify;font-family:Amiri,"Noto Naskh Arabic",serif;font-size:1.12rem;line-height:2.05;color:#1f2a44}
+.wm p:last-child{padding-bottom:14px}
+.k6{--c:#7a3e22;--c2:#9c5a36;--s:#f7ebe3}.k7{--c:#20586a;--c2:#2f7890;--s:#e5f1f5}.k8{--c:#6b5a1e;--c2:#8c7a2e;--s:#f4f0de}
+/* القائمة رأسية على يمين النموذج في الشاشات العريضة */
+@media screen and (min-width:740px){
+.wrap{max-width:1400px;display:grid;grid-template-columns:205px minmax(0,1fr);column-gap:18px;align-items:start}
+.wrap>*{grid-column:2;min-width:0}
+.wrap>.hero,.wrap>.foot{grid-column:1/-1}
+.wrap>.tabsbar{grid-column:1;grid-row:2/span 8;align-self:start;position:relative;flex-direction:column;margin:14px 0 0}
+.wrap>.tabsbar button{flex:none;min-height:48px;text-align:right;padding:0 14px}
+}
+
+/* إطار ثابت: شريط عنوان + قائمة رأسية ثابتان، والمحتوى يتمرّر داخليًّا (للشاشة فقط) */
+@media screen{
+html:has(body.fx),body.fx{height:100%;margin:0;overflow:hidden}
+body.fx .wrap{box-sizing:border-box;height:100vh;max-width:none;margin:0;padding:10px 12px;display:grid;grid-template-columns:205px minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);column-gap:14px;overflow:hidden}
+body.fx .wrap{align-items:stretch!important}body.fx .wrap>*{grid-column:auto}
+body.fx .fxbar{grid-column:1/-1;grid-row:1;display:flex;align-items:center;gap:14px;padding:8px 20px;border-radius:20px;background:radial-gradient(circle at 12% 20%,rgba(255,255,255,.6),transparent 40%),linear-gradient(135deg,#e3f5f2,#bfe6e0 55%,#a6dad3);color:#073b3a;box-shadow:0 0 0 1px #8a6414,0 0 0 3px #d4a032,0 0 0 4px #f6d77a,0 0 0 6px #a87b1c,inset 0 0 0 4px rgba(255,255,255,.55),inset 0 0 0 5px #c08a1e}
+body.fx .fxbar b{font:700 1.25rem "El Messiri",serif;white-space:nowrap}
+body.fx .fxbar small{font-size:.9rem;color:#24524f;line-height:1.5}
+body.fx .fxbar i{font-style:normal;font:700 .8rem "El Messiri",serif;padding:3px 12px;border-radius:999px;background:#0b5d5b;color:#f6d77a;white-space:nowrap}
+body.fx .wrap>.tabsbar{grid-column:1;grid-row:2;margin:12px 0 0;overflow-y:auto;flex-direction:column;align-self:stretch;position:relative}
+body.fx .wrap>.tabsbar button{flex:none;min-height:46px;text-align:right;padding:0 14px}
+body.fx .wrap>.mainv{align-self:stretch!important;height:100%;grid-column:2;grid-row:2;min-width:0;min-height:0;overflow-y:auto;overflow-x:hidden;margin-top:12px;padding:2px 6px 26px 8px;scrollbar-width:thin;scrollbar-color:#c08a1e transparent;overscroll-behavior:contain}
+body.fx .mainv>.hero{margin-top:0}body.fx .hero #hCrest,body.fx .hero #hTitle,body.fx .hero #hSub{display:none}
+@media (max-width:739px){body.fx .wrap{grid-template-columns:150px minmax(0,1fr);column-gap:8px}body.fx .wrap>.tabsbar button{font-size:.88rem;padding:0 8px;min-height:42px}body.fx .fxbar small{display:none}}
+@media (max-width:520px){body.fx .wrap{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr)}body.fx .wrap>.tabsbar{grid-row:2;flex-direction:row;overflow-x:auto;overflow-y:hidden;margin:6px 0}body.fx .wrap>.tabsbar button{white-space:nowrap}body.fx .wrap>.mainv{grid-column:1;grid-row:3}}
+}
+</style><link rel="stylesheet" href="bank-font.css?v=1"></head><body><div class="wrap">
+<header class="hero">
+ <div class="lestop"><div class="lestop-t">🧭 أسئلة الامتحان · اضغط أيقونة السؤال لحل بنوده · مرّر الشريط لرؤية البقية ⟵</div><div class="lessons" id="lessons"></div></div>
+ <small id="hCrest"></small><h1 id="hTitle"></h1><h2 id="hSub"></h2>
+ <div class="stats" id="hStats"></div>
+ <details class="struct"><summary>📋 هيكل الامتحان وتعليماته</summary><div id="hTable"></div><ul id="hRules"></ul></details>
+ <div class="student"><span>① بيانات الطالب</span><input placeholder="اكتب اسمك الثلاثي" aria-label="اسم الطالب"><input placeholder="الصف والشعبة" aria-label="الشعبة"></div>
+</header>
+<div class="tabsbar noprint" role="tablist">
+ <button role="tab" aria-selected="true" data-t="quiz">الحل التفاعلي</button>
+ <button role="tab" aria-selected="false" data-t="review">🧠 مراجعة الامتحان</button>
+ <button role="tab" aria-selected="false" data-t="print">طباعة النموذج</button>
+</div>
+<section id="quizView">
+ <div class="lessonhead" id="lessonhead"></div>
+ <div id="passBox"></div>
+ <div class="nav" id="nav" aria-label="أرقام البنود"></div>
+ <div id="single"><article class="card" id="card"></article></div>
+ <div class="result" id="result"><div>درجتك في الأسئلة الموضوعية</div><div class="big" id="score"></div><p id="scoreNote"></p>
+  <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn pri" id="toKey">عرض نموذج الإجابة</button><button class="btn" id="again">إعادة المحاولة</button></div></div>
+</section>
+<section id="reviewView" hidden><div id="mapBox"></div><div class="mm-go noprint"><button class="btn pri" id="goSolve" style="color:#2b1d02">✍️ حل بنود هذا السؤال</button><button class="btn" id="printMap" style="color:#4e3423;border-color:#c08a1e">🖨️ طباعة الخريطة</button></div></section>
+<section id="keyView" hidden>
+ <div class="lessonhead">🔑 نموذج الإجابة <span>الإجابات الصحيحة والإجابات النموذجية لجميع البنود</span></div>
+ <div class="keybox"><table><thead><tr><th>البند</th><th>المهارة</th><th>الإجابة</th><th>الإجابة الصحيحة / النموذجية</th><th>الدرجة</th></tr></thead><tbody id="keyBody"></tbody></table></div>
+</section>
+<section id="all"></section>
+<p class="foot">إعداد المعلم: محمد السيد محمد · <a class="classic noprint" id="classic" href="#">📄 النسخة الورقية الأصلية</a></p>
+</div>
+<button class="keyfab noprint" id="keyfab" type="button" aria-label="نموذج الإجابة"><span>🔑</span><b id="keyfabT">نموذج الإجابة</b></button>
+<script>
+const D={"title": "نموذج امتحان استرشادي", "sub": "اللغة العربية · الصف الثاني عشر · المسار العام / المتقدم", "crest": "الفصل الدراسي الأول · العام الدراسي 2026 – 2027 · النموذج الاسترشادي الثالث", "table": "<div class=\"tbl-wrap\">\n<table>\n<thead><tr><th>السؤال</th><th>المجال</th><th>أرقام البنود</th><th>نوع الأسئلة</th><th>الدرجة</th></tr></thead>\n<tbody>\n<tr><td>الأول</td><td>النص الشعري (نص من العصر العباسي) والوظيفة النحوية</td><td>1 – 8</td><td>مقالية FRQ</td><td>25</td></tr>\n<tr><td>الثاني</td><td>الكتابة: نص إقناعي أو نص سردي</td><td>9</td><td>مقالية FRQ</td><td>15</td></tr>\n<tr><td>الثالث</td><td>النص السردي (نص خارجي) والنحو</td><td>10 – 19</td><td>اختيار من متعدد MCQ</td><td>30</td></tr>\n<tr><td>الرابع</td><td>النص المعلوماتي (نص خارجي)</td><td>20 – 29</td><td>اختيار من متعدد MCQ</td><td>30</td></tr>\n</tbody>\n<tfoot><tr><td colspan=\"4\">الجزء الورقي 40 درجة (ساعة ونصف) + الجزء الإلكتروني 60 درجة (ساعة)</td><td>100</td></tr></tfoot>\n</table>\n</div>", "rules": ["اقرأ كل نص قراءة متأنية قبل الإجابة عن أسئلته.", "أجب عن أسئلة الجزء الورقي في الأماكن المخصصة، واختر موضوعًا واحدًا فقط في سؤال الكتابة.", "في الجزء الإلكتروني اختر إجابة واحدة لكل بند، ولكل بند 3 درجات.", "قد تظهر الأسئلة في الامتحان الفعلي بترتيب مختلف، وتوزيع درجات الجزء الورقي هنا استرشادي."], "secs": [{"maps": null, "id": "q1", "title": "النص الشعري والوظيفة النحوية", "qnum": "السؤال الأول", "tag": "الجزء الورقي · 25 درجة", "lead": "قال أبو تمام ناصحًا ومتأمّلًا في أخلاق الناس، اقرأ الأبيات ثم أجب عن الأسئلة التي تليها.", "icon": "🖋️", "passages": ["<div class=\"text-box\">\n<div class=\"poem\">\n<div class=\"verse\"><span class=\"n\">1</span><span>إذا جاريتَ في خُلُقٍ دَنيئًا</span><span>فأنتَ ومَن تُجاريهِ سَواءُ</span></div>\n<div class=\"verse\"><span class=\"n\">2</span><span>رَأيتُ الحُرَّ يَجتَنِبُ المَخازي</span><span>ويَحميهِ عنِ الغَدرِ الوَفاءُ</span></div>\n<div class=\"verse\"><span class=\"n\">3</span><span>وما مِن شِدَّةٍ إلّا سَيَأتي</span><span>لها مِن بَعدِ شِدَّتِها رَخاءُ</span></div>\n<div class=\"verse\"><span class=\"n\">4</span><span>لَقَد جَرَّبتُ هذا الدَّهرَ حتّى</span><span>أَفادَتني التَّجاربُ والعَناءُ</span></div>\n<div class=\"verse\"><span class=\"n\">5</span><span>إذا ما رأسُ أهلِ البَيتِ وَلّى</span><span>بَدا لَهُمُ مِنَ الناسِ الجَفاءُ</span></div>\n<div class=\"verse\"><span class=\"n\">6</span><span>يَعيشُ المَرءُ ما اسْتَحيا بِخَيرٍ</span><span>ويَبقى العودُ ما بَقِيَ اللِّحاءُ</span></div>\n<div class=\"verse\"><span class=\"n\">7</span><span>فلا واللهِ ما في العَيشِ خَيرٌ</span><span>ولا الدُّنيا إذا ذَهَبَ الحَياءُ</span></div>\n<div class=\"verse\"><span class=\"n\">8</span><span>إذا لم تَخشَ عاقِبةَ اللَّيالي</span><span>ولم تَستَحْيِ فافعَلْ ما تَشاءُ</span></div>\n<div class=\"verse\"><span class=\"n\">9</span><span>لَئيمُ الفِعلِ مِن قومٍ كِرامٍ</span><span>لهُ مِن بَينِهِم أبدًا عُواءُ</span></div>\n</div>\n<div class=\"gloss\">\n<h4>معاني المفردات</h4>\n<dl>\n<div><dt>جاريت</dt><dd>سايرت وجاريت في الفعل</dd></div>\n<div><dt>المخازي</dt><dd>الأفعال المشينة</dd></div>\n<div><dt>الغدر</dt><dd>نقض العهد</dd></div>\n<div><dt>العناء</dt><dd>التعب والمشقّة</dd></div>\n<div><dt>وَلّى</dt><dd>ذهب ومات</dd></div>\n<div><dt>الجفاء</dt><dd>الغلظة وسوء المعاملة</dd></div>\n<div><dt>اللِّحاء</dt><dd>قشر الشجر</dd></div>\n<div><dt>العود</dt><dd>غصن الشجر</dd></div>\n<div><dt>عُواء</dt><dd>صياح الذئب والكلب، والمقصود هنا ما يُعاب به</dd></div>\n</dl>\n</div>\n</div>"], "items": [{"t": "frq", "n": "1", "m": 2, "sk": ["الفكرة الرئيسة لمقطع"], "q": "<p class=\"stem\">حدّد الفكرة الرئيسة للمقطع الأول من النص (الأبيات 1 – 4).</p>", "key": "<b>نموذج الإجابة:</b> النصح بالترفّع عن مجاراة الدنيء في أخلاقه؛ فالحرّ يتجنّب المخازي ويحميه الوفاء، وكلّ شدّة يعقبها رخاء، وقد أفادته تجارب الدهر حكمة. (تُقبل صياغة قريبة)"}, {"t": "frq", "n": "2", "m": 2, "sk": ["توظيف كلمة في السياق"], "q": "<p class=\"stem\">وظّف كلمة (الجفاء) في جملة من إنشائك، بالمعنى نفسه الذي وردت به في البيت الخامس.</p>", "key": "<b>نموذج الإجابة:</b> «الجفاء» في البيت بمعنى الغلظة وسوء المعاملة. مثل: «قابل الناسُ الجفاءَ بالإحسان فانقلبت القطيعة مودّة». ولا تُقبل الجملة التي تستعمل «الجفاء» بمعنى الجفاف أو القحط."}, {"t": "frq", "n": "3", "m": 4, "sk": ["الموازنة بين بيتين"], "q": "<p class=\"stem\">وازن بين البيت السابع من القصيدة وقول شوقي الآتي، من حيث المعنى والأسلوب:</p>\n<span class=\"quote\">إنَّما الأُمَمُ الأَخلاقُ ما بَقِيَتْ ... فإنْ هُمُ ذَهَبَتْ أَخلاقُهُم ذَهَبوا</span>", "key": "<b>نموذج الإجابة:</b> <b>المعنى:</b> يتفق البيتان في أنّ الأخلاق (الحياء عند أبي تمام) أساس بقاء الحياة والأمم، وأنّ زوالها يعني زوال الخير والوجود. ويختلفان في أنّ أبا تمام يخصّ الحياء ويحلف على نفي الخير في العيش بدونه، وشوقي يعمّم القول على الأمم كلّها. <b>الأسلوب:</b> أبو تمام يؤكّد بالقسم و«لا» النافية المكرّرة، وشوقي يستعمل القصر بـ«إنّما» والشرط (فإن هم ذهبت…). ويُحكم بقوة الحجة ووضوح الموازنة."}, {"t": "frq", "n": "4", "m": 4, "sk": ["النثر الأدبي"], "q": "<p class=\"stem\">انثر البيتين الثامن والتاسع نثرًا أدبيًّا جميلًا.</p>", "key": "<b>نموذج الإجابة:</b> إذا فقد الإنسان خوفه من عواقب الأيام وسقط الحياء من وجهه فليصنع ما يشاء، فلا رادع له بعدها. وانظر إلى اللئيم يخرج من قوم كرام، فلا يلبث أن يعلو عواؤه بينهم، كالذئب بين الرعاة تعرفه من صوته وفعله. (يُراعى التصوير وعدم تكرار ألفاظ البيت)"}, {"t": "frq", "n": "5", "m": 2, "sk": ["المشاعر العاطفية"], "q": "<p class=\"stem\">استخرج اثنين من المشاعر العاطفية المتجلية في الأبيات.</p>", "key": "<b>نموذج الإجابة:</b> الأسى والحسرة على ضياع الحياء · الاعتزاز بقيم الحرية والوفاء · الاحتقار للئام. ويُقبل: التأمّل الحكيم، والعتاب."}, {"t": "frq", "n": "6", "m": 4, "sk": ["جمال الصورة الشعرية"], "q": "<p class=\"stem\">وضّح جمال الصورة الشعرية في الشطر الآتي، محدّدًا نوعها ودلالتها:</p>\n<span class=\"quote\">«ويَبقى العودُ ما بَقِيَ اللِّحاءُ»</span>", "key": "<b>نموذج الإجابة:</b> شبّه الشاعر بقاء الإنسان بحياته ما بقي له الحياء ببقاء الغصن حيًّا ما بقي لحاؤه عليه (تشبيه تمثيلي ضمني يُفهم من السياق دون أداة). <b>دلالتها وجمالها:</b> تدل على أنّ الحياء غلاف الإنسان الحافظ لكرامته وخيره، وفيها حكمة محسوسة تقنع المتلقي بقوّة التصوير."}, {"t": "frq", "n": "7", "m": 3, "sk": ["مظاهر الحياة الاجتماعية والحضارية"], "q": "<p class=\"stem\">استنتج من الأبيات مظهرين من مظاهر الحياة الاجتماعية والحضارية في العصر العباسي.</p>", "key": "<b>نموذج الإجابة:</b> <b>اجتماعي:</b> الاعتزاز بقيم الحياء والوفاء وذمّ الغدر، وتغيّر أحوال الأسرة بغياب ربّها (البيتان 2 و5). <b>حضاري:</b> ازدهار الشعر الحكمي ودعوته إلى الأخلاق، وتوظيف الأمثال والصور من الطبيعة (البيتان 6 و9)."}, {"t": "frq", "n": "8", "m": 4, "sk": ["الوظيفة النحوية"], "q": "<p class=\"stem\">عيّن الوظيفة النحوية لكلمتي (رخاءٌ) في البيت الثالث و(خيرٌ) في البيت السابع، مع ذكر علامة الإعراب.</p>", "key": "<b>نموذج الإجابة:</b> رخاءٌ: فاعل (يأتي) مرفوع وعلامة رفعه الضمة الظاهرة. خيرٌ: مبتدأ مؤخّر مرفوع وعلامة رفعه الضمة الظاهرة، وخبره شبه الجملة المتقدّم (في العيش)."}], "map": {"root": "النص الشعري\nوالوظيفة النحوية", "sub": "الجزء الورقي · 25 درجة", "cards": [{"t": "الفكرة الرئيسة لمقطع", "n": "البند 1", "rows": [["قسّم الأبيات إلى مقطعين بحسب تحوّل المعنى، ثم صُغ فكرة المقطع المطلوب في جملة واحدة شاملة لأبياته."]]}, {"t": "توظيف كلمة بمعناها في السياق", "n": "البند 2", "rows": [["حدّد معنى الكلمة في البيت أولًا، فكثير من الكلمات متعددة المعاني، ثم اكتب جملة جديدة تستعمل الكلمة بالمعنى نفسه لا بمعنى آخر."], ["مثال", "«ضربَ» في «ضربَ اللهُ مثلًا» بمعنى ذكرَ، لا بمعنى الضرب باليد."]]}, {"t": "الموازنة بين بيتين", "n": "البند 3", "rows": [["• <b>من حيث المعنى:</b> ما يتفق فيه البيتان، ثم ما يختلفان فيه."], ["• <b>من حيث الأسلوب:</b> المؤكدات، والخبر والإنشاء، والصور، والمحسنات."], ["• اختم بحكم معلّل: أيّهما أقوى تعبيرًا ولماذا."]]}, {"t": "النثر الأدبي للبيتين", "n": "البند 4", "rows": [["النثر الأدبي ليس شرحًا جافًّا، بل إعادة صياغة البيتين بلغة نثرية جميلة فيها تصوير وإيقاع، مع الحفاظ على المعنى كاملًا ودون تكرار ألفاظ البيت."]]}, {"t": "المشاعر العاطفية", "n": "البند 5", "rows": [["استخرج شعورين مختلفين باسميهما الدقيقين: فخر، اعتزاز، سخرية، ثقة، طموح، ألم… ويُستحسن ذكر الدليل."]]}, {"t": "مظاهر الحياة الاجتماعية والحضارية", "n": "البند 7", "rows": [["• <b>اجتماعية:</b> القيم والعادات والعلاقات بين الناس، كالكرم أو الحسد أو الوشاية."], ["• <b>حضارية:</b> الأدوات والصناعات ووسائل العيش، كالسيوف وصقلها والخيل."]]}, {"t": "جمال الصورة الشعرية: نوعها ودلالتها", "n": "البند 6، ويتكرر في 18", "rows": [["<b>التشبيه (والبليغ منه)</b>", "يُذكر الطرفان، والبليغ بلا أداة ولا وجه شبه · وإنّي جوادٌ"], ["<b>الاستعارة المكنية</b>", "يُحذف المشبه به ويبقى شيء من لوازمه · يهمُّ الليالي"], ["<b>الاستعارة التصريحية</b>", "يُحذف المشبه ويُصرَّح بالمشبه به · رأيتُ بحرًا يعطي الفقراء"], ["<b>الكناية</b>", "لفظ يُراد به لازم معناه · نظيفُ اليد (الأمانة)"], ["<b>للإجابة:</b> اشرح الصورة، ثم سمِّ نوعها، ثم بيّن دلالتها (ما توحي به من معنى)، وجمالها: التوضيح أو التشخيص أو التجسيم أو المبالغة."]]}, {"t": "أبواب الجملة الاسمية", "n": "البنود 8 و19 و27", "rows": [["<b>كان وأخواتها</b>", "كان، أصبح، أضحى، أمسى، ظلّ، بات، صار، ليس، ما زال، ما دام · ترفع الاسم وتنصب الخبر · أضحى العالمُ قريةً"], ["<b>إنّ وأخواتها</b>", "إنّ، أنّ، كأنّ، لكنّ، ليت، لعلّ · تنصب الاسم وترفع الخبر · كأنّ الصقرَ ملكٌ"], ["<b>ظنّ وأخواتها</b>", "ظنّ، حسب، خال، زعم، رأى، علم، وجد، جعل · تنصب مفعولين أصلهما مبتدأ وخبر · حسبتُ الطريقَ قصيرًا"], ["<b>لا النافية للجنس</b>", "لا + اسم نكرة متصل بها · تعمل عمل إنّ · لا ذنبَ لي"], ["<b>أفعال المقاربة والرجاء والشروع</b>", "كاد، أوشك، عسى، بدأ، أخذ، شرع · عمل كان، وخبرها جملة فعلية فعلها مضارع · أخذ التسوّقُ يزدهرُ"], ["<b>أنواع الخبر:</b> مفرد (الصقرُ جميلٌ)، جملة اسمية (الصقرُ ريشُه ذهبيّ)، جملة فعلية (الصقرُ يطيرُ)، شبه جملة (الصقرُ في القفص)."], ["مثال", "<b>انتبه:</b> الاسم المنقوص مثل «آتٍ» و«يمانٍ» تُقدَّر عليه الضمة والكسرة، واللام في «لَآتٍ» بعد إنّ هي اللام المزحلقة."]]}]}}, {"maps": null, "id": "q2", "title": "الكتابة", "qnum": "السؤال الثاني · البند 9", "tag": "الجزء الورقي · 15 درجة", "lead": "اختر الكتابة في أحد الموضوعين الآتيين، في حدود 250 – 300 كلمة.", "icon": "✍️", "passages": [], "items": [{"t": "task", "n": "9", "m": 15, "sk": ["الكتابة"], "q": "<div class=\"choice\">\n<div class=\"topic\">\n<span class=\"tag\">الموضوع الأول</span>\n<h3>اكتب نصًّا إقناعيًّا</h3>\n<p>يزداد استهلاك الكهرباء والماء في البيوت زيادة كبيرة. اكتب نصًّا إقناعيًّا توجّهه إلى زملائك طلبة المرحلة الثانوية، تقنعهم فيه بـ:</p><p style=\"margin-top:6px\"><b>«ترشيد الاستهلاك مسؤوليتنا جميعًا»</b></p>\n<ul>\n<li>يراعي عناصر الخطاب: الغرض، والمتلقي، والشكل.</li>\n<li>يعرض أطروحة واضحة في المقدمة.</li>\n<li>يقدّم حججًا مدعومة بالأدلة والأمثلة، ويردّ على الرأي المخالف.</li>\n<li>يختم بتأكيد الرأي ودعوة إلى العمل.</li>\n</ul>\n</div>\n<div class=\"topic\">\n<span class=\"tag\">الموضوع الثاني</span>\n<h3>اكتب نصًّا سرديًّا</h3>\n<p>اكتب قصة قصيرة عن عودة شاب إلى بيت جدّه القديم بعد غياب طويل، حيث يكتشف شيئًا يغيّر نظرته إلى الحياة، وتبلغ الأحداث ذروتها في لحظة مواجهة مع نفسه.</p>\n<ul>\n<li>يبني حبكة متماسكة: بداية، عقدة، حلّ.</li>\n<li>يحدد وجهة النظر (الراوي) ويلتزم بها.</li>\n<li>يوظّف الصراع الداخلي أو الخارجي.</li>\n<li>يرسم الزمان والمكان، ويوظّف الوصف والحوار.</li>\n</ul>\n</div>\n</div><div class=\"tbl-wrap\" style=\"margin-top:0\">\n<table>\n<thead><tr><th>معيار التقييم</th><th>الدرجة</th></tr></thead>\n<tbody>\n<tr><td>المحتوى: قوة الحجج والأدلة، أو تماسك عناصر القصة</td><td>5</td></tr>\n<tr><td>البناء والتنظيم ومراعاة الغرض والمتلقي</td><td>4</td></tr>\n<tr><td>اللغة والأسلوب والصور البلاغية</td><td>4</td></tr>\n<tr><td>سلامة الإملاء وعلامات الترقيم</td><td>2</td></tr>\n</tbody>\n<tfoot><tr><td>المجموع</td><td>15</td></tr></tfoot>\n</table>\n</div><p class=\"stem\" style=\"margin-top:22px\">الموضوع الذي اخترته:   ☐ الأول    ☐ الثاني</p>", "key": "<b>توجيه للمعلم:</b> في النص الإقناعي يُنتظر أطروحة واضحة، وحجج مثل خفض الفواتير، وحماية البيئة والموارد للأجيال، وبناء عادات مسؤولة، مع أدلة وأمثلة (إغلاق الأجهزة، إصلاح التسريب) وردّ على من يرى الترشيد حرمانًا، وخاتمة بنصائح عملية. وفي النص السردي يُنتظر تماسك الحبكة، ووضوح الراوي، وذروة تنتهي بحلّ، ووصف للبيت القديم وحوار داخلي.<div class=\"wmodels\"><b class=\"wm-h\">✍️ نموذجا الكتابة</b><details class=\"wm\"><summary>الموضوع الأول · نص إقناعي: ترشيد الاستهلاك</summary><p>زملائي الأعزّاء، هل لاحظتم كم مصباحًا يبقى مضاءً في غرفة خالية؟ أنا أرى أنّ ترشيد الكهرباء والماء مسؤوليّتنا جميعًا، لا مسؤوليّة الحكومة وحدها.</p><p>فالترشيدُ أولًا يوفّرُ على أسرِنا مبالغَ كبيرةً تُنفَقُ في الفواتيرِ، وثانيًا يحمي مواردَنا الطبيعيّةَ من النضوبِ، فنتركَ للأجيالِ القادمةِ نصيبًا منها. ولا يعني الترشيدُ الحرمانَ كما يظنُّ بعضُهم، بل يعني الاستعمالَ الذكيَّ؛ فإغلاقُ الصنبورِ أثناءَ تنظيفِ الأسنانِ وإطفاءُ الأجهزةِ غيرِ المستعملةِ لا يُنقصان من راحتِنا شيئًا.</p><p>فلنبدأْ من بيوتنا اليومَ، فالقطرةُ تلو القطرةِ تصنعُ سيلًا، والأفعالُ الصغيرةُ تصنعُ الفرقَ الكبير.</p></details><details class=\"wm\"><summary>الموضوع الثاني · نص سردي: بيت الجدّ</summary><p>دفعتُ البابَ الخشبيَّ القديمَ فصرَّ صريرًا طويلًا كأنه يوبّخني على غيابي. كانتْ رائحةُ الهيلِ والخشبِ العتيقِ تملأُ المكانَ، وكان الغبارُ قد غطّى كلَّ شيءٍ إلا كرسيَّ جدّي الهزّازَ.</p><p>جلستُ عليه، فوقعتْ عيني على علبةٍ صغيرةٍ تحتَه فيها رسائلُ بخطِّه الجميل، كتبَها إليَّ في سنواتِ غيابي ولم يرسلْها. قرأتُ: «كنتُ أعلمُ أنّك ستعودُ حين تتعبُ من الركضِ وراءَ السراب». اشتدَّ الصراعُ في داخلي بين كبريائي وندمي.</p><p>وبكيتُ للمرّةِ الأولى منذُ سنواتٍ، ثمّ نهضتُ ففتحتُ النوافذَ كلَّها، وقلتُ لنفسي: «سأبدأُ من هنا».</p></details></div>"}], "map": {"root": "الكتابة", "sub": "الجزء الورقي · 15 درجة", "cards": [{"t": "النص الإقناعي", "n": "الموضوع الأول", "rows": [["• <b>الغرض والمتلقي:</b> حدّد ما تريد إقناعه به ومن تخاطب، واختر اللغة المناسبة له."], ["• <b>المقدمة:</b> عرض القضية وأطروحتك (رأيك) بوضوح."], ["• <b>العرض:</b> حجج مرتبة، لكل حجة دليل: إحصاء، مثال، آية، حديث، قول خبير."], ["• <b>دحض الرأي المخالف</b> بذكره والردّ عليه."], ["• <b>الخاتمة:</b> تأكيد الأطروحة ودعوة إلى العمل."]]}, {"t": "النص السردي (قصة قصيرة)", "n": "الموضوع الثاني", "rows": [["• <b>الحبكة:</b> بداية، ثم تأزّم وصولًا إلى العقدة، ثم حلّ."], ["• <b>وجهة النظر:</b> راوٍ مشارك (أنا) أو عليم (هو)، والتزم بها حتى النهاية."], ["• <b>الصراع:</b> داخلي أو خارجي يحرّك الأحداث."], ["• <b>الزمان والمكان:</b> واضحان ومناسبان."], ["• الوصف والحوار والصور البلاغية."]]}, {"t": "المهارات التي يقيسها السؤال", "n": "", "rows": [["الكتابة"]]}, {"t": "خطوات الإجابة الذكية", "n": "", "rows": [["اقرأ الموضوع وحدّد المطلوب ونوع الكتابة."], ["خطّط: مقدمة، عرض في فقرات، خاتمة."], ["ادعم أفكارك بالأدلة والأمثلة."], ["استخدم أدوات الربط وعلامات الترقيم."], ["راجع الإملاء والنحو وعدد الكلمات المطلوب."]]}]}}, {"maps": null, "id": "q3", "title": "النص السردي", "qnum": "السؤال الثالث", "tag": "الجزء الإلكتروني · 30 درجة", "lead": "اقرأ القصة الآتية، ثم اختر الإجابة الصحيحة لكل بند (3 درجات لكل بند).", "icon": "📖", "passages": ["<div class=\"text-box\">\n<h3>علامةُ تعجّبٍ</h3>\n<p class=\"by\">فاطمة الكعبي (قصة مختصرة)</p>\n<p><span class=\"pno\">1</span>الوقتُ بدا لي كسلحفاةٍ تحبو بكسل، وأنا لم أكفّ عن التثاؤبِ لحظةً، رغمَ ركلاتِ جنيني وهو يعلنُ تذمّرَه. وضعتُ يدي على بطني، وأنا أتمنّى لو باستطاعتي الاستلقاءُ على ظهري حتّى يحينَ موعدي في صرفِ الدواء.</p>\n<p><span class=\"pno\">2</span>نظراتُ العجوزِ تستفزّني، أدرتُ وجهي عنها، وما إنْ فعلتُ حتّى قفزتْ من مقعدِها بخفّةٍ لا تناسبُ عمرَها، وجلستْ بجواري. قالت: «منذُ ربعِ ساعةٍ وأنا أنتظرُ دوري.»</p>\n<p><span class=\"pno\">3</span>هكذا، بلا مقدّماتٍ بدأتِ الحديثَ، وهي تحشرُ جسدَها في فراغٍ صغيرٍ جانبي على الكرسيِّ الخشبيِّ، ثمّ أردفتْ تشتمُ إدارةَ المستشفى، وتبدي رأيَها في نظامِ الأرقامِ الجديدِ في الانتظارِ الذي تراهُ يؤخّرُ الناسَ كثيرًا.</p>\n<p><span class=\"pno\">4</span>قلتُ: «بالعكسِ، أنا أرى أنّ هذا النظامَ أفضلُ بكثيرٍ، على الأقلِّ لمن مثلِكِ ومثلي ممّن لا يقوَيْنَ على الوقوفِ والزحامِ كثيرًا.»</p>\n<p><span class=\"pno\">5</span>تُبدي تبرّمَها كتعليقٍ، يبدو أنّ طفلي لم يستسغْها مثلي؛ فقد عاودَ رفسي ما إنْ سمعَ صوتَها الحادَّ، وهي تسألُني أسئلةً كثيرةً، وتزجّني في أحاديثَ فارغةٍ. اكتفيتُ بردودٍ مقتضبةٍ حتّى بدأتْ تشعرُ أنّ الحديثَ مع امرأةٍ مكوَّرةٍ مثلي بالكادِ تلتقطُ أنفاسَها لن يكونَ ممتعًا، فصمتتْ عنّي، واكتفتْ بمراقبةِ الناسِ المارّينَ من أمامِنا، مع بعضِ تعليقاتٍ لا تخلو في أغلبِها من تهكّمٍ.</p>\n<p><span class=\"pno\">6</span>قالت: «لو كانَ أبوكَ معنا!»</p>\n<p><span class=\"pno\">7</span>حدّثتُ جنيني، وأنا أرى عددًا من الرجالِ يرافقونَ زوجاتِهم في فحوصاتِ الحملِ، شعرتُ بوحدةٍ قاسيةٍ تشبهُ اليتمَ، وتمنّيتُ لو يرافقُني مرّةً في هذه الفحوصاتِ الشهريّةِ؛ يدخلُ معي إلى غرفةِ الكشفِ، يشاهدُ ابنَه المتكوّمَ في بطني، أو -حتّى- ينتظرُني عندَ البابِ بشغفٍ، ويسألُني بلهفةِ الزوجِ وحرصِ الأبِ.</p>\n<p><span class=\"pno\">8</span>شردتُ أستعيدُ جوابَه حين طلبتُ منه مرافقتي: «لا وقتَ لديّ.. لديكِ السائقُ يوصلُكِ أينما تريدين». كانتِ الصحيفةُ حائطًا بيننا، تطالعُني بوقاحةٍ وهي بينَ يديه. أنا التي أحملُ ابنَه تسعةَ أشهرٍ بين أحشائي، لا يهمُّه خلالَها سوى سؤالٍ واحدٍ: ولدٌ أم بنت؟</p>\n<p><span class=\"pno\">9</span>أفقتُ على يدِ العجوزِ تشيرُ: «انظري!» فرأيتُ امرأةً تسيرُ برفقةِ زوجِها، فشعرتُ بالغيرةِ، ولم أستطعْ إبعادَ نظري عنهما حتّى اختفيا، فانفلتتْ من بينِ شفتيَّ تنهيدةٌ طويلةٌ، بينما نفثتِ العجوزُ غيظَها في برقعِها، وعلّقتْ عليهما بتهكّمٍ.</p>\n</div>"], "items": [{"t": "mcq", "n": "10", "m": 3, "sk": ["الحدث المحوري", "أسلوب الكاتب والتقنيات"], "q": "ما الحدث المحوري في القصة؟", "o": ["ولادة المرأة طفلها في صالة الانتظار", "حديث عجوز مع امرأة حامل في انتظار دورها بالمستشفى يوقظ في نفسها شعورها بالوحدة وغياب زوجها", "شكوى العجوز من الأطباء إلى إدارة المستشفى", "وصول الزوج لاصطحاب زوجته إلى البيت"], "a": 1}, {"t": "mcq", "n": "11", "m": 3, "sk": ["حدث صريح", "أسلوب الكاتب والتقنيات"], "q": "ما سبب انزعاج الراوية من العجوز في البداية؟", "o": ["اعتراضها على نظام الأرقام", "طلبها منها مقعدها", "سخريتها من الأطباء", "نظراتها المستفزّة وثرثرتها وأسئلتها الكثيرة"], "a": 3}, {"t": "mcq", "n": "12", "m": 3, "sk": ["الحدث الأول", "تقنية الوصف"], "q": "أيّ الأحداث الآتية وقع أولًا؟", "o": ["قفزت العجوز من مقعدها وجلست بجوار الراوية", "قالت العجوز: «لو كان أبوك معنا!»", "رأت الراوية امرأة تسير برفقة زوجها", "شردت الراوية تستعيد كلمات زوجها"], "a": 0}, {"t": "mcq", "n": "13", "m": 3, "sk": ["حدث صريح", "تقنية الوصف"], "q": "ما رأي الراوية في نظام الأرقام الجديد؟", "o": ["أنه يؤخّر الناس كثيرًا", "أنه لا يحتاج إلى صيدلية", "أنه أفضل بكثير لمن لا يقوين على الوقوف والزحام", "أنه يفرّق بين المرضى"], "a": 2}, {"t": "mcq", "n": "14", "m": 3, "sk": ["إنهاء الصراع", "تحليل الشخصيات"], "q": "ما الحدث الذي أثار الغيرة في نفس الراوية؟", "o": ["سماعها شكوى العجوز", "وصول موعد صرف الدواء", "رؤيتها امرأة تسير برفقة زوجها", "ركلات جنينها"], "a": 2}, {"t": "mcq", "n": "15", "m": 3, "sk": ["صفة الشخصية", "تحليل الشخصيات"], "q": "يدلّ اكتفاء الراوية بردود مقتضبة على العجوز على:", "o": ["رغبتها في تجنّب الحديث وانشغال نفسها بهمّها", "خوفها من العجوز", "موافقتها على كلّ ما تقول", "سعادتها بمحادثة الغرباء"], "a": 0}, {"t": "mcq", "n": "16", "m": 3, "sk": ["تفسير تصرف", "تقنية الوصف"], "q": "لماذا تمنّت الراوية أن يرافقها زوجها في فحوصات الحمل؟", "o": ["لأنه طبيب ماهر", "لأنها لا تعرف الطريق إلى المستشفى", "لأن السائق مريض", "لتشعر بالسند والاهتمام وتتخلّص من وحدة تشبه اليتم"], "a": 3}, {"t": "mcq", "n": "17", "m": 3, "sk": ["دلالة عبارة", "تقنية الوصف"], "q": "ما دلالة عبارة: «كانت الصحيفة حائطًا بيننا»؟", "o": ["أنّ البيت بُني بجدار جديد", "انشغال الزوج عنها وجفاؤه وعدم مبالاته", "أنّ الزوج يحب القراءة كثيرًا", "أنّ الصحيفة كانت ثقيلة"], "a": 1}, {"t": "mcq", "n": "18", "m": 3, "sk": ["مقتطف بلا صورة بيانية", "أسلوب الكاتب والتقنيات"], "q": "أيّ المقتطفات الآتية لم يتضمن صورة بيانية؟", "o": ["«الوقت بدا لي كسلحفاة تحبو بكسل»", "«شعرت بوحدة قاسية تشبه اليتم»", "«وجلست بجواري وهي تحشر جسدها في فراغ صغير»", "«كانت الصحيفة حائطًا بيننا»"], "a": 2}, {"t": "mcq", "n": "19", "m": 3, "sk": ["نوع الخبر", "النحو"], "q": "ما نوع خبر المبتدأ (أنا) في قوله: «أنا أرى أنّ هذا النظام أفضل»؟", "o": ["مفرد", "جملة فعلية", "جملة اسمية", "شبه جملة"], "a": 1}], "map": {"root": "النص السردي", "sub": "الجزء الإلكتروني · 30 درجة", "cards": [{"t": "السيرة الذاتية (نص سردي)", "n": "الموضوع الثاني", "rows": [["• عدة أحداث متسلسلة يرويها الكاتب بضمير المتكلم."], ["• وصف المشاهد والحركات والمشاعر بتفاصيل حسية."], ["• حوار بين الشخصيات."], ["• استعارة وتشبيه على الأقل."]]}, {"t": "المهارات التي يقيسها السؤال", "n": "", "rows": [["الحدث المحوري"], ["أسلوب الكاتب والتقنيات"], ["حدث صريح"], ["الحدث الأول"], ["تقنية الوصف"], ["إنهاء الصراع"], ["تحليل الشخصيات"]]}, {"t": "مفاتيح من أسئلة النموذج", "n": "", "rows": [["ما الحدث المحوري في القصة؟", "حديث العجوز مع الراوية الحامل في انتظار دورها يوقظ شعورها بالوحدة وغياب الزوج"], ["ما دلالة «كانت الصحيفة حائطًا بيننا»؟", "انشغال الزوج عنها وجفاؤه"], ["ما الحدث الذي أثار غيرة الراوية؟", "رؤيتها امرأة تسير برفقة زوجها"], ["ما نوع الخبر في «أنا أرى…»؟", "جملة فعلية في محل رفع خبر المبتدأ (أنا)"]]}, {"t": "خطوات الإجابة الذكية", "n": "", "rows": [["حدّد عناصر القصة: الشخصيات، الزمان، المكان، الحدث."], ["ميّز الحدث المحوري من الأحداث الثانوية."], ["تتبّع العقدة والحل وتحوّل الشخصية."], ["انتبه للتقنيات: الحوار، الوصف، الاسترجاع."], ["استنتج المغزى والقيمة من سلوك الشخصيات."]]}]}}, {"maps": null, "id": "q4", "title": "النص المعلوماتي", "qnum": "السؤال الرابع", "tag": "الجزء الإلكتروني · 30 درجة", "lead": "اقرأ النص الآتي، ثم اختر الإجابة الصحيحة لكل بند (3 درجات لكل بند).", "icon": "📰", "passages": ["<div class=\"text-box\">\n<h3>الطاقةُ النظيفةُ ومستقبلُ الإماراتِ</h3>\n<p class=\"by\">مقالة معرفية</p>\n<p><span class=\"pno\">1</span>الطاقةُ النظيفةُ هي الطاقةُ المُستمدّةُ من مصادرَ متجدّدةٍ لا تنضبُ كالشمسِ والرياحِ والمياهِ، ولا ينتجُ عن استخدامِها انبعاثاتٌ ضارّةٌ بالبيئةِ. وقد جعلتْ دولةُ الإماراتِ العربيّةُ المتّحدةُ التحوّلَ إلى هذه الطاقةِ ركنًا أساسيًّا في رؤيتِها الاقتصاديّةِ والبيئيّةِ.</p>\n<p><span class=\"pno\">2</span>وتُعَدُّ الطاقةُ الشمسيّةُ أبرزَ ما اعتمدتْه الدولةُ؛ فهي تتمتّعُ بأيّامٍ مشمسةٍ على مدارِ العامِ، وقد أُنشئتْ فيها محطّاتٌ شمسيّةٌ ضخمةٌ تُعَدُّ من الأكبرِ في العالمِ، وتغذّي مئاتِ الآلافِ من المنازلِ بالكهرباءِ.</p>\n<p><span class=\"pno\">3</span>ومن فوائدِ الطاقةِ النظيفةِ خفضُ انبعاثاتِ ثاني أكسيدِ الكربونِ المسبِّبةِ للاحتباسِ الحراريِّ، وتنويعُ مصادرِ الدخلِ بعيدًا عن الاعتمادِ على النفطِ وحدَه، وخلقُ وظائفَ جديدةٍ في مجالاتِ الهندسةِ والصيانةِ والبحثِ العلميِّ.</p>\n<p><span class=\"pno\">4</span>غيرَ أنّ هذا التحوّلَ يواجهُ تحدّياتٍ؛ فمصادرُ الطاقةِ المتجدّدةِ تتقلّبُ بحسبِ الطقسِ، فالشمسُ تغيبُ ليلًا، والرياحُ قد تهدأُ، ولذلك تحتاجُ الشبكاتُ إلى بطّارياتٍ ضخمةٍ لتخزينِ الفائضِ، وهي مكلفةٌ في بدايةِ الأمرِ.</p>\n<p><span class=\"pno\">5</span>ومن المصطلحاتِ المتداولةِ «الحيادُ المناخيُّ»، ويعني أن يتساوى ما تُطلقُه الدولةُ من الغازاتِ الضارّةِ مع ما تمتصُّه أو تزيلُه منها، فلا تزيدُ نسبتُها في الجوِّ. أمّا «الشبكةُ الذكيّةُ» فهي نظامٌ لتوزيعِ الكهرباءِ يراقبُ الاستهلاكَ ويضبطُه تلقائيًّا لتقليلِ الهدرِ.</p>\n<p><span class=\"pno\">6</span>ولا يقتصرُ نجاحُ هذا المشروعِ على الحكوماتِ والشركاتِ، بل للأفرادِ دورٌ لا يقلُّ أهميّةً؛ فترشيدُ استهلاكِ الكهرباءِ، وإطفاءُ الأجهزةِ غيرِ المستعملةِ، واختيارُ الأجهزةِ الموفّرةِ للطاقةِ، كلُّها سلوكاتٌ بسيطةٌ إذا تضافرتْ أحدثتْ فرقًا كبيرًا، فالقطرةُ تلو القطرةِ تصنعُ سيلًا.</p>\n</div>"], "items": [{"t": "mcq", "n": "20", "m": 3, "sk": ["الفكرة الرئيسة", "فلسفة الكاتب ومسلّماته"], "q": "ما الفكرة الرئيسة للنص المعلوماتي؟", "o": ["تاريخ اكتشاف النفط في الخليج", "الطاقة النظيفة: مفهومها وفوائدها وتحدياتها ودور الإمارات فيها", "أنواع السيارات الحديثة وأسعارها", "طرق تحلية مياه البحر"], "a": 1}, {"t": "mcq", "n": "21", "m": 3, "sk": ["العبارة الصحيحة", "فلسفة الكاتب ومسلّماته"], "q": "أيّ العبارات الآتية صحيحة وفق ما ورد في النص؟", "o": ["تعتمد الدولة على النفط وحده في دخلها", "لا تتأثر مصادر الطاقة المتجددة بالطقس", "ينحصر نجاح المشروع في الحكومات وحدها", "تتمتّع الإمارات بأيام مشمسة على مدار العام"], "a": 3}, {"t": "mcq", "n": "22", "m": 3, "sk": ["معلومة صريحة", "فلسفة الكاتب ومسلّماته"], "q": "لماذا تحتاج الشبكات إلى بطّاريات ضخمة؟", "o": ["لتخزين الفائض عندما تغيب الشمس أو تهدأ الرياح", "لزيادة انبعاثات الغازات", "لإطفاء الأجهزة تلقائيًّا", "لتحلية مياه البحر"], "a": 0}, {"t": "mcq", "n": "23", "m": 3, "sk": ["دلالة عبارة", "السياق اللغوي"], "q": "ما دلالة عبارة: «القطرة تلو القطرة تصنع سيلًا»؟", "o": ["أنّ الأمطار غزيرة في الإمارات", "أنّ الماء يكفي الجميع دائمًا", "أنّ السلوكات الصغيرة المتضافرة تُحدث أثرًا كبيرًا", "أنّ الأفراد لا أثر لهم"], "a": 2}, {"t": "mcq", "n": "24", "m": 3, "sk": ["معلومة صريحة", "فلسفة الكاتب ومسلّماته"], "q": "أيّ مما يأتي من فوائد الطاقة النظيفة كما ورد في النص؟", "o": ["ارتفاع انبعاثات ثاني أكسيد الكربون", "زيادة الاعتماد على الوقود", "تنويع مصادر الدخل بعيدًا عن النفط وحده", "تقليل الوظائف الهندسية"], "a": 2}, {"t": "mcq", "n": "25", "m": 3, "sk": ["الضدّ في السياق", "السياق اللغوي"], "q": "ما ضدّ كلمة (الفائض) في قوله: «لتخزين الفائض»؟", "o": ["العجز", "الزيادة", "الكثرة", "الوفرة"], "a": 0}, {"t": "mcq", "n": "26", "m": 3, "sk": ["معلومة صريحة", "فلسفة الكاتب ومسلّماته"], "q": "ما الذي ينتج عن استخدام الطاقة النظيفة بحسب النص؟", "o": ["تلوّث الهواء", "نضوب الشمس والرياح", "ارتفاع الاحتباس الحراري", "عدم صدور انبعاثات ضارة بالبيئة"], "a": 3}, {"t": "mcq", "n": "27", "m": 3, "sk": ["الوظيفة النحوية", "النواسخ"], "q": "ما الوظيفة النحوية لكلمة (مكلفةٌ) في قوله: «وهي مكلفةٌ في بدايةِ الأمرِ»؟", "o": ["نعت مرفوع", "خبر مرفوع للمبتدأ (هي)", "حال منصوبة", "اسم إنّ منصوب"], "a": 1}, {"t": "mcq", "n": "28", "m": 3, "sk": ["مفهوم مصطلح علمي", "المصطلحات العلمية"], "q": "ما العبارة التي تصف مفهوم مصطلح «الحياد المناخي»؟", "o": ["أن تتوقّف الدولة عن استخدام الكهرباء", "أن يتغيّر الطقس بين الصيف والشتاء", "أن يتساوى ما تطلقه الدولة من الغازات الضارة مع ما تزيله منها", "أن تُغلق المصانع الكبرى"], "a": 2}, {"t": "mcq", "n": "29", "m": 3, "sk": ["معلومة صريحة", "فلسفة الكاتب ومسلّماته"], "q": "ما المصادر المتجدّدة التي ذكرها النص؟", "o": ["الفحم والنفط والغاز", "الشمس والرياح والمياه", "الذهب والفضة والنحاس", "الحديد والصخور والرمال"], "a": 1}], "map": {"root": "النص المعلوماتي", "sub": "الجزء الإلكتروني · 30 درجة", "cards": [{"t": "الفكرة الرئيسة والعبارة الصحيحة", "n": "البندان 20 و21", "rows": [["اقرأ العنوان والمقدمة والخاتمة. وفي العبارة الصحيحة استبعد الخيارات التي تعمّم أو تعكس ما في النص بكلمات مثل: فقط، دائمًا، لا تقتصر."]]}, {"t": "المعلومة الصريحة", "n": "البنود 22 و24 و26", "rows": [["النصوص المعلوماتية تعرض معلوماتها في الفقرات والجداول والمخططات معًا، فابحث فيها كلها."]]}, {"t": "الدلالة والضدّ في السياق", "n": "البندان 23 و25", "rows": [["العبارات المجازية تُفهم بما توحي به. والضدّ يُحدَّد بمعنى الكلمة في جملتها: ازدهار السوق ضدّه الكساد."]]}, {"t": "المصطلح العلمي والتاريخ", "n": "البندان 28 و29", "rows": [["المصطلح يُعرَّف عادة بعده أو في جدول. وللتاريخ ابحث عن الأرقام والسنوات والقرون والعبارات الزمنية في النص."]]}]}}], "auto": 60, "written": 40, "classic": null};
+const L=['أ','ب','ج','د','هـ'];
+const mk=m=>!m?'':m===1?'درجة':m===2?'درجتان':m+' درجات';
+document.getElementById('hCrest').textContent=D.crest||'';document.getElementById('hTitle').textContent=D.title||'نموذج امتحان استرشادي';document.getElementById('hSub').textContent=D.sub||'';
+document.getElementById('hTable').innerHTML=D.table||'';document.getElementById('hRules').innerHTML=(D.rules||[]).map(r=>'<li>'+r+'</li>').join('');
+document.getElementById('hStats').innerHTML=D.secs.map(s=>'<span>'+s.icon+' '+s.title+(s.tag?' · '+s.tag.replace(/^.*·\s*/,''):'')+'</span>').join('');
+(function(){var c=document.getElementById('classic');if(D.classic)c.href=D.classic;else c.style.display='none';})();
+var __prev=-1,__cnt=[0,0,0,0,0,0];
+function __shuf(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function mixMcq(it){const n=it.o.length,P=/(مما سبق|ما سبق|كلاهما|جميع ما|لا شيء)/,idx=[...Array(n).keys()],pin=idx.filter(i=>P.test(it.o[i])),free=idx.filter(i=>!P.test(it.o[i])),o=it.o.slice(),a0=it.a;let res;
+ if(pin.indexOf(a0)>=0||free.length<3){res=__shuf(free.slice()).concat(pin);}
+ else{const oth=__shuf(free.filter(i=>i!==a0));let c=[...Array(free.length).keys()].filter(p=>p!==__prev);const mn=Math.min(...c.map(p=>__cnt[p]));c=c.filter(p=>__cnt[p]===mn);const t=c[Math.floor(Math.random()*c.length)];oth.splice(t,0,a0);res=oth.concat(pin);__cnt[t]++;}
+ it.o=res.map(k=>o[k]);it.a=res.indexOf(a0);__prev=it.a;}
+const Q=[];D.secs.forEach((s,si)=>s.items.forEach(it=>{it.sec=si;it.pick=null;it.show=false;it.txt='';
+ if(it.t==='mcq'&&it.o.length>2)mixMcq(it);
+ Q.push(it);}));
+let lesson=0,cur=Q.findIndex(x=>x.sec===0),view='quiz';
+const idsOf=si=>Q.map((x,i)=>x.sec===si?i:-1).filter(i=>i>=0);
+function drawLessons(){const el=document.getElementById('lessons');el.innerHTML=D.secs.map((s,i)=>{const ids=idsOf(i);const done=ids.length&&ids.every(k=>isDone(Q[k]));const mm=ids.reduce((a,k)=>a+(Q[k].m||0),0);
+  return '<button type="button" aria-pressed="'+(i===lesson)+'" class="'+(done?'done':'')+'" title="'+s.title+'"><i aria-hidden="true">'+s.icon+'</i><b>'+s.title+'</b><small>'+(s.qnum||'')+(mm?' · '+mm+' د':'')+'</small></button>';}).join('');
+ [...el.children].forEach((b,i)=>b.onclick=()=>{lesson=i;cur=idsOf(i)[0];draw();if(view==='review')drawMap();});
+ const act=el.children[lesson];if(act){const a=act.getBoundingClientRect(),bb=el.getBoundingClientRect();el.scrollBy({left:(a.left+a.width/2)-(bb.left+bb.width/2),behavior:'smooth'});}
+ const s=D.secs[lesson],ids=idsOf(lesson),ok=ids.filter(k=>Q[k].pick!=null&&Q[k].pick===Q[k].a).length,an=ids.filter(k=>isDone(Q[k])).length;
+ document.getElementById('lessonhead').innerHTML=s.icon+' '+(s.qnum?s.qnum+': ':'')+s.title+'<span>'+an+' / '+ids.length+' مُنجز'+(ids.some(k=>Q[k].t==='mcq'||Q[k].t==='tf')?' · الصحيح '+ok:'')+'</span>';
+ document.getElementById('passBox').innerHTML=s.passages.length?'<details class="passage" open><summary>📄 النص · اقرأه قبل الإجابة (اضغط لطيّه أو فتحه)</summary><div class="pbody">'+(s.lead?'<p style="color:#55606a;font-family:inherit">'+s.lead+'</p>':'')+s.passages.join('')+'</div></details>':(s.lead?'<p class="lessonhead" style="font-size:.95rem">'+s.lead+'</p>':'');}
+const isDone=it=>it.t==='mcq'||it.t==='tf'?it.pick!=null:!!(it.txt&&it.txt.trim())||it.show;
+function drawNav(){const nav=document.getElementById('nav'),ids=idsOf(lesson);nav.innerHTML=ids.map(i=>{const it=Q[i];let c=i===cur?'cur ':'';if(it.t==='mcq'||it.t==='tf'){if(it.pick!=null)c+=it.pick===it.a?'ok':'no';}else if(isDone(it))c+='wr';return '<button type="button" class="'+c+'">'+it.n+'</button>';}).join('');[...nav.children].forEach((b,x)=>b.onclick=()=>{cur=ids[x];draw();const c=document.getElementById('card');if(c){let t=c.getBoundingClientRect().top,H=innerHeight;try{const fe=window.frameElement;if(fe){t+=fe.getBoundingClientRect().top;H=window.top.innerHeight;}}catch(e){}if(t<0||t>H*0.6)c.scrollIntoView({block:'start',behavior:'smooth'});}});}
+function cardHTML(it,live){const s=D.secs[it.sec];let h='<div class="ctop"><div class="meta"><b>'+it.n+'</b>'+(it.sk||[]).slice(0,2).map(x=>'<span>'+x+'</span>').join('')+'<span>'+(it.t==='mcq'?'اختيار من متعدد':it.t==='tf'?'صح وخطأ':it.t==='task'?'كتابة':'سؤال مقالي')+'</span></div><span style="display:flex;align-items:center">'+(it.m?'<span class="mk">'+mk(it.m)+'</span>':'')+(live?'<button type="button" class="qkey" aria-pressed="'+(!!it.show)+'" title="نموذج الإجابة" aria-label="إظهار إجابة هذا البند">🔑</button>':'')+'</span></div>';
+ if(it.t==='mcq'||it.t==='tf'){h+='<div class="qtext">'+(it.t==='tf'?'ضع علامة (✓) أو (✗): ':'')+it.q+'</div><p class="ask">اختر الإجابة الصحيحة:</p><div class="opts">';
+  it.o.forEach((t,j)=>{let c='';if((it.pick!=null||it.show)&&live){if(j===it.a)c=' right';else if(j===it.pick)c=' wrong';}h+='<button type="button" class="opt'+c+'" data-j="'+j+'"'+((it.pick!=null||it.show)&&live?' disabled':'')+'><span class="l">'+(it.t==='tf'?(j?'✗':'✓'):L[j])+'</span><span>'+t+'</span></button>';});h+='</div>';
+  if(live&&(it.pick!=null||it.show))h+='<div class="fb on">'+(it.pick==null?'🔑 <b>الإجابة الصحيحة: '+(it.t==='tf'?it.o[it.a]:L[it.a])+'.</b> ':it.pick===it.a?'✅ <b>إجابة صحيحة.</b> ':'❌ <b>الإجابة الصحيحة: '+(it.t==='tf'?it.o[it.a]:L[it.a]+' — '+it.o[it.a])+'.</b> ')+(it.key||'')+'</div>';}
+ else{h+='<div class="qtext html">'+it.q+'</div>';if(live){h+='<textarea class="wbox'+(it.t==='task'?' xl':'')+'" placeholder="اكتب إجابتك هنا…">'+(it.txt||'').replace(/</g,'&lt;')+'</textarea>'+(it.t==='task'?'<p class="ask" id="wc">عدد الكلمات: '+(it.txt.trim()?it.txt.trim().split(/\s+/).length:0)+'</p>':'');
+   h+='<div class="fb'+(it.show?' on':'')+'">🔑 '+(it.key||'—')+'</div>';}}
+ return h;}
+function draw(){const it=Q[cur];lesson=it.sec;let h=cardHTML(it,true);
+ const pos=idsOf(lesson).indexOf(cur)+1,tot=idsOf(lesson).length;
+ h+='<div class="ctl"><button class="btn" id="prev" '+(cur===0?'disabled':'')+'>→ السابق</button><span style="align-self:center;font-weight:700">البند '+pos+' من '+tot+' في هذا السؤال</span>'+(cur<Q.length-1?'<button class="btn pri" id="next">التالي ←</button>':'<button class="btn pri" id="finish">إنهاء وعرض الدرجة</button>')+'</div>';
+ const card=document.getElementById('card');card.innerHTML=h;
+ card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(it.pick!=null||it.show)return;it.pick=+b.dataset.j;draw();});
+ const ta=card.querySelector('textarea');if(ta)ta.oninput=()=>{it.txt=ta.value;const w=document.getElementById('wc');if(w)w.textContent='عدد الكلمات: '+(ta.value.trim()?ta.value.trim().split(/\s+/).length:0);drawNav();};
+ const qk=card.querySelector('.qkey');if(qk)qk.onclick=()=>{it.show=!it.show;draw();};
+ const p=document.getElementById('prev');if(p)p.onclick=()=>{cur--;draw();};
+ const n=document.getElementById('next');if(n)n.onclick=()=>{const was=lesson;cur++;draw();if(Q[cur].sec!==was)document.getElementById('lessonhead').scrollIntoView({behavior:'smooth'});};
+ const f=document.getElementById('finish');if(f)f.onclick=finish;
+ drawNav();drawLessons();}
+function finish(){const A=Q.filter(it=>it.t==='mcq'||it.t==='tf');const s=A.reduce((a,it)=>a+(it.pick===it.a?it.m:0),0);
+ document.getElementById('score').textContent=s+' / '+D.auto;
+ document.getElementById('scoreNote').textContent='الصحيح '+A.filter(it=>it.pick===it.a).length+' من '+A.length+' بندًا موضوعيًا. الأسئلة المقالية والكتابة ('+D.written+' درجة) تُقيَّم بمقارنة إجابتك بالإجابة النموذجية 🔑.';
+ document.getElementById('result').classList.add('on');document.getElementById('result').scrollIntoView({behavior:'smooth'});}
+document.getElementById('again').onclick=()=>{Q.forEach(it=>{it.pick=null;it.show=false;it.txt='';});cur=0;document.getElementById('result').classList.remove('on');draw();scrollTo({top:0,behavior:'smooth'});};
+document.getElementById('keyBody').innerHTML=D.secs.map((s,si)=>'<tr><td colspan="5" style="background:#e5f3f0;text-align:right;font-family:El Messiri,serif">'+s.icon+' '+(s.qnum?s.qnum+': ':'')+s.title+'</td></tr>'+Q.filter(it=>it.sec===si).map(it=>'<tr><td>'+it.n+'</td><td>'+(it.sk||[]).join('<br>')+'</td><td>'+(it.t==='mcq'?L[it.a]:it.t==='tf'?(it.a?'✗':'✓'):'مقالي')+'</td><td>'+(it.t==='mcq'?it.o[it.a]:it.t==='tf'?it.o[it.a]:(it.key||''))+'</td><td>'+(it.m||'')+'</td></tr>').join('')).join('');
+document.getElementById('all').innerHTML=D.secs.map((s,si)=>'<h2 style="font-family:El Messiri,serif;color:#0b3d3a;margin:14px 0 6px">'+s.icon+' '+(s.qnum?s.qnum+': ':'')+s.title+'</h2>'+(s.passages.length?'<div class="passage"><div class="pbody" style="max-height:none">'+s.passages.join('')+'</div></div>':'')+Q.filter(it=>it.sec===si).map(it=>'<article class="card">'+cardHTML(it,false)+'</article>').join('')).join('');
+/* ===== خرائط المراجعة ===== */
+const AR=['١','٢','٣','٤','٥','٦','٧','٨','٩','١٠','١١','١٢'];
+function mmCard(c,n,side){return '<section class="mm-card k'+(n%8+1)+'" data-side="'+side+'"><h4><span class="mm-n">'+AR[n]+'</span>'+c.t+'<span class="mm-ic">'+(c.n?'<small style="font-size:.7rem;opacity:.85">'+c.n+'</small>':'')+'</span></h4><div class="mm-body">'+c.rows.map(r=>'<div class="mm-row"><div class="mm-l"><span>'+r[0]+'</span></div>'+(r[1]?'<span class="mm-e">'+r[1]+'</span>':'')+'</div>').join('')+'</div></section>';}
+const ROOT='<svg viewBox="0 0 230 230" aria-hidden="true"><defs><radialGradient id="rg" cx="40%" cy="30%"><stop offset="0" stop-color="#17908a"/><stop offset="1" stop-color="#063534"/></radialGradient><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8dc8e"/><stop offset=".5" stop-color="#c08a1e"/><stop offset="1" stop-color="#f3cf74"/></linearGradient></defs><g transform="translate(115 115)"><rect x="-86" y="-86" width="172" height="172" rx="14" fill="url(#rg)" stroke="url(#gg)" stroke-width="5"/><rect x="-86" y="-86" width="172" height="172" rx="14" transform="rotate(45)" fill="url(#rg)" stroke="url(#gg)" stroke-width="5"/><circle r="76" fill="url(#rg)" stroke="url(#gg)" stroke-width="2"/><circle r="70" fill="none" stroke="rgba(248,220,142,.45)" stroke-dasharray="2 5"/></g></svg>';
+function oneMap(s,m,k){const cs=m.cards,rest=cs.slice(2),pairs=[];for(let i=0;i+1<rest.length;i+=2)pairs.push([rest[i],rest[i+1]]);const odd=rest.length%2?rest[rest.length-1]:null;
+ let h='<div class="mm" data-k="'+k+'"'+(k?' style="margin-top:22px"':'')+'><svg class="mm-links" width="100%" height="100%"></svg><div class="mm-ttl"><small>'+(m.kicker||('مراجعة الامتحان · مهارات '+(s.qnum||'')))+'</small><b>'+(m.title||(s.icon+' '+s.title))+'</b></div><div class="mm-grid">';
+ h+=mmCard(cs[0],0,'r')+'<div class="mm-ctr mm-ctr1"><div class="mm-root">'+ROOT+'<div class="mm-rt"><b>'+m.root.replace(/\n/g,'<br>')+'</b><span>'+(m.sub||'')+'</span></div></div></div>'+(cs[1]?mmCard(cs[1],1,'l'):'<div></div>');
+ pairs.forEach((p,i)=>{h+=mmCard(p[0],cs.indexOf(p[0]),'r')+'<div class="mm-ctr">'+(i===0&&odd?mmCard(odd,cs.indexOf(odd),'c'):'')+'</div>'+mmCard(p[1],cs.indexOf(p[1]),'l');});
+ if(!pairs.length&&odd)h+='<div></div><div class="mm-ctr">'+mmCard(odd,cs.indexOf(odd),'c')+'</div><div></div>';
+ h+='</div><div class="mm-key">🔑 <em>تذكّر:</em> '+(m.key||'اقرأ السؤال جيدًا، وحدّد المهارة التي يقيسها، ثم طبّق خطواتها كما في الخريطة.')+'</div></div>';return h;}
+function drawMap(){const s=D.secs[lesson],ms=s.maps||(s.map?[s.map]:[]),box=document.getElementById('mapBox');if(!ms.length){box.innerHTML='<div class="empty">لا توجد خريطة لهذا السؤال.</div>';return;}
+ box.innerHTML=(ms.length>1?'<div class="lessonhead">'+s.icon+' '+(s.qnum?s.qnum+': ':'')+s.title+'<span>'+ms.length+' خرائط · مرّر لأسفل</span></div>':'')+ms.map((m,k)=>oneMap(s,m,k)).join('');requestAnimationFrame(links);}
+function links(){document.querySelectorAll('#mapBox .mm').forEach(mm=>{const svg=mm.querySelector('.mm-links'),K=mm.dataset.k;
+ if(getComputedStyle(mm.querySelector('.mm-grid')).gridTemplateColumns.split(' ').length<3){svg.innerHTML='';return;}
+ const R=mm.getBoundingClientRect(),rr=mm.querySelector('.mm-root').getBoundingClientRect(),cx=rr.left+rr.width/2-R.left,cy=rr.top+rr.height/2-R.top;let d='<defs>',o='';
+ mm.querySelectorAll('.mm-card').forEach((c,i)=>{const b=c.getBoundingClientRect(),col=getComputedStyle(c).getPropertyValue('--c').trim(),sd=c.dataset.side;
+  if(sd==='c'){const x=b.left+b.width/2-R.left,y=b.top-R.top;o+='<path d="M'+(cx-8)+' '+(cy+92)+' L'+(cx+8)+' '+(cy+92)+' L'+(x+2)+' '+y+' L'+(x-2)+' '+y+'Z" fill="'+col+'" opacity=".8"/>';return;}
+  const r=sd==='r',x=(r?b.left:b.right)-R.left,y=b.top-R.top+22,sx=cx+(r?88:-88),sy=cy+(y-cy)*.12,mx=(sx+x)/2;
+  d+='<linearGradient id="mg'+K+'_'+i+'" x1="'+sx+'" y1="0" x2="'+x+'" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#c08a1e"/><stop offset="1" stop-color="'+col+'"/></linearGradient>';
+  o+='<path d="M'+sx+' '+(sy-9)+' C'+mx+' '+(sy-9)+', '+mx+' '+(y-2)+', '+x+' '+(y-2)+' L'+x+' '+(y+2)+' C'+mx+' '+(y+2)+', '+mx+' '+(sy+9)+', '+sx+' '+(sy+9)+'Z" fill="url(#mg'+K+'_'+i+')" opacity=".9"/><circle cx="'+x+'" cy="'+y+'" r="6" fill="#fff" stroke="'+col+'" stroke-width="3"/>';});
+ svg.innerHTML=d+'</defs>'+o;});}
+addEventListener('resize',()=>requestAnimationFrame(links));
+const tabs=[...document.querySelectorAll('.tabsbar button')];
+function tab(t){if(t==='print'){document.body.classList.remove('print-map');window.print();return;}view=t;tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));document.getElementById('quizView').hidden=t!=='quiz';document.getElementById('keyView').hidden=t!=='key';document.getElementById('reviewView').hidden=t!=='review';if(t==='review')drawMap();}
+tabs.forEach(b=>b.onclick=()=>tab(b.dataset.t));
+const kf=document.getElementById('keyfab');kf.onclick=()=>{const on=document.getElementById('keyView').hidden;tab(on?'key':'quiz');document.getElementById('keyfabT').textContent=on?'العودة إلى الحل':'نموذج الإجابة';scrollTo({top:0,behavior:'smooth'});};
+document.getElementById('toKey').onclick=()=>{tab('key');scrollTo({top:0,behavior:'smooth'});};
+document.getElementById('goSolve').onclick=()=>{tab('quiz');document.getElementById('quizView').scrollIntoView({behavior:'smooth'});};
+document.getElementById('printMap').onclick=()=>{document.body.classList.add('print-map');setTimeout(()=>{window.print();document.body.classList.remove('print-map');},300);};
+if(window.self!==window.top){kf.style.display='none';const kb=document.createElement('button');kb.setAttribute('role','tab');kb.dataset.t='key';kb.setAttribute('aria-selected','false');kb.textContent='🔑 نموذج الإجابة';document.querySelector('.tabsbar').appendChild(kb);tabs.push(kb);kb.onclick=()=>tab('key');}
+draw();
+(function(){const w=document.querySelector('.wrap'),tb=w&&w.querySelector('.tabsbar');if(!w||!tb)return;
+ const main=document.createElement('main');main.className='mainv';
+ [...w.children].forEach(c=>{if(c!==tb)main.appendChild(c)});
+ const bar=document.createElement('div');bar.className='fxbar noprint';
+ const t=id=>(document.getElementById(id)||{}).textContent||'';
+ const sync=()=>{bar.innerHTML='<b>'+t('hTitle')+'</b><small>'+t('hSub')+'</small>'+(t('hCrest')?'<i>'+t('hCrest')+'</i>':'')};sync();setTimeout(sync,150);setTimeout(sync,800);addEventListener('load',sync);
+ w.append(bar,tb,main);document.body.classList.add('fx');
+ window.scrollTo=function(o){try{main.scrollTo(typeof o==='object'?o:{top:arguments[1]||0})}catch(e){}};
+})();
+</script></body></html>
