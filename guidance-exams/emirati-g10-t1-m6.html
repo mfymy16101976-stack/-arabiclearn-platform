@@ -221,6 +221,7 @@ body.fx .mainv>.hero{margin-top:0}body.fx .hero #hCrest,body.fx .hero #hTitle,bo
 <div class="tabsbar noprint" role="tablist">
  <button role="tab" aria-selected="true" data-t="quiz">الحل التفاعلي</button>
  <button role="tab" aria-selected="false" data-t="review">🧠 مراجعة الامتحان</button>
+ <button role="tab" aria-selected="false" data-t="wm">✍️ نماذج الكتابة</button>
  <button role="tab" aria-selected="false" data-t="print">طباعة النموذج</button>
 </div>
 <section id="quizView">
@@ -231,6 +232,7 @@ body.fx .mainv>.hero{margin-top:0}body.fx .hero #hCrest,body.fx .hero #hTitle,bo
  <div class="result" id="result"><div>درجتك في الأسئلة الموضوعية</div><div class="big" id="score"></div><p id="scoreNote"></p>
   <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn pri" id="toKey">عرض نموذج الإجابة</button><button class="btn" id="again">إعادة المحاولة</button></div></div>
 </section>
+<section id="wmView" hidden><iframe src="writing-models-g10.html" title="نماذج الكتابة" style="width:100%;height:78vh;min-height:480px;border:3px solid #c9a24a;border-radius:18px;background:#fff"></iframe></section>
 <section id="reviewView" hidden><div id="mapBox"></div><div class="mm-go noprint"><button class="btn pri" id="goSolve" style="color:#2b1d02">✍️ حل بنود هذا السؤال</button><button class="btn" id="printMap" style="color:#4e3423;border-color:#c08a1e">🖨️ طباعة الخريطة</button></div></section>
 <section id="keyView" hidden>
  <div class="lessonhead">🔑 نموذج الإجابة <span>الإجابات الصحيحة والإجابات النموذجية لجميع البنود</span></div>
@@ -316,7 +318,7 @@ function links(){document.querySelectorAll('#mapBox .mm').forEach(mm=>{const svg
  svg.innerHTML=d+'</defs>'+o;});}
 addEventListener('resize',()=>requestAnimationFrame(links));
 const tabs=[...document.querySelectorAll('.tabsbar button')];
-function tab(t){if(t==='print'){document.body.classList.remove('print-map');window.print();return;}view=t;tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));document.getElementById('quizView').hidden=t!=='quiz';document.getElementById('keyView').hidden=t!=='key';document.getElementById('reviewView').hidden=t!=='review';if(t==='review')drawMap();}
+function tab(t){if(t==='print'){document.body.classList.remove('print-map');window.print();return;}view=t;tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));document.getElementById('quizView').hidden=t!=='quiz';document.getElementById('keyView').hidden=t!=='key';document.getElementById('reviewView').hidden=t!=='review';var _wm=document.getElementById('wmView');if(_wm)_wm.hidden=t!=='wm';if(t==='review')drawMap();}
 tabs.forEach(b=>b.onclick=()=>tab(b.dataset.t));
 const kf=document.getElementById('keyfab');kf.onclick=()=>{const on=document.getElementById('keyView').hidden;tab(on?'key':'quiz');document.getElementById('keyfabT').textContent=on?'العودة إلى الحل':'نموذج الإجابة';scrollTo({top:0,behavior:'smooth'});};
 document.getElementById('toKey').onclick=()=>{tab('key');scrollTo({top:0,behavior:'smooth'});};
