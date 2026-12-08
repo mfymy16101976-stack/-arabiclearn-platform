@@ -39060,6 +39060,119 @@ main:has(.tch-hero) {
 .rooms-stage .rooms-grid {
   padding: 0;
 }
+.room-act {
+  display: flex;
+  gap: 8px;
+}
+.room-act button {
+  flex: 1;
+  height: 42px;
+  border-radius: 12px;
+  font: 900 .98rem "Noto Naskh Arabic",sans-serif;
+  cursor: pointer;
+  border: 2px solid #c9a24a;
+}
+.room-live {
+  background: #0a3a38;
+  color: #f3e7c4;
+}
+.room-live:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+.room-live.is-live {
+  background: #b3261e;
+  border-color: #b3261e;
+  color: #fff;
+  animation: rlp 1.6s infinite;
+}
+@keyframes rlp {
+  50% {
+    box-shadow: 0 0 0 6px rgba(179,38,30,.25);
+  }
+}
+.room-stu {
+  background: #fff;
+  color: #0a3a38;
+}
+.room-roster {
+  list-style: none;
+  margin: 0;
+  padding: 8px 10px;
+  max-height: 220px;
+  overflow: auto;
+  border: 1px dashed #c9bd96;
+  border-radius: 12px;
+  background: #fff;
+}
+.room-roster li {
+  padding: 5px 0;
+  border-bottom: 1px solid #f0e9d2;
+}
+.room-roster label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font: 700 1rem "Noto Naskh Arabic",sans-serif;
+  cursor: pointer;
+}
+.room-roster input {
+  width: 20px;
+  height: 20px;
+  accent-color: #0a3a38;
+}
+.live-ban--on {
+  background: #8f1d17 !important;
+  border-color: #f6d77a !important;
+}
+.live-pop {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  background: rgba(6,38,36,.6);
+  padding: 16px;
+}
+.live-pop__box {
+  width: min(92vw,380px);
+  padding: 26px 20px;
+  border-radius: 24px;
+  text-align: center;
+  background: linear-gradient(180deg,#fffdf6,#f6f1e4);
+  border: 3px solid #c9a24a;
+  box-shadow: 0 24px 60px -20px rgba(0,0,0,.7);
+}
+.live-pop__box>div {
+  font-size: 3rem;
+}
+.live-pop__box h2 {
+  margin: 6px 0;
+  font: 700 1.7rem Amiri,serif;
+  color: #0a3a38;
+}
+.live-pop__box p {
+  margin: 0 0 16px;
+  font: 700 1.1rem "Noto Naskh Arabic",sans-serif;
+  color: #4a3a10;
+}
+.live-pop__go {
+  display: block;
+  padding: 12px;
+  border-radius: 999px;
+  background: linear-gradient(135deg,#fde68a,#e8a91a);
+  color: #3a2a05;
+  font: 900 1.2rem "Noto Naskh Arabic",sans-serif;
+  text-decoration: none;
+}
+.live-pop__box button {
+  margin-top: 10px;
+  border: 0;
+  background: none;
+  color: #4a3a10;
+  font: 700 1rem "Noto Naskh Arabic",sans-serif;
+  cursor: pointer;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
