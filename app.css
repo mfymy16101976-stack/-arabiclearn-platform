@@ -39173,6 +39173,38 @@ main:has(.tch-hero) {
   font: 700 1rem "Noto Naskh Arabic",sans-serif;
   cursor: pointer;
 }
+.qb-term {
+  margin-top: 12px;
+  border-radius: 16px;
+  border: 1px solid #e3d7b4;
+  background: #fffdf6;
+  padding: 8px 10px 10px;
+}
+.qb-term__t {
+  margin: 0 0 6px;
+  padding: 7px 12px;
+  border-radius: 12px;
+  background: #0b5d5b;
+  color: #f6d27a;
+  font: 900 15px/1.4 inherit;
+  text-align: center;
+}
+.qb-term__s {
+  margin: 8px 0 2px;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: #f6ecd0;
+  color: #6b4a0b;
+  font: 800 13.5px/1.5 inherit;
+  text-align: center;
+}
+.qb-term__soon {
+  margin: 4px 0 2px;
+  text-align: center;
+  font-size: 13px;
+  font-weight: 700;
+  color: #8a8f93;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
