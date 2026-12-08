@@ -1,0 +1,881 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مراجعة الدروس – التربية الإسلامية – الصف الرابع</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--deep:#0b2a24;--ink:#1b2b28;--mut:#5b6b67;--line:#e4ddc9;--bg:#faf7ef;--gold:#c9a227;--goldsoft:#f6edcc;--c:#0f6b55;--cs:#e4f2ec}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans Arabic",sans-serif;font-size:16.5px;line-height:1.95}
+.kufi{font-family:"Noto Kufi Arabic",sans-serif}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+/* hero */
+.hero{background:radial-gradient(1200px 400px at 85% -10%,#1d5a4b 0,transparent 60%),linear-gradient(135deg,#0b2a24,#123f36 60%,#0e3530);color:#fff;padding:40px 0 34px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:auto 0 0 0;height:5px;background:linear-gradient(90deg,var(--gold),#e6c65c,var(--gold))}
+.hero .tagline{display:inline-block;border:1px solid rgba(230,198,92,.55);color:#f2dc8f;border-radius:30px;padding:2px 14px;font-size:13.5px}
+.hero h1{font-family:"Noto Kufi Arabic";font-size:38px;margin:12px 0 6px;line-height:1.5}
+.hero p{margin:0;color:#d9e8e3;max-width:640px}
+.hero .credit{margin-top:14px;display:inline-block;background:rgba(201,162,39,.16);border:1px solid rgba(201,162,39,.5);color:#f6e7b4;border-radius:10px;padding:4px 14px;font-size:14px}
+.lcards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}
+.lcard{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:16px;padding:14px 16px;color:#fff;text-decoration:none;transition:.2s;min-height:84px}
+.lcard:hover{background:rgba(255,255,255,.13);transform:translateY(-2px)}
+.lcard .n{flex:0 0 46px;height:46px;border-radius:13px;display:grid;place-items:center;font-family:"Noto Kufi Arabic";font-weight:800;font-size:20px;color:#0b2a24;background:linear-gradient(135deg,#e6c65c,#c9a227)}
+.lcard b{display:block;font-family:"Noto Kufi Arabic";font-size:15.5px}
+.lcard small{color:#cfe0da;font-size:13px}
+/* bar */
+.bar{position:sticky;top:0;z-index:20;background:rgba(250,247,239,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;gap:8px;align-items:center;padding-top:9px;padding-bottom:9px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:30px;padding:5px 14px;font:600 14px "IBM Plex Sans Arabic";color:var(--ink);text-decoration:none;cursor:pointer}
+.chip.on,.chip:hover{border-color:var(--cc);color:var(--cc);box-shadow:inset 0 -3px 0 var(--cc)}
+.bar .sp{flex:1}
+.btn{border:1px solid #d8cfb4;background:#fff;border-radius:10px;padding:6px 14px;font:600 14px "IBM Plex Sans Arabic";cursor:pointer;color:var(--ink)}
+.btn.gold{background:var(--goldsoft);border-color:#e6d59b}
+.prog{height:3px;background:var(--gold);width:0;position:absolute;bottom:-1px;right:0;transition:width .1s}
+/* lesson */
+.lesson{--c:#0f6b55;--cs:#e4f2ec;padding:34px 0 10px}
+.lhead{display:flex;gap:16px;align-items:center;margin-bottom:18px}
+.lhead .n{flex:0 0 62px;height:62px;border-radius:18px;background:var(--c);color:#fff;display:grid;place-items:center;font:800 26px "Noto Kufi Arabic";box-shadow:0 8px 20px color-mix(in srgb,var(--c) 35%,transparent)}
+.lhead h2{margin:0;font:800 28px/1.4 "Noto Kufi Arabic";color:var(--c)}
+.lhead .sub{color:var(--mut);font-size:14.5px}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.fact{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px;border-top:4px solid var(--c)}
+.fact i{font-style:normal;display:block;font-size:12.5px;color:var(--mut)}
+.fact b{font-family:"Noto Kufi Arabic";font-size:14.5px;color:var(--deep);line-height:1.6;display:block}
+.box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 22px;margin:16px 0;box-shadow:0 8px 22px rgba(11,42,36,.05)}
+.bt{display:flex;align-items:center;gap:10px;margin:0 0 10px;font:700 18px "Noto Kufi Arabic";color:var(--c)}
+.bt:before{content:"";width:8px;height:22px;border-radius:4px;background:var(--gold)}
+.text{border-top:5px solid var(--c)}
+.quran{font-family:"Amiri",serif;font-size:24px;line-height:2.25;text-align:justify;color:#0b2a22}
+.ay{display:inline-grid;place-items:center;min-width:26px;height:26px;border-radius:50%;border:1.5px solid var(--gold);font:600 12px "IBM Plex Sans Arabic";color:#8a6d12;margin:0 3px;vertical-align:middle}
+.hadith{font-family:"Amiri",serif;font-size:22px;line-height:2.1;text-align:justify}
+.hadith q{color:var(--c);font-weight:700}
+.hadith q:before,.hadith q:after{content:""}
+.src{font:500 14px "IBM Plex Sans Arabic";color:var(--mut)}
+.vocab{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.vw{display:flex;align-items:stretch;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.vw b{flex:0 0 38%;background:var(--cs);color:var(--c);font:700 17px "Amiri",serif;display:flex;align-items:center;justify-content:center;padding:6px 8px;text-align:center}
+.vw span{padding:7px 12px;font-size:15px;display:flex;align-items:center}
+/* story */
+.story{position:relative;margin:8px 0 0;padding:0;list-style:none}
+.story:before{content:"";position:absolute;top:8px;bottom:8px;right:25px;width:3px;background:linear-gradient(var(--c),color-mix(in srgb,var(--c) 25%,#fff));border-radius:3px}
+.step{position:relative;padding-right:66px;margin-bottom:16px}
+.step .dot{position:absolute;right:6px;top:10px;width:42px;height:42px;border-radius:50%;background:#fff;border:3px solid var(--c);display:grid;place-items:center;font:800 17px "Noto Kufi Arabic";color:var(--c);z-index:1}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 18px;box-shadow:0 6px 16px rgba(11,42,36,.04)}
+.card h3{margin:0 0 4px;font:700 17.5px/1.6 "Noto Kufi Arabic";color:var(--deep)}
+.card h3 small{font:600 12.5px "IBM Plex Sans Arabic";color:#fff;background:var(--c);border-radius:20px;padding:1px 10px;margin-inline-start:6px;vertical-align:middle}
+.card p{margin:4px 0}
+.card ul{margin:4px 0;padding-inline-start:20px}
+.card li{margin:2px 0}
+.card li::marker{color:var(--gold)}
+.ayah{font-family:"Amiri",serif;font-size:19.5px;color:var(--c);background:var(--cs);border-radius:10px;padding:4px 12px;display:inline-block;margin:4px 0;line-height:1.9}
+.hl{background:linear-gradient(transparent 58%,#f3e2a3 58%);font-weight:600}
+.key{display:flex;gap:10px;align-items:flex-start;background:var(--goldsoft);border:1px dashed #d9c27a;border-radius:12px;padding:8px 12px;margin-top:8px;font-size:15px}
+.key:before{content:"💡";font-size:17px;line-height:1.7}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:8px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+.mini{border:1px solid var(--line);border-radius:12px;padding:9px 12px;background:#fffdf7}
+.mini b{display:block;font-family:"Noto Kufi Arabic";color:var(--c);font-size:14.5px}
+.mini.ok{border-color:#9fd1b7;background:#f0f9f3}.mini.ok b{color:#1d7a3b}
+.mini.no{border-color:#e2b8a3;background:#fdf5ef}.mini.no b{color:#a84a1f}
+table.t{width:100%;border-collapse:separate;border-spacing:0;margin-top:8px;font-size:15px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.t th{background:var(--c);color:#fff;font:600 14.5px "Noto Kufi Arabic";padding:8px 10px;text-align:right}
+.t td{padding:7px 10px;border-top:1px solid var(--line);background:#fff;vertical-align:top}
+.t tr:nth-child(even) td{background:#fcfaf3}
+.t td:first-child{font-weight:600;color:var(--deep)}
+.tagok{color:#1d7a3b;font-weight:700}.tagno{color:#a84a1f;font-weight:700}.tagmid{color:#8a6d12;font-weight:700}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.pill{background:var(--cs);color:var(--c);border:1px solid color-mix(in srgb,var(--c) 25%,#fff);border-radius:30px;padding:3px 13px;font-weight:600;font-size:14.5px}
+.pill .num{display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--c);color:#fff;font-size:11.5px;margin-inline-end:6px}
+/* summary */
+.sum{background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 70%,#000));color:#fff;border-radius:20px;padding:20px 22px;margin:18px 0}
+.sum .bt{color:#fff}
+.sumgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.sg{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:10px 12px}
+.sg b{display:block;color:#f3dc8c;font:700 14px "Noto Kufi Arabic";margin-bottom:2px}
+.sg span{font-size:14.5px;line-height:1.8}
+/* flip */
+.flips{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.flip{border:1px solid var(--line);background:#fff;border-radius:14px;padding:12px 14px;cursor:pointer;text-align:right;font:inherit;color:inherit;position:relative;min-height:104px}
+.flip .q{font-weight:700;color:var(--deep)}
+.flip .q:before{content:"؟";display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--c);color:#fff;font-size:13px;margin-inline-end:6px}
+.flip .a{display:none;margin-top:6px;color:var(--c);font-weight:600;border-top:1px dashed var(--line);padding-top:6px}
+.flip .hint{display:block;font-size:12px;color:var(--mut);margin-top:4px}
+.flip.open .a{display:block}.flip.open .hint{display:none}
+.flip.open{border-color:var(--c);background:var(--cs)}
+footer{background:var(--deep);color:#cfe0da;text-align:center;padding:18px;margin-top:30px;font-size:14px}
+footer b{color:#f3dc8c}
+.sep{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:26px 0 0}
+@media screen and (max-width:820px){
+ .hero h1{font-size:28px}.lcards,.facts,.sumgrid,.flips,.grid3{grid-template-columns:1fr 1fr}.vocab,.grid2{grid-template-columns:1fr}
+}
+@media screen and (max-width:520px){.lcards,.facts,.sumgrid,.flips,.grid3{grid-template-columns:1fr}}
+@page{size:A4;margin:11mm 10mm}
+@media print{
+ body{background:#fff;font-size:13.5px;line-height:1.8;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .bar,.hero .lcards{display:none!important}
+ .hero{padding:18px 0 16px}.hero h1{font-size:26px}
+ .wrap{max-width:none;padding:0}
+ .lesson{break-before:page;padding-top:0}#l1{break-before:auto;padding-top:14px}
+ .box,.card,.sum,table.t,.flip,.mini,.vw{break-inside:avoid;box-shadow:none}
+ .bt,.lhead{break-after:avoid}
+ .flip .a{display:block!important}.flip .hint{display:none!important}
+ .quran{font-size:19px}.hadith{font-size:18px}
+ .step{margin-bottom:10px}
+ footer{background:none;color:#333;border-top:1px solid #ccc;margin-top:10px;padding:8px}footer b{color:#000}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+ <div class="wrap">
+  <span class="tagline">✦ التربية الإسلامية · الصف الرابع · الفصل الدراسي الأول</span>
+  <h1>مراجعة الدروس</h1>
+  <p>مراجعة مختصرة تحكي لك كل درس خطوة بخطوة: الفكرة، والدليل، والمعنى، والفائدة؛ لتفهم وتتذكّر بسهولة.</p>
+  <span class="credit">إعداد المعلم: محمد السيد محمد</span>
+  <nav class="lcards">
+   <a class="lcard" href="#l1"><span class="n">1</span><span><b>آداب دخول المنزل والخروج منه</b><small>الدعاء · السلام · الاستئذان</small></span></a>
+   <a class="lcard" href="#l2"><span class="n">2</span><span><b>سورة البروج</b><small>الآيات 1 – 12 · أصحاب الأخدود</small></span></a>
+   <a class="lcard" href="#l3"><span class="n">3</span><span><b>من أحكام التجويد</b><small>اللام الشمسية والقمرية · لام لفظ الجلالة</small></span></a>
+   <a class="lcard" href="#l4"><span class="n">4</span><span><b>المؤمن القوي</b><small>حديث «المؤمن القوي خير وأحب إلى الله»</small></span></a>
+   <a class="lcard" href="#l5"><span class="n">5</span><span><b>بدء الدعوة إلى الإسلام</b><small>الحكمة والموعظة الحسنة · المسلمون الأوائل</small></span></a>
+   <a class="lcard" href="#l6"><span class="n">6</span><span><b>أم المؤمنين زينب بنت خزيمة</b><small>أم المساكين رضي الله عنها</small></span></a>
+   <a class="lcard" href="#l7"><span class="n">7</span><span><b>الإيمان بالكتب السماوية</b><small>التوراة · الزبور · الإنجيل · القرآن</small></span></a>
+   <a class="lcard" href="#l8"><span class="n">8</span><span><b>سورة الطارق</b><small>الآيات 1 – 17 · خلق الإنسان وقدرة الله</small></span></a>
+   <a class="lcard" href="#l9"><span class="n">9</span><span><b>التثبت من الأخبار</b><small>حديث «كفى بالمرء كذبًا» · الصدق</small></span></a>
+  </nav>
+ </div>
+</header>
+
+<div class="bar"><div class="wrap">
+ <a class="chip" href="#l1" style="--cc:#0f6b55">1. آداب دخول المنزل</a>
+ <a class="chip" href="#l2" style="--cc:#1d4477">2. سورة البروج</a>
+ <a class="chip" href="#l3" style="--cc:#9a5b14">3. أحكام التجويد</a>
+ <a class="chip" href="#l4" style="--cc:#0b5d5b">4. المؤمن القوي</a>
+ <a class="chip" href="#l5" style="--cc:#5b3f8c">5. بدء الدعوة</a>
+ <a class="chip" href="#l6" style="--cc:#7a4a1c">6. زينب بنت خزيمة</a>
+ <a class="chip" href="#l7" style="--cc:#1f6f8b">7. الكتب السماوية</a>
+ <a class="chip" href="#l8" style="--cc:#3d6b1f">8. سورة الطارق</a>
+ <a class="chip" href="#l9" style="--cc:#8a5a00">9. التثبت من الأخبار</a>
+ <span class="sp"></span>
+ <button class="btn" id="openAll">إظهار كل الإجابات</button>
+ <button class="btn gold" onclick="window.print()">🖨 طباعة المراجعة</button>
+</div><div class="prog" id="prog"></div></div>
+
+<main class="wrap">
+
+<section class="lesson" id="l1" style="--c:#0f6b55;--cs:#e4f2ec">
+ <div class="lhead"><span class="n">1</span><div><h2>🏠 آداب دخول المنزل والخروج منه</h2><div class="sub">أدعية وآداب نطبّقها كل يوم</div></div></div>
+ <div class="facts">
+  <div class="fact"><i>مصدر الدعاء</i><b>رواه أبو داود والترمذي</b></div>
+  <div class="fact"><i>عند الدخول</i><b>التسمية والدعاء ثم السلام على أهل البيت</b></div>
+  <div class="fact"><i>عند الخروج</i><b>التسمية والتوكل على الله</b></div>
+  <div class="fact"><i>الفائدة</i><b>حفظ الله لنا وبركة في البيت</b></div>
+ </div>
+ <div class="box text">
+  <div class="bt">أحفظ الدعاءين</div>
+  <div class="hadith"><b>دعاء دخول المنزل:</b> <q>«بِسْمِ اللهِ وَلَجْنَا، وَبِسْمِ اللهِ خَرَجْنَا، وَعَلَى رَبِّنَا تَوَكَّلْنَا»</q> ثم يسلّم على أهله. <span class="src">(رواه أبو داود)</span><br><br><b>دعاء الخروج من المنزل:</b> <q>«بِسْمِ اللهِ، تَوَكَّلْتُ عَلَى اللهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ»</q> <span class="src">(رواه أبو داود والترمذي)</span></div>
+ </div>
+ <div class="box">
+  <div class="bt">قاموس الدرس</div>
+  <div class="vocab">
+   <div class="vw"><b>وَلَجْنَا</b><span>دخلنا.</span></div>
+   <div class="vw"><b>خَرَجْنَا</b><span>ذهبنا إلى خارج المنزل.</span></div>
+   <div class="vw"><b>تَوَكَّلْنَا</b><span>اعتمدنا على الله وفوّضنا أمرنا إليه.</span></div>
+   <div class="vw"><b>لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ</b><span>لا تغيّر لحالنا ولا قدرة على الأمر إلا بعون الله.</span></div>
+  </div>
+ </div>
+ <div class="box">
+  <div class="bt">حكاية الدرس خطوة بخطوة</div>
+  <ol class="story">
+   <li class="step"><span class="dot">1</span><div class="card">
+    <h3>قبل الدخول</h3>
+    <ul>
+     <li>إذا أردتُ دخول بيت غيري <b>أستأذن</b> وأطرق الباب بلطف ولا أدخل حتى يؤذن لي.</li>
+     <li>أنتظر بهدوء وأقف بعيدًا عن الباب المفتوح.</li>
+    </ul>
+    <div class="key">الاستئذان أدب يحفظ حرمة البيوت.</div>
+   </div></li>
+   <li class="step"><span class="dot">2</span><div class="card">
+    <h3>عند دخول المنزل</h3>
+    <ul>
+     <li>أقول: <span class="hl">بسم الله ولجنا، وبسم الله خرجنا، وعلى ربنا توكلنا</span>.</li>
+     <li>أُلقي <b>السلام</b> على أهل البيت، قال تعالى: <span class='ayah'>﴿فَإِذَا دَخَلْتُم بُيُوتًا فَسَلِّمُوا عَلَىٰ أَنفُسِكُمْ تَحِيَّةً مِّنْ عِندِ اللَّهِ مُبَارَكَةً طَيِّبَةً﴾</span> [النور: 61].</li>
+    </ul>
+   </div></li>
+   <li class="step"><span class="dot">3</span><div class="card">
+    <h3>داخل البيت</h3>
+    <ul>
+     <li><b>أحترم إخوتي الكبار</b> وأتحدث معهم بأدب، وأخفض صوتي ولا أُزعج أحدًا.</li>
+     <li>أساعد أسرتي في ترتيب البيت وأُطيع والديّ.</li>
+    </ul>
+    <div class="grid2"><div class="mini ok"><b>تصرف صحيح</b>أسلّم على الجميع وأتكلم بهدوء.</div><div class="mini no"><b>تصرف خاطئ</b>أدخل دون سلام، وأرفع صوتي على إخوتي.</div></div>
+   </div></li>
+   <li class="step"><span class="dot">4</span><div class="card">
+    <h3>عند الخروج من المنزل</h3>
+    <ul>
+     <li>أقول: <span class="hl">بسم الله، توكلت على الله، ولا حول ولا قوة إلا بالله</span>.</li>
+     <li>أخبر والديّ <b>إلى أين أذهب</b> ومتى أعود، وأستأذنهما قبل الخروج.</li>
+    </ul>
+    <div class="key">التوكل على الله يمنحني الطمأنينة والأمان.</div>
+   </div></li>
+  </ol>
+ </div>
+ <div class="sum">
+  <div class="bt">الدرس في دقيقة</div>
+  <div class="sumgrid">
+   <div class="sg"><b>دعاء الدخول</b><span>بسم الله ولجنا، وبسم الله خرجنا، وعلى ربنا توكلنا.</span></div>
+   <div class="sg"><b>دعاء الخروج</b><span>بسم الله، توكلت على الله، ولا حول ولا قوة إلا بالله.</span></div>
+   <div class="sg"><b>عند الدخول أيضًا</b><span>السلام على أهل البيت.</span></div>
+   <div class="sg"><b>عند الخروج أيضًا</b><span>أستأذن والديّ وأخبرهما بوجهتي.</span></div>
+  </div>
+ </div>
+ <div class="box">
+  <div class="bt">أختبر فهمي (اضغط على البطاقة)</div>
+  <div class="flips">
+   <button class="flip"><div class="q">متى أقول: «بسم الله ولجنا، وبسم الله خرجنا، وعلى ربنا توكلنا»؟</div><span class="hint">اضغط لإظهار الإجابة</span><div class="a">عند دخول المنزل.</div></button>
+   <button class="flip"><div class="q">ما الدعاء الذي أقوله عند الخروج من المنزل؟</div><span class="hint">اضغط لإظهار الإجابة</span><div class="a">بسم الله، توكلت على الله، ولا حول ولا قوة إلا بالله.</div></button>
+   <button class="flip"><div class="q">ماذا أفعل بعد الدعاء عند دخول البيت؟</div><span class="hint">اضغط لإظهار الإجابة</span><div class="a">ألقي السلام على أهل البيت.</div></button>
+   <button class="flip"><div class="q">ما التصرف الصحيح مع إخوتي الكبار داخل البيت؟</div><span class="hint">اضغط لإظهار الإجابة</span><div class="a">احترامهم والتحدث معهم بأدب وخفض الصوت.</div></button>
+  </div>
+ </div>
+</section>
+
+<div class="sep"></div>
+
+<section class="lesson" id="l2" style="--c:#1d4477;--cs:#e6edf7">
+ <div class="lhead"><span class="n">2</span><div><h2>🔥 سورة البروج</h2><div class="sub">الآيات 1 – 12 · الثبات على الإيمان</div></div></div>
+ <div class="facts">
+  <div class="fact"><i>نوع السورة</i><b>مكيّة</b></div>
+  <div class="fact"><i>سبب التسمية</i><b>لقَسَم الله فيها بالسماء ذات البروج</b></div>
+  <div class="fact"><i>موضوعها</i><b>ثبات المؤمنين على إيمانهم وتهديد الظالمين الذين يؤذونهم</b></div>
+  <div class="fact"><i>عدد آياتها</i><b>اثنتان وعشرون آية</b></div>
+ </div>
+ <div class="box text">
+  <div class="bt">أتلو الآيات</div>
+  <div class="quran">وَالسَّمَاءِ ذَاتِ الْبُرُوجِ <span class="ay">1</span> وَالْيَوْمِ الْمَوْعُودِ <span class="ay">2</span> وَشَاهِدٍ وَمَشْهُودٍ <span class="ay">3</span> قُتِلَ أَصْحَابُ الْأُخْدُودِ <span class="ay">4</span> النَّارِ ذَاتِ الْوَقُودِ <span class="ay">5</span> إِذْ هُمْ عَلَيْهَا قُعُودٌ <span class="ay">6</span> وَهُمْ عَلَىٰ مَا يَفْعَلُونَ بِالْمُؤْمِنِينَ شُهُودٌ <span class="ay">7</span> وَمَا نَقَمُوا مِنْهُمْ إِلَّا أَن يُؤْمِنُوا بِاللَّهِ الْعَزِيزِ الْحَمِيدِ <span class="ay">8</span> الَّذِي لَهُ مُلْكُ السَّمَاوَاتِ وَالْأَرْضِ ۚ وَاللَّهُ عَلَىٰ كُلِّ شَيْءٍ شَهِيدٌ <span class="ay">9</span> إِنَّ الَّذِينَ فَتَنُوا الْمُؤْمِنِينَ وَالْمُؤْمِنَاتِ ثُمَّ لَمْ يَتُوبُوا فَلَهُمْ عَذَابُ جَهَنَّمَ وَلَهُمْ عَذَابُ الْحَرِيقِ <span class="ay">10</span> إِنَّ الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ لَهُمْ جَنَّاتٌ تَجْرِي مِن تَحْتِهَا الْأَنْهَارُ ۚ ذَٰلِكَ الْفَوْزُ الْكَبِيرُ <span class="ay">11</span> إِنَّ بَطْشَ رَبِّكَ لَشَدِيدٌ <span class="ay">12</span></div>
+ </div>
+ <div class="box">
+  <div class="bt">قاموس الدرس</div>
+  <div class="vocab">
+   <div class="vw"><b>الْبُرُوجِ</b><span>منازل النجوم والكواكب في السماء.</span></div>
+   <div class="vw"><b>الْيَوْمِ الْمَوْعُودِ</b><span>يوم القيامة الذي وعد الله به.</span></div>
+   <div class="vw"><b>الْأُخْدُودِ</b><span>الشق العظيم في الأرض.</span></div>
+   <div class="vw"><b>الْوَقُودِ</b><span>ما يُشعَل به النار من حطب ونحوه.</span></div>
+   <div class="vw"><b>نَقَمُوا</b><span>كرهوا وأنكروا وعابوا.</span></div>
+   <div class="vw"><b>فَتَنُوا</b><span>عذّبوا وأحرقوا المؤمنين ليتركوا دينهم.</span></div>
+   <div class="vw"><b>الْحَرِيقِ</b><span>النار المحرقة.</span></div>
+   <div class="vw"><b>بَطْشَ</b><span>أخذ الله الشديد وعقابه للظالمين.</span></div>
+  </div>
+ </div>
+ <div class="box">
+  <div class="bt">حكاية الدرس خطوة بخطوة</div>
+  <ol class="story">
+   <li class="step"><span class="dot">1</span><div class="card">
+    <h3>القسَم العظيم <small>الآيات 1 – 3</small></h3>
+    <ul>
+     <li>أقسم الله بـ<b>السماء ذات البروج</b> و<b>اليوم الموعود</b> وهو يوم القيامة.</li>
+     <li>القسَم يلفت انتباهنا إلى عظمة ما يأتي بعده من الأخبار.</li>
+    </ul>
+   </div></li>
+   <li class="step"><span class="dot">2</span><div class="card">
+    <h3>قصة أصحاب الأخدود <small>الآيات 4 – 7</small></h3>
+    <ul>
+     <li>كان ملك ظالم يؤذي المؤمنين ليتركوا إيمانهم، فحفر <b>شقوقًا عظيمة في الأرض</b> وأوقد فيها نارًا.</li>
+     <li>جلس الظالمون حول النار يشاهدون ما يفعلونه بالمؤمنين.</li>
+     <li>لعنهم الله وأهلكهم: ﴿قُتِلَ أَصْحَابُ الْأُخْدُودِ﴾.</li>
+    </ul>
+   </div></li>
+   <li class="step"><span class="dot">3</span><div class="card">
+    <h3>سبب العداوة <small>الآيتان 8 – 9</small></h3>
+    <ul>
+     <li>ما كرهوا من المؤمنين شيئًا إلا <b>إيمانهم بالله العزيز الحميد</b>.</li>
+     <li>لله وحده مُلك السماوات والأرض، وهو شاهد على كل ما يفعله الناس.</li>
+    </ul>
+    <div class="key">المؤمن الصادق يثبت على إيمانه مهما اشتدّ عليه الأذى.</div>
+   </div></li>
+   <li class="step"><span class="dot">4</span><div class="card">
+    <h3>الجزاء <small>الآيات 10 – 12</small></h3>
+    <ul>
+     <li>من عذّب المؤمنين ولم يتب فله <b>عذاب جهنم وعذاب الحريق</b>.</li>
+     <li>وللذين آمنوا وعملوا الصالحات <b>جنات تجري من تحتها الأنهار</b>، وذلك هو الفوز الكبير.</li>
+     <li><span class="hl">﴿إِنَّ بَطْشَ رَبِّكَ لَشَدِيدٌ﴾</span>: أي أخذه وعقابه للظالمين قوي موجع.</li>
+    </ul>
+    <div class="grid2"><div class="mini no"><b>الظالمون</b>عذاب جهنم والحريق.</div><div class="mini ok"><b>المؤمنون</b>جنات ونعيم، وهذا الفوز الكبير.</div></div>
+   </div></li>
+  </ol>
+ </div>
+ <div class="sum">
+  <div class="bt">الدرس في دقيقة</div>
+  <div class="sumgrid">
+   <div class="sg"><b>الأخدود</b><span>شق عظيم في الأرض أوقدوا فيه النار.</span></div>
+   <div class="sg"><b>سبب تعذيب المؤمنين</b><span>إيمانهم بالله العزيز الحميد.</span></div>
+   <div class="sg"><b>جزاء الظالمين</b><span>عذاب جهنم وعذاب الحريق.</span></div>
+   <div class="sg"><b>جزاء المؤمنين</b><span>جنات تجري من تحتها الأنهار، وهو الفوز الكبير.</span></div>
+  </div>
+ </div>
+ <div class="box">
+  <div class="bt">أختبر فهمي (اضغط على البطاقة)</div>
+  <div class="flips">
+   <button class="flip"><div class="q">ما معنى «الأخدود»؟</div><span class="hint">اضغط لإظهار الإجابة</span><div class="a">الشق العظيم في الأرض.</div></button>
+   <button class="flip"><div class="q">ما معنى «الوقود»؟</div><span class="hint">اضغط لإظهار الإجابة</span><div class="a">ما يُشعل به النار من حطب ونحوه.</div></button>
+   <button class="flip"><div class="q">لماذا عذّب الظالمون المؤمنين؟</div><span class="hint">اضغط لإظهار الإجابة</span><div class="a">لأنهم آمنوا بالله العزيز الحميد.</div></button>
+   <button class="flip"><div class="q">ماذا يعني قوله تعالى: ﴿إِنَّ بَطْشَ رَبِّكَ لَشَدِيدٌ﴾؟</div><span class="hint">اضغط لإظهار الإجابة</span><div class="a">أن أخذ الله وعقابه للظالمين شديد.</div></button>
+  </div>
+ </div>
+</section>
+
+<div class="sep"></div>
+
+<section class="lesson" id="l3" style="--c:#9a5b14;--cs:#f6ecdc">
+ <div class="lhead"><span class="n">3</span><div><h2>🎙️ من أحكام التجويد</h2><div class="sub">اللام الشمسية · اللام القمرية · لام لفظ الجلالة</div></div></div>
+ <div class="facts">
+  <div class="fact"><i>اللام القمرية</i><b>تُنطق ويظهر لفظها</b></div>
+  <div class="fact"><i>اللام الشمسية</i><b>لا تُنطق وتُدغم في الحرف بعدها</b></div>
+  <div class="fact"><i>لفظ الجلالة</i><b>تُفخَّم لامه أو تُرقَّق بحسب ما قبلها</b></div>
+  <div class="fact"><i>الفائدة</i><b>تحسين تلاوة القرآن الكريم</b></div>
+ </div>
+ <div class="box text">
+  <div class="bt">أحفظ الأحكام</div>
+  <div class="hadith"><b>حروف اللام القمرية (14):</b> <q>ا ب غ ح ج ك و خ ف ع ق ي م ه</q> وتجمعها عبارة: <q>«ابغِ حجَّك وخَفْ عقيمه»</q>.<br><br><b>حروف اللام الشمسية (14):</b> <q>ت ث د ذ ر ز س ش ص ض ط ظ ل ن</q>.</div>
+ </div>
+ <div class="box">
+  <div class="bt">قاموس الدرس</div>
+  <div class="vocab">
+   <div class="vw"><b>اللام القمرية</b><span>لام «أل» التعريف التي يأتي بعدها حرف قمري، فتُنطق.</span></div>
+   <div class="vw"><b>اللام الشمسية</b><span>لام «أل» التعريف التي يأتي بعدها حرف شمسي، فلا تُنطق وتُدغم فيه.</span></div>
+   <div class="vw"><b>التفخيم</b><span>نطق الحرف غليظًا سمينًا.</span></div>
+   <div class="vw"><b>الترقيق</b><span>نطق الحرف رقيقًا نحيفًا.</span></div>
+  </div>
+ </div>
+ <div class="box">
+  <div class="bt">حكاية الدرس خطوة بخطوة</div>
+  <ol class="story">
+   <li class="step"><span class="dot">1</span><div class="card">
+    <h3>اللام القمرية</h3>
+    <ul>
+     <li>إذا جاء بعد «أل» حرف من الحروف القمرية <b>نطقنا اللام واضحة</b>.</li>
+     <li>أمثلة: <span class="ayah">الْقَمَر</span> · <span class="ayah">الْكِتَاب</span> · <span class="ayah">الْحَمْد</span> · <span class="ayah">الْجَنَّة</span>.</li>
+    </ul>
+   </div></li>
+   <li class="step"><span class="dot">2</span><div class="card">
+    <h3>اللام الشمسية</h3>
+    <ul>
+     <li>إذا جاء بعد «أل» حرف شمسي <b>لم ننطق اللام</b> وشُدِّد الحرف بعدها.</li>
+     <li>أمثلة: <span class="ayah">الشَّمْس</span> · <span class="ayah">الرَّحْمَٰن</span> · <span class="ayah">النَّار</span> · <span class="ayah">الصَّمَد</span>.</li>
+    </ul>
+    <div class="grid2"><div class="mini ok"><b>قمرية</b>القمر ← تُقرأ «الْقَمَر».</div><div class="mini no"><b>شمسية</b>الشمس ← تُقرأ «اشْشَمْس».</div></div>
+   </div></li>
+   <li class="step"><span class="dot">3</span><div class="card">
+    <h3>لام لفظ الجلالة</h3>
+    <ul>
+     <li><b>تُفخَّم</b> إذا سبقها فتح أو ضم، مثل: ﴿قُلْ هُوَ اللَّهُ أَحَدٌ﴾ و﴿قَالَ اللَّهُ﴾، وكذلك عند الابتداء بها: ﴿اللَّهُ الصَّمَدُ﴾.</li>
+     <li><b>تُرقَّق</b> إذا سبقها كسر، مثل: ﴿بِسْمِ اللَّهِ﴾ و﴿الْحَمْدُ لِلَّهِ﴾.</li>
+    </ul>
+    <table class="t"><tr><th>التفخيم</th><th>الترقيق</th></tr><tr><td>بعد فتح أو ضم</td><td>بعد كسر</td></tr><tr><td>اللَّهُ الصَّمَدُ</td><td>بِسْمِ اللَّهِ</td></tr></table>
+   </div></li>
+  </ol>
+ </div>
+ <div class="sum">
+  <div class="bt">الدرس في دقيقة</div>
+  <div class="sumgrid">
+   <div class="sg"><b>القمرية</b><span>تُنطق، وحروفها: ابغ حجك وخف عقيمه.</span></div>
+   <div class="sg"><b>الشمسية</b><span>لا تُنطق وتُدغم في الحرف الشمسي بعدها.</span></div>
+   <div class="sg"><b>التفخيم</b><span>لام لفظ الجلالة بعد فتح أو ضم أو عند الابتداء.</span></div>
+   <div class="sg"><b>الترقيق</b><span>لام لفظ الجلالة بعد كسر.</span></div>
+  </div>
+ </div>
+ <div class="box">
+  <div class="bt">أختبر فهمي (اضغط على البطاقة)</div>
+  <div class="flips">
+   <button class="flip"><div class="q">عرّف اللام القمرية.</div><span class="hint">اضغط لإظهار الإجابة</span><div class="a">لام «أل» التعريف التي تُنطق ويظهر لفظها لأن بعدها حرفًا قمريًّا.</div></button>
+   <button class="flip"><div class="q">ما حكم اللام في «الشَّمْس»؟</div><span class="hint">اضغط لإظهار الإجابة</span><div class="a">شمسية: لا تُنطق وتُدغم في الشين.</div></button>
+   <button class="flip"><div class="q">كيف يُنطق لفظ الجلالة في ﴿اللَّهُ الصَّمَدُ﴾؟</div><span class="hint">اضغط لإظهار الإجابة</span><div class="a">بتفخيم اللام.</div></button>
+   <button class="flip"><div class="q">كيف يُنطق لفظ الجلالة في ﴿بِسْمِ اللَّهِ﴾؟</div><span class="hint">اضغط لإظهار الإجابة</span><div class="a">بترقيق اللام لأنه سُبق بكسر.</div></button>
+  </div>
+ </div>
+</section>
+
+<div class="sep"></div>
+
+<section class="lesson" id="l4" style="--c:#0b5d5b;--cs:#e2f1f0">
+ <div class="lhead"><span class="n">4</span><div><h2>💪 المؤمن القوي</h2><div class="sub">حديث شريف · قوة الإيمان والعمل</div></div></div>
+ <div class="facts">
+  <div class="fact"><i>راوي الحديث</i><b>أبو هريرة رضي الله عنه</b></div>
+  <div class="fact"><i>مصدره</i><b>رواه مسلم</b></div>
+  <div class="fact"><i>موضوعه</i><b>قوة المؤمن والاستعانة بالله والرضا بقدره</b></div>
+  <div class="fact"><i>الفائدة</i><b>أن أكون قويًّا نافعًا لنفسي وللناس</b></div>
+ </div>
+ <div class="box text">
+  <div class="bt">أقرأ الحديث</div>
+  <div class="hadith">قال رسول الله صلّى الله عليه وسلّم: <q>«الْمُؤْمِنُ الْقَوِيُّ خَيْرٌ وَأَحَبُّ إِلَى اللهِ مِنَ الْمُؤْمِنِ الضَّعِيفِ، وَفِي كُلٍّ خَيْرٌ، احْرِصْ عَلَى مَا يَنْفَعُكَ، وَاسْتَعِنْ بِاللهِ وَلَا تَعْجَزْ، وَإِنْ أَصَابَكَ شَيْءٌ فَلَا تَقُلْ: لَوْ أَنِّي فَعَلْتُ كَانَ كَذَا وَكَذَا، وَلَكِنْ قُلْ: قَدَّرَ اللهُ وَمَا شَاءَ فَعَلَ؛ فَإِنَّ لَوْ تَفْتَحُ عَمَلَ الشَّيْطَانِ»</q> <span class="src">(رواه مسلم)</span></div>
+ </div>
+ <div class="box">
+  <div class="bt">قاموس الدرس</div>
+  <div class="vocab">
+   <div class="vw"><b>احْرِصْ</b><span>اجتهد وتمسّك.</span></div>
+   <div class="vw"><b>تَعْجَزْ</b><span>تكسل وتترك العمل وتستسلم.</span></div>
+   <div class="vw"><b>قَدَّرَ اللهُ</b><span>ما كتبه الله وقضاه.</span></div>
+   <div class="vw"><b>مَا شَاءَ فَعَلَ</b><span>ما أراده الله حدث.</span></div>
+   <div class="vw"><b>تَفْتَحُ عَمَلَ الشَّيْطَانِ</b><span>تُدخل الحسرة والوساوس والاعتراض على القدر.</span></div>
+  </div>
+ </div>
+ <div class="box">
+  <div class="bt">حكاية الدرس خطوة بخطوة</div>
+  <ol class="story">
+   <li class="step"><span class="dot">1</span><div class="card">
+    <h3>من هو المؤمن القوي؟</h3>
+    <ul>
+     <li>هو القوي في <b>إيمانه وعبادته وعلمه وأخلاقه وبدنه</b>، ينفع الناس ويخدم وطنه.</li>
+     <li>المؤمن القوي أحبّ إلى الله من الضعيف، ومع ذلك <b>في كلٍّ خير</b>.</li>
+    </ul>
+   </div></li>
+   <li class="step"><span class="dot">2</span><div class="card">
+    <h3>احرص واستعن بالله</h3>
+    <ul>
+     <li><b>احرص على ما ينفعك</b> في دينك ودنياك: العلم، والصلاة، وبرّ الوالدين.</li>
+     <li><b>استعن بالله ولا تعجز</b>: أبذل جهدي وأتوكل على الله، ولا أكسل ولا أستسلم.</li>
+     <li><span class='ayah'>﴿قُل لَّن يُصِيبَنَا إِلَّا مَا كَتَبَ اللَّهُ لَنَا هُوَ مَوْلَانَا ۚ وَعَلَى اللَّهِ فَلْيَتَوَكَّلِ الْمُؤْمِنُونَ﴾</span> [التوبة: 51].</li>
+    </ul>
+   </div></li>
+   <li class="step"><span class="dot">3</span><div class="card">
+    <h3>عند المصيبة</h3>
+    <ul>
+     <li>لا أقول: «لو أني فعلت لكان كذا» حسرةً واعتراضًا.</li>
+     <li>أقول: <span class="hl">قدّر الله وما شاء فعل</span> وأرضى بقضاء الله.</li>
+    </ul>
+    <div class="grid2"><div class="mini ok"><b>المؤمن القوي</b>يتوكل ويرضى ويعمل من جديد.</div><div class="mini no"><b>المؤمن الضعيف</b>يتحسر ويعترض ويستسلم.</div></div>
+   </div></li>
+   <li class="step"><span class="dot">4</span><div class="card">
+    <h3>الصلة بالله</h3>
+    <ul>
+     <li>كلما قويت صلتي بالله بالصلاة والدعاء والذكر <b>زادت قوتي وثباتي</b>.</li>
+     <li><span class='ayah'>﴿وَاسْتَعِينُوا بِالصَّبْرِ وَالصَّلَاةِ﴾</span> [البقرة: 45].</li>
+    </ul>
+   </div></li>
+  </ol>
+ </div>
+ <div class="sum">
+  <div class="bt">الدرس في دقيقة</div>
+  <div class="sumgrid">
+   <div class="sg"><b>القوة</b><span>في الإيمان والعلم والعمل والخلق والبدن.</span></div>
+   <div class="sg"><b>ما أفعله</b><span>أحرص على النافع وأستعين بالله ولا أعجز.</span></div>
+   <div class="sg"><b>عند المصيبة</b><span>أقول: قدّر الله وما شاء فعل.</span></div>
+   <div class="sg"><b>قوة المؤمن</b><span>تزداد بالصلة بالله والتوكل عليه.</span></div>
+  </div>
+ </div>
+ <div class="box">
+  <div class="bt">أختبر فهمي (اضغط على البطاقة)</div>
+  <div class="flips">
+   <button class="flip"><div class="q">ما المقصود بعبارة «قدّر الله وما شاء فعل»؟</div><span class="hint">اضغط لإظهار الإجابة</span><div class="a">ما كتبه الله وأراده يحدث، فأرضى بقضائه.</div></button>
+   <button class="flip"><div class="q">كيف أكون مؤمنًا قويًّا ينفع الناس؟</div><span class="hint">اضغط لإظهار الإجابة</span><div class="a">بالحرص على النافع، والاستعانة بالله، وعدم العجز، والإحسان إلى الناس.</div></button>
+   <button class="flip"><div class="q">ما التصرف الدال على الضعف عند المصيبة؟</div><span class="hint">اضغط لإظهار الإجابة</span><div class="a">أن أقول: لو أني فعلت لكان كذا، متحسرًا معترضًا.</div></button>
+   <button class="flip"><div class="q">ما أثر الصلة بالله على المؤمن؟</div><span class="hint">اضغط لإظهار الإجابة</span><div class="a">تزيد قوته وثباته وصبره.</div></button>
+  </div>
+ </div>
+</section>
+
+<div class="sep"></div>
+
+<section class="lesson" id="l5" style="--c:#5b3f8c;--cs:#ece7f6">
+ <div class="lhead"><span class="n">5</span><div><h2>🕋 بدء الدعوة إلى الإسلام</h2><div class="sub">الحكمة والموعظة الحسنة</div></div></div>
+ <div class="facts">
+  <div class="fact"><i>أسلوب الدعوة</i><b>الحكمة والموعظة الحسنة</b></div>
+  <div class="fact"><i>المرحلة الأولى</i><b>دعوة المقرّبين سرًّا</b></div>
+  <div class="fact"><i>أول من آمن</i><b>خديجة وأبو بكر وعلي وزيد رضي الله عنهم</b></div>
+  <div class="fact"><i>حامي الرسول ﷺ</i><b>عمّه أبو طالب</b></div>
+ </div>
+ <div class="box text">
+  <div class="bt">أتلو الآية</div>
+  <div class="quran"><span class='ayah'>﴿ادْعُ إِلَىٰ سَبِيلِ رَبِّكَ بِالْحِكْمَةِ وَالْمَوْعِظَةِ الْحَسَنَةِ ۖ وَجَادِلْهُم بِالَّتِي هِيَ أَحْسَنُ﴾</span> [النحل: 125]</div>
+ </div>
+ <div class="box">
+  <div class="bt">قاموس الدرس</div>
+  <div class="vocab">
+   <div class="vw"><b>الْحِكْمَةِ</b><span>وضع الأمور في مواضعها، والدعوة بالحجة والدليل.</span></div>
+   <div class="vw"><b>الْمَوْعِظَةِ الْحَسَنَةِ</b><span>النصح باللين والرفق والكلام الطيب.</span></div>
+   <div class="vw"><b>جَادِلْهُم</b><span>حاورهم وناقشهم.</span></div>
+  </div>
+ </div>
+ <div class="box">
+  <div class="bt">حكاية الدرس خطوة بخطوة</div>
+  <ol class="story">
+   <li class="step"><span class="dot">1</span><div class="card">
+    <h3>كيف بدأت الدعوة؟</h3>
+    <ul>
+     <li>بدأ الرسول ﷺ دعوته <b>بالحكمة والموعظة الحسنة</b> امتثالًا لأمر الله.</li>
+     <li>دعا أولًا <b>المقرّبين منه</b>، فاستجاب له كثيرون.</li>
+    </ul>
+   </div></li>
+   <li class="step"><span class="dot">2</span><div class="card">
+    <h3>المسلمون الأوائل</h3>
+    <table class="t"><tr><th>الصحابي</th><th>صفته</th></tr><tr><td>خديجة بنت خويلد رضي الله عنها</td><td>أول من آمن من النساء</td></tr><tr><td>أبو بكر الصديق رضي الله عنه</td><td>أول من أسلم من الرجال الأحرار</td></tr><tr><td>علي بن أبي طالب رضي الله عنه</td><td>أول من أسلم من الفتية</td></tr><tr><td>زيد بن حارثة رضي الله عنه</td><td>من الأوائل الذين أسلموا</td></tr></table>
+   </div></li>
+   <li class="step"><span class="dot">3</span><div class="card">
+    <h3>أذى قريش وحماية أبي طالب</h3>
+    <ul>
+     <li>آذى كفار قريش الرسول ﷺ وأصحابه ليصدّوهم عن الإسلام.</li>
+     <li>تعهّد <b>عمه أبو طالب</b> بحمايته من أذى قريش مع أنه لم يُسلم.</li>
+    </ul>
+   </div></li>
+   <li class="step"><span class="dot">4</span><div class="card">
+    <h3>موقف الصحابة</h3>
+    <ul>
+     <li><b>آمنوا</b> بالرسول ﷺ وصدّقوه، و<b>صبروا</b> على الأذى، و<b>ثبتوا</b> على الإسلام ونصروا دعوته.</li>
+    </ul>
+    <div class="key">الثبات والصبر طريق نصرة الحق.</div>
+   </div></li>
+  </ol>
+ </div>
+ <div class="sum">
+  <div class="bt">الدرس في دقيقة</div>
+  <div class="sumgrid">
+   <div class="sg"><b>أسلوب الدعوة</b><span>الحكمة والموعظة الحسنة.</span></div>
+   <div class="sg"><b>أول من آمن من النساء</b><span>خديجة رضي الله عنها.</span></div>
+   <div class="sg"><b>أول من أسلم من الفتية</b><span>علي رضي الله عنه.</span></div>
+   <div class="sg"><b>من حمى الرسول ﷺ</b><span>عمه أبو طالب.</span></div>
+  </div>
+ </div>
+ <div class="box">
+  <div class="bt">أختبر فهمي (اضغط على البطاقة)</div>
+  <div class="flips">
+   <button class="flip"><div class="q">ما دلالة قوله تعالى: ﴿ادْعُ إِلَىٰ سَبِيلِ رَبِّكَ بِالْحِكْمَةِ﴾؟</div><span class="hint">اضغط لإظهار الإجابة</span><div class="a">أن الدعوة تكون بالأسلوب الحسن واللين والحجة.</div></button>
+   <button class="flip"><div class="q">من أول من أسلم من الفتية؟</div><span class="hint">اضغط لإظهار الإجابة</span><div class="a">علي بن أبي طالب رضي الله عنه.</div></button>
+   <button class="flip"><div class="q">من الذي تعهد بحماية الرسول ﷺ من أذى قريش؟</div><span class="hint">اضغط لإظهار الإجابة</span><div class="a">عمه أبو طالب.</div></button>
+   <button class="flip"><div class="q">ما موقف الصحابة الكرام من دعوة الرسول ﷺ؟</div><span class="hint">اضغط لإظهار الإجابة</span><div class="a">آمنوا وصبروا على الأذى وثبتوا على الإسلام.</div></button>
+  </div>
+ </div>
+</section>
+
+<div class="sep"></div>
+
+<section class="lesson" id="l6" style="--c:#7a4a1c;--cs:#f3e9de">
+ <div class="lhead"><span class="n">6</span><div><h2>🤲 أم المؤمنين زينب بنت خزيمة رضي الله عنها</h2><div class="sub">أم المساكين · الكرم والإحسان</div></div></div>
+ <div class="facts">
+  <div class="fact"><i>لقبها</i><b>أم المساكين</b></div>
+  <div class="fact"><i>مكانتها</i><b>من أمهات المؤمنين زوجات النبي ﷺ</b></div>
+  <div class="fact"><i>صفتها</i><b>الكرم والإحسان إلى الفقراء</b></div>
+  <div class="fact"><i>وفاتها</i><b>في المدينة المنورة في حياة النبي ﷺ</b></div>
+ </div>
+ <div class="box text">
+  <div class="bt">أتعرّف عليها</div>
+  <div class="hadith">هي <b>زينب بنت خزيمة الهلالية</b> رضي الله عنها، اشتهرت بكرمها وعطفها على الفقراء حتى لُقّبت <q>«أم المساكين»</q>، وتزوجها النبي ﷺ فصارت من <b>أمهات المؤمنين</b>.</div>
+ </div>
+ <div class="box">
+  <div class="bt">قاموس الدرس</div>
+  <div class="vocab">
+   <div class="vw"><b>أم المساكين</b><span>لقب نالته لكثرة إطعامها الفقراء وإحسانها إليهم.</span></div>
+   <div class="vw"><b>أم المؤمنين</b><span>لقب لزوجات النبي ﷺ تكريمًا لهن.</span></div>
+   <div class="vw"><b>الإحسان</b><span>فعل الخير وإعطاء المحتاج بلا مقابل.</span></div>
+  </div>
+ </div>
+ <div class="box">
+  <div class="bt">حكاية الدرس خطوة بخطوة</div>
+  <ol class="story">
+   <li class="step"><span class="dot">1</span><div class="card">
+    <h3>من هي؟</h3>
+    <ul>
+     <li>زينب بنت خزيمة من قبيلة <b>بني هلال</b>، عُرفت في الجاهلية والإسلام بحسن الخلق.</li>
+    </ul>
+   </div></li>
+   <li class="step"><span class="dot">2</span><div class="card">
+    <h3>لماذا لُقّبت بأم المساكين؟</h3>
+    <ul>
+     <li>لأنها كانت <b>تُطعم المساكين وتُحسن إليهم</b> وتهتم بحاجاتهم.</li>
+    </ul>
+   </div></li>
+   <li class="step"><span class="dot">3</span><div class="card">
+    <h3>أم من أمهات المؤمنين</h3>
+    <ul>
+     <li>تزوجها الرسول ﷺ فصارت <b>من أمهات المؤمنين</b>.</li>
+     <li>توفيت في <b>المدينة المنورة</b> في حياة النبي ﷺ.</li>
+    </ul>
+   </div></li>
+   <li class="step"><span class="dot">4</span><div class="card">
+    <h3>دروس من سيرتها</h3>
+    <ul>
+     <li><b>الكرم</b> وإطعام المحتاجين.</li>
+     <li><b>رعاية الفقراء</b> والعطف عليهم.</li>
+     <li>أن حسن الخلق يرفع قدر صاحبه عند الله وعند الناس.</li>
+    </ul>
+    <div class="grid2"><div class="mini ok"><b>أقتدي بها</b>أتصدق وأُعين المحتاج.</div><div class="mini no"><b>أتجنب</b>البخل وإغلاق الباب أمام الفقير.</div></div>
+   </div></li>
+  </ol>
+ </div>
+ <div class="sum">
+  <div class="bt">الدرس في دقيقة</div>
+  <div class="sumgrid">
+   <div class="sg"><b>لقبها</b><span>أم المساكين.</span></div>
+   <div class="sg"><b>سبب اللقب</b><span>كرمها وإطعام المساكين.</span></div>
+   <div class="sg"><b>مكانتها</b><span>أم من أمهات المؤمنين.</span></div>
+   <div class="sg"><b>الدرس المستفاد</b><span>الكرم ورعاية الفقراء.</span></div>
+  </div>
+ </div>
+ <div class="box">
+  <div class="bt">أختبر فهمي (اضغط على البطاقة)</div>
+  <div class="flips">
+   <button class="flip"><div class="q">ما لقب السيدة زينب بنت خزيمة رضي الله عنها؟</div><span class="hint">اضغط لإظهار الإجابة</span><div class="a">أم المساكين.</div></button>
+   <button class="flip"><div class="q">لماذا لُقّبت بهذا اللقب؟</div><span class="hint">اضغط لإظهار الإجابة</span><div class="a">لكرمها وإطعامها المساكين وإحسانها إليهم.</div></button>
+   <button class="flip"><div class="q">أين توفيت؟</div><span class="hint">اضغط لإظهار الإجابة</span><div class="a">في المدينة المنورة.</div></button>
+   <button class="flip"><div class="q">ما الدرس الذي أتعلمه من سيرتها؟</div><span class="hint">اضغط لإظهار الإجابة</span><div class="a">الكرم ورعاية الفقراء والمحتاجين.</div></button>
+  </div>
+ </div>
+</section>
+
+<div class="sep"></div>
+
+<section class="lesson" id="l7" style="--c:#1f6f8b;--cs:#e3f1f6">
+ <div class="lhead"><span class="n">7</span><div><h2>📚 الإيمان بالكتب السماوية</h2><div class="sub">ركن من أركان الإيمان</div></div></div>
+ <div class="facts">
+  <div class="fact"><i>الكتب المنزَّلة</i><b>صحف إبراهيم · التوراة · الزبور · الإنجيل · القرآن</b></div>
+  <div class="fact"><i>آخرها</i><b>القرآن الكريم</b></div>
+  <div class="fact"><i>القرآن</i><b>للناس كافة ومحفوظ من التحريف</b></div>
+  <div class="fact"><i>الإيمان بها</i><b>ركن من أركان الإيمان</b></div>
+ </div>
+ <div class="box text">
+  <div class="bt">أتعرّف على الكتب</div>
+  <div class="quran"><span class='ayah'>﴿إِنَّا نَحْنُ نَزَّلْنَا الذِّكْرَ وَإِنَّا لَهُ لَحَافِظُونَ﴾</span> [الحجر: 9]<br><span class='ayah'>﴿وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِن مُّدَّكِرٍ﴾</span> [القمر: 17]</div>
+ </div>
+ <div class="box">
+  <div class="bt">قاموس الدرس</div>
+  <div class="vocab">
+   <div class="vw"><b>الذِّكْر</b><span>القرآن الكريم.</span></div>
+   <div class="vw"><b>لَحَافِظُونَ</b><span>نحفظه من التبديل والتحريف.</span></div>
+   <div class="vw"><b>يَسَّرْنَا</b><span>سهّلنا.</span></div>
+   <div class="vw"><b>مُّدَّكِرٍ</b><span>متعظ يتذكر ويتدبر.</span></div>
+  </div>
+ </div>
+ <div class="box">
+  <div class="bt">حكاية الدرس خطوة بخطوة</div>
+  <ol class="story">
+   <li class="step"><span class="dot">1</span><div class="card">
+    <h3>الكتب السماوية وعلى من أُنزلت</h3>
+    <table class="t"><tr><th>الكتاب</th><th>أُنزل على</th></tr><tr><td>صحف إبراهيم</td><td>إبراهيم عليه السلام</td></tr><tr><td>التوراة</td><td>موسى عليه السلام</td></tr><tr><td>الزبور</td><td>داود عليه السلام</td></tr><tr><td>الإنجيل</td><td>عيسى عليه السلام</td></tr><tr><td>القرآن الكريم</td><td>محمد ﷺ</td></tr></table>
+   </div></li>
+   <li class="step"><span class="dot">2</span><div class="card">
+    <h3>ترتيب نزولها</h3>
+    <ul>
+     <li><b>صحف إبراهيم ← التوراة ← الزبور ← الإنجيل ← القرآن</b>.</li>
+     <li>القرآن الكريم <span class="hl">آخر الكتب السماوية</span> نزولًا.</li>
+    </ul>
+   </div></li>
+   <li class="step"><span class="dot">3</span><div class="card">
+    <h3>القرآن والكتب السابقة</h3>
+    <table class="t"><tr><th>الكتب السابقة</th><th>القرآن الكريم</th></tr><tr><td>لأقوام معيّنين</td><td>للناس كافة: ﴿وَمَا أَرْسَلْنَاكَ إِلَّا كَافَّةً لِّلنَّاسِ﴾</td></tr><tr><td>تعرّضت للتغيير والتحريف</td><td>محفوظ من التحريف</td></tr><tr><td>لزمن محدد</td><td>صالح لكل زمان ومكان</td></tr></table>
+   </div></li>
+   <li class="step"><span class="dot">4</span><div class="card">
+    <h3>تيسير القرآن</h3>
+    <ul>
+     <li>يسّر الله لنا <b>تلاوة القرآن وحفظه</b> وفهمه: ﴿وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ﴾.</li>
+     <li>أقرأ القرآن كل يوم وأحفظ ما أستطيع وأعمل به.</li>
+    </ul>
+   </div></li>
+  </ol>
+ </div>
+ <div class="sum">
+  <div class="bt">الدرس في دقيقة</div>
+  <div class="sumgrid">
+   <div class="sg"><b>الكتاب المنزَّل على عيسى</b><span>الإنجيل.</span></div>
+   <div class="sg"><b>الكتاب المنزَّل على موسى</b><span>التوراة.</span></div>
+   <div class="sg"><b>القرآن</b><span>آخر الكتب ومحفوظ وللناس كافة.</span></div>
+   <div class="sg"><b>تيسير القرآن</b><span>﴿وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ﴾.</span></div>
+  </div>
+ </div>
+ <div class="box">
+  <div class="bt">أختبر فهمي (اضغط على البطاقة)</div>
+  <div class="flips">
+   <button class="flip"><div class="q">ما الكتاب السماوي الذي أُنزل على النبي عيسى عليه السلام؟</div><span class="hint">اضغط لإظهار الإجابة</span><div class="a">الإنجيل.</div></button>
+   <button class="flip"><div class="q">ما ترتيب القرآن الكريم بين الكتب السماوية حسب نزولها؟</div><span class="hint">اضغط لإظهار الإجابة</span><div class="a">آخرها نزولًا.</div></button>
+   <button class="flip"><div class="q">ما الكتاب الذي أُنزل للناس كافة؟</div><span class="hint">اضغط لإظهار الإجابة</span><div class="a">القرآن الكريم.</div></button>
+   <button class="flip"><div class="q">ما الآية الدالة على تيسير القرآن للتلاوة والحفظ؟</div><span class="hint">اضغط لإظهار الإجابة</span><div class="a">﴿وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِن مُّدَّكِرٍ﴾.</div></button>
+  </div>
+ </div>
+</section>
+
+<div class="sep"></div>
+
+<section class="lesson" id="l8" style="--c:#3d6b1f;--cs:#e9f1df">
+ <div class="lhead"><span class="n">8</span><div><h2>🌟 سورة الطارق</h2><div class="sub">الآيات 1 – 17 · قدرة الله على الخلق والبعث</div></div></div>
+ <div class="facts">
+  <div class="fact"><i>نوع السورة</i><b>مكيّة</b></div>
+  <div class="fact"><i>سبب التسمية</i><b>لقَسَم الله فيها بالسماء والطارق</b></div>
+  <div class="fact"><i>موضوعها</i><b>قدرة الله على خلق الإنسان وبعثه، وأن القرآن قول فصل</b></div>
+  <div class="fact"><i>عدد آياتها</i><b>سبع عشرة آية</b></div>
+ </div>
+ <div class="box text">
+  <div class="bt">أتلو الآيات</div>
+  <div class="quran">وَالسَّمَاءِ وَالطَّارِقِ <span class="ay">1</span> وَمَا أَدْرَاكَ مَا الطَّارِقُ <span class="ay">2</span> النَّجْمُ الثَّاقِبُ <span class="ay">3</span> إِن كُلُّ نَفْسٍ لَّمَّا عَلَيْهَا حَافِظٌ <span class="ay">4</span> فَلْيَنظُرِ الْإِنسَانُ مِمَّ خُلِقَ <span class="ay">5</span> خُلِقَ مِن مَّاءٍ دَافِقٍ <span class="ay">6</span> يَخْرُجُ مِن بَيْنِ الصُّلْبِ وَالتَّرَائِبِ <span class="ay">7</span> إِنَّهُ عَلَىٰ رَجْعِهِ لَقَادِرٌ <span class="ay">8</span> يَوْمَ تُبْلَى السَّرَائِرُ <span class="ay">9</span> فَمَا لَهُ مِن قُوَّةٍ وَلَا نَاصِرٍ <span class="ay">10</span> وَالسَّمَاءِ ذَاتِ الرَّجْعِ <span class="ay">11</span> وَالْأَرْضِ ذَاتِ الصَّدْعِ <span class="ay">12</span> إِنَّهُ لَقَوْلٌ فَصْلٌ <span class="ay">13</span> وَمَا هُوَ بِالْهَزْلِ <span class="ay">14</span> إِنَّهُمْ يَكِيدُونَ كَيْدًا <span class="ay">15</span> وَأَكِيدُ كَيْدًا <span class="ay">16</span> فَمَهِّلِ الْكَافِرِينَ أَمْهِلْهُمْ رُوَيْدًا <span class="ay">17</span></div>
+ </div>
+ <div class="box">
+  <div class="bt">قاموس الدرس</div>
+  <div class="vocab">
+   <div class="vw"><b>الطَّارِقِ</b><span>النجم الذي يظهر ليلًا.</span></div>
+   <div class="vw"><b>الثَّاقِبُ</b><span>المضيء الذي يخترق الظلام.</span></div>
+   <div class="vw"><b>حَافِظٌ</b><span>ملَك يحفظ أعمال الإنسان.</span></div>
+   <div class="vw"><b>دَافِقٍ</b><span>مندفق سريع الخروج.</span></div>
+   <div class="vw"><b>رَجْعِهِ</b><span>إعادته إلى الحياة بعد الموت.</span></div>
+   <div class="vw"><b>السَّرَائِرُ</b><span>ما يُخفيه الناس في قلوبهم.</span></div>
+   <div class="vw"><b>الرَّجْعِ</b><span>المطر الذي يرجع كل عام.</span></div>
+   <div class="vw"><b>الصَّدْعِ</b><span>تشقّق الأرض بالنبات.</span></div>
+   <div class="vw"><b>فَصْلٌ</b><span>فاصل بين الحق والباطل.</span></div>
+   <div class="vw"><b>الْهَزْلِ</b><span>اللعب والمزاح.</span></div>
+  </div>
+ </div>
+ <div class="box">
+  <div class="bt">حكاية الدرس خطوة بخطوة</div>
+  <ol class="story">
+   <li class="step"><span class="dot">1</span><div class="card">
+    <h3>القسَم والحافظ <small>الآيات 1 – 4</small></h3>
+    <ul>
+     <li>أقسم الله بالسماء وبـ<b>الطارق</b> وهو النجم المضيء الذي يظهر ليلًا.</li>
+     <li>على كل إنسان <b>ملَكٌ حافظ</b> يحفظ أعماله.</li>
+    </ul>
+   </div></li>
+   <li class="step"><span class="dot">2</span><div class="card">
+    <h3>تأمّل في خلق الإنسان <small>الآيات 5 – 8</small></h3>
+    <ul>
+     <li>يدعونا الله إلى التفكر: من أي شيء خُلقنا؟ خُلق الإنسان من <b>ماء مندفق</b> يخرج من بين الصلب والترائب.</li>
+     <li>الذي خلقه أول مرة <b>قادر على إعادته</b> بعد الموت.</li>
+    </ul>
+   </div></li>
+   <li class="step"><span class="dot">3</span><div class="card">
+    <h3>يوم القيامة <small>الآيتان 9 – 10</small></h3>
+    <ul>
+     <li>تُكشف <b>السرائر</b> وما أخفاه الناس في صدورهم.</li>
+     <li>لا يجد الإنسان يومئذ قوة يدفع بها عن نفسه ولا ناصرًا ينصره.</li>
+    </ul>
+   </div></li>
+   <li class="step"><span class="dot">4</span><div class="card">
+    <h3>القسَم الثاني والقرآن <small>الآيات 11 – 14</small></h3>
+    <ul>
+     <li>أقسم الله بالسماء <b>ذات الرجع</b> (المطر) وبالأرض <b>ذات الصدع</b> (تشقّقها بالنبات).</li>
+     <li>إن القرآن <span class="hl">قول فصل</span> يفصل بين الحق والباطل، وليس لعبًا ولا مزاحًا.</li>
+    </ul>
+   </div></li>
+   <li class="step"><span class="dot">5</span><div class="card">
+    <h3>كيد الكافرين <small>الآيات 15 – 17</small></h3>
+    <ul>
+     <li>يمكر الكفار بالدعوة، والله يدبّر أمره، ويمهلهم قليلًا ثم يأخذهم.</li>
+    </ul>
+    <div class="key">الله غالب على أمره ولو مكر الماكرون.</div>
+   </div></li>
+  </ol>
+ </div>
+ <div class="sum">
+  <div class="bt">الدرس في دقيقة</div>
+  <div class="sumgrid">
+   <div class="sg"><b>الطارق</b><span>النجم المضيء الذي يظهر ليلًا.</span></div>
+   <div class="sg"><b>خلق الإنسان</b><span>من ماء مندفق، والله قادر على بعثه.</span></div>
+   <div class="sg"><b>الصدع</b><span>تشقق الأرض بالنبات.</span></div>
+   <div class="sg"><b>القرآن</b><span>قول فصل ليس بالهزل.</span></div>
+  </div>
+ </div>
+ <div class="box">
+  <div class="bt">أختبر فهمي (اضغط على البطاقة)</div>
+  <div class="flips">
+   <button class="flip"><div class="q">ما معنى «فصل» في ﴿إِنَّهُ لَقَوْلٌ فَصْلٌ﴾؟</div><span class="hint">اضغط لإظهار الإجابة</span><div class="a">فاصل بين الحق والباطل.</div></button>
+   <button class="flip"><div class="q">وضّح معنى ﴿وَالْأَرْضِ ذَاتِ الصَّدْعِ﴾.</div><span class="hint">اضغط لإظهار الإجابة</span><div class="a">أن الأرض تتشقق وتنفطر بالنبات.</div></button>
+   <button class="flip"><div class="q">ما معنى «الطارق»؟</div><span class="hint">اضغط لإظهار الإجابة</span><div class="a">النجم الذي يظهر ليلًا.</div></button>
+   <button class="flip"><div class="q">ماذا يدعونا الله أن نتأمل في الآية الخامسة؟</div><span class="hint">اضغط لإظهار الإجابة</span><div class="a">في أصل خلقنا لنشكره ونؤمن بقدرته على البعث.</div></button>
+  </div>
+ </div>
+</section>
+
+<div class="sep"></div>
+
+<section class="lesson" id="l9" style="--c:#8a5a00;--cs:#f8efd6">
+ <div class="lhead"><span class="n">9</span><div><h2>🔎 التثبّت من الأخبار</h2><div class="sub">لا ننقل كل ما نسمع · والصدق طريق الجنة</div></div></div>
+ <div class="facts">
+  <div class="fact"><i>الحديث</i><b>«كفى بالمرء كذبًا أن يحدّث بكل ما سمع»</b></div>
+  <div class="fact"><i>مصدره</i><b>رواه مسلم</b></div>
+  <div class="fact"><i>الآية</i><b>سورة الحجرات (6)</b></div>
+  <div class="fact"><i>الفائدة</i><b>حماية الناس من الظلم والفتن</b></div>
+ </div>
+ <div class="box text">
+  <div class="bt">أقرأ النصوص</div>
+  <div class="hadith">قال رسول الله ﷺ: <q>«كَفَى بِالْمَرْءِ كَذِبًا أَنْ يُحَدِّثَ بِكُلِّ مَا سَمِعَ»</q> <span class="src">(رواه مسلم)</span><br><br>قال تعالى: <q>﴿يَا أَيُّهَا الَّذِينَ آمَنُوا إِن جَاءَكُمْ فَاسِقٌ بِنَبَإٍ فَتَبَيَّنُوا أَن تُصِيبُوا قَوْمًا بِجَهَالَةٍ فَتُصْبِحُوا عَلَىٰ مَا فَعَلْتُمْ نَادِمِينَ﴾</q> [الحجرات: 6]</div>
+ </div>
+ <div class="box">
+  <div class="bt">قاموس الدرس</div>
+  <div class="vocab">
+   <div class="vw"><b>يُحَدِّثَ</b><span>يُخبر وينقل الكلام.</span></div>
+   <div class="vw"><b>فَاسِقٌ</b><span>من يكذب أو يخالف أمر الله.</span></div>
+   <div class="vw"><b>بِنَبَإٍ</b><span>بخبر مهم.</span></div>
+   <div class="vw"><b>فَتَبَيَّنُوا</b><span>تأكدوا من صحته.</span></div>
+   <div class="vw"><b>بِجَهَالَةٍ</b><span>دون علم وتحقق.</span></div>
+   <div class="vw"><b>نَادِمِينَ</b><span>متحسرين على ما فعلتم.</span></div>
+  </div>
+ </div>
+ <div class="box">
+  <div class="bt">حكاية الدرس خطوة بخطوة</div>
+  <ol class="story">
+   <li class="step"><span class="dot">1</span><div class="card">
+    <h3>ما معنى الحديث؟</h3>
+    <ul>
+     <li>من نقل <b>كل ما سمعه</b> دون أن يتأكد وقع في <b>الكذب</b>، لأن في ما يسمعه الصادق والكاذب.</li>
+    </ul>
+   </div></li>
+   <li class="step"><span class="dot">2</span><div class="card">
+    <h3>أتثبّت قبل النقل</h3>
+    <ul>
+     <li>أسأل نفسي: <b>من قال الخبر؟ وهل هو صادق؟ وهل أتأكد من صحته؟</b></li>
+     <li>لا أنقل الإشاعات ولا الأخبار الكاذبة.</li>
+    </ul>
+    <div class="grid2"><div class="mini ok"><b>أتثبّت</b>أتأكد من المصدر قبل أن أنقل.</div><div class="mini no"><b>أتسرّع</b>أنقل كل خبر قبل أن أتحقق منه.</div></div>
+   </div></li>
+   <li class="step"><span class="dot">3</span><div class="card">
+    <h3>لماذا نتجنب الإشاعات؟</h3>
+    <ul>
+     <li>لأنها <b>تؤذي الناس وتنشر الفتنة</b> وتوقع في الظلم والندم.</li>
+     <li>التثبّت يحفظ المجتمع ويصون سمعة الناس.</li>
+    </ul>
+   </div></li>
+   <li class="step"><span class="dot">4</span><div class="card">
+    <h3>الصدق طريق الجنة</h3>
+    <ul>
+     <li>الصدق يزيد ثقة الناس بي، وهو من أخلاق المؤمنين.</li>
+     <li><span class='ayah'>﴿هَٰذَا يَوْمُ يَنفَعُ الصَّادِقِينَ صِدْقُهُمْ ۚ لَهُمْ جَنَّاتٌ تَجْرِي مِن تَحْتِهَا الْأَنْهَارُ﴾</span> [المائدة: 119].</li>
+     <li>وقال ﷺ: «عليكم بالصدق فإن الصدق يهدي إلى البر، وإن البر يهدي إلى الجنة» (متفق عليه).</li>
+    </ul>
+   </div></li>
+  </ol>
+ </div>
+ <div class="sum">
+  <div class="bt">الدرس في دقيقة</div>
+  <div class="sumgrid">
+   <div class="sg"><b>الحديث</b><span>كفى بالمرء كذبًا أن يحدّث بكل ما سمع.</span></div>
+   <div class="sg"><b>الواجب</b><span>أتثبّت قبل أن أنقل أي خبر.</span></div>
+   <div class="sg"><b>سبب تجنب الإشاعات</b><span>تؤذي الناس وتنشر الفتنة.</span></div>
+   <div class="sg"><b>أثر الصدق</b><span>يهدي إلى البر ويدخل الجنة.</span></div>
+  </div>
+ </div>
+ <div class="box">
+  <div class="bt">أختبر فهمي (اضغط على البطاقة)</div>
+  <div class="flips">
+   <button class="flip"><div class="q">ما الحديث الذي يبين ضرورة تجنب نقل الكلام دون تثبت؟</div><span class="hint">اضغط لإظهار الإجابة</span><div class="a">«كفى بالمرء كذبًا أن يحدّث بكل ما سمع».</div></button>
+   <button class="flip"><div class="q">علّل: يجب تجنب نقل الإشاعات والأخبار الكاذبة.</div><span class="hint">اضغط لإظهار الإجابة</span><div class="a">لأنها تؤذي الناس وتنشر الفتنة وتوقع في الظلم والندم.</div></button>
+   <button class="flip"><div class="q">ما الآية التي تبين أن الصدق يدخل المؤمن الجنة؟</div><span class="hint">اضغط لإظهار الإجابة</span><div class="a">﴿هَٰذَا يَوْمُ يَنفَعُ الصَّادِقِينَ صِدْقُهُمْ ۚ لَهُمْ جَنَّاتٌ…﴾ [المائدة: 119].</div></button>
+   <button class="flip"><div class="q">ماذا أفعل قبل نقل أي خبر؟</div><span class="hint">اضغط لإظهار الإجابة</span><div class="a">أتأكد من صحته ومصدره.</div></button>
+  </div>
+ </div>
+</section>
+
+</main>
+
+<footer>مراجعة الدروس — التربية الإسلامية — الصف الرابع · إعداد المعلم: <b>محمد السيد محمد</b> · العام الدراسي 2026 – 2027</footer>
+
+<script>
+document.querySelectorAll('.flip').forEach(f=>f.addEventListener('click',()=>f.classList.toggle('open')));
+const oa=document.getElementById('openAll');let all=false;
+oa.onclick=()=>{all=!all;document.querySelectorAll('.flip').forEach(f=>f.classList.toggle('open',all));oa.textContent=all?'إخفاء الإجابات':'إظهار كل الإجابات'};
+const chips=[...document.querySelectorAll('.bar .chip')],secs=[...document.querySelectorAll('.lesson')],prog=document.getElementById('prog');
+function onS(){const y=scrollY+120;let k=0;secs.forEach((s,i)=>{if(s.offsetTop<=y)k=i});chips.forEach((c,i)=>c.classList.toggle('on',i===k));
+ const h=document.documentElement.scrollHeight-innerHeight;prog.style.width=(h>0?scrollY/h*100:0)+'%'}
+addEventListener('scroll',onS,{passive:true});onS();
+</script>
+</body>
+</html>

@@ -1,0 +1,250 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>نموذج استرشادي (1) – التربية الإسلامية – الرابع</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=El+Messiri:wght@600;700&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#0b5d5b;--teal-d:#073b3a;--gold:#d6b06a;--gold2:#c08a1e;--ink:#fff8ec;--opt:#fffaf0;--optb:#e8dcc0;--sky:#e6f4ff;--skyb:#8cc8ee;
+ --coffee:radial-gradient(circle at 85% 0%,rgba(214,176,106,.22),transparent 45%),linear-gradient(160deg,#6b4c36 0%,#8a6a52 55%,#62462f 100%)}
+*{box-sizing:border-box}
+body{margin:0;background:#f4efe3;font-family:"Noto Naskh Arabic",Tahoma,serif;color:#1f2937}
+.wrap{max-width:980px;margin:0 auto;padding:14px 14px 40px}
+.hero{border-radius:24px;padding:18px 22px;background:linear-gradient(135deg,var(--teal-d),var(--teal));color:#eaf6f3;box-shadow:0 18px 34px -24px rgba(7,59,58,.8);border:2px solid rgba(214,176,106,.55)}
+.hero small{display:block;color:#f6d77a;font:700 .9rem "El Messiri",serif}
+.hero h1{margin:4px 0 2px;font:700 1.6rem "El Messiri",serif;color:#fff}
+.hero p{margin:0;font-size:.95rem;opacity:.9}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.stats span{padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(246,215,122,.45);font-weight:700;font-size:.85rem}
+.student{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px;align-items:center;margin-top:12px;padding:8px 12px;border-radius:16px;background:linear-gradient(90deg,#fff7e3,#fff,#e9f6f2);border:1.5px solid #ecd9a6;color:#0b3d3a;font-weight:700}
+.student input{width:100%;padding:8px 12px;border-radius:12px;border:1px solid #cfe3dd;font:inherit;background:#fff}
+@media(max-width:640px){.student{grid-template-columns:1fr}}
+.tabsbar{display:flex;gap:8px;margin:14px 0 10px;padding:6px;border-radius:18px;background:linear-gradient(135deg,var(--teal-d),var(--teal));border:1px solid rgba(246,210,122,.35)}
+.tabsbar button{flex:1;padding:10px;border:0;border-radius:14px;background:transparent;color:#e3f3ef;font:700 1rem "El Messiri",serif;cursor:pointer}
+.tabsbar button[aria-selected="true"]{background:linear-gradient(135deg,#c08a1e,#d4a032);color:#2b1d02;box-shadow:0 6px 16px rgba(192,138,30,.35)}
+.nav{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 12px}
+.nav button{width:38px;height:38px;border-radius:50%;border:2px solid #d9c9a3;background:#fff;color:#4e3423;font:700 .95rem "El Messiri",serif;cursor:pointer}
+.nav button.cur{border-color:var(--gold2);background:#fff3d6;transform:scale(1.08)}
+.nav button.ok{background:#16a34a;border-color:#16a34a;color:#fff}
+.nav button.no{background:#b45309;border-color:#b45309;color:#fff}
+.nav button.ans{background:#e8dcc0}
+.card{border-radius:22px;padding:16px 20px 20px;background:var(--coffee);border:2px solid var(--gold);border-top:6px solid var(--gold);color:var(--ink);box-shadow:0 18px 36px -24px rgba(45,25,10,.7)}
+.ctop{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between}
+.ctop .meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.ctop .meta b{display:grid;place-items:center;min-width:34px;height:34px;padding:0 8px;border-radius:999px;background:var(--gold);color:#3b2416;font:700 1rem "El Messiri",serif}
+.ctop .meta span{padding:2px 10px;border-radius:999px;border:1px solid rgba(214,176,106,.55);color:#f6d77a;font-size:.8rem;font-weight:700}
+.ctop .mk{padding:3px 12px;border-radius:999px;background:#fff3d6;color:#6b4c10;font-weight:800;font-size:.85rem}
+.qtext{margin:14px 0 0;padding:16px 18px;border-radius:18px;background:linear-gradient(180deg,#eef8ff,#dcefff);border:2px solid var(--skyb);color:#0b2540;font:700 clamp(1.15rem,2.2vw,1.45rem)/1.95 Amiri,"Noto Naskh Arabic",serif;text-align:center}
+.qtext .ayah-in{display:block;margin-top:6px;color:#0b5d5b;font-size:1.08em}
+.ask{margin:14px 2px 8px;color:var(--ink);font-weight:700}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:640px){.opts{grid-template-columns:1fr}}
+.opt{display:flex;align-items:center;gap:12px;min-height:62px;padding:10px 14px;border-radius:14px;background:var(--opt);border:2px solid var(--optb);color:#1f2a44;font:700 1.02rem/1.7 "Noto Naskh Arabic",serif;text-align:right;cursor:pointer;box-shadow:0 4px 10px -6px rgba(0,0,0,.35);transition:transform .15s,border-color .15s}
+.opt:hover:not(:disabled){border-color:var(--gold);transform:translateY(-2px)}
+.opt .l{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#f3ead6;color:#6b4c10;font:700 .95rem "El Messiri",serif;border:1.5px solid #d9c9a3}
+.opt.right{border-color:#16a34a;background:#f0fdf4;color:#14532d}.opt.right .l{background:#16a34a;color:#fff;border-color:#16a34a}
+.opt.wrong{border-color:#b45309;background:#fff7ed;color:#7c2d12}.opt.wrong .l{background:#b45309;color:#fff;border-color:#b45309}
+.opt:disabled{cursor:default}
+.fb{display:none;margin-top:12px;padding:10px 14px;border-radius:14px;background:#fffbeb;border-inline-start:5px solid var(--gold2);color:#3b2a10;line-height:1.9}
+.fb.on{display:block}
+.fb b{color:#0b5d5b}
+.ctl{display:flex;gap:8px;justify-content:space-between;margin-top:14px}
+.btn{padding:10px 18px;border-radius:999px;border:2px solid var(--gold);background:transparent;color:var(--ink);font:700 .95rem "El Messiri",serif;cursor:pointer}
+.btn.pri{background:linear-gradient(135deg,#c08a1e,#d4a032);color:#2b1d02;border-color:#f6d27a}
+.btn.teal{background:var(--teal);color:#fff;border-color:var(--teal)}
+.result{display:none;border-radius:22px;padding:20px;background:linear-gradient(135deg,var(--teal-d),var(--teal));color:#fff;text-align:center;border:2px solid var(--gold)}
+.result.on{display:block}
+.result .big{font:700 2.4rem "El Messiri",serif;color:#f8dc8e}
+.keybox{margin-top:14px;background:#fff;border-radius:18px;border:2px solid #d9c9a3;overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th{background:var(--teal);color:#fff;font-family:"El Messiri",serif;padding:8px}
+td{border-top:1px solid #eee3c9;padding:8px;vertical-align:top;line-height:1.8}
+td:nth-child(1),td:nth-child(3),td:nth-child(5){text-align:center;white-space:nowrap;font-weight:800}
+td small{color:#555}
+tr:nth-child(even) td{background:#fdf9ef}
+.foot{margin-top:16px;text-align:center;color:#6b5a3a;font-weight:700;font-size:.9rem}
+
+/* ===== خرائط مراجعة الامتحان ===== */
+.mm{position:relative;margin:4px 0 14px;padding:22px 18px 18px;border-radius:26px;overflow:hidden;background:radial-gradient(ellipse at 50% 30%,#fffdf6 0%,#faf5e7 55%,#f1e8d2 100%);box-shadow:0 26px 50px -36px rgba(40,30,10,.55),inset 0 0 0 2px #c9a45a,inset 0 0 0 9px #fbf7ec,inset 0 0 0 10px #c9a45a}
+.mm-links{position:absolute;inset:0;pointer-events:none;z-index:1}
+.mm-ttl{position:relative;z-index:2;text-align:center;margin-bottom:16px}
+.mm-ttl small{display:block;font:600 .85rem "El Messiri",serif;color:#9a7a33}
+.mm-ttl b{font:700 1.3rem "El Messiri",serif;color:#0b3f3d}
+.mm-grid{position:relative;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) minmax(240px,.72fr) minmax(0,1fr);gap:24px 30px;align-items:start}
+.mm-ctr{display:grid;gap:16px;align-content:start}.mm-ctr1{align-self:center}
+.mm-root{position:relative;margin:auto;width:220px;height:220px;display:grid;place-items:center}
+.mm-root svg{position:absolute;inset:0}
+.mm-rt{position:relative;text-align:center;max-width:145px}
+.mm-rt b{display:block;font:700 1.15rem/1.45 "El Messiri",serif;color:#f8dc8e}
+.mm-rt span{display:block;font:500 .72rem "El Messiri",serif;color:#cfe9e4;margin-top:2px}
+.mm-card{position:relative;background:rgba(255,255,255,.95);border-radius:18px;box-shadow:0 14px 30px -18px rgba(30,25,10,.55),0 0 0 1px rgba(201,164,90,.45);overflow:hidden}
+.mm-card h4{margin:0;display:flex;align-items:center;gap:10px;padding:9px 14px;font:700 1.02rem "El Messiri",serif;color:#fff;background:linear-gradient(135deg,var(--c2),var(--c))}
+.mm-n{display:grid;place-items:center;flex:none;width:26px;height:26px;border-radius:50%;background:#fbf3dc;color:var(--c);font-size:.85rem}
+.mm-ic{margin-inline-start:auto}
+.mm-body{padding:4px 14px 8px}
+.mm-row{padding:6px 0;border-bottom:1px dashed rgba(0,0,0,.09)}.mm-row:last-child{border-bottom:0}
+.mm-l{display:flex;align-items:center;gap:8px;font-size:.95rem;color:#222;line-height:1.65}
+.mm-l:before{content:"";flex:none;width:7px;height:7px;transform:rotate(45deg);background:var(--c)}
+.mm-l b{color:var(--c)}
+.mm-m{margin-inline-start:auto;flex:none;max-width:52%;padding:1px 10px;border-radius:999px;background:var(--s);color:var(--c);font-size:.78rem;font-weight:700;text-align:center}
+.mm-i{flex:none;width:22px;height:22px;padding:0;border-radius:50%;border:1.5px solid var(--c);background:#fff;color:var(--c);font:700 .72rem "El Messiri",serif;cursor:pointer}
+.mm-l>span:first-child+.mm-i{margin-inline-start:auto}
+.mm-row.open .mm-i{background:var(--c);color:#fff}
+.mm-e{display:block;margin:2px 15px 0 0;font-family:Amiri,serif;font-size:1.02rem;color:#6b4c10;line-height:1.75}
+.mm-d{display:none;margin:6px 15px 2px 0;padding:7px 10px;border-radius:10px;background:var(--s);border-right:3px solid var(--c);font-size:.86rem;line-height:1.75}
+.mm-row.open .mm-d{display:block}
+.k1{--c:#0b5d5b;--c2:#127a76;--s:#e5f3f0}.k2{--c:#1e3f6e;--c2:#2d5a94;--s:#e7eef8}.k3{--c:#8a5a14;--c2:#b07a22;--s:#faf1df}.k4{--c:#4a3b6b;--c2:#655391;--s:#eeebf6}.k5{--c:#3e5f2a;--c2:#587f3c;--s:#ecf3e4}
+.mm-warn{padding:10px 12px;border-radius:16px;background:#fff7e3;border:2px solid #c08a1e;text-align:center}
+.mm-warn h5{margin:0 0 6px;font:700 .95rem "El Messiri",serif;color:#8a5a14}
+.mm-two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.mm-two div{padding:6px;border-radius:10px;font-size:.84rem;line-height:1.6}
+.mm-two div:first-child{background:#fbf1dc;color:#6b4c10}.mm-two div:last-child{background:#eeebf6;color:#4a3b6b}.mm-two b{display:block}
+.mm-key{position:relative;z-index:2;max-width:620px;margin:14px auto 0;padding:11px 16px;border-radius:16px;text-align:center;background:linear-gradient(135deg,#073b3a,#0b5d5b);color:#eaf6f3;font-weight:600;line-height:1.8}
+.mm-key em{font-style:normal;color:#f8dc8e}
+.mm-go{display:flex;justify-content:center;gap:10px;margin-top:4px}
+@media(max-width:900px){.mm-grid{grid-template-columns:1fr}.mm-ctr1{order:-1}.mm-root{width:190px;height:190px}}
+@media print{body.print-map #quizView,body.print-map .hero,body.print-map .foot,body.print-map #all{display:none!important}body.print-map #reviewView{display:block!important}body.print-map .mm-d{display:block}body.print-map .mm-i,body.print-map .mm-go{display:none}.mm,.mm-card,.mm-key{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+#all{display:none}
+.lessons{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px;padding:4px 2px 8px}
+.lessons button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px 12px;border-radius:16px;border:2px solid #d9c9a3;background:#fff;color:#0b3d3a;font:700 .92rem "El Messiri",serif;cursor:pointer;text-align:right}
+.lessons button small{font:600 .75rem "Noto Naskh Arabic",serif;color:#8a6a1f}
+.lessons button[aria-pressed="true"]{background:linear-gradient(135deg,var(--teal-d),var(--teal));color:#fff;border-color:var(--gold2)}
+.lessons button[aria-pressed="true"] small{color:#f6d77a}
+.lessons button.done{border-color:#16a34a}
+.lestop{margin:-4px -6px 14px;padding:10px;border-radius:18px;background:rgba(255,255,255,.06);border:1px dashed rgba(246,215,122,.5)}
+.lestop-t{margin:0 4px 8px;font:700 .9rem "El Messiri",serif;color:#f6d77a}
+.lessons{display:flex!important;gap:10px;overflow-x:auto;scroll-snap-type:x proximity;padding:4px 2px 12px!important;scrollbar-width:thin;scrollbar-color:#d4a032 rgba(255,255,255,.15)}.lessons::-webkit-scrollbar{height:8px}.lessons::-webkit-scrollbar-thumb{background:#d4a032;border-radius:99px}.lessons::-webkit-scrollbar-track{background:rgba(255,255,255,.12);border-radius:99px}.lessons button{flex:0 0 132px;scroll-snap-align:start}
+.lessons button{align-items:center!important;text-align:center!important;min-height:104px;padding:8px 6px!important;background:rgba(255,255,255,.95)!important}
+.lessons button i{display:grid;place-items:center;width:46px;height:46px;margin-bottom:4px;border-radius:50%;font-style:normal;font-size:1.45rem;background:linear-gradient(135deg,#fff3d6,#f3dfae);border:2px solid #d4a032;box-shadow:0 4px 10px -6px rgba(0,0,0,.4)}
+.lessons button b{font:700 .8rem/1.5 "El Messiri",serif;color:#0b3d3a}
+.lessons button small{font-size:.68rem!important}
+.lessons button[aria-pressed="true"]{background:linear-gradient(135deg,#c08a1e,#d4a032)!important;border-color:#f6d27a!important}
+.lessons button[aria-pressed="true"] b,.lessons button[aria-pressed="true"] small{color:#2b1d02!important}
+.lessons button[aria-pressed="true"] i{background:#073b3a;border-color:#f6d27a}
+.lessons button.done i::after{content:"✓";position:absolute;margin:-34px -34px 0 0;width:18px;height:18px;border-radius:50%;background:#16a34a;color:#fff;font-size:.7rem;display:grid;place-items:center}
+.lessons button i{position:relative}
+.unitlbl{margin:10px 2px 2px;font:700 .85rem "El Messiri",serif;color:#8a5a14}
+.keyfab{position:fixed;left:auto!important;right:18px!important;bottom:18px;z-index:20;display:flex;align-items:center;gap:8px;padding:12px 18px;border-radius:999px;border:2px solid #f6d27a;background:linear-gradient(135deg,#c08a1e,#d4a032);color:#2b1d02;font:700 1rem "El Messiri",serif;box-shadow:0 12px 26px -10px rgba(120,80,10,.7);cursor:pointer}
+.keyfab span{font-size:1.3rem}
+.qkey{margin-inline-start:6px;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:2px solid var(--gold);background:rgba(255,255,255,.08);color:#f6d77a;font-size:1rem;cursor:pointer}
+.qkey[aria-pressed="true"]{background:var(--gold);color:#3b2416}
+.lessonhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 2px 8px;color:#0b3d3a;font:700 1.05rem "El Messiri",serif}
+.lessonhead span{font:700 .85rem "Noto Naskh Arabic",serif;color:#8a6a1f}
+@media print{.keyfab,.lessons,.unitlbl,.lessonhead{display:none!important}}
+@media print{
+ body{background:#fff}.tabsbar,.nav,.ctl,#single,.result .btn,.noprint{display:none!important}
+ #all{display:block!important}.card{break-inside:avoid;margin-bottom:10px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .hero,.qtext,.opt,th{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ @page{size:A4;margin:12mm}
+}
+/* القائمة رأسية على يمين النموذج في الشاشات العريضة */
+@media screen and (min-width:740px){
+.wrap{max-width:1400px;display:grid;grid-template-columns:205px minmax(0,1fr);column-gap:18px;align-items:start}
+.wrap>*{grid-column:2;min-width:0}
+.wrap>.hero,.wrap>.foot{grid-column:1/-1}
+.wrap>.tabsbar{grid-column:1;grid-row:2/span 8;align-self:start;position:relative;flex-direction:column;margin:14px 0 0}
+.wrap>.tabsbar button{flex:none;min-height:48px;text-align:right;padding:0 14px}
+}
+</style><link rel="stylesheet" href="bank-font.css?v=1"></head><body><div class="wrap">
+<header class="hero">
+ <div class="lestop"><div class="lestop-t">🧭 دروس الامتحان · اضغط أيقونة الدرس لحل أسئلته · مرّر الشريط لرؤية بقية الدروس ⟵</div><div class="lessons" id="lessons"></div></div>
+ <small>نموذج امتحان استرشادي (1) · الفصل الدراسي الأول 2026 – 2027</small>
+ <h1>التربية الإسلامية · الصف الرابع</h1>
+ <p>وفق هيكل اختبار نهاية الفصل: 27 بندًا · 100 درجة · ورقي · 120 دقيقة</p>
+ <div class="stats"><span>جميع البنود: اختيار من متعدد</span><span>درجات البنود: 2 · 3 · 4 · المجموع 100 درجة</span></div>
+ <div class="student"><span>① بيانات الطالب</span><input placeholder="اكتب اسمك الثلاثي" aria-label="اسم الطالب"><input placeholder="الصف والشعبة" aria-label="الشعبة"></div>
+</header>
+<div class="tabsbar noprint" role="tablist">
+ <button role="tab" aria-selected="true" data-t="quiz">الحل التفاعلي</button>
+ <button role="tab" aria-selected="false" data-t="review">🧠 مراجعة الامتحان</button>
+ <button role="tab" aria-selected="false" data-t="print">طباعة النموذج</button>
+</div>
+<section id="quizView">
+ <div class="lessonhead" id="lessonhead"></div>
+ <div class="nav" id="nav" aria-label="أرقام الأسئلة"></div>
+ <div id="single"><article class="card" id="card"></article></div>
+ <div class="result" id="result"><div>درجتك</div><div class="big" id="score"></div><p id="scoreNote"></p>
+  <div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button class="btn pri" id="toKey">عرض نموذج الإجابة</button><button class="btn" id="again">إعادة المحاولة</button></div></div>
+</section>
+<section id="reviewView" hidden><div id="mapBox"></div><div class="mm-go noprint"><button class="btn pri" id="goSolve" style="color:#2b1d02">✍️ حل أسئلة هذا الدرس</button><button class="btn" id="printMap" style="color:#4e3423;border-color:#c08a1e">🖨️ طباعة الخريطة</button></div></section>
+<section id="keyView" hidden>
+ <div class="lessonhead">🔑 نموذج الإجابة <span>الإجابات الصحيحة مع التعليل لجميع البنود</span></div>
+ <div class="keybox"><table><thead><tr><th>البند</th><th>الدرس · ناتج التعلم</th><th>الإجابة</th><th>الإجابة الصحيحة والتعليل</th><th>الدرجة</th></tr></thead><tbody id="keyBody"></tbody>
+ <tfoot><tr><td colspan="4" style="text-align:center;font-weight:800">المجموع</td><td>100</td></tr></tfoot></table></div>
+</section>
+<section id="all"></section>
+<button class="keyfab noprint" id="keyfab" type="button" aria-label="نموذج الإجابة"><span>🔑</span><b id="keyfabT">نموذج الإجابة</b></button>
+<p class="foot">إعداد المعلم: محمد السيد محمد</p>
+</div>
+<script>
+const L=['أ','ب','ج','د'];
+const Q=[{"n": 1, "les": "آداب دخول المنزل والخروج منه", "out": "يحفظ دعاء دخول المنزل والخروج منه", "m": 2, "q": "الدعاء الذي يقوله المسلم عند <b>دخول</b> المنزل:", "o": ["«بِسْمِ اللهِ وَلَجْنَا، وَبِسْمِ اللهِ خَرَجْنَا، وَعَلَى رَبِّنَا تَوَكَّلْنَا»", "«بِسْمِ اللهِ، تَوَكَّلْتُ عَلَى اللهِ، وَلَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ»", "«الْحَمْدُ لِلَّهِ الَّذِي أَطْعَمَنَا وَسَقَانَا»", "«اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْخُبُثِ وَالْخَبَائِثِ»"], "a": 0, "ex": "هذا دعاء دخول المنزل رواه أبو داود، أما «بسم الله توكلت على الله…» فدعاء الخروج."}, {"n": 2, "les": "آداب دخول المنزل والخروج منه", "out": "يحفظ دعاء دخول المنزل والخروج منه", "m": 3, "q": "متى يقول المسلم الدعاء: «بِسْمِ اللهِ وَلَجْنَا، وَبِسْمِ اللهِ خَرَجْنَا، وَعَلَى رَبِّنَا تَوَكَّلْنَا»؟", "o": ["عند دخول المنزل", "عند الخروج من المنزل", "عند الاستيقاظ من النوم", "قبل تناول الطعام"], "a": 0, "ex": "يُقال هذا الدعاء عند دخول المنزل، ثم يُسلِّم المسلم على أهله."}, {"n": 3, "les": "آداب دخول المنزل والخروج منه", "out": "يطبّق آداب دخول المنزل والخروج منه", "m": 4, "q": "التصرف الصحيح عند دخول المنزل مع إخوتي الكبار:", "o": ["ألقي السلام عليهم وأخفض صوتي احترامًا لهم", "أمرّ بينهم دون أن ألقي السلام", "أرفع صوتي ليعرفوا أنني وصلت", "أنشغل بجهازي دون أن ألتفت إليهم"], "a": 0, "ex": "من آداب دخول المنزل السلام على أهله واحترام الكبار والتأدب معهم."}, {"n": 4, "les": "سورة البروج", "out": "يفسّر المفردات الواردة في الآيات", "m": 4, "q": "معنى «الْأُخْدُودِ» في قوله تعالى: <span class='ayah-in'>﴿قُتِلَ أَصْحَابُ الْأُخْدُودِ﴾</span> [البروج: 4]:", "o": ["الشق العظيم في الأرض", "الحصن العالي", "الكهف المظلم", "النهر الجاري"], "a": 0, "ex": "الأخدود: شقّ عظيم في الأرض أُوقدت فيه النار لتعذيب المؤمنين."}, {"n": 5, "les": "سورة البروج", "out": "يشرح المعنى الإجمالي للآيات", "m": 4, "q": "المقصود من قوله تعالى: <span class='ayah-in'>﴿إِنَّ بَطْشَ رَبِّكَ لَشَدِيدٌ﴾</span> [البروج: 12]:", "o": ["أن أخذ الله وعقابه للظالمين قوي موجع", "أن الله يعاقب المؤمنين الصالحين", "أن الله لا يعاقب الظالمين", "أن عقاب الله يكون في الدنيا فقط"], "a": 0, "ex": "بطش الله: أخذه الشديد وعقابه للظالمين الذين يؤذون المؤمنين."}, {"n": 6, "les": "من أحكام التجويد", "out": "يبيّن اللام الشمسية واللام القمرية", "m": 4, "q": "اللام القمرية هي:", "o": ["لام «أل» التعريف التي تُنطق ويظهر لفظها لأن بعدها حرفًا قمريًّا", "لام «أل» التعريف التي لا تُنطق وتُدغم في الحرف بعدها", "لام لفظ الجلالة التي تُفخَّم دائمًا", "اللام الساكنة التي تأتي بعد حروف المد"], "a": 0, "ex": "اللام القمرية تُنطق واضحة، وحروفها يجمعها قولنا: «ابغِ حجَّك وخَفْ عقيمه»."}, {"n": 7, "les": "من أحكام التجويد", "out": "يعدّد حالات أحكام لفظ الجلالة", "m": 4, "q": "كيف يُنطق لفظ الجلالة في قوله تعالى: <span class='ayah-in'>﴿اللَّهُ الصَّمَدُ﴾</span> [الإخلاص: 2]؟", "o": ["بتفخيم اللام", "بترقيق اللام", "بحذف اللام", "بإدغام اللام في الصاد"], "a": 0, "ex": "تُفخَّم لام لفظ الجلالة إذا سبقها فتح أو ضم أو عند الابتداء بها، وهنا جاء لفظ الجلالة في بداية الآية."}, {"n": 8, "les": "من أحكام التجويد", "out": "يطبّق عمليًّا أحكام اللام الشمسية والقمرية ولام لفظ الجلالة", "m": 4, "q": "الآية التي تحتوي على كلمة فيها <b>لام شمسية</b>:", "o": ["<span class='ayah-in'>﴿وَالشَّمْسِ وَضُحَاهَا﴾</span>", "<span class='ayah-in'>﴿الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ﴾</span>", "<span class='ayah-in'>﴿وَالْقَمَرِ إِذَا تَلَاهَا﴾</span>", "<span class='ayah-in'>﴿إِنَّا أَعْطَيْنَاكَ الْكَوْثَرَ﴾</span>"], "a": 0, "ex": "«الشَّمْس» لام «أل» فيها شمسية لأن بعدها الشين (حرف شمسي)، أما «الحمد» و«العالمين» و«القمر» و«الكوثر» ففيها لام قمرية."}, {"n": 9, "les": "المؤمن القوي", "out": "يبيّن المعنى الإجمالي للحديث الشريف", "m": 4, "q": "المقصود بعبارة «قَدَّرَ اللهُ وَمَا شَاءَ فَعَلَ» في قوله ﷺ: «وَإِنْ أَصَابَكَ شَيْءٌ فَلَا تَقُلْ: لَوْ أَنِّي فَعَلْتُ كَانَ كَذَا وَكَذَا، وَلَكِنْ قُلْ: قَدَّرَ اللهُ وَمَا شَاءَ فَعَلَ» (رواه مسلم):", "o": ["أن ما كتبه الله وأراده يحدث فأرضى بقضائه", "أن ما يحدث للإنسان نتيجة الحظ والصدفة", "أن على الإنسان أن يترك العمل ويستسلم", "أن الإنسان هو الذي يقدّر ما يحدث له"], "a": 0, "ex": "قدّر الله: ما كتبه وقضاه، وما شاء فعل: ما أراده حدث؛ فأرضى بقضاء الله بعد أن أبذل الأسباب."}, {"n": 10, "les": "المؤمن القوي", "out": "يستنتج كيف يكون مؤمنًا قويًّا ينفع الناس", "m": 4, "q": "كيف يكون المؤمن قويًّا كما يشير إليه قوله تعالى: <span class='ayah-in'>﴿قُل لَّن يُصِيبَنَا إِلَّا مَا كَتَبَ اللَّهُ لَنَا هُوَ مَوْلَانَا ۚ وَعَلَى اللَّهِ فَلْيَتَوَكَّلِ الْمُؤْمِنُونَ﴾</span> [التوبة: 51]؟", "o": ["بالتوكل على الله والرضا بقدره مع الأخذ بالأسباب", "بترك العمل انتظارًا للقدر", "باليأس عند وقوع المصيبة", "بالاعتماد على النفس دون الله"], "a": 0, "ex": "المؤمن القوي يبذل جهده ويتوكل على الله ويرضى بما كتبه له."}, {"n": 11, "les": "المؤمن القوي", "out": "يوضّح أثر الصلة بالله على قوة المؤمن", "m": 4, "q": "حدّد التصرف الدال على المؤمن <b>الضعيف</b> مما يلي:", "o": ["يقول عند المصيبة: «لو أني فعلت لكان كذا» متحسرًا معترضًا", "يقول: قدّر الله وما شاء فعل، ثم يعمل من جديد", "يستعين بالله ولا يعجز", "يحرص على ما ينفعه"], "a": 0, "ex": "الحديث نهى عن قول «لو» حسرةً واعتراضًا على القدر، لأنها تفتح عمل الشيطان."}, {"n": 12, "les": "بدء الدعوة إلى الإسلام", "out": "يبيّن أن الرسول ﷺ بدأ الدعوة إلى الإسلام بالحكمة والموعظة الحسنة", "m": 4, "q": "دلالة قوله تعالى: <span class='ayah-in'>﴿ادْعُ إِلَىٰ سَبِيلِ رَبِّكَ بِالْحِكْمَةِ وَالْمَوْعِظَةِ الْحَسَنَةِ﴾</span> [النحل: 125]:", "o": ["أن الدعوة إلى الإسلام تكون بالأسلوب الحسن واللين والحجة", "أن الدعوة تكون بالقوة والإجبار", "أن الدعوة تكون بالغلظة والشدة", "أن الدعوة خاصة بالعلماء فقط"], "a": 0, "ex": "أمر الله نبيه ﷺ أن يدعو إلى الإسلام بالحكمة (الحجة) والموعظة الحسنة (اللين والرفق)."}, {"n": 13, "les": "بدء الدعوة إلى الإسلام", "out": "يذكر المسلمين الأوائل", "m": 3, "q": "من أول من أسلم من الفتية؟", "o": ["علي بن أبي طالب رضي الله عنه", "أبو بكر الصديق رضي الله عنه", "بلال بن رباح رضي الله عنه", "عمر بن الخطاب رضي الله عنه"], "a": 0, "ex": "علي بن أبي طالب رضي الله عنه من أوائل من أسلم، وكان فتى صغيرًا."}, {"n": 14, "les": "بدء الدعوة إلى الإسلام", "out": "يوضّح المواقف من دعوة الرسول ﷺ", "m": 4, "q": "من الذي تعهّد بحماية الرسول ﷺ من أذى قريش؟", "o": ["عمه أبو طالب", "أبو لهب", "خالد بن الوليد", "عمر بن الخطاب"], "a": 0, "ex": "تعهد عمّه أبو طالب بحمايته من أذى قريش، وكان أبو لهب من أشد المؤذين له."}, {"n": 15, "les": "بدء الدعوة إلى الإسلام", "out": "يوضّح المواقف من دعوة الرسول ﷺ", "m": 4, "q": "موقف الصحابة الكرام من دعوة الرسول ﷺ:", "o": ["آمنوا به وصبروا على الأذى وثبتوا على الإسلام", "تركوا الدعوة عند أول أذى", "أخفوا إيمانهم وتخلّوا عن نصرته", "حاربوا من آمن به"], "a": 0, "ex": "آمن الصحابة بالرسول ﷺ وصبروا على أذى قريش وثبتوا ونصروا دعوته."}, {"n": 16, "les": "أم المؤمنين زينب بنت خزيمة رضي الله عنها", "out": "يذكر جوانب من حياة السيدة زينب بنت خزيمة رضي الله عنها", "m": 4, "q": "ما لقب السيدة زينب بنت خزيمة رضي الله عنها؟", "o": ["أم المساكين", "الصديقة", "ذات النطاقين", "الطاهرة"], "a": 0, "ex": "لُقّبت «أم المساكين» لكثرة إطعامها الفقراء وإحسانها إليهم."}, {"n": 17, "les": "أم المؤمنين زينب بنت خزيمة رضي الله عنها", "out": "يذكر جوانب من حياة السيدة زينب بنت خزيمة رضي الله عنها", "m": 4, "q": "المدينة التي توفيت فيها السيدة زينب بنت خزيمة رضي الله عنها:", "o": ["المدينة المنورة", "مكة المكرمة", "الطائف", "الحبشة"], "a": 0, "ex": "توفيت رضي الله عنها في المدينة المنورة في حياة النبي ﷺ."}, {"n": 18, "les": "أم المؤمنين زينب بنت خزيمة رضي الله عنها", "out": "يستخلص الدروس المستفادة من سيرة السيدة زينب بنت خزيمة رضي الله عنها", "m": 4, "q": "الموقف الدال على كرم السيدة زينب بنت خزيمة رضي الله عنها:", "o": ["إطعامها المساكين والإحسان إليهم", "ادخارها طعامها لنفسها", "إغلاق بابها أمام الفقراء", "اهتمامها بالزينة والمظاهر"], "a": 0, "ex": "اشتهرت بإطعام المساكين فلُقّبت أم المساكين، وهذا من الكرم والإحسان."}, {"n": 19, "les": "الإيمان بالكتب السماوية", "out": "يذكر أسماء الكتب السماوية وعلى من أنزلت", "m": 2, "q": "الكتاب السماوي الذي أُنزل على النبي عيسى عليه السلام:", "o": ["الإنجيل", "التوراة", "الزبور", "صحف إبراهيم"], "a": 0, "ex": "أُنزلت التوراة على موسى، والزبور على داود، والإنجيل على عيسى، وصحف إبراهيم على إبراهيم عليهم السلام."}, {"n": 20, "les": "الإيمان بالكتب السماوية", "out": "يقارن بين الكتب السماوية السابقة والقرآن الكريم", "m": 4, "q": "وجه الاختلاف بين القرآن الكريم والكتب السماوية السابقة:", "o": ["القرآن للناس كافة ومحفوظ من التحريف، والكتب السابقة لأقوام معينين وتعرضت للتغيير", "الكتب السابقة محفوظة من التحريف والقرآن لم يُحفظ", "القرآن نزل لقوم النبي ﷺ فقط", "الكتب السابقة نزلت للناس جميعًا إلى يوم القيامة"], "a": 0, "ex": "القرآن آخر الكتب وللناس كافة، وتكفّل الله بحفظه: <span class='ayah-in'>﴿إِنَّا نَحْنُ نَزَّلْنَا الذِّكْرَ وَإِنَّا لَهُ لَحَافِظُونَ﴾</span>."}, {"n": 21, "les": "الإيمان بالكتب السماوية", "out": "يذكر أن القرآن الكريم هو آخر الكتب السماوية", "m": 3, "q": "ما ترتيب القرآن الكريم بين الكتب السماوية حسب أسبقية نزولها؟", "o": ["آخرها نزولًا", "أولها نزولًا", "ثانيها بعد التوراة", "وسطها بين الزبور والإنجيل"], "a": 0, "ex": "القرآن الكريم آخر الكتب السماوية نزولًا على خاتم الأنبياء محمد ﷺ."}, {"n": 22, "les": "الإيمان بالكتب السماوية", "out": "يستدل على أن الله تعالى يسّر لنا تلاوة القرآن الكريم وحفظه", "m": 3, "q": "حدّد الكتاب الذي أُنزل للناس كافة.", "o": ["القرآن الكريم", "التوراة", "الإنجيل", "الزبور"], "a": 0, "ex": "القرآن للناس جميعًا: <span class='ayah-in'>﴿وَمَا أَرْسَلْنَاكَ إِلَّا كَافَّةً لِّلنَّاسِ بَشِيرًا وَنَذِيرًا﴾</span> [سبأ: 28]."}, {"n": 23, "les": "سورة الطارق", "out": "يفسّر المفردات الواردة في الآيات", "m": 4, "q": "ما معنى «فَصْلٌ» في قوله تعالى: <span class='ayah-in'>﴿إِنَّهُ لَقَوْلٌ فَصْلٌ﴾</span> [الطارق: 13]؟", "o": ["فاصل بين الحق والباطل", "لعب ولهو", "خفيّ غامض", "كلام مكرّر"], "a": 0, "ex": "القرآن قولٌ فصل: يفصل بين الحق والباطل وليس بالهزل."}, {"n": 24, "les": "سورة الطارق", "out": "يشرح المعنى الإجمالي للآيات", "m": 4, "q": "وضّح معنى قوله تعالى: <span class='ayah-in'>﴿وَالْأَرْضِ ذَاتِ الصَّدْعِ﴾</span> [الطارق: 12]:", "o": ["أن الأرض تتشقق وتنفطر بالنبات", "أن الأرض تمتلئ بالمياه", "أن الأرض مسطحة لا ارتفاع فيها", "أن الأرض ثابتة بالجبال"], "a": 0, "ex": "الصدع: تشقّق الأرض وانفطارها بخروج النبات منها."}, {"n": 25, "les": "التثبت من الأخبار", "out": "يبيّن المعنى الإجمالي للحديث الشريف", "m": 4, "q": "الحديث الذي يبيّن ضرورة تجنّب نقل الكلام دون تثبّت:", "o": ["«كَفَى بِالْمَرْءِ كَذِبًا أَنْ يُحَدِّثَ بِكُلِّ مَا سَمِعَ»", "«الْمُؤْمِنُ الْقَوِيُّ خَيْرٌ وَأَحَبُّ إِلَى اللهِ مِنَ الْمُؤْمِنِ الضَّعِيفِ»", "«الدِّينُ النَّصِيحَةُ»", "«لَا يُؤْمِنُ أَحَدُكُمْ حَتَّى يُحِبَّ لِأَخِيهِ مَا يُحِبُّ لِنَفْسِهِ»"], "a": 0, "ex": "من نقل كل ما سمع دون تثبّت وقع في الكذب (رواه مسلم)."}, {"n": 26, "les": "التثبت من الأخبار", "out": "يستنتج أهمية التثبت من الأخبار قبل نقلها", "m": 4, "q": "علِّل: يجب تجنّب نقل الإشاعات والأخبار الكاذبة.", "o": ["لأنها تؤذي الناس وتنشر الفتنة وتوقع في الظلم والندم", "لأنها تسلّي الناس وتشغل أوقاتهم", "لأنها سريعة الانتشار فقط", "لأن الناس لا يحبون سماع الأخبار"], "a": 0, "ex": "قال تعالى: <span class='ayah-in'>﴿فَتَبَيَّنُوا أَن تُصِيبُوا قَوْمًا بِجَهَالَةٍ فَتُصْبِحُوا عَلَىٰ مَا فَعَلْتُمْ نَادِمِينَ﴾</span> [الحجرات: 6]."}, {"n": 27, "les": "التثبت من الأخبار", "out": "يوضّح أثر الصدق في حياة المؤمن", "m": 4, "q": "حدّد الآية التي تبيّن أن الصدق يُدخل المؤمن الجنة:", "o": ["<span class='ayah-in'>﴿هَٰذَا يَوْمُ يَنفَعُ الصَّادِقِينَ صِدْقُهُمْ ۚ لَهُمْ جَنَّاتٌ تَجْرِي مِن تَحْتِهَا الْأَنْهَارُ﴾</span> [المائدة: 119]", "<span class='ayah-in'>﴿وَيْلٌ لِّلْمُطَفِّفِينَ﴾</span> [المطففين: 1]", "<span class='ayah-in'>﴿إِنَّ بَطْشَ رَبِّكَ لَشَدِيدٌ﴾</span> [البروج: 12]", "<span class='ayah-in'>﴿ادْعُ إِلَىٰ سَبِيلِ رَبِّكَ بِالْحِكْمَةِ﴾</span> [النحل: 125]"], "a": 0, "ex": "الآية تبيّن أن الله ينفع الصادقين بصدقهم ويدخلهم جنات تجري من تحتها الأنهار."}];
+var __prev=-1,__cnt=[0,0,0,0,0,0];
+function __shuf(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+function mixMcq(it){const n=it.o.length,P=/(مما سبق|ما سبق|كلاهما|جميع ما|لا شيء)/,idx=[...Array(n).keys()],pin=idx.filter(i=>P.test(it.o[i])),free=idx.filter(i=>!P.test(it.o[i])),o=it.o.slice(),a0=it.a;let res;
+ if(pin.indexOf(a0)>=0||free.length<3){res=__shuf(free.slice()).concat(pin);}
+ else{const oth=__shuf(free.filter(i=>i!==a0));let c=[...Array(free.length).keys()].filter(p=>p!==__prev);const mn=Math.min(...c.map(p=>__cnt[p]));c=c.filter(p=>__cnt[p]===mn);const t=c[Math.floor(Math.random()*c.length)];oth.splice(t,0,a0);res=oth.concat(pin);__cnt[t]++;}
+ it.o=res.map(k=>o[k]);it.a=res.indexOf(a0);__prev=it.a;}
+Q.forEach(it=>{mixMcq(it);it.pick=null;});
+const mk=m=>m===2?'درجتان':m+' درجات';
+const ICON={"آداب دخول المنزل والخروج منه": "🏠", "سورة البروج": "🔥", "من أحكام التجويد": "🎙️", "المؤمن القوي": "💪", "بدء الدعوة إلى الإسلام": "🕋", "أم المؤمنين زينب بنت خزيمة رضي الله عنها": "🤲", "الإيمان بالكتب السماوية": "📚", "سورة الطارق": "🌟", "التثبت من الأخبار": "🔎"};
+const LES=[];Q.forEach(it=>{let g=LES.find(x=>x.t===it.les);if(!g){g={t:it.les,u:'',items:[]};LES.push(g);}g.items.push(Q.indexOf(it));});
+let lesson=0,cur=0,showKey=false;
+const MAPS={"آداب دخول المنزل والخروج منه": {"root": "آداب دخول\nالمنزل والخروج", "sub": "دعاءان وسلام", "cards": [{"t": "عند الدخول", "ic": "🏠", "rows": [["**الدعاء**", "بسم الله ولجنا، وبسم الله خرجنا، وعلى ربنا توكلنا"], ["**السلام**", "على أهل البيت"], ["**بيت الغير**", "الاستئذان وطرق الباب"]]}, {"t": "عند الخروج", "ic": "🚪", "rows": [["**الدعاء**", "بسم الله، توكلت على الله، ولا حول ولا قوة إلا بالله"], ["**الاستئذان**", "أخبر والديّ إلى أين أذهب"]]}, {"t": "داخل البيت", "ic": "🤝", "rows": [["**احترام الكبار**", "أتحدث مع إخوتي بأدب"], ["**الهدوء**", "أخفض صوتي ولا أزعج أحدًا"], ["**المساعدة**", "أعين أسرتي وأطيع والديّ"]]}, {"t": "معاني الكلمات", "ic": "📘", "rows": [["**ولجنا**", "دخلنا"], ["**توكلنا**", "اعتمدنا على الله"], ["**لا حول ولا قوة إلا بالله**", "لا قدرة إلا بعونه"]]}], "warn": {"t": "أي دعاء متى؟", "a": ["بسم الله ولجنا…", "عند الدخول"], "b": ["بسم الله توكلت على الله…", "عند الخروج"]}, "key": "دخول (ولجنا) · خروج (توكلت) مع السلام والاستئذان"}, "سورة البروج": {"root": "سورة\nالبروج", "sub": "أصحاب الأخدود", "cards": [{"t": "معاني المفردات", "ic": "📖", "rows": [["**الأخدود**", "الشق العظيم في الأرض"], ["**الوقود**", "ما يشعل به النار"], ["**نقموا**", "كرهوا وأنكروا"], ["**فتنوا**", "عذبوا وأحرقوا المؤمنين"], ["**الحريق**", "النار المحرقة"]]}, {"t": "القصة", "ic": "🔥", "rows": [["**الظالمون**", "أحرقوا المؤمنين في الأخدود"], ["**السبب**", "إيمانهم بالله العزيز الحميد"], ["**المؤمنون**", "ثبتوا على إيمانهم"]]}, {"t": "الجزاء", "ic": "⚖️", "rows": [["**للظالمين**", "عذاب جهنم وعذاب الحريق"], ["**للمؤمنين**", "جنات تجري من تحتها الأنهار"], ["**الفوز الكبير**", "الجنة ورضوان الله"]]}, {"t": "بطش الله", "ic": "⚡", "rows": [["**﴿إِنَّ بَطْشَ رَبِّكَ لَشَدِيدٌ﴾**", "أخذ الله وعقابه للظالمين شديد"]]}], "warn": {"t": "جزاء من؟", "a": ["فتنوا المؤمنين", "عذاب جهنم والحريق"], "b": ["آمنوا وعملوا الصالحات", "جنات والفوز الكبير"]}, "key": "الثبات على الإيمان طريق الفوز، وبطش الله بالظالمين شديد"}, "من أحكام التجويد": {"root": "من أحكام\nالتجويد", "sub": "اللام وأحكامها", "cards": [{"t": "اللام القمرية", "ic": "🌙", "rows": [["**تُنطق**", "ويظهر لفظها"], ["**حروفها**", "ابغ حجك وخف عقيمه"], ["**أمثلة**", "القمر · الكتاب · الحمد · الجنة"]]}, {"t": "اللام الشمسية", "ic": "☀️", "rows": [["**لا تُنطق**", "وتُدغم في الحرف بعدها"], ["**حروفها**", "ت ث د ذ ر ز س ش ص ض ط ظ ل ن"], ["**أمثلة**", "الشمس · الرحمن · النار · الصمد"]]}, {"t": "لفظ الجلالة", "ic": "✨", "rows": [["**التفخيم**", "بعد فتح أو ضم أو عند الابتداء: الله الصمد"], ["**الترقيق**", "بعد كسر: بسم الله · الحمد لله"]]}, {"t": "طبّق", "ic": "🎯", "rows": [["**«الشَّمْس»**", "شمسية: الشين حرف شمسي"], ["**«الْقَمَر»**", "قمرية: القاف حرف قمري"], ["**«بِسْمِ اللَّهِ»**", "ترقيق لسبقه بكسر"]]}], "warn": {"t": "قمرية أم شمسية؟", "a": ["بعدها حرف من «ابغ حجك…»", "قمرية: تُنطق"], "b": ["بعدها حرف شمسي", "شمسية: لا تُنطق"]}, "key": "اللام تُنطق مع القمرية وتُدغم مع الشمسية، ولفظ الجلالة يتبع ما قبله"}, "المؤمن القوي": {"root": "المؤمن\nالقوي", "sub": "حديث رواه مسلم", "cards": [{"t": "من هو المؤمن القوي؟", "ic": "💪", "rows": [["**القوة**", "في الإيمان والعلم والعمل والخلق والبدن"], ["**أحب إلى الله**", "من الضعيف، وفي كلٍّ خير"]]}, {"t": "ماذا أفعل؟", "ic": "✅", "rows": [["**احرص**", "على ما ينفعك"], ["**استعن بالله**", "ولا تعجز"], ["**توكل**", "وخذ بالأسباب"]]}, {"t": "عند المصيبة", "ic": "🤲", "rows": [["**لا تقل**", "لو أني فعلت لكان كذا"], ["**قل**", "قدّر الله وما شاء فعل"], ["**لماذا؟**", "لأن «لو» تفتح عمل الشيطان"]]}, {"t": "الصلة بالله", "ic": "🕌", "rows": [["**الصلاة والدعاء**", "تزيد قوتي وثباتي"], ["**الآية**", "﴿وَاسْتَعِينُوا بِالصَّبْرِ وَالصَّلَاةِ﴾"]]}], "warn": {"t": "قوي أم ضعيف؟", "a": ["يتوكل ويرضى ويعمل", "المؤمن القوي"], "b": ["يتحسر ويعترض ويستسلم", "المؤمن الضعيف"]}, "key": "المؤمن القوي يحرص ويستعين بالله ويرضى بقدره وينفع الناس"}, "بدء الدعوة إلى الإسلام": {"root": "بدء الدعوة\nإلى الإسلام", "sub": "بالحكمة والموعظة الحسنة", "cards": [{"t": "أسلوب الدعوة", "ic": "🕊️", "rows": [["**الحكمة**", "الحجة ووضع الأمور في مواضعها"], ["**الموعظة الحسنة**", "النصح باللين والرفق"], ["**الآية**", "النحل: 125"]]}, {"t": "المسلمون الأوائل", "ic": "🌱", "rows": [["**خديجة**", "أول من آمن من النساء"], ["**أبو بكر**", "أول من أسلم من الرجال الأحرار"], ["**علي**", "أول من أسلم من الفتية"], ["**زيد بن حارثة**", "من الأوائل"]]}, {"t": "أذى قريش", "ic": "🛡️", "rows": [["**أبو طالب**", "تعهد بحماية الرسول ﷺ"], ["**قريش**", "آذوا الرسول ﷺ وأصحابه"]]}, {"t": "موقف الصحابة", "ic": "🤝", "rows": [["**آمنوا**", "وصدّقوا الرسول ﷺ"], ["**صبروا**", "على الأذى"], ["**ثبتوا**", "ونصروا الدعوة"]]}], "warn": {"t": "من هو؟", "a": ["أول من أسلم من الفتية", "علي رضي الله عنه"], "b": ["حمى الرسول ﷺ من قريش", "أبو طالب"]}, "key": "الدعوة بالحكمة واللين، والصحابة صبروا وثبتوا"}, "أم المؤمنين زينب بنت خزيمة رضي الله عنها": {"root": "زينب بنت\nخزيمة", "sub": "أم المساكين", "cards": [{"t": "من هي؟", "ic": "🌿", "rows": [["**اسمها**", "زينب بنت خزيمة الهلالية"], ["**مكانتها**", "أم من أمهات المؤمنين"]]}, {"t": "لقبها", "ic": "🏷️", "rows": [["**أم المساكين**", "لكرمها وإطعامها المساكين"]]}, {"t": "وفاتها", "ic": "🕌", "rows": [["**المكان**", "المدينة المنورة"], ["**الزمن**", "في حياة النبي ﷺ"]]}, {"t": "دروس من سيرتها", "ic": "💡", "rows": [["**الكرم**", "وإطعام المحتاجين"], ["**الإحسان**", "ورعاية الفقراء"], ["**حسن الخلق**", "يرفع قدر صاحبه"]]}], "warn": {"t": "لقب من؟", "a": ["أم المساكين", "زينب بنت خزيمة"], "b": ["الصديقة", "عائشة رضي الله عنها"]}, "key": "زينب بنت خزيمة أم المساكين: كرم وإحسان ورعاية للفقراء"}, "الإيمان بالكتب السماوية": {"root": "الإيمان بالكتب\nالسماوية", "sub": "ركن من أركان الإيمان", "cards": [{"t": "الكتب وعلى من أنزلت", "ic": "📚", "rows": [["**صحف إبراهيم**", "إبراهيم عليه السلام"], ["**التوراة**", "موسى عليه السلام"], ["**الزبور**", "داود عليه السلام"], ["**الإنجيل**", "عيسى عليه السلام"], ["**القرآن**", "محمد ﷺ"]]}, {"t": "الترتيب", "ic": "🔢", "rows": [["**الأول**", "صحف إبراهيم"], ["**الأخير**", "القرآن الكريم"], ["**خاتمها**", "القرآن آخر الكتب نزولًا"]]}, {"t": "القرآن والكتب السابقة", "ic": "⚖️", "rows": [["**القرآن**", "للناس كافة ومحفوظ من التحريف"], ["**الكتب السابقة**", "لأقوام معينين وتعرضت للتغيير"]]}, {"t": "تيسير القرآن", "ic": "🌟", "rows": [["**الآية**", "﴿وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ﴾"], ["**المعنى**", "سهّل الله تلاوته وحفظه"]]}], "warn": {"t": "لمن نزل؟", "a": ["الإنجيل", "عيسى عليه السلام"], "b": ["التوراة", "موسى عليه السلام"]}, "key": "القرآن آخر الكتب وللناس كافة ومحفوظ، وقد يسّر الله تلاوته وحفظه"}, "سورة الطارق": {"root": "سورة\nالطارق", "sub": "قدرة الله", "cards": [{"t": "معاني المفردات", "ic": "📖", "rows": [["**الطارق**", "النجم الذي يظهر ليلًا"], ["**الثاقب**", "المضيء"], ["**دافق**", "مندفق"], ["**السرائر**", "ما في القلوب"], ["**الرجع**", "المطر"], ["**الصدع**", "تشقق الأرض بالنبات"], ["**فصل**", "فاصل بين الحق والباطل"], ["**الهزل**", "اللعب"]]}, {"t": "خلق الإنسان", "ic": "🧬", "rows": [["**ممّ خُلق؟**", "من ماء مندفق"], ["**القدرة**", "الله قادر على إعادته بعد الموت"]]}, {"t": "يوم القيامة", "ic": "⏳", "rows": [["**تُبلى السرائر**", "تُكشف الأسرار"], ["**لا قوة ولا ناصر**", "لا يدفع الإنسان عن نفسه شيئًا"]]}, {"t": "القرآن والكيد", "ic": "📜", "rows": [["**قول فصل**", "وليس بالهزل"], ["**يكيدون**", "يمكرون، والله يدبّر أمره"], ["**أمهلهم رويدًا**", "أمهلهم قليلًا"]]}], "warn": {"t": "ماذا تعني؟", "a": ["ذات الرجع", "المطر"], "b": ["ذات الصدع", "تشقق الأرض بالنبات"]}, "key": "الله الذي خلق الإنسان قادر على بعثه، والقرآن قول فصل"}, "التثبت من الأخبار": {"root": "التثبت من\nالأخبار", "sub": "الصدق طريق الجنة", "cards": [{"t": "الحديث", "ic": "📜", "rows": [["**«كفى بالمرء كذبًا…»**", "أن يحدّث بكل ما سمع"], ["**رواه**", "مسلم"], ["**المعنى**", "من نقل كل شيء دون تثبّت وقع في الكذب"]]}, {"t": "أتثبّت", "ic": "🔎", "rows": [["**أسأل**", "من قال الخبر؟ وهل هو صادق؟"], ["**أتأكد**", "من المصدر والصحة"], ["**الآية**", "﴿فَتَبَيَّنُوا﴾ [الحجرات: 6]"]]}, {"t": "خطر الإشاعات", "ic": "⚠️", "rows": [["**تؤذي الناس**", "وتنشر الفتنة"], ["**تُوقع**", "في الظلم والندم"]]}, {"t": "الصدق", "ic": "💎", "rows": [["**الآية**", "المائدة: 119"], ["**الأثر**", "يهدي إلى البر ويدخل الجنة"]]}], "warn": {"t": "ماذا أفعل؟", "a": ["أتأكد قبل النقل", "أتثبّت"], "b": ["أنقل كل ما أسمع", "أقع في الكذب"]}, "key": "أتثبّت قبل النقل، وأصدق ليهديني الصدق إلى الجنة"}};
+const AR=['١','٢','٣','٤','٥','٦'];
+const rich=s=>s.replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>');
+function mmCard(c,n,side){return '<section class="mm-card k'+(n%5+1)+'" data-side="'+side+'"><h4><span class="mm-n">'+AR[n]+'</span>'+c.t+'<span class="mm-ic">'+c.ic+'</span></h4><div class="mm-body">'+c.rows.map(r=>'<div class="mm-row"><div class="mm-l"><span>'+rich(r[0])+'</span>'+(r[2]?'<span class="mm-m">'+r[2]+'</span>':'')+(r[3]?'<button type="button" class="mm-i" aria-label="التعريف">؟</button>':'')+'</div>'+(r[1]?'<span class="mm-e">'+r[1]+'</span>':'')+(r[3]?'<div class="mm-d">'+r[3]+'</div>':'')+'</div>').join('')+'</div></section>';}
+const ROOT='<svg viewBox="0 0 230 230" aria-hidden="true"><defs><radialGradient id="rg" cx="40%" cy="30%"><stop offset="0" stop-color="#17908a"/><stop offset="1" stop-color="#063534"/></radialGradient><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8dc8e"/><stop offset=".5" stop-color="#c08a1e"/><stop offset="1" stop-color="#f3cf74"/></linearGradient></defs><g transform="translate(115 115)"><rect x="-86" y="-86" width="172" height="172" rx="14" fill="url(#rg)" stroke="url(#gg)" stroke-width="5"/><rect x="-86" y="-86" width="172" height="172" rx="14" transform="rotate(45)" fill="url(#rg)" stroke="url(#gg)" stroke-width="5"/><circle r="76" fill="url(#rg)" stroke="url(#gg)" stroke-width="2"/><circle r="70" fill="none" stroke="rgba(248,220,142,.45)" stroke-dasharray="2 5"/></g></svg>';
+function drawMap(){const g=LES[lesson],m=MAPS[g.t];const box=document.getElementById('mapBox');if(!m){box.innerHTML='';return;}
+ const cs=m.cards,rest=cs.slice(2),pairs=[];for(let i=0;i+1<rest.length;i+=2)pairs.push([rest[i],rest[i+1]]);const odd=rest.length%2?rest[rest.length-1]:null;
+ const W='<div class="mm-warn"><h5>⚠️ '+m.warn.t+'</h5><div class="mm-two"><div><b>'+m.warn.a[0]+'</b>'+m.warn.a[1]+'</div><div><b>'+m.warn.b[0]+'</b>'+m.warn.b[1]+'</div></div></div>';
+ let h='<div class="mm" id="mm"><svg class="mm-links" id="mmLinks" width="100%" height="100%"></svg><div class="mm-ttl"><small>مراجعة الامتحان · الدرس '+(lesson+1)+'</small><b>'+(ICON[g.t]||'')+' '+g.t+'</b></div><div class="mm-grid">';
+ h+=mmCard(cs[0],0,'r')+'<div class="mm-ctr mm-ctr1"><div class="mm-root" id="mmRoot">'+ROOT+'<div class="mm-rt"><b>'+m.root.replace(/\n/g,'<br>')+'</b><span>'+m.sub+'</span></div></div></div>'+(cs[1]?mmCard(cs[1],1,'l'):'<div></div>');
+ if(pairs.length)pairs.forEach((p,i)=>{h+=mmCard(p[0],cs.indexOf(p[0]),'r')+'<div class="mm-ctr">'+(i===0?W+(odd?mmCard(odd,cs.indexOf(odd),'c'):''):'')+'</div>'+mmCard(p[1],cs.indexOf(p[1]),'l');});
+ else h+='<div></div><div class="mm-ctr">'+W+(odd?mmCard(odd,cs.indexOf(odd),'c'):'')+'</div><div></div>';
+ h+='</div><div class="mm-key">🔑 <em>الخلاصة:</em> '+m.key+'</div></div>';
+ box.innerHTML=h;box.querySelectorAll('.mm-i').forEach(b=>b.onclick=()=>{b.closest('.mm-row').classList.toggle('open');links();});
+ requestAnimationFrame(links);}
+function links(){const mm=document.getElementById('mm');if(!mm)return;const svg=document.getElementById('mmLinks');
+ if(getComputedStyle(mm.querySelector('.mm-grid')).gridTemplateColumns.split(' ').length<3){svg.innerHTML='';return;}
+ const R=mm.getBoundingClientRect(),rr=document.getElementById('mmRoot').getBoundingClientRect(),cx=rr.left+rr.width/2-R.left,cy=rr.top+rr.height/2-R.top;let d='<defs>',o='';
+ mm.querySelectorAll('.mm-card').forEach((c,i)=>{const b=c.getBoundingClientRect(),col=getComputedStyle(c).getPropertyValue('--c').trim(),sd=c.dataset.side;
+  if(sd==='c'){const x=b.left+b.width/2-R.left,y=b.top-R.top;o+='<path d="M'+(cx-8)+' '+(cy+92)+' L'+(cx+8)+' '+(cy+92)+' L'+(x+2)+' '+y+' L'+(x-2)+' '+y+'Z" fill="'+col+'" opacity=".8"/>';return;}
+  const r=sd==='r',x=(r?b.left:b.right)-R.left,y=b.top-R.top+22,sx=cx+(r?88:-88),sy=cy+(y-cy)*.18,mx=(sx+x)/2;
+  d+='<linearGradient id="mg'+i+'" x1="'+sx+'" y1="0" x2="'+x+'" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#c08a1e"/><stop offset="1" stop-color="'+col+'"/></linearGradient>';
+  o+='<path d="M'+sx+' '+(sy-9)+' C'+mx+' '+(sy-9)+', '+mx+' '+(y-2)+', '+x+' '+(y-2)+' L'+x+' '+(y+2)+' C'+mx+' '+(y+2)+', '+mx+' '+(sy+9)+', '+sx+' '+(sy+9)+'Z" fill="url(#mg'+i+')" opacity=".9"/><circle cx="'+x+'" cy="'+y+'" r="6" fill="#fff" stroke="'+col+'" stroke-width="3"/>';});
+ svg.innerHTML=d+'</defs>'+o;}
+addEventListener('resize',()=>requestAnimationFrame(links));
+
+function drawLessons(){const el=document.getElementById('lessons');el.innerHTML=LES.map((g,i)=>{const done=g.items.every(k=>Q[k].pick!=null);const nums=g.items.map(k=>Q[k].n);return '<button type="button" aria-pressed="'+(i===lesson)+'" class="'+(done?'done':'')+'" title="'+g.t+'"><i aria-hidden="true">'+(ICON[g.t]||'📘')+'</i><b>'+g.t.replace(/ –.*$/,'').replace(' وضوابطه في الإسلام','')+'</b><small>البنود '+nums[0]+(nums.length>1?'–'+nums[nums.length-1]:'')+' · '+g.items.reduce((a,k)=>a+Q[k].m,0)+' د</small></button>';}).join('');
+ [...el.children].forEach((b,i)=>b.onclick=()=>{lesson=i;cur=LES[i].items[0];draw();if(typeof view!=='undefined'&&view==='review')drawMap();});
+ const act=el.children[lesson];if(act){const a=act.getBoundingClientRect(),bb=el.getBoundingClientRect();el.scrollBy({left:(a.left+a.width/2)-(bb.left+bb.width/2),behavior:'smooth'});}
+ const g=LES[lesson];const ok=g.items.filter(k=>Q[k].pick===Q[k].a).length,an=g.items.filter(k=>Q[k].pick!=null).length;
+ document.getElementById('lessonhead').innerHTML='الدرس '+(lesson+1)+': '+g.t+'<span>'+an+' / '+g.items.length+' مُجاب · الصحيح '+ok+'</span>';}
+const nav=document.getElementById('nav'),card=document.getElementById('card');
+function drawNav(){const ids=LES[lesson].items;nav.innerHTML=ids.map(i=>Q[i]).map((it,x)=>{const i=ids[x];return '<button type="button" class="'+(i===cur?'cur ':'')+(it.pick==null?'':(it.pick===it.a?'ok':'no'))+'" aria-label="السؤال '+it.n+'">'+it.n+'</button>';}).join('');[...nav.children].forEach((b,x)=>b.onclick=()=>{cur=ids[x];draw();const c=document.getElementById('card');if(c){let t=c.getBoundingClientRect().top,H=innerHeight;try{const fe=window.frameElement;if(fe){t+=fe.getBoundingClientRect().top;H=window.top.innerHeight;}}catch(e){}if(t<0||t>H*0.6)c.scrollIntoView({block:'start',behavior:'smooth'});}});}
+function cardHTML(it,live){let h='<div class="ctop"><div class="meta"><b>'+it.n+'</b><span>'+it.les+'</span><span>'+it.out+'</span></div><span style="display:flex;align-items:center"><span class="mk">'+mk(it.m)+'</span>'+(live?'<button type="button" class="qkey" aria-pressed="'+(!!it.show)+'" title="نموذج الإجابة" aria-label="إظهار إجابة هذا السؤال">🔑</button>':'')+'</span></div>';
+ h+='<div class="qtext">'+it.q+'</div><p class="ask">اختر الإجابة الصحيحة:</p><div class="opts">';
+ it.o.forEach((t,j)=>{let c='';if((it.pick!=null||it.show)&&live){if(j===it.a)c=' right';else if(j===it.pick)c=' wrong';}h+='<button type="button" class="opt'+c+'" data-j="'+j+'"'+(it.pick!=null&&live?' disabled':'')+'><span class="l">'+L[j]+'</span><span>'+t+'</span></button>';});
+ h+='</div>';return h;}
+function draw(){const it=Q[cur];let h=cardHTML(it,true);
+ h+='<div class="fb'+(it.pick!=null||it.show?' on':'')+'">'+(it.pick==null?'🔑 <b>الإجابة الصحيحة: '+L[it.a]+'.</b> ':it.pick===it.a?'✅ <b>إجابة صحيحة.</b> ':'❌ <b>الإجابة الصحيحة: '+L[it.a]+'.</b> ')+it.ex+'</div>';
+ h+='<div class="ctl"><button class="btn" id="prev" '+(cur===0?'disabled':'')+'>→ السابق</button><span style="align-self:center;font-weight:700">سؤال '+(cur+1)+' من '+Q.length+'</span>'+(cur<Q.length-1?'<button class="btn pri" id="next">التالي ←</button>':'<button class="btn pri" id="finish">إنهاء وعرض الدرجة</button>')+'</div>';
+ card.innerHTML=h;
+ card.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{if(it.pick!=null||it.show)return;it.pick=+b.dataset.j;draw();});
+ const qk=card.querySelector('.qkey');if(qk)qk.onclick=()=>{it.show=!it.show;draw();};
+ const p=document.getElementById('prev');if(p)p.onclick=()=>{cur--;lesson=LES.findIndex(g=>g.items.includes(cur));draw();};
+ const n=document.getElementById('next');if(n)n.onclick=()=>{cur++;lesson=LES.findIndex(g=>g.items.includes(cur));draw();};
+ const f=document.getElementById('finish');if(f)f.onclick=finish;
+ drawNav();drawLessons();}
+function finish(){const s=Q.reduce((a,it)=>a+(it.pick===it.a?it.m:0),0),ans=Q.filter(it=>it.pick!=null).length;
+ document.getElementById('score').textContent=s+' / 100';document.getElementById('scoreNote').textContent='أجبت عن '+ans+' من 27 بندًا، والصحيح منها '+Q.filter(it=>it.pick===it.a).length+'.';
+ document.getElementById('result').classList.add('on');document.getElementById('result').scrollIntoView({behavior:'smooth'});}
+document.getElementById('again').onclick=()=>{Q.forEach(it=>{it.pick=null;it.show=false;});cur=0;lesson=0;document.getElementById('result').classList.remove('on');draw();scrollTo({top:0,behavior:'smooth'});};
+document.getElementById('keyBody').innerHTML=Q.map(it=>'<tr><td>'+it.n+'</td><td>'+it.les+'<br><small>'+it.out+'</small></td><td>'+L[it.a]+'</td><td>'+it.o[it.a]+'<br><small>'+it.ex+'</small></td><td>'+it.m+'</td></tr>').join('');
+document.getElementById('all').innerHTML=Q.map(it=>'<article class="card">'+cardHTML(it,false)+'</article>').join('');
+const tabs=[...document.querySelectorAll('.tabsbar button')];
+let view='quiz';function tab(t){if(t==='print'){document.body.classList.remove('print-map');window.print();return;}view=t;tabs.forEach(b=>b.setAttribute('aria-selected',b.dataset.t===t));document.getElementById('quizView').hidden=t!=='quiz';document.getElementById('keyView').hidden=t!=='key';document.getElementById('reviewView').hidden=t!=='review';if(t==='review')drawMap();}
+tabs.forEach(b=>b.onclick=()=>tab(b.dataset.t));
+const kf=document.getElementById('keyfab');kf.onclick=()=>{const on=document.getElementById('keyView').hidden;tab(on?'key':'quiz');document.getElementById('keyfabT').textContent=on?'العودة إلى الحل':'نموذج الإجابة';scrollTo({top:0,behavior:'smooth'});};
+document.getElementById('toKey').onclick=()=>{tab('key');scrollTo({top:0,behavior:'smooth'});};
+document.getElementById('goSolve').onclick=()=>{tab('quiz');document.getElementById('quizView').scrollIntoView({behavior:'smooth'});};
+document.getElementById('printMap').onclick=()=>{document.body.classList.add('print-map');document.querySelectorAll('.mm-row').forEach(r=>r.classList.add('open'));setTimeout(()=>{window.print();document.body.classList.remove('print-map');},300);};
+draw();
+</script></body></html>
