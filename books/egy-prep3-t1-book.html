@@ -470,10 +470,8 @@ function lessonHTML(){
  <textarea placeholder="اكتب نصّك هنا..."></textarea></div>`;
  /* النص */
  P.text=`<h3>📖 نصّ القراءة: أغلى من الذهب</h3>
- <div class="tsub"><button class="on" onclick="tsw(0,this)">📖 قراءة النص</button><button onclick="tsw(1,this)">🔤 معاني كلمات النص</button></div>
  <div class="tsp on"><div class="fs"><button onclick="fz(1)">أ+</button><button onclick="fz(-1)">أ−</button><span class="pill">اضغط على الكلمة الحمراء لمعرفة معناها</span></div>
- <div class="box text" id="txt"><img class="inimg" src="${IMG}judo-q.jpg" alt="رشوان في نزال الجودو">${TXT.map(p=>`<p>${wrapW(p)}</p>`).join('')}</div></div>
- <div class="tsp"><h3 style="font-size:1.35rem">🔤 معاني كلمات النص</h3><table><tr><th>الكلمة</th><th>معناها</th></tr>${GWK.map(k=>`<tr><td class="k">${k}</td><td>${GW[k].join(" · ")}</td></tr>`).join('')}</table></div>`;
+ <div class="box text" id="txt"><img class="inimg" src="${IMG}judo-q.jpg" alt="رشوان في نزال الجودو">${TXT.map(p=>`<p>${wrapW(p)}</p>`).join('')}</div></div>`;
  /* المفردات */
  P.vocab=`<h3>🔍 كلماتي الجديدة</h3>
  <div class="tsub"><button class="on" onclick="tsw(0,this)">🔍 بطاقات الكلمات</button><button onclick="tsw(1,this)">🧩 قاموسي اللغوي</button><button onclick="tsw(2,this)">📋 أضع في جملة</button></div>
