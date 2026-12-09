@@ -463,13 +463,13 @@ function openL(id,tab){
  let pop=document.getElementById('pop');if(!pop){pop=document.createElement('div');pop.id='pop';document.body.appendChild(pop)}
  const hide=()=>{pop.style.display='none';app.querySelectorAll('.gw.on').forEach(x=>x.classList.remove('on'))};
  document.onclick=e=>{if(!e.target.closest('.gw')&&!e.target.closest('#pop'))hide()};
- app.querySelectorAll('.gw[data-k]').forEach(w=>w.onclick=()=>{const k=w.dataset.k;if(!GW[k])return;const was=w.classList.contains('on');hide();if(was)return;w.classList.add('on');
+ app.onclick=e=>{const w=e.target.closest('.gw[data-k]');if(!w)return;const k=w.dataset.k;if(!GW[k])return;const was=w.classList.contains('on');hide();if(was)return;w.classList.add('on');
   pop.innerHTML='<b>'+k+':</b> '+GW[k].join('<br>');pop.style.display='block';
   const r=w.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight,vw=document.documentElement.clientWidth;
   let l=r.left+r.width/2-pw/2;l=Math.max(6,Math.min(vw-pw-6,l));
   let t=r.top-ph-12,dn=false;if(t<64){t=r.bottom+12;dn=true}
   pop.classList.toggle('dn',dn);pop.style.setProperty('--ax',(r.left+r.width/2-l)+'px');
-  pop.style.left=(l+scrollX)+'px';pop.style.top=(t+scrollY)+'px';});
+  pop.style.left=(l+scrollX)+'px';pop.style.top=(t+scrollY)+'px';};
  app.querySelectorAll('.fc button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;b.classList.toggle('f');b.querySelector('.m').innerHTML=b.classList.contains('f')?GW[k].join('<br>'):'اضغط لمعرفة المعنى'});
  app.querySelectorAll('.qgroup').forEach(g=>{const L=g.dataset.labels.split(','),qs=[...g.children].filter(x=>x.classList.contains('q'));const nav=document.createElement('div');nav.className='qnav';
   const show=i=>{qs.forEach((q,k)=>q.style.display=k===i?'':'none');[...nav.children].forEach((b,k)=>b.classList.toggle('on',k===i))};
