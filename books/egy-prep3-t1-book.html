@@ -289,6 +289,7 @@ textarea{width:100%;min-height:120px;border-radius:14px;border:2px solid var(--s
 @keyframes exPulse{50%{color:#fff;border-color:#fff}}
 @keyframes exFloat{50%{transform:translateY(-7px) scale(1.08)}}
 @keyframes exBar{to{width:100%}}
+.vs{display:grid;grid-template-columns:1fr 1.6em 1fr;align-items:baseline;gap:.4em;max-width:960px;margin:.35em auto;text-align:center}.vs>span{display:block}.vs>i{font-style:normal;opacity:.55;text-align:center}.vsw{text-align:center}@media(max-width:520px){.vs{grid-template-columns:1fr;gap:0}.vs>i{display:none}}
 </style>
 </head>
 <body>
@@ -483,6 +484,9 @@ function openL(id,tab){
  if(tab){const tb=app.querySelector('#nav button[data-t="'+tab+'"]');if(tb)tb.click()}
 }
 home();
+
+(function(){const fx=()=>{document.querySelectorAll('p,.box.text').forEach(el=>{if(el.dataset.vs||el.querySelector('p,div')||el.innerHTML.indexOf('∴')<0)return;el.dataset.vs=1;el.classList.add('vsw');el.innerHTML=el.innerHTML.split(/<br\s*\/?>/i).map(l=>{const a=l.split('∴');if(a.length!==2)return l;return '<div class="vs"><span>'+a[0].trim()+'</span><i>∴</i><span>'+a[1].trim()+'</span></div>'}).join('')})};
+new MutationObserver(fx).observe(document.body,{childList:true,subtree:true});fx()})();
 </script>
 </body>
 </html>
