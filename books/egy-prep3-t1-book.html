@@ -485,8 +485,23 @@ function openL(id,tab){
 }
 home();
 
-(function(){const fx=()=>{document.querySelectorAll('p,.box.text').forEach(el=>{if(el.dataset.vs||el.querySelector('p,div')||el.innerHTML.indexOf('∴')<0)return;el.dataset.vs=1;el.classList.add('vsw');el.innerHTML=el.innerHTML.split(/<br\s*\/?>/i).map(l=>{const a=l.split('∴');if(a.length!==2)return l;return '<div class="vs"><span>'+a[0].trim()+'</span><i>∴</i><span>'+a[1].trim()+'</span></div>'}).join('')})};
-new MutationObserver(fx).observe(document.body,{childList:true,subtree:true});fx()})();
+(function(){
+const SKIP='ادذرزوءأإآؤةىئ';const isL=c=>/[ء-ي]/.test(c);const isD=c=>/[ً-ٰٟ]/.test(c);
+function cands(seg){const r=[];for(let a=0;a<seg.length;a++){const c=seg[a];if(!isL(c)||SKIP.indexOf(c)>=0)continue;let k=a+1;while(k<seg.length&&isD(seg[k]))k++;const nx=seg[k];if(!nx||!isL(nx))continue;if(c==='ل'&&'اأإآ'.indexOf(nx)>=0)continue;r.push(k)}const m=seg.length/2;return r.sort((x,y)=>Math.abs(x-m)-Math.abs(y-m))}
+function render(u){u.nd.nodeValue=u.parts.map(w=>{if(!w.n)return w.t;const pos=w.c.slice(0,w.n).sort((x,y)=>y-x);let t=w.t;pos.forEach(k=>{t=t.slice(0,k)+'ـ'+t.slice(k)});return t}).join(' ')}
+function fit(sp){const w=sp.clientWidth;if(!w||sp.dataset.fw==w)return;if(sp.dataset.o)sp.innerHTML=sp.dataset.o;else sp.dataset.o=sp.innerHTML;sp.dataset.fw=w;
+ const vi=document.createElement('span');vi.style.cssText='display:inline-block;white-space:nowrap';while(sp.firstChild)vi.appendChild(sp.firstChild);sp.appendChild(vi);
+ const nat=()=>vi.getBoundingClientRect().width;let cur=nat();if(cur>=w-1){vi.style.whiteSpace='normal';return}
+ const tw=document.createTreeWalker(vi,NodeFilter.SHOW_TEXT);let n;const us=[];
+ while(n=tw.nextNode()){const parts=n.nodeValue.split(' ').map(t=>({t,c:cands(t),n:0}));us.push({nd:n,parts})}
+ const ws=[];us.forEach(u=>u.parts.forEach(pt=>{if(pt.c.length)ws.push({u,pt,done:false})}));
+ let guard=0;
+ for(let round=0;round<3&&cur<w-1;round++){for(const x of ws){if(cur>=w-1)break;if(x.done||x.pt.n>=x.pt.c.length)continue;x.pt.n++;render(x.u);const nw=nat();if(nw>w){x.pt.n--;render(x.u);x.done=true}else cur=nw}}
+ const sps=vi.textContent.split(' ').length-1;const rem=w-nat();if(rem>0&&sps>0)vi.style.wordSpacing=Math.min(rem/sps,14)+'px';}
+const fx=()=>{document.querySelectorAll('p,.box.text').forEach(el=>{if(el.dataset.vs||el.querySelector('p,div')||el.innerHTML.indexOf('∴')<0)return;el.dataset.vs=1;el.classList.add('vsw');el.innerHTML=el.innerHTML.split(/<br\s*\/?>/i).map(l=>{const a=l.split('∴');if(a.length!==2)return l;return '<div class="vs"><span>'+a[0].trim()+'</span><i>∴</i><span>'+a[1].trim()+'</span></div>'}).join('')});
+ const run=()=>document.querySelectorAll('.vs>span').forEach(fit);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(run);run()};
+let tm;const deb=()=>{clearTimeout(tm);tm=setTimeout(fx,120)};
+new MutationObserver(deb).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','style']});window.addEventListener('resize',deb);fx()})();
 </script>
 </body>
 </html>
