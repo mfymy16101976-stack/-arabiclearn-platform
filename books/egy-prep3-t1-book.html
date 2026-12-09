@@ -47,7 +47,7 @@ button{font-family:inherit;cursor:pointer}
 .text p{font:700 clamp(1.4rem,2.6vw,1.75rem)/2.15 Amiri,"Noto Naskh Arabic",serif;color:#0b2540;margin:0 0 12px;text-align:justify}
 .gw{color:#b3402a;border-bottom:2px dotted #b3402a;cursor:pointer;font-weight:700}
 .gw.on{background:#ffe9a8;border-radius:6px}
-#pop{position:absolute;z-index:50;display:none;max-width:min(320px,86vw);padding:8px 14px;border-radius:14px;background:#073439;border:2px solid var(--gold);color:#fff;font:700 1.15rem/1.7 "Noto Naskh Arabic",serif;box-shadow:0 8px 20px rgba(0,0,0,.45);text-align:right}#pop b{color:var(--gold2)}#pop::after{content:"";position:absolute;left:var(--ax,50%);bottom:-9px;margin-left:-8px;border:8px solid transparent;border-bottom:0;border-top-color:var(--gold)}#pop.dn::after{bottom:auto;top:-9px;border-top:0;border-bottom:8px solid var(--gold)}#gl{display:none;position:sticky;bottom:8px;margin-top:8px;padding:10px 16px;border-radius:16px;background:#073439;border:2px solid var(--gold);color:#fff;font:700 1.25rem/1.8 "Noto Naskh Arabic";min-height:54px}
+#pop{position:absolute;z-index:50;display:none;max-width:min(320px,86vw);padding:8px 14px;border-radius:14px;background:#073439;border:2px solid var(--gold);color:#fff;font:700 1.15rem/1.7 "Noto Naskh Arabic",serif;box-shadow:0 8px 20px rgba(0,0,0,.45);text-align:right}#pop b{color:var(--gold2)}#pop::after{content:"";position:absolute;left:var(--ax,50%);bottom:-9px;margin-left:-8px;border:8px solid transparent;border-bottom:0;border-top-color:var(--gold)}#pop.dn::after{bottom:auto;top:-9px;border-top:0;border-bottom:8px solid var(--gold)}#gl{display:none;display:none;position:sticky;bottom:8px;margin-top:8px;padding:10px 16px;border-radius:16px;background:#073439;border:2px solid var(--gold);color:#fff;font:700 1.25rem/1.8 "Noto Naskh Arabic";min-height:54px}
 #gl b{color:var(--gold2)}
 .fs{display:flex;gap:8px;margin:0 0 8px}
 .fs button{border:2px solid var(--gold);background:#fbf0cf;color:#4a3408;border-radius:12px;padding:2px 14px;font:800 1.1rem "El Messiri"}
@@ -380,17 +380,18 @@ function openL(id){
  app.innerHTML=`<button class="back" id="bk">→ فهرس الكتاب</button>`+lessonHTML();
  document.getElementById('bk').onclick=home;
  const tabs=[...app.querySelectorAll('#nav button')];
- tabs.forEach(b=>b.onclick=()=>{tabs.forEach(x=>x.setAttribute('aria-selected',x===b));app.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+b.dataset.t));scrollTo(0,0)});
+ tabs.forEach(b=>b.onclick=()=>{tabs.forEach(x=>x.setAttribute('aria-selected',x===b));app.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+b.dataset.t));scrollTo(0,0);const pp=document.getElementById('pop');if(pp)pp.style.display='none'});
  bindQ(app);sortGame();selfEval();
  let pop=document.getElementById('pop');if(!pop){pop=document.createElement('div');pop.id='pop';document.body.appendChild(pop)}
  const hide=()=>{pop.style.display='none';app.querySelectorAll('.gw.on').forEach(x=>x.classList.remove('on'))};
  document.onclick=e=>{if(!e.target.closest('.gw')&&!e.target.closest('#pop'))hide()};
- app.querySelectorAll('.gw[data-k]').forEach(w=>w.onclick=e=>{e.stopPropagation();const k=w.dataset.k;if(!GW[k])return;const was=w.classList.contains('on');hide();if(was)return;w.classList.add('on');
-  pop.innerHTML='<b>'+k+':</b> '+GW[k].join(' · ');pop.style.display='block';pop.classList.remove('dn');
-  const r=w.getBoundingClientRect(),sx=scrollX,sy=scrollY,pw=pop.offsetWidth,ph=pop.offsetHeight;
-  let left=r.left+r.width/2-pw/2;left=Math.max(8,Math.min(left,innerWidth-pw-8));
-  let top=r.top-ph-12;if(top<8){top=r.bottom+12;pop.classList.add('dn')}
-  pop.style.left=(left+sx)+'px';pop.style.top=(top+sy)+'px';pop.style.setProperty('--ax',(r.left+r.width/2-left)+'px')});
+ app.querySelectorAll('.gw[data-k]').forEach(w=>w.onclick=()=>{const k=w.dataset.k;if(!GW[k])return;const was=w.classList.contains('on');hide();if(was)return;w.classList.add('on');
+  pop.innerHTML='<b>'+k+':</b> '+GW[k].join('<br>');pop.style.display='block';
+  const r=w.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight,vw=document.documentElement.clientWidth;
+  let l=r.left+r.width/2-pw/2;l=Math.max(6,Math.min(vw-pw-6,l));
+  let t=r.top-ph-12,dn=false;if(t<64){t=r.bottom+12;dn=true}
+  pop.classList.toggle('dn',dn);pop.style.setProperty('--ax',(r.left+r.width/2-l)+'px');
+  pop.style.left=(l+scrollX)+'px';pop.style.top=(t+scrollY)+'px';});
  app.querySelectorAll('.fc button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;b.classList.toggle('f');b.querySelector('.m').innerHTML=b.classList.contains('f')?GW[k].join('<br>'):'اضغط لمعرفة المعنى'});
  bindQ(app);updProg();
 }
