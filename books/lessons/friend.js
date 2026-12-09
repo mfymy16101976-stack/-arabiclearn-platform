@@ -113,6 +113,7 @@ const C=['أبني تنظيمًا مناسبًا لعرض فكري.','أربط �
  ${reveal('إذا أُتيحت لك فرصة لاختيار صديق من شخصيات التاريخ أو القصص، فمَن ستختار؟ ولماذا؟','أختار الصحابي أبا بكر الصديق رضي الله عنه؛ لأنه كان صديقًا وفيًّا أمينًا وقف إلى جانب رسول الله ﷺ في الشدة وأخلص له النصح. (الإجابة حرة؛ المهم تعليل الاختيار بصفات الصديق الوفي.)',1)}
  <textarea placeholder="اكتب إجابتك هنا..."></textarea>
  </div><div class="tsp"><h3 style="font-size:1.35rem">👤 د. شوقي ضيف</h3>
+ <div style="text-align:center;margin:0 0 12px"><img src="/books/img/dayf.jpg" alt="د. شوقي ضيف" style="width:130px;height:130px;border-radius:50%;object-fit:cover;border:3px solid var(--gold,#d9a830);box-shadow:0 4px 14px rgba(0,0,0,.3)"></div>
  <div class="box"><ul style="margin:0;padding-inline-start:24px;line-height:2.1">
  <li>عالم لغوي وناقد أدبي مصري.</li>
  <li>وُلد بمحافظة دمياط عام 1910م.</li>

@@ -64,6 +64,7 @@ const SK=['القراءة','القراءة','القراءة','القراءة','�
  ${reveal('للشباب دورٌ عظيم في بناء الوطن. أوضّح ذلك.','الشباب طاقة الأمة وقادة مستقبلها؛ بجدّهم وعلمهم وأخلاقهم تُبنى المصانع والمدارس والجيوش، وتتقدّم الحضارة، ويحفظون مكانة الوطن. (الإجابة حرة.)',1)}
  <textarea placeholder="اكتب إجابتك هنا..."></textarea>
  </div><div class="tsp"><h3 style="font-size:1.35rem">👤 أحمد شوقي</h3>
+ <div style="text-align:center;margin:0 0 12px"><img src="/books/img/shawqi.jpg" alt="أحمد شوقي" style="width:130px;height:130px;border-radius:50%;object-fit:cover;border:3px solid var(--gold,#d9a830);box-shadow:0 4px 14px rgba(0,0,0,.3)"></div>
  <div class="box"><ul style="margin:0;padding-inline-start:24px;line-height:2.1">
  <li>شاعر مصري وُلد بالقاهرة عام 1868م.</li>
  <li>لُقّب بـ «أمير الشعراء».</li>
