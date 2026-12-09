@@ -90,7 +90,7 @@ td.k{background:#eef8ff;font-weight:700;color:#0a4552;white-space:nowrap}
 textarea{width:100%;min-height:120px;border-radius:14px;border:2px solid var(--sandb);background:var(--sand);color:#3b2a10;font:600 1.3rem/1.9 "Noto Naskh Arabic";padding:10px;resize:vertical}
 .stamp{margin-top:18px;text-align:center;color:var(--gold2);font:700 1.05rem "El Messiri"}
 .pill{display:inline-block;background:#0a4552;color:#fff;border-radius:999px;padding:0 12px;font:700 .95rem "El Messiri"}
-</style>
+.qnav{display:flex;gap:10px;flex-wrap:wrap;margin:8px 0}.qnav button{width:58px;height:58px;border-radius:50%;border:2px solid var(--gold);background:#0c5b61;color:#fff;font:800 1.5rem "El Messiri",serif}.qnav button.on{background:var(--gold);color:#2b1d02}.qnav button.d::after{content:"✓";font-size:.8rem;margin-inline-start:2px}</style>
 </head>
 <body>
 <div class="wrap" id="app"></div>
@@ -217,16 +217,16 @@ function lessonHTML(){
  </div>
  <p class="sug">اضغط على كل فكرة فرعية لتظهر الفكر الداعمة لها. الفكر الداعمة: الفكر التي تساعد على توضيح الفكرة الفرعية وتقويتها بالأمثلة أو الشرح أو الأدلة.</p>
  <h3>أقرأ ثم أجيب</h3>
- ${reveal('١. أعلّل: رفض رشوان استغلال إصابة منافسه.','لأنه يرى أن النجاح القائم على استغلال آلام الآخرين نجاح زائف يفتقر إلى الشرف، وأن القيم التي تربّى عليها أغلى من الميدالية الذهبية.',1)}
+ <div class="qgroup" data-labels="١,٢,٣,٤,٥">${reveal('١. أعلّل: رفض رشوان استغلال إصابة منافسه.','لأنه يرى أن النجاح القائم على استغلال آلام الآخرين نجاح زائف يفتقر إلى الشرف، وأن القيم التي تربّى عليها أغلى من الميدالية الذهبية.',1)}
  ${reveal('٢. علامَ يدلّ موقف رشوان من ملامح شخصيّته؟','يدل على نزاهته ومروءته وشرفه وقدرته على ضبط انفعالاته وتحكيم ضميره.',1)}
  ${reveal('٣. أبيّن ما يتعلّمه الشباب من قصة رشوان.','أن الأخلاق هي السياج الواقي، وأن البطولة الحقيقية بالقيم لا بالميداليات، وأن النجاح القائم على استغلال الآخرين نجاح زائف.',1)}
  ${reveal('٤. ما الغاية الحقيقية من ممارسة الرياضة؟','الارتقاء بروح الإنسان قبل بناء جسده.')}
- ${reveal('٥. في ضوء فهم النص، مَن البطل الحقيقي؟','هو من يضبط انفعالاته ويحكّم ضميره في لحظتي النصر والهزيمة، كما فعل محمد رشوان.')}
+ ${reveal('٥. في ضوء فهم النص، مَن البطل الحقيقي؟','هو من يضبط انفعالاته ويحكّم ضميره في لحظتي النصر والهزيمة، كما فعل محمد رشوان.')}</div>
  <h3>أقرأ ثم أجيب (الفقرة الثانية)</h3>
  <div class="box text"><img class="inimg" src="${IMG}judo-q.jpg" alt=""><p>«دخل رشوان منافسات الأولمبياد بثقة وثبات، ونجح في تحقيق انتصارات ساحقة قادته إلى المباراة النهائية؛ ليصطدم بأحد أعظم لاعبي (الجودو) في التاريخ الياباني (ياماشيتا) بطل العالم. وقبل انطلاق النزال الحاسم، علم رشوان أن منافسه يعاني من إصابة بالغة في ساقه اليمنى؛ وهي نقطة ضعف لو استغلها بطلنا لكانت كفيلة بمنحه الميدالية الذهبية. لكن ما حدث بعد ذلك أذهل العالم؛ فقد اتخذ رشوان قرارًا تاريخيًا بتجنب الهجوم على القدم المصابة تمامًا، مفضلًا أن يخسر المباراة بشرف ومروءة، على أن يفوز بطريقة تتنافى مع آداب اللعب النظيف.»</p></div>
- ${reveal('ب) ما القرار الذي اتخذه رشوان؟ وما سبب ذهول العالم؟','القرار: تجنب الهجوم على القدم المصابة تمامًا مفضلًا أن يخسر بشرف ومروءة. سبب الذهول: أنه رفض استغلال نقطة ضعف كانت كفيلة بمنحه الميدالية الذهبية.')}
+ <div class="qgroup" data-labels="ب,ج,د">${reveal('ب) ما القرار الذي اتخذه رشوان؟ وما سبب ذهول العالم؟','القرار: تجنب الهجوم على القدم المصابة تمامًا مفضلًا أن يخسر بشرف ومروءة. سبب الذهول: أنه رفض استغلال نقطة ضعف كانت كفيلة بمنحه الميدالية الذهبية.')}
  ${reveal('ج) «دخل رشوان منافسات الأولمبياد بثقة وثبات»: أدلّل من الفقرة على أن ثقة رشوان لم تكن غرورًا.','نجح في تحقيق انتصارات ساحقة قادته إلى المباراة النهائية، ثم رفض استغلال إصابة منافسه مفضلًا الخسارة بشرف.')}
- ${reveal('د) «الأخلاق ترفع من شأن صاحبها فوق منصات التتويج»: أدلّل على أن موقف رشوان رفع من شأنه.','احتفى به العالم بطلًا للقيم، ومنحته لجنة اللعب النظيف التابعة لليونسكو جائزة الروح الرياضية عام 1985م، ومنحته اليابان وسام «الشمس المشرقة».')}`;
+ ${reveal('د) «الأخلاق ترفع من شأن صاحبها فوق منصات التتويج»: أدلّل على أن موقف رشوان رفع من شأنه.','احتفى به العالم بطلًا للقيم، ومنحته لجنة اللعب النظيف التابعة لليونسكو جائزة الروح الرياضية عام 1985م، ومنحته اليابان وسام «الشمس المشرقة».')}</div>`;
  /* التذوق */
  P.taste=`<h3>💎 أتذوّق المقروء وأنقده</h3>
  <h3 style="font-size:1.35rem">أولًا: تطبيقات على النص</h3>
@@ -393,6 +393,11 @@ function openL(id){
   pop.classList.toggle('dn',dn);pop.style.setProperty('--ax',(r.left+r.width/2-l)+'px');
   pop.style.left=(l+scrollX)+'px';pop.style.top=(t+scrollY)+'px';});
  app.querySelectorAll('.fc button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;b.classList.toggle('f');b.querySelector('.m').innerHTML=b.classList.contains('f')?GW[k].join('<br>'):'اضغط لمعرفة المعنى'});
+ app.querySelectorAll('.qgroup').forEach(g=>{const L=g.dataset.labels.split(','),qs=[...g.children].filter(x=>x.classList.contains('q'));const nav=document.createElement('div');nav.className='qnav';
+  const show=i=>{qs.forEach((q,k)=>q.style.display=k===i?'':'none');[...nav.children].forEach((b,k)=>b.classList.toggle('on',k===i))};
+  L.forEach((l,i)=>{const b=document.createElement('button');b.textContent=l;b.onclick=()=>show(i);nav.appendChild(b)});
+  qs.forEach((q,i)=>{const rv=q.querySelector('.rv');if(rv){const f=rv.onclick;rv.onclick=()=>{f();nav.children[i].classList.add('d')}}});
+  g.insertBefore(nav,g.firstChild);show(0)});
  bindQ(app);updProg();
 }
 home();
