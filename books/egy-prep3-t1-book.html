@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>كتاب اللغة العربية · الصف الثالث الإعدادي · الترم الأول — شرح تفاعلي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=El+Messiri:wght@600;700&family=Noto+Naskh+Arabic:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--pet:#0b4f55;--pet2:#0e6a70;--petd:#073439;--gold:#d4a032;--gold2:#f6d77a;--sky:#dff1ff;--skyb:#7cc4ee;--sand:#f1e3c0;--sandb:#c9b27c;--ink:#10303a;--ok:#1f8a4c;--no:#b3402a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font:600 1.3rem/1.9 "Noto Naskh Arabic",serif;color:var(--ink);background:linear-gradient(180deg,var(--petd),var(--pet) 40%,var(--petd));min-height:100vh}
+.wrap{width:100%;padding:12px 14px 60px}
+h1,h2,h3{font-family:"El Messiri",serif;margin:0}
+button{font-family:inherit;cursor:pointer}
+.hero{border-radius:22px;padding:18px 24px;background:linear-gradient(135deg,var(--petd),var(--pet2));border:2px solid var(--gold);color:#fff;box-shadow:0 14px 30px -18px #000}
+.hero small{color:var(--gold2);font:700 1.05rem "El Messiri"}
+.hero h1{font-size:clamp(1.8rem,4vw,2.6rem);color:#fff;margin:4px 0}
+.hero p{margin:0;color:#d7efec;font-size:1.15rem}
+.credit{margin-top:8px;color:var(--gold2);font:700 1rem "El Messiri"}
+.unit{margin:22px 0 10px;color:var(--gold2);font:700 1.5rem "El Messiri"}
+.unit span{color:#fff;font-weight:600}
+.grid{display:flex;flex-wrap:wrap;gap:14px}
+.lcard{width:280px;height:190px;border-radius:20px;padding:16px;background:linear-gradient(160deg,#0f6a70,#0a4348);border:2px solid var(--gold);color:#fff;display:flex;flex-direction:column;justify-content:space-between;text-align:right;box-shadow:0 12px 24px -16px #000}
+.lcard b{font:700 1.35rem/1.4 "El Messiri"}
+.lcard i{font-style:normal;color:#cfe9e6;font-size:1.02rem;line-height:1.5}
+.lcard .go{align-self:flex-start;background:var(--gold);color:#2b1d02;border:0;border-radius:999px;padding:6px 18px;font:800 1.05rem "El Messiri"}
+.lcard.soon{opacity:.62}.lcard.soon .go{background:#9aa;color:#123;cursor:default}
+.back{background:#fbf0cf;border:2px solid var(--gold);color:#4a3408;border-radius:999px;padding:8px 20px;font:800 1.05rem "El Messiri";margin-bottom:10px}
+.lh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
+.lh h2{color:#fff;font-size:clamp(1.6rem,3.4vw,2.2rem)}
+.prog{margin-inline-start:auto;background:#fbf0cf;color:#4a3408;border-radius:999px;padding:4px 16px;font:800 1rem "El Messiri"}
+.nav{display:flex;gap:8px;overflow-x:auto;padding:6px 2px 12px;position:sticky;top:0;z-index:5;background:linear-gradient(180deg,var(--petd) 70%,transparent)}
+.nav button{flex:none;border:2px solid var(--gold);background:#0c5b61;color:#fff;border-radius:999px;padding:8px 20px;font:700 1.12rem "El Messiri"}
+.nav button[aria-selected=true]{background:var(--gold);color:#2b1d02}
+.panel{display:none;border-radius:22px;padding:16px 20px 22px;background:linear-gradient(180deg,#0e6a70,#0a4a50);border:2px solid var(--gold);border-top-width:6px;color:#fff}
+.panel.on{display:block}
+.panel h3{color:var(--gold2);font-size:1.6rem;margin:14px 0 8px}
+.panel h3:first-child{margin-top:0}
+.box{background:var(--sky);border:2px solid var(--skyb);border-radius:18px;padding:14px 20px;color:#0b2540;margin:10px 0}
+.box h4{margin:0 0 6px;font:800 1.3rem "El Messiri";color:#0a4552}
+.sand{background:var(--sand);border:2px solid var(--sandb);border-radius:18px;padding:14px 20px;color:#3b2a10;margin:10px 0}
+.img{display:block;max-width:100%;border-radius:16px;border:3px solid var(--gold);margin:10px auto;background:#fff}
+.imgs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.imgs .img{max-width:31%;min-width:200px;flex:1}
+.cap{text-align:center;color:#d7efec;font-size:1rem;margin:-4px 0 8px}
+.text p{font:700 clamp(1.4rem,2.6vw,1.75rem)/2.15 Amiri,"Noto Naskh Arabic",serif;color:#0b2540;margin:0 0 12px;text-align:justify}
+.gw{color:#b3402a;border-bottom:2px dotted #b3402a;cursor:pointer;font-weight:700}
+.gw.on{background:#ffe9a8;border-radius:6px}
+#gl{position:sticky;bottom:8px;margin-top:8px;padding:10px 16px;border-radius:16px;background:#073439;border:2px solid var(--gold);color:#fff;font:700 1.25rem/1.8 "Noto Naskh Arabic";min-height:54px}
+#gl b{color:var(--gold2)}
+.fs{display:flex;gap:8px;margin:0 0 8px}
+.fs button{border:2px solid var(--gold);background:#fbf0cf;color:#4a3408;border-radius:12px;padding:2px 14px;font:800 1.1rem "El Messiri"}
+table{width:100%;border-collapse:collapse;background:#fff;border-radius:14px;overflow:hidden;color:#10303a;font-size:1.15rem}
+th{background:#0a4552;color:#fff;padding:8px;font-family:"El Messiri"}
+td{padding:8px 10px;border:1px solid #cfe3ea;vertical-align:top}
+td.k{background:#eef8ff;font-weight:700;color:#0a4552;white-space:nowrap}
+.fc{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.fc button{min-height:120px;border-radius:18px;border:2px solid var(--sandb);background:var(--sand);color:#3b2a10;font:700 1.25rem/1.7 "Noto Naskh Arabic";padding:12px;text-align:center}
+.fc button .w{display:block;font:800 1.6rem "Amiri";color:#8a2a18}
+.fc button.f{background:#e1f4ec;border-color:#6bbd9a}
+.q{margin:14px 0;padding:14px 18px;border-radius:20px;background:#073439;border:2px solid #1d7e84}
+.qt{border-radius:16px;background:linear-gradient(180deg,#eef8ff,var(--sky));border:2px solid var(--skyb);color:#0b2540;padding:10px 16px;font:700 clamp(1.45rem,2.8vw,1.9rem)/1.7 Amiri,"Noto Naskh Arabic",serif;text-align:center}
+.qn{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--gold);color:#2b1d02;font:800 1rem "El Messiri";margin-inline-start:8px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+@media(max-width:640px){.opts{grid-template-columns:1fr}}
+.o{min-height:74px;border-radius:14px;background:var(--sand);border:2px solid var(--sandb);color:#1f2a44;padding:10px 16px;font:700 clamp(1.35rem,2.6vw,1.6rem)/1.7 "Noto Naskh Arabic";text-align:right}
+.o.ok{background:#bfe8cf;border-color:var(--ok)}.o.no{background:#f4c9bf;border-color:var(--no)}
+.ex{display:none;margin-top:10px;padding:10px 14px;border-radius:14px;background:#fffbeb;border-inline-start:5px solid var(--gold);color:#3b2a10;font-size:1.25rem;line-height:2}
+.ex.on{display:block}
+.rv{border:2px solid var(--gold);background:#fbf0cf;color:#4a3408;border-radius:999px;padding:4px 18px;font:800 1.05rem "El Messiri";margin-top:8px}
+.ans{display:none;margin-top:8px;padding:10px 14px;border-radius:14px;background:#e9f7ef;border-inline-start:5px solid var(--ok);color:#12351f;font-size:1.22rem;line-height:2}
+.ans.on{display:block}
+.sug{color:#7a5a10;font-size:.95rem;font-family:"El Messiri"}
+.map{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:10px 0}
+@media(max-width:700px){.map{grid-template-columns:1fr}}
+.map .core{grid-column:1/-1;text-align:center;background:linear-gradient(135deg,#c08a1e,#d4a032);color:#2b1d02;border-radius:20px;padding:12px;font:800 1.4rem "El Messiri"}
+.map .core small{display:block;font:700 1rem "Noto Naskh Arabic"}
+.node{border-radius:18px;background:var(--sky);border:2px solid var(--skyb);color:#0b2540;padding:10px 14px;cursor:pointer}
+.node b{display:block;color:#0a4552;font:800 1.15rem "El Messiri"}
+.node .d{display:none;margin-top:6px;padding-top:6px;border-top:1px dashed #5aa;font-size:1.15rem}
+.node.on .d{display:block}
+.rule{background:#fff8e1;border:2px solid var(--gold);border-radius:18px;padding:12px 18px;color:#3b2a10;margin:10px 0}
+.rule h4{margin:0 0 4px;font:800 1.3rem "El Messiri";color:#8a5a00}
+.chip{display:inline-block;border:2px solid var(--gold);border-radius:999px;padding:2px 14px;margin:3px;background:#fbf0cf;color:#4a3408;font:700 1.15rem "Noto Naskh Arabic";cursor:pointer}
+.chip.ok{background:#bfe8cf;border-color:var(--ok)}.chip.no{background:#f4c9bf;border-color:var(--no)}
+.lv{display:flex;gap:6px;flex-wrap:wrap}
+.lv button{flex:1;min-width:90px;border:2px solid var(--sandb);background:var(--sand);border-radius:12px;padding:4px 8px;font:700 1.05rem "El Messiri";color:#3b2a10}
+.lv button.s{background:var(--gold);border-color:#8a6414}
+textarea{width:100%;min-height:120px;border-radius:14px;border:2px solid var(--sandb);background:var(--sand);color:#3b2a10;font:600 1.3rem/1.9 "Noto Naskh Arabic";padding:10px;resize:vertical}
+.stamp{margin-top:18px;text-align:center;color:var(--gold2);font:700 1.05rem "El Messiri"}
+.pill{display:inline-block;background:#0a4552;color:#fff;border-radius:999px;padding:0 12px;font:700 .95rem "El Messiri"}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+const IMG='/books/img/';
+let seed=0;const R=()=>{seed=(seed*7+3)%11;return seed};
+const esc=s=>s;
+/* ---------- مكوّنات مشتركة ---------- */
+let pr={done:0,total:0};
+function updProg(){const e=document.getElementById('prog');if(e)e.textContent='✅ '+pr.done+' / '+pr.total}
+function mcq(q,opts,exp){
+  const id='q'+(++seed*1+Math.floor(Math.random()*1e6));pr.total++;
+  const c=opts[0];let arr=opts.slice();const pos=Math.floor(Math.random()*arr.length);arr.splice(0,1);arr.splice(pos,0,c);
+  return `<div class="q" data-c="${pos}"><div class="qt">${q}</div><div class="opts">${arr.map((t,i)=>`<button class="o" data-i="${i}">${t}</button>`).join('')}</div><div class="ex">${exp||''}</div></div>`;
+}
+function reveal(q,ans,sug){
+  pr.total++;
+  return `<div class="q"><div class="qt">${q}</div><button class="rv">🔑 الإجابة${sug?' (مقترحة)':''}</button><div class="ans">${ans}${sug?'<div class="sug">إجابة مقترحة من إعداد المعلم؛ يمكن صياغتها بأساليب أخرى.</div>':''}</div></div>`;
+}
+function bindQ(root){
+  root.querySelectorAll('.q').forEach(q=>{
+    const ex=q.querySelector('.ex');
+    q.querySelectorAll('.o').forEach(b=>b.onclick=()=>{
+      if(q.dataset.done)return;q.dataset.done=1;pr.done++;updProg();
+      const c=+q.dataset.c;q.querySelectorAll('.o').forEach((x,i)=>{if(i===c)x.classList.add('ok');else if(x===b)x.classList.add('no')});
+      if(ex&&ex.innerHTML)ex.classList.add('on');
+    });
+    const rv=q.querySelector('.rv');if(rv)rv.onclick=()=>{const a=q.querySelector('.ans');if(!a.classList.contains('on')){pr.done++;updProg();}a.classList.toggle('on')};
+  });
+  root.querySelectorAll('.node').forEach(n=>n.onclick=()=>n.classList.toggle('on'));
+}
+/* ---------- بيانات الكتاب ---------- */
+const BOOK=[
+ {u:'الوحدة الأولى',t:'قِيَمٌ تَحمِي شَبابَنا',ls:[
+  {n:'الدرس الأول',t:'نصّ استماع: آداب التعامل مع الوالدين',p:'ص 15'},
+  {n:'الدرس الثاني',t:'أغلى من الذهب',p:'ص 20 – 34',id:'gold',d:'نص القراءة · اسم الفاعل · الألف اللينة · التحدث · النص الإقناعي'},
+  {n:'الدرس الثالث',t:'الصداقة — د. شوقي ضيف',p:'ص 36'},
+  {n:'الدرس الرابع',t:'نصّ شعري: تحية للشباب — أحمد شوقي',p:'ص 49'}]},
+ {u:'الوحدة الثانية',t:'نَحوَ تَفكِيرٍ سَلِيم',ls:[
+  {n:'الدرس الأول',t:'نصّ استماع: مَرَّةُ القراءة',p:'ص 60'},
+  {n:'الدرس الثاني',t:'أفضل النعم',p:'ص 63'}]}
+];
+/* ---------- الدرس: أغلى من الذهب ---------- */
+const GW={
+ 'السياج':['الحائط أو السور الذي يحمي ما وراءه','الجمع: السُّوج والأسوِجة'],
+ 'تتجلى':['تظهر وتتضح','المضاد: تختفي'],
+ 'المغريات':['الأشياء الجاذبة أو الخادعة التي تثير الطمع','المفرد: المُغرية'],
+ 'ساحقة':['حاسمة'],
+ 'النزال':['المواجهة'],
+ 'كفيلة':['ضامنة'],
+ 'التتويج':['التكريم'],
+ 'الدنايا':['النقائص والمعايب','المفرد: الدَّنِيَّة'],
+ 'التعصب':['التشدد','المضاد: التسامح'],
+ 'أحلك':['أشد وأصعب'],
+ 'كنف':['حفظ ورعاية','الجمع: أكناف']
+};
+const GWK=Object.keys(GW);
+const TXT=[
+ 'تُعدُّ الأخلاقُ <w>السياج</w> الواقي الذي يحمي شبابنا من الانزلاق نحو الممارسات غير السوية، وفي ميدان الرياضة <w>تتجلى</w> هذه الأخلاق في أسمى صورها حين تقترن القوة بالرحمة والنزاهة؛ وهذا ما جسّده البطل المصري محمد رشوان في أولمبياد لوس أنجلوس عام 1984م؛ فلم تكن المباراة النهائية في رياضة (الجودو) مجرد صراع على ميدالية ذهبية، بل كانت اختبارًا حقيقيًا لمعدن الإنسان والقيم التي تربّى عليها في <w>كنف</w> أسرته ومجتمعه؛ ليعكس صورة مشرفة للشاب الذي يتمسك بآدابه مهما بلغت <w>المغريات</w>.',
+ 'دخل رشوان منافسات الأولمبياد بثقة وثبات، ونجح في تحقيق انتصارات <w>ساحقة</w> قادته إلى المباراة النهائية؛ ليصطدم بأحد أعظم لاعبي (الجودو) في التاريخ الياباني (ياماشيتا) بطل العالم. وقبل انطلاق <w>النزال</w> الحاسم، علم رشوان أن منافسه يعاني من إصابة بالغة في ساقه اليمنى؛ وهي نقطة ضعف لو استغلها بطلنا لكانت <w>كفيلة</w> بمنحه الميدالية الذهبية. لكن ما حدث بعد ذلك أذهل العالم؛ فقد اتخذ رشوان قرارًا تاريخيًا بتجنب الهجوم على القدم المصابة تمامًا، مفضلًا أن يخسر المباراة بشرف ومروءة، على أن يفوز بطريقة تتنافى مع آداب اللعب النظيف.',
+ 'لم يكن هذا الموقف النبيل لفتة عابرة، بل كان درسًا عمليًا يثبت أن الأخلاق ترفع من شأن صاحبها فوق منصات <w>التتويج</w>؛ فعلى الرغم من حصول رشوان على الميدالية الفضية، احتفى به العالم أجمع بطلًا للقيم؛ إذ منحته لجنة اللعب النظيف التابعة لليونسكو جائزة الروح الرياضية عام 1985م، ولم تنسَ اليابان صنيعه، فظل رمزًا ملهمًا يُدرَّس في مناهجها، حتى توّجت مسيرته لاحقًا بمنحه وسام (الشمس المشرقة)، وهو من أرفع الأوسمة اليابانية؛ وهو ما يثبت أن السلوك القويم يكسر حواجز اللغة والجغرافيا، ويترك أثرًا لا تمحوه الأيام.',
+ 'إن غرس هذه القيم في نفوس شبابنا يُعدُّ صمام أمان يبني شخصياتهم على النزاهة والترفّع عن <w>الدنايا</w> والانتهازية؛ فقصة رشوان تعلّم الشباب أن النجاح القائم على استغلال آلام الآخرين هو نجاح زائف يفتقر إلى الشرف، وبتمسّك جيلنا بهذه الآداب، يتحوّل المجتمع إلى بيئة من التنافس الشريف، وتختفي مظاهر <w>التعصب</w> الأعمى؛ ليدرك الجميع أن الغاية من الرياضة هي الارتقاء بروح الإنسان قبل بناء جسده.',
+ 'ختامًا ستظل سيرة محمد رشوان حية في وجداننا؛ لتذكّرنا بأن الآداب التي تحمي شبابنا ليست شعارات تُردَّد، بل مواقف تُمارَس في <w>أحلك</w> الظروف وأصعب التحديات، فالبطل الحقيقي هو من يضبط انفعالاته ويحكّم ضميره في لحظتي النصر والهزيمة، وما أحوج شبابنا اليوم إلى الاقتداء بهذه النماذج المشرّفة! ليواجهوا الحياة بقلوب رحيمة وأخلاق سامية، متيقّنين أن الذهب قد ينطفئ بريقه، لكن بريق الأخلاق يزداد لمعانًا بمرور الزمن.'
+];
+function wrapW(s){return s.replace(/<w>(.*?)<\/w>/g,'<span class="gw" data-k="$1">$1</span>')}
+
+const TABS=[
+ ['goals','🎯 الأهداف'],['text','📖 النص'],['vocab','🔍 المفردات'],['under','🧠 الفهم'],['taste','💎 التذوق'],['nahw','📘 النحو'],['imla','✍️ الإملاء'],['talk','🎤 التحدث'],['write','📝 التعبير'],['eval','✅ التقييم']];
+
+function lessonHTML(){
+ pr={done:0,total:0};
+ const P={};
+ /* الأهداف */
+ P.goals=`<h3>🎯 أهداف الدرس</h3>
+ <div class="box"><h4>من المتوقع بعد نهاية الدرس أن يكون الطالب قادرًا على أن:</h4>
+ <ul style="margin:0;padding-inline-start:26px;line-height:2.1">
+ <li>يستنتج مظاهر تقدير محمد رشوان عالميًّا.</li>
+ <li>يستخلص القيم الأخلاقية التي يبرزها النص.</li>
+ <li>يطبّق القيم المستفادة من الدرس في مواقف حياتية معاصرة.</li>
+ <li>يستنتج الفكر الرئيسة والفكر الفرعية، والفكر الداعمة لفهم المقروء.</li>
+ <li>يُحدّد النتائج المترتبة على تبنّي الفكر التي يطرحها الكاتب.</li>
+ <li>يستنتج أثر المعنى البعيد للكلمة في دعم وجهة نظر الكاتب.</li>
+ <li>يتعرّف كيفية صَوغ اسم الفاعل من الفعل الثلاثي وغير الثلاثي.</li>
+ <li>يكتب الألف اللينة في الأسماء والأفعال والحروف بطريقة صحيحة.</li></ul></div>
+ <img class="img" src="${IMG}cover-judo.jpg" alt="محمد رشوان في نزال الجودو">
+ <p class="cap">محمد رشوان في أولمبياد لوس أنجلوس 1984م</p>
+ <h3>💭 أتأمّل وأتوقّع</h3>
+ ${reveal('بِمَ توحي إليك عبارة: «الأخلاق أغلى من الذهب»؟','توحي بأن القيم والمبادئ أثمن من المكاسب المادية والميداليات، وأن الإنسان يُقاس بأخلاقه قبل إنجازاته.',1)}
+ ${reveal('ماذا يمكن أن يحدث إذا غابت الأخلاق عن الرياضة؟','يسود التعصب والعنف والغش، وتفقد الرياضة هدفها في بناء الإنسان وتتحول إلى صراع على الفوز بأي ثمن.',1)}
+ <h3>🗣️ أصف وأعبّر (من الاستماع)</h3>
+ <div class="box">«إن عاطفة الوالدين تجاه الأبناء من أسمى المشاعر الإنسانية وأصدقها». بعد استماعك إلى النص، صف الصور مستعينًا بكلمات وردت به.</div>
+ <img class="img" src="${IMG}photos3.jpg" alt="ثلاث صور عن عاطفة الوالدين">
+ <div class="box"><h4>أتحدّث وأوضّح وأدلّل</h4>الفكرة: الوالدان قد يختلفان في طريقة تعبيرهما عن عواطفهما.<br>• أتحدث عن الفكرة بأسلوبي. • أوضّح موقفي منها بالتأييد أو المعارضة. • أُظهر الأدلة والحجج التي تدعم موقفي.</div>
+ <h3>✏️ أكتب وأبدع</h3>
+ <div class="sand">اكتب نصًّا قصصيًّا تدور أحداثه حول تعدّد وجهات النظر بين أبٍ يخشى على ابنه من مخاطر التكنولوجيا، وابنٍ يرى أنها وسيلة مهمة للتعلّم والتواصل، على أن تبيّن كيف انتهى الحوار بينهما بتفهّم كلٍّ منهما لعالم الآخر، مبرزًا القيم الأخلاقية التي حكمت حوارهما.</div>
+ <textarea placeholder="اكتب نصّك هنا..."></textarea>`;
+ /* النص */
+ P.text=`<h3>📖 نصّ القراءة: أغلى من الذهب</h3>
+ <div class="fs"><button onclick="fz(1)">أ+</button><button onclick="fz(-1)">أ−</button><span class="pill">اضغط على الكلمة الحمراء لمعرفة معناها</span></div>
+ <div class="box text" id="txt">${TXT.map(p=>`<p>${wrapW(p)}</p>`).join('')}</div>
+ <div id="gl">💡 اضغط على أي كلمة حمراء في النص.</div>
+ <img class="img" src="${IMG}judo-q.jpg" style="max-width:380px" alt="الجودو">`;
+ /* المفردات */
+ P.vocab=`<h3>🔍 كلماتي الجديدة</h3><p>اضغط على البطاقة لتقلبها وتعرف المعنى.</p>
+ <div class="fc">${GWK.map(k=>`<button data-k="${k}"><span class="w">${k}</span><span class="m">اضغط لمعرفة المعنى</span></button>`).join('')}</div>
+ <h3>🧩 أطوّر قاموسي اللغوي</h3><p>أختار معنى الكلمة الملوّنة في الجملة مستعينًا بالسياق:</p>
+ ${mcq('«احتُفِيَ به العالم أجمع بطلًا للقيم»: معنى «احتفى»',['أشاد','اقتدى','سمع','تفاعل'],'احتفى به: أشاد به وأكرمه.')}
+ ${mcq('«يبني شخصياتهم على النزاهة والترفّع عن الدنايا والانتهازية»: معنى «الانتهازية»',['الاستغلال','الغرور','النفاق','العنف'],'الانتهازية: استغلال الفرص لتحقيق مصلحة شخصية دون مراعاة القيم.')}
+ ${mcq('«تختفي مظاهر التعصب الأعمى»: معنى «التعصب»',['التشدد','التقليد','التنمر','التخلف'],'التعصب: التشدد في الرأي، ومضادّه: التسامح.')}
+ <h3>📋 أضع المطلوب في جملة من إنشائي</h3>
+ <table><tr><th>الكلمة</th><th>المطلوب</th><th>الإجابة</th></tr>
+ <tr><td class="k">كفيلة</td><td>معناها</td><td>ضامنة</td></tr>
+ <tr><td class="k">تتنافى</td><td>مضادّها</td><td>تتوافق</td></tr>
+ <tr><td class="k">العالم</td><td>جمعها</td><td>العوالم</td></tr>
+ <tr><td class="k">آداب</td><td>مفردها</td><td>أدب</td></tr></table>
+ <p class="sug">اكتب أنت جملة مفيدة بكل كلمة في دفترك.</p>`;
+ /* الفهم */
+ P.under=`<h3>🧠 أفهم المقروء وأحلّله</h3>
+ <div class="map">
+  <div class="core">الفكرة الرئيسة<small>الأخلاق هي السياج الواقي للشباب</small></div>
+  <div class="node"><b>الفكرة الفرعية (1)</b>محمد رشوان مرآة لآداب مجتمعه.<div class="d"><b>الفكر الداعمة:</b>١. توضيح المباراة لمعدن الإنسان.<br>٢. رشوان صورة مشرفة للشاب الذي يتمسك بآدابه.</div></div>
+  <div class="node"><b>الفكرة الفرعية (2) <span class="sug">(مقترحة)</span></b>القوة تقترن بالرحمة والنزاهة في الرياضة.<div class="d">١. رفض رشوان استغلال إصابة منافسه.<br>٢. فضّل خسارة المباراة بشرف على الفوز بطريقة تتنافى مع اللعب النظيف.</div></div>
+  <div class="node"><b>الفكرة الفرعية (3) <span class="sug">(مقترحة)</span></b>الأخلاق ترفع شأن صاحبها فوق منصات التتويج.<div class="d">١. نال جائزة الروح الرياضية من لجنة اللعب النظيف التابعة لليونسكو عام 1985م.<br>٢. منحته اليابان وسام «الشمس المشرقة».</div></div>
+  <div class="node"><b>الفكرة الفرعية (4) <span class="sug">(مقترحة)</span></b>غرس القيم صمام أمان للمجتمع.<div class="d">١. يبني الشخصية على النزاهة والترفع عن الدنايا.<br>٢. يحوّل المجتمع إلى بيئة تنافس شريف وتختفي منها مظاهر التعصب.</div></div>
+ </div>
+ <p class="sug">اضغط على كل فكرة فرعية لتظهر الفكر الداعمة لها. الفكر الداعمة: الفكر التي تساعد على توضيح الفكرة الفرعية وتقويتها بالأمثلة أو الشرح أو الأدلة.</p>
+ <h3>أقرأ ثم أجيب</h3>
+ ${reveal('١. أعلّل: رفض رشوان استغلال إصابة منافسه.','لأنه يرى أن النجاح القائم على استغلال آلام الآخرين نجاح زائف يفتقر إلى الشرف، وأن القيم التي تربّى عليها أغلى من الميدالية الذهبية.',1)}
+ ${reveal('٢. علامَ يدلّ موقف رشوان من ملامح شخصيّته؟','يدل على نزاهته ومروءته وشرفه وقدرته على ضبط انفعالاته وتحكيم ضميره.',1)}
+ ${reveal('٣. أبيّن ما يتعلّمه الشباب من قصة رشوان.','أن الأخلاق هي السياج الواقي، وأن البطولة الحقيقية بالقيم لا بالميداليات، وأن النجاح القائم على استغلال الآخرين نجاح زائف.',1)}
+ ${reveal('٤. ما الغاية الحقيقية من ممارسة الرياضة؟','الارتقاء بروح الإنسان قبل بناء جسده.')}
+ ${reveal('٥. في ضوء فهم النص، مَن البطل الحقيقي؟','هو من يضبط انفعالاته ويحكّم ضميره في لحظتي النصر والهزيمة، كما فعل محمد رشوان.')}
+ <h3>أقرأ ثم أجيب (الفقرة الثانية)</h3>
+ <div class="box text"><p>«دخل رشوان منافسات الأولمبياد بثقة وثبات، ونجح في تحقيق انتصارات ساحقة قادته إلى المباراة النهائية؛ ليصطدم بأحد أعظم لاعبي (الجودو) في التاريخ الياباني (ياماشيتا) بطل العالم. وقبل انطلاق النزال الحاسم، علم رشوان أن منافسه يعاني من إصابة بالغة في ساقه اليمنى؛ وهي نقطة ضعف لو استغلها بطلنا لكانت كفيلة بمنحه الميدالية الذهبية. لكن ما حدث بعد ذلك أذهل العالم؛ فقد اتخذ رشوان قرارًا تاريخيًا بتجنب الهجوم على القدم المصابة تمامًا، مفضلًا أن يخسر المباراة بشرف ومروءة، على أن يفوز بطريقة تتنافى مع آداب اللعب النظيف.»</p></div>
+ <img class="img" src="${IMG}judo-q.jpg" style="max-width:340px" alt="">
+ ${reveal('ب) ما القرار الذي اتخذه رشوان؟ وما سبب ذهول العالم؟','القرار: تجنب الهجوم على القدم المصابة تمامًا مفضلًا أن يخسر بشرف ومروءة. سبب الذهول: أنه رفض استغلال نقطة ضعف كانت كفيلة بمنحه الميدالية الذهبية.')}
+ ${reveal('ج) «دخل رشوان منافسات الأولمبياد بثقة وثبات»: أدلّل من الفقرة على أن ثقة رشوان لم تكن غرورًا.','نجح في تحقيق انتصارات ساحقة قادته إلى المباراة النهائية، ثم رفض استغلال إصابة منافسه مفضلًا الخسارة بشرف.')}
+ ${reveal('د) «الأخلاق ترفع من شأن صاحبها فوق منصات التتويج»: أدلّل على أن موقف رشوان رفع من شأنه.','احتفى به العالم بطلًا للقيم، ومنحته لجنة اللعب النظيف التابعة لليونسكو جائزة الروح الرياضية عام 1985م، ومنحته اليابان وسام «الشمس المشرقة».')}`;
+ /* التذوق */
+ P.taste=`<h3>💎 أتذوّق المقروء وأنقده</h3>
+ <h3 style="font-size:1.35rem">أولًا: تطبيقات على النص</h3>
+ <div class="box">«وفي ميدان الرياضة تتجلّى هذه الأخلاق في أسمى صورها حين تقترن القوة بالرحمة والنزاهة؛ وهذا ما جسّده البطل المصري محمد رشوان».</div>
+ <p>الدليل على اقتران الرياضة بالأخلاق عند محمد رشوان: <span class="sug">(اضغط لتظهر)</span></p>
+ <div class="map" style="grid-template-columns:repeat(3,1fr)">
+  <div class="node"><b>1 · القوة عندما</b><div class="d">حقق انتصارات ساحقة قادته إلى المباراة النهائية أمام بطل العالم.</div></div>
+  <div class="node"><b>2 · الرحمة عندما</b><div class="d">رفض استغلال إصابة منافسه في ساقه اليمنى.</div></div>
+  <div class="node"><b>3 · النزاهة عندما</b><div class="d">فضّل أن يخسر المباراة بشرف على أن يفوز بطريقة تتنافى مع اللعب النظيف.</div></div>
+ </div>
+ <img class="img" src="${IMG}handshake.jpg" style="max-width:640px" alt="رشوان وياماشيتا">
+ <p class="cap">رشوان (الفضية) وياماشيتا (الذهبية) بعد المباراة</p>
+ <h3 style="font-size:1.35rem">ثانيًا: تطبيقات حياتية — أتوقّع أن التزامي بالقيم الواردة في النص يسهم في توجيه سلوكي في الجوانب الآتية:</h3>
+ <table><tr><th>في حياتي الشخصية</th><th>في دراستي</th><th>عند ممارستي الرياضة</th><th>عند تعاملي مع الآخرين</th></tr>
+ <tr><td>١. أتخذ قراراتي استنادًا إلى الضمير لا إلى المصلحة.</td><td>١. أعتمد على جهدي الشخصي للوصول إلى النجاح.</td><td>١. ألتزم بقواعد اللعب النظيف وأحترم المنافس.</td><td>١. أبتعد عن الأنانية والانتهازية في كل تعاملاتي.</td></tr>
+ <tr><td><textarea style="min-height:60px" placeholder="٢. مثالك"></textarea></td><td><textarea style="min-height:60px" placeholder="٢. مثالك"></textarea></td><td><textarea style="min-height:60px" placeholder="٢. مثالك"></textarea></td><td><textarea style="min-height:60px" placeholder="٢. مثالك"></textarea></td></tr></table>
+ <h3 style="font-size:1.35rem">أحدّد الأثر البعيد للكلمات في دعم وجهة نظر الكاتب</h3>
+ <table><tr><th>الجملة</th><th>الكلمة</th><th>أثرها البعيد في دعم وجهة نظر الكاتب</th></tr>
+ <tr><td>١. «تُعدُّ الأخلاق السياج الواقي الذي يحمي شبابنا».</td><td class="k">السياج</td><td>تُظهر أثر الأخلاق درعًا يحمي الشباب؛ وهو ما يدعم فكرة الكاتب بأن الأخلاق ضرورية لتوجيه السلوك.</td></tr>
+ <tr><td>٢. «السلوك القويم يكسر حواجز اللغة والجغرافيا».</td><td class="k">الجغرافيا</td><td class="ans2"><button class="rv" onclick="this.nextElementSibling.style.display='block';this.remove()">🔑 أُظهر الإجابة</button><span style="display:none">تدل على أن أثر الأخلاق عالمي لا تحدّه البلدان؛ فتدعم فكرة الكاتب أن القيم تخلّد صاحبها. <span class="sug">(مقترحة)</span></span></td></tr>
+ <tr><td>٣. «نجح في تحقيق انتصارات ساحقة قادته إلى المباراة النهائية؛ ليصطدم بأحد أعظم لاعبي (الجودو)».</td><td class="k">يصطدم</td><td><button class="rv" onclick="this.nextElementSibling.style.display='block';this.remove()">🔑 أُظهر الإجابة</button><span style="display:none">توحي بقوة المواجهة وأنها اختبار حقيقي لمعدن الإنسان لا مجرد مباراة. <span class="sug">(مقترحة)</span></span></td></tr>
+ <tr><td>٤. «مفضلًا أن يخسر المباراة بشرف ومروءة».</td><td class="k">بشرف</td><td><button class="rv" onclick="this.nextElementSibling.style.display='block';this.remove()">🔑 أُظهر الإجابة</button><span style="display:none">تبرز أن الخسارة مع الشرف أفضل من الفوز بلا قيم؛ فتدعم فكرة الكاتب. <span class="sug">(مقترحة)</span></span></td></tr></table>
+ <h3 style="font-size:1.35rem">🏅 ألبوم الشرف والفخر</h3>
+ <div class="sand">ألصِق صور الأبطال المصريين الفائزين بميداليات أولمبية، واكتب أسفل كل لوحة اسم البطل ومجال التفوق، والقيمة الأخلاقية التي تعلمتها منه.</div>
+ <img class="img" src="${IMG}medal.jpg" style="max-width:300px" alt="">`;
+ /* النحو */
+ P.nahw=`<h3>📘 القواعد النحوية: اسم الفاعل</h3>
+ <div class="box"><h4>أقرأ الأمثلة وأتأمل الكلمات الملوّنة في المجموعتين:</h4>
+ <b>المجموعة (أ):</b> الوفيُّ <span class="gw" style="border:0">حافظُ</span> العهد. · الابن <span class="gw" style="border:0">بارٌّ</span> بوالديه. · <span class="gw" style="border:0">قائلُ</span> الحقِّ شجاع. · الأبُ <span class="gw" style="border:0">الراعي</span> أبناءَه محبوبٌ.<br>
+ <b>المجموعة (ب):</b> <span class="gw" style="border:0">المحسنُ</span> إلى الفقراء أجرُه عظيم. · إن تكن <span class="gw" style="border:0">متسامحًا</span> يحبّك الناس. · العاقل <span class="gw" style="border:0">مستجيبٌ</span> للنصيحة. · الشاب <span class="gw" style="border:0">المتحلّي</span> بالأخلاق الكريمة مُقدَّر.</div>
+ <h3 style="font-size:1.35rem">🔎 ألاحظ</h3>
+ <div class="rule"><h4>المجموعة (أ): من فعل ثلاثي</h4>حافظ (حَفِظَ) · بارّ (بَرَّ) · قائل (قال) · الراعي (رَعى) — وجاءت على وزن <b>فاعِل</b>.</div>
+ <div class="rule"><h4>المجموعة (ب): من فعل غير ثلاثي</h4>المحسن (أحسنَ) · متسامح (تسامحَ) · مستجيب (استجابَ) · المتحلّي (تحلّى) — جاءت على وزن المضارع مع <b>إبدال حرف المضارعة ميمًا مضمومة وكسر ما قبل الآخر</b>. مثال: (يتحلّى ← المتحلّي).</div>
+ <div class="rule" style="background:#fff3c4"><h4>💡 أستنتج</h4>
+ • اسم الفاعل: اسم مشتق من الفعل المبني للمعلوم؛ للدلالة على من قام بالفعل أو اتّصف به.<br>
+ • يُشتقّ اسم الفاعل من الفعل: ١) الثلاثي: على وزن <b>فاعل</b>. ٢) غير الثلاثي: يُصاغ بالإتيان بمضارعه، مع قلب حرف المضارعة ميمًا مضمومة وكسر ما قبل الآخر.<br>
+ • يُعرَب اسم الفاعل حسب موقعه في الجملة.<br>• اسم الفاعل يُذكَّر ويُؤنَّث ويُثنّى ويُجمَع.</div>
+ <h3 style="font-size:1.35rem">🧪 اختبر نفسك: هل الكلمة اسم فاعل؟</h3>
+ <p>اضغط على الكلمات التي هي <b>اسم فاعل</b>:</p>
+ <div id="sort"></div>
+ <h3 style="font-size:1.35rem">✏️ نشاط (2): أضع خطًّا تحت الإجابة الصحيحة</h3>
+ ${mcq('«المنافسة الشريفة سلوك محمود يميّز كل محافظ على القيم». اسم الفاعل هو:',['محافظ','المنافسة','الشريفة','محمود'],'«محافظ» من (حافظ) على وزن فاعِل.')}
+ ${mcq('«أنتَ ........ يداك بالخير». اسم الفاعل من الفعل (مَدَّ):',['مادّ','مائد','مادي','مُمِدّ'],'الفعل ثلاثي (مَدَّ) فاسم فاعله على وزن فاعل: مادّ.')}
+ ${mcq('«البائح بسرّه نادم». فعل اسم الفاعل (البائح) هو:',['باحَ','بأحَ','أباحَ','استباحَ'],'البائح من (باحَ)؛ فاسم الفاعل من الثلاثي على وزن فاعل.')}
+ ${mcq('«استعرتُ من صديقي كتابًا». اسم الفاعل من (استعار):',['مُستعير','مُستعار','مُعير','مُعايِر'],'غير الثلاثي: مضارعه (يستعير) ← مُستعيرٌ.')}
+ <h3 style="font-size:1.35rem">✏️ نشاط (1): أضع خطًّا تحت كل اسم فاعل وأبيّن فعله ووزنه</h3>
+ ${reveal('١. المؤمنُ صادقٌ في قوله. · ٢. المطيعُ لوالديه فائز. · ٣. كُنْ باذلًا للمعروف.','صادق (صَدَقَ — فاعل) · فائز (فازَ — فاعل) · باذل (بَذَلَ — فاعل).',1)}
+ ${reveal('٤. أنا مستفيدٌ من نصائح الكبار. · ٥. لا تكن عائبًا مسيئًا لغيرك. · ٧. الفطن متعلم من أخطائه.','مستفيد (استفادَ — مُستفعِل) · عائب (عابَ — فاعل) · مسيء (أساءَ — مُفعِل) · متعلّم (تعلّمَ — مُتفعِّل).',1)}
+ <h3 style="font-size:1.35rem">✏️ نشاط (3): أحوّل كل اسم فاعل إلى فعل</h3>
+ ${reveal('١. ذو الخُلُق متقبّل للآخرين. · ٢. اللاعب مشارك في المباريات.','١. ذو الخلق يتقبّل الآخرين. · ٢. اللاعب يشارك في المباريات.',1)}
+ <h3 style="font-size:1.35rem">✏️ نشاط (5): أُعرب اسم الفاعل وأبيّن نوع فعله (ثلاثي – غير ثلاثي)</h3>
+ ${reveal('١. يعجبني الأصدقاءُ الناصحونَ.','الناصحون: نعت مرفوع وعلامة رفعه الواو لأنه جمع مذكر سالم، وفعله (نَصَحَ) ثلاثي.',1)}
+ ${reveal('٢. يا بنيَّ، لا تكن متكبّرًا.','متكبّرًا: خبر تكن منصوب وعلامة نصبه الفتحة، وفعله (تكبّر) غير ثلاثي.',1)}
+ ${reveal('٣. المقدّرُ لقيمة الوقت مفلحٌ.','مفلح: خبر مرفوع وعلامة رفعه الضمة، وفعله (أفلح) غير ثلاثي.',1)}`;
+ /* الإملاء */
+ P.imla=`<h3>✍️ القواعد الإملائية: الألف اللينة في الأسماء والأفعال والحروف</h3>
+ <div class="box"><h4>أقرأ الأمثلة وأتأمل الكلمات الملوّنة في المجموعات الثلاث:</h4>
+ <b>(أ) أسماء:</b> أَذى · رِضا · الكُبرى · سَجايا · هذا · لدى · يافا · عيسى<br>
+ <b>(ب) أفعال:</b> كسا · حمى · تحيا · أبدى<br>
+ <b>(جـ) حروف:</b> يا · على · إلى</div>
+ <div class="rule"><h4>🔎 ألاحظ</h4>
+ <b>في الأسماء الثلاثية:</b> تُكتب بالألف (ا) إذا كانت منقلبة عن واو كما في (رضا)، وبالياء (ى) إذا كانت منقلبة عن ياء كما في (أذى).<br>
+ <b>في الأسماء غير الثلاثية:</b> تُكتب بالياء دون النظر إلى الأصل (الكبرى)، إلا إذا سُبقت ألفها بياء فإنها تُكتب بالألف كما في (سجايا). والأسماء المبنية المنتهية بألف تُكتب بالألف كما في (هذا) ما عدا (لدى)، والأسماء الأعجمية تُكتب بالألف كما في (يافا) ما عدا (عيسى).<br>
+ <b>الأفعال:</b> الثلاثية تُكتب بالألف إذا انقلبت عن واو (كسا)، وبالياء إذا انقلبت عن ياء (حمى)، وغير الثلاثية تُكتب بالياء دون النظر إلى الأصل (أبدى) إلا إذا سُبقت بياء فتُكتب بالألف (تحيا).<br>
+ <b>الحروف:</b> تُكتب بالألف كما في (يا)، ما عدا (على) و(إلى).</div>
+ <div class="rule" style="background:#fff3c4"><h4>💡 أستنتج: الألف اللينة المتطرفة</h4>
+ <b>أولًا:</b> في الأسماء والأفعال — <b>الثلاثية:</b> تعتمد على أصل الألف: واو ← ا (عصا، علا) · ياء ← ى (فتى، هدى، رمى). <b>غير الثلاثية:</b> تُكتب دائمًا (ى) مثل: ملتقى، مستشفى، أعطى؛ ويُستثنى ما سُبقت فيه بياء فتُكتب (ا) كراهية توالي ياءين مثل: دنيا، هدايا، يحيا.<br>
+ <b>ثانيًا:</b> في الحروف: تُكتب بالألف (ا) مثل: يا، لا، لَمّا، ما عدا أربعة أحرف تُكتب فيها (ى) وهي: إلى، على، حتى، بلى.<br>
+ <b>ثالثًا: حالات خاصة:</b> الأسماء الأعجمية تُكتب بالألف مثل: يافا، فرنسا، ما عدا خمسة أسماء تُكتب بالياء: موسى، عيسى، كسرى، بخارى، متى. والأسماء المبنية تُكتب بالألف مثل: هذا، أنا، ما عدا أربعة أسماء تُكتب بالياء: لدى، أنّى، متى، الألى. والفعل «يحيى» يُكتب بالياء (ى) لتمييزه عن الفعل «يحيا».</div>
+ <h3 style="font-size:1.35rem">✏️ نشاط (1): أملأ الفراغ بالكلمة المناسبة</h3>
+ ${mcq('البيتُ ........ أفئدة الأبناء.',['مهوى','مهوا'],'«مهوى» اسم غير ثلاثي (على وزن مَفعَل) فتُكتب بالياء.')}
+ ${mcq('الشابُّ بأخلاقه وآدابه ........',['ارتقى','ارتقا'],'«ارتقى» فعل غير ثلاثي فتُكتب بالياء.')}
+ ${mcq('البارُّ بوالديه له المكانة ........',['العليا','العليى'],'«العليا» سُبقت ألفها بياء فتُكتب بالألف كراهية توالي ياءين.')}
+ ${mcq('تقابل الأصدقاء في ........ الثقافي.',['المنتدى','المنتدا'],'«المنتدى» اسم غير ثلاثي فتُكتب بالياء.')}
+ <h3 style="font-size:1.35rem">✏️ نشاط (3): أعلّل سبب رسم الألف اللينة هكذا في الكلمات</h3>
+ ${reveal('هنا – صفا – مصطفى – فرنسا – هدايا','هنا: اسم مبني فتُكتب بالألف · صفا: ثلاثي أصله واو (صفا يصفو) · مصطفى: غير ثلاثي فتُكتب بالياء · فرنسا: اسم أعجمي فتُكتب بالألف · هدايا: سُبقت ألفها بياء فتُكتب بالألف.',1)}`;
+ /* التحدث */
+ P.talk=`<h3>🎤 التحدّث</h3>
+ <div class="box"><h4>مَعًا للمستقبل: الرياضة أخلاق… فأين ذهبت؟!</h4>
+ الروح الأخلاقية العالية هي أصل الرياضة وجوهرها: أن تتقبّل الهزيمة بنفس الروح التي تتقبّل بها الفوز؛ فالغاية هي المتعة وبناء الإنسان جسدًا وروحًا وشغل فراغه فيما يفيد. أما أن تتحول كرة القدم تحديدًا إلى ساحة للتعصب والتراشق والتباغض وسوء الأخلاق، فهذا ما لا يرضاه عقل ولا دين ولا يتّسق مع الروح الرياضية.<div class="sug" style="color:#555">المصدر: بوابة «الجمهورية» الرسمية – الخميس 28 يوليو 2022م</div></div>
+ <div class="box"><h4>وردَ بإحدى القنوات الفضائية</h4>عَدّاء يخسر السباق لإنقاذ منافسه المُصاب في بطولة ميونخ 2022، الأمر الذي حظي بإشادة من الجماهير في المدرّجات، ورواد منصات التواصل واللجان الأولمبية حول العالم.</div>
+ <img class="img" src="${IMG}runners.jpg" style="max-width:420px" alt="عداء يساعد منافسه">
+ <div class="sand"><b>المهمة:</b> على ضوء قراءة نص (أغلى من الذهب) وقراءة المقال والخبر السابقين، أتحدّث عن الهدف الأسمى لممارسة الرياضة، ثم أسجّل رسالة مصورة مستخدمًا هاتفي.</div>
+ <h3 style="font-size:1.35rem">أقيّم نفسي وفق الآتي</h3><div id="selfe"></div>`;
+ /* التعبير */
+ P.write=`<h3>📝 التعبير الكتابي: كتابة نصّ إقناعي</h3>
+ <div class="box"><h4>النص الإقناعي</h4>نص يعرض فيه الكاتب قضية أو رأيًا معينًا، مدعومًا بالأدلة والبراهين والحجج المنطقية، بهدف إقناع القارئ والتأثير في عقله ووجدانه.</div>
+ <div class="map" style="grid-template-columns:repeat(3,1fr)">
+  <div class="node"><b>1 · عناصر النص الإقناعي</b><div class="d"><b>القضية (الرأي):</b> الفكرة التي يريد الكاتب إقناع القارئ بها.<br><b>الحجج والأدلة:</b> ما يثبت الرأي ويدعمه، مثل: الأمثلة والشواهد والحقائق والتجارب والأرقام والإحصائيات.<br><b>الترابط:</b> ترتيب الفكر ترتيبًا منطقيًا واستخدام أدوات ربط مناسبة، مثل: «لأنّ، لذلك، من جهة أخرى، فضلًا عن، ومن ثَمّ…».<br><b>الخاتمة:</b> تلخيص الفكرة وتأكيدها بأسلوب مؤثر.</div></div>
+  <div class="node"><b>2 · أساليب الإقناع</b><div class="d"><b>الإقناع العقلي:</b> باستخدام الأدلة والمنطق.<br><b>الإقناع الوجداني:</b> باستخدام لغة صادقة وصور مؤثرة في مشاعر القارئ.<br><b>الاستشهاد:</b> بآيات أو أقوال مأثورة أو مواقف وتجارب واقعية.</div></div>
+  <div class="node"><b>3 · خطوات كتابة نص إقناعي</b><div class="d">• تحديد القضية والرأي بوضوح.<br>• جمع الأدلة التي تدعم الرأي.<br>• ترتيب الفكر كي تظهر واضحة ومرتبة.<br>• إنهاء النص بخاتمة تؤكد الفكرة.</div></div>
+ </div>
+ <h3 style="font-size:1.35rem">التطبيق على نص «أغلى من الذهب»</h3>
+ <div class="box text"><p style="font-size:1.35rem;line-height:2.1"><b>أغلى من الذهب —</b> «إن الأخلاق هي الصمام الذي يحمي شبابنا من الانزلاق نحو المكاسب المادية الزائفة، وتعلّمهم أن البطولة الحقيقية لا تُقاس بالميداليات، بل بنبل المواقف وقيم المروءة والشرف. ومن أبرز الأدلة على ذلك موقف البطل محمد رشوان في مباراته التاريخية عام 1984م أمام خصمه الياباني (ياماشيتا)، إذ رفض استغلال إصابة خصمه، متخذًا قرارًا نبيلًا بتجنب الهجوم على قدمه المصابة تمامًا. ومن ثَمّ، نال احترام العالم، كما منحته لجنة اللعب النظيف التابعة لليونسكو جائزة الروح الرياضية عام 1985م؛ تقديرًا لموقفه النبيل. لذلك يجب على شباب اليوم أن يتعلموا من هذه القصة أن يتبعوا المبادئ لا من أجل انتصار عابر، وأن الأخلاق سياج واقٍ يحفظ صاحبه. فقد تخفت أضواء البطولات ولكن سيرة هؤلاء العظماء تظل حية في وجداننا، ويبقى بريق أخلاقهم يزداد لمعانًا بمرور الزمن.»</p></div>
+ <table><tr><th colspan="2">العنصر</th><th>التطبيق في النص</th></tr>
+ <tr><td rowspan="4" class="k">عناصر النص الإقناعي</td><td class="k">القضية أو الرأي</td><td>الأخلاق أساس البطولة الحقيقية، وهي أعلى أثرًا من المكاسب السريعة.</td></tr>
+ <tr><td class="k">الحجج والأدلة</td><td>موقف محمد رشوان حين رفض استغلال إصابة خصمه، ونيله احترام العالم وجائزة الروح الرياضية.</td></tr>
+ <tr><td class="k">الترابط</td><td>ترتيب الفكر منطقيًّا؛ إذ يبدأ بتعريف عام عن دور الأخلاق في حماية الشباب، ثم يقدّم محمد رشوان نموذجًا حيًّا، ويربط قصته بما يجب أن يتعلمه شباب اليوم، مع استخدام أدوات ربط مناسبة، مثل: (ومن أبرز الأدلة، إذ، ومن ثَمّ، لذلك، فقد).</td></tr>
+ <tr><td class="k">الخاتمة</td><td>الدعوة إلى التمسك بالمبادئ؛ لأن بريق الأخلاق يبقى حيًّا في وجدان الناس.</td></tr>
+ <tr><td rowspan="3" class="k">أساليب الإقناع</td><td class="k">الإقناع العقلي</td><td>عرض واقعة تاريخية ونتيجتها: رفض استغلال الإصابة، فنال التقدير العالمي.</td></tr>
+ <tr><td class="k">الإقناع الوجداني</td><td>استخدام عبارات مؤثرة، مثل: (نبل المواقف، المروءة والشرف، بريق الأخلاق).</td></tr>
+ <tr><td class="k">الاستشهاد</td><td>الاستشهاد بموقف محمد رشوان في أولمبياد عام 1984م، وجائزة الروح الرياضية عام 1985م.</td></tr></table>
+ <h3 style="font-size:1.35rem">نشاط</h3>
+ <div class="sand">اكتب نصًّا إقناعيًّا للتحذير من مخاطر الفوز الذي يتطلب التخلّي عن المبادئ والقيم، مع الالتزام بعناصر النص الإقناعي وتنويع أساليب الإقناع.</div>
+ <textarea placeholder="اكتب نصّك الإقناعي هنا..."></textarea>`;
+ /* التقييم */
+ P.eval=`<h3>✅ تقييم على الدرس</h3>
+ <div class="box"><h4>أولًا: القراءة — أقرأ ثم أجيب</h4>
+ <div class="imgs"><img class="img" src="${IMG}medal.jpg" style="max-width:260px" alt=""></div>
+ <div class="text"><p style="font-size:1.35rem;line-height:2.1">«إن غرس هذه القيم في نفوس شبابنا يعدّ صمام أمان يبني شخصياتهم على النزاهة والترفّع عن الدنايا والانتهازية؛ فقصة رشوان تعلّم الشباب أن النجاح القائم على استغلال آلام الآخرين هو نجاح زائف يفتقر إلى الشرف، وبتمسّك جيلنا بهذه الآداب، يتحول المجتمع إلى بيئة من التنافس الشريف، وتختفي مظاهر التعصب الأعمى؛ ليدرك الجميع أن الغاية من الرياضة هي الارتقاء بروح الإنسان قبل بناء جسده. ختامًا ستظل سيرة محمد رشوان حية في وجداننا؛ لتذكّرنا بأن الآداب التي تحمي شبابنا ليست شعارات تُردَّد، بل مواقف تُمارَس في أحلك الظروف وأصعب التحديات، فالبطل الحقيقي هو من يضبط انفعالاته ويحكّم ضميره في لحظتي النصر والهزيمة، وما أحوج شبابنا اليوم إلى الاقتداء بهذه النماذج المشرّفة! ليواجهوا الحياة بقلوب رحيمة وأخلاق سامية، متيقّنين أن الذهب قد ينطفئ بريقه، لكن بريق الأخلاق يزداد لمعانًا بمرور الزمن.»</p></div></div>
+ <h3 style="font-size:1.35rem">أ) أختار الصواب</h3>
+ ${mcq('مرادف «أحلك»:',['أشد','أحقر','أضيق','أغلب'],'أحلك الظروف: أشدّها وأصعبها.')}
+ ${mcq('مضاد «التعصب»:',['التسامح','التعاون','التودد','التنافس'],'التعصب: التشدد، ومضادّه التسامح.')}
+ <h3 style="font-size:1.35rem">الأسئلة المقالية</h3>
+ ${reveal('ب) لماذا يعدّ غرس القيم في نفوس شبابنا صمام أمان للمجتمع؟','لأنه يبني شخصياتهم على النزاهة والترفع عن الدنايا والانتهازية، ويحوّل المجتمع إلى بيئة من التنافس الشريف.',1)}
+ ${reveal('ج) كيف فسّر النص مفهوم «النجاح الزائف»؟','هو النجاح القائم على استغلال آلام الآخرين، ويفتقر إلى الشرف.')}
+ ${reveal('د) أبيّن أثر التمسك بالقيم الأخلاقية في المجتمع كما ورد في النص.','يتحول المجتمع إلى بيئة من التنافس الشريف، وتختفي مظاهر التعصب الأعمى.')}
+ ${reveal('هـ) ما الغاية الحقيقية من الرياضة كما يراها الكاتب؟','الارتقاء بروح الإنسان قبل بناء جسده.')}
+ ${reveal('و) أستخرج من النص تعبيرًا يدلّ على استمرار أثر القدوة الحسنة.','«ستظل سيرة محمد رشوان حية في وجداننا» أو «بريق الأخلاق يزداد لمعانًا بمرور الزمن».',1)}
+ ${reveal('ز) أستنتج الفكرة الرئيسة للنص.','الأخلاق هي السياج الواقي للشباب، وغرس القيم يبني مجتمعًا قويًّا ويرتقي بروح الإنسان.',1)}
+ ${reveal('ح) هل الالتزام بالقيم الأخلاقية في المنافسة أهم من تحقيق الفوز المادي؟ أبدي رأيي، معلّلًا.','نعم؛ لأن الفوز الذي يفتقر إلى الشرف نجاح زائف، أما القيم فتبقى حية في وجدان الناس، كما حدث مع محمد رشوان.',1)}
+ <div class="stamp">إعداد المعلم: محمد السيد محمد</div>`;
+ return `<div class="lh"><h2>🏅 أغلى من الذهب</h2><span class="prog" id="prog">✅ 0 / ${pr.total}</span></div>
+ <div class="nav" id="nav">${TABS.map((t,i)=>`<button data-t="${t[0]}" aria-selected="${i===0}">${t[1]}</button>`).join('')}</div>
+ ${TABS.map((t,i)=>`<section class="panel${i===0?' on':''}" id="p-${t[0]}">${P[t[0]]}</section>`).join('')}`;
+}
+let fzv=0;function fz(d){fzv+=d;document.getElementById('txt').style.fontSize=(1+fzv*.1)+'em'}
+function sortGame(){
+ const W=[['حافظ',1],['كتاب',0],['مستفيد',1],['مكتبة',0],['صادق',1],['ميزان',0],['متكبّر',1],['مِطرقة',0],['باذل',1],['مَلعب',0]];
+ const el=document.getElementById('sort');if(!el)return;pr.total++;let ok=0;
+ el.innerHTML=W.map((w,i)=>`<span class="chip" data-i="${i}">${w[0]}</span>`).join('')+'<div class="ex" id="sx"></div>';
+ el.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{if(c.dataset.d)return;c.dataset.d=1;const w=W[c.dataset.i];c.classList.add(w[1]?'ok':'no');
+  if(w[1])ok++;if(el.querySelectorAll('.chip[data-d]').length===W.length){pr.done++;updProg();const x=document.getElementById('sx');x.classList.add('on');x.innerHTML='النتيجة: '+ok+' من 5 — أسماء الفاعل: حافظ، مستفيد، صادق، متكبّر، باذل. أما (كتاب – مكتبة – ميزان – مِطرقة – مَلعب) فأسماء جامدة أو أسماء مكان/آلة وليست أسماء فاعل.'}});
+}
+function selfEval(){
+ const C=['أحدّد فكرة مبتكرة لتناولها في حديثي.','أربط بين فكر النص وما ورد في المقال.','أستشهد بفكر النص والمقال والخبر لدعم حديثي.','أستخدم اللغة الفصحى دون تكلّف في الحديث.','أنوّع في طبقات صوتي بما يدعم هدفي من الحديث.'];
+ const el=document.getElementById('selfe');if(!el)return;
+ el.innerHTML=C.map(c=>`<div class="q"><div class="qt" style="font-size:1.35rem">${c}</div><div class="lv" data-s="0"><button data-v="1">ضعيف</button><button data-v="2">جيّد</button><button data-v="3">جيّد جدًّا</button></div></div>`).join('')+'<div class="ex on" id="se">اختر مستوى أدائك في كل معيار.</div>';
+ const upd=()=>{const s=[...el.querySelectorAll('.lv')].map(l=>+l.dataset.s);const t=s.reduce((a,b)=>a+b,0);const all=s.every(x=>x>0);document.getElementById('se').textContent=all?'مجموعك: '+t+' من 15 — '+(t>=13?'أداء ممتاز، واصل!':t>=9?'أداء جيد، حاول تحسين نقاط الضعف.':'تحتاج إلى مزيد من التدريب، أعد المحاولة.'):'اختر مستوى أدائك في كل معيار.'};
+ el.querySelectorAll('.lv button').forEach(b=>b.onclick=()=>{const l=b.parentNode;l.dataset.s=b.dataset.v;l.querySelectorAll('button').forEach(x=>x.classList.remove('s'));b.classList.add('s');upd()});
+}
+/* ---------- الواجهة ---------- */
+const app=document.getElementById('app');
+function home(){
+ app.innerHTML=`<div class="hero"><small>المنهج المصري · الصف الثالث الإعدادي · الترم الأول</small><h1>كتاب اللغة العربية — شرح تفاعلي</h1><p>اختر الدرس لتبدأ: نص القراءة بمفرداته، الفهم والتذوق، النحو، الإملاء، التحدث، التعبير، والتقييم — مع صور الكتاب.</p><div class="credit">إعداد المعلم: محمد السيد محمد</div></div>`+
+ BOOK.map(u=>`<div class="unit">${u.u}: <span>${u.t}</span></div><div class="grid">${u.ls.map(l=>`<div class="lcard${l.id?'':' soon'}"><div><i>${l.n} · ${l.p}</i><br><b>${l.t}</b>${l.d?`<br><i>${l.d}</i>`:''}</div><button class="go" ${l.id?`data-id="${l.id}"`:'disabled'}>${l.id?'ابدأ الدرس ←':'قريبًا'}</button></div>`).join('')}</div>`).join('');
+ app.querySelectorAll('.go[data-id]').forEach(b=>b.onclick=()=>openL(b.dataset.id));
+ scrollTo(0,0);
+}
+function openL(id){
+ app.innerHTML=`<button class="back" id="bk">→ فهرس الكتاب</button>`+lessonHTML();
+ document.getElementById('bk').onclick=home;
+ const tabs=[...app.querySelectorAll('#nav button')];
+ tabs.forEach(b=>b.onclick=()=>{tabs.forEach(x=>x.setAttribute('aria-selected',x===b));app.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+b.dataset.t));scrollTo(0,0)});
+ bindQ(app);sortGame();selfEval();
+ const gl=document.getElementById('gl');
+ app.querySelectorAll('.gw[data-k]').forEach(w=>w.onclick=()=>{const k=w.dataset.k;if(!GW[k])return;app.querySelectorAll('.gw.on').forEach(x=>x.classList.remove('on'));w.classList.add('on');gl.innerHTML='<b>'+k+':</b> '+GW[k].join(' · ')});
+ app.querySelectorAll('.fc button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;b.classList.toggle('f');b.querySelector('.m').innerHTML=b.classList.contains('f')?GW[k].join('<br>'):'اضغط لمعرفة المعنى'});
+ bindQ(app);updProg();
+}
+home();
+</script>
+</body>
+</html>
