@@ -204,6 +204,35 @@ textarea{width:100%;min-height:120px;border-radius:14px;border:2px solid var(--s
 .wmodel span{border-radius:6px;padding:1px 2px;transition:.25s}.wmodel.f span{opacity:.35}
 .wmodel.f.fm-q .m-q,.wmodel.f.fm-a .m-a,.wmodel.f.fm-e .m-e,.wmodel.f.fm-l .m-l,.wmodel.f.fm-s .m-s,.wmodel.f.fm-c .m-c{opacity:1;color:#fff;box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .wmodel.f.fm-q .m-q{background:#b77a0c}.wmodel.f.fm-a .m-a{background:#2b5fa8}.wmodel.f.fm-e .m-e{background:#2f7d3a}.wmodel.f.fm-l .m-l{background:#0b6b73}.wmodel.f.fm-s .m-s{background:#7a4fa8}.wmodel.f.fm-c .m-c{background:#c25a14}
+.gm{--gold:#d6b06a;--gold2:#c08a1e;--ink:#fff8ec;--opt:#ecdcb4;--optb:#c9b27c;--skyb:#8cc8ee;--coffee:radial-gradient(circle at 85% 0%,rgba(140,200,238,.18),transparent 45%),linear-gradient(160deg,#0a4552 0%,#0d5a6b 55%,#083742 100%)}
+.g-hero{border-radius:24px;padding:18px 22px;background:linear-gradient(135deg,#073b3a,#0b5d5b);color:#eaf6f3;border:2px solid rgba(214,176,106,.55);box-shadow:0 18px 34px -24px rgba(7,59,58,.8)}
+.g-hero small{display:block;color:#f6d77a;font:700 .95rem "El Messiri",serif}.g-hero h1{margin:4px 0 2px;font:700 1.7rem "El Messiri",serif;color:#fff}.g-hero p{margin:0;font-size:1rem;opacity:.9}
+.g-stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.g-stats span{padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(246,215,122,.45);font-weight:700;font-size:.9rem}
+.g-stu{display:grid;grid-template-columns:auto 1fr 1fr;gap:8px;align-items:center;margin-top:12px;padding:8px 12px;border-radius:16px;background:linear-gradient(90deg,#fff7e3,#fff,#e9f6f2);border:1.5px solid #ecd9a6;color:#0b3d3a;font-weight:700}
+.g-stu input{width:100%;padding:8px 12px;border-radius:12px;border:1px solid #cfe3dd;font:inherit;background:#fff;color:#0b3d3a}
+@media(max-width:700px){.g-stu{grid-template-columns:1fr}}
+.g-pass{margin:12px 0 6px;padding:14px 20px;border-radius:16px;background:#f4f9fb;color:#12303a;border:2px solid #8cc8ee;font:700 clamp(1.3rem,2.6vw,1.6rem)/2.1 Amiri,"Noto Naskh Arabic",serif}
+.g-pass small{display:block;color:#0a4552;font:700 1.05rem "El Messiri",serif;margin-bottom:4px}.g-pass p{font-size:inherit!important;line-height:inherit!important;margin:0}
+.g-nav{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}.g-nav button{width:40px;height:40px;border-radius:50%;border:2px solid #d9c9a3;background:#fff;color:#4e3423;font:700 1rem "El Messiri",serif;cursor:pointer}
+.g-nav button.cur{border-color:#c08a1e;background:#fff3d6;transform:scale(1.1)}.g-nav button.ok{background:#16a34a;border-color:#16a34a;color:#fff}.g-nav button.no{background:#b45309;border-color:#b45309;color:#fff}.g-nav button.ans{background:#e8dcc0}
+.g-card{border-radius:22px;padding:16px 24px 20px;background:var(--coffee);border:2px solid var(--gold);border-top:6px solid var(--gold);color:var(--ink);box-shadow:0 18px 36px -24px rgba(45,25,10,.7)}
+.g-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px;justify-content:space-between}.g-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.g-meta b{display:grid;place-items:center;min-width:34px;height:34px;padding:0 8px;border-radius:999px;background:var(--gold);color:#3b2416;font:700 1rem "El Messiri",serif}
+.g-meta span{padding:2px 10px;border-radius:999px;border:1px solid rgba(214,176,106,.55);color:#f6d77a;font-size:.85rem;font-weight:700}
+.g-key{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:2px solid var(--gold);background:rgba(255,255,255,.08);color:#f6d77a;font-size:1rem;cursor:pointer}.g-key[aria-pressed="true"]{background:var(--gold);color:#3b2416}
+.g-q{margin:8px 0 0;padding:12px 18px;border-radius:18px;background:linear-gradient(180deg,#eef8ff,#dcefff);border:2px solid var(--skyb);color:#0b2540;font:700 clamp(1.5rem,3vw,1.9rem)/1.7 Amiri,"Noto Naskh Arabic",serif;text-align:center}
+.g-opts{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
+.g-opt{display:flex;align-items:center;gap:12px;min-height:76px;padding:12px 16px;border-radius:14px;background:var(--opt);border:2px solid var(--optb);color:#1f2a44;font:700 clamp(1.4rem,3vw,1.6rem)/1.7 "Noto Naskh Arabic",serif;text-align:right;cursor:pointer;box-shadow:0 4px 10px -6px rgba(0,0,0,.35)}
+.g-opt:hover:not(:disabled){border-color:var(--gold);transform:translateY(-2px)}
+.g-l{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#f7efd6;color:#5a4410;font:700 1.05rem "El Messiri",serif;border:1.5px solid #c9b27c}
+.g-opt.right{border-color:#16a34a;background:#f0fdf4;color:#14532d}.g-opt.right .g-l{background:#16a34a;color:#fff;border-color:#16a34a}
+.g-opt.wrong{border-color:#b45309;background:#fff7ed;color:#7c2d12}.g-opt.wrong .g-l{background:#b45309;color:#fff;border-color:#b45309}.g-opt:disabled{cursor:default}
+.g-ans{display:block;width:100%;min-height:120px;margin-top:10px;padding:10px 14px;border-radius:14px;border:2px solid #c9b27c;background:#ecdcb4;color:#1f2a44;font:600 1.4rem/1.9 "Noto Naskh Arabic",serif}
+.g-fb{display:none;margin-top:12px;padding:10px 14px;border-radius:14px;background:#fffbeb;border-inline-start:5px solid #c08a1e;color:#3b2a10;font-size:1.3rem;line-height:2}.g-fb.on{display:block}.g-fb b{color:#0b5d5b}
+.g-ctl{display:flex;gap:8px;justify-content:space-between;margin-top:14px}
+.g-btn{padding:10px 18px;border-radius:999px;border:2px solid var(--gold);background:transparent;color:var(--ink);font:700 1rem "El Messiri",serif;cursor:pointer}.g-btn:disabled{opacity:.4;cursor:default}
+.g-btn.pri{background:linear-gradient(135deg,#c08a1e,#d4a032);color:#2b1d02;border-color:#f6d27a}
+.g-res{display:none;margin-top:14px;border-radius:22px;padding:20px;background:linear-gradient(135deg,#073b3a,#0b5d5b);color:#fff;text-align:center;border:2px solid var(--gold);font-size:1.2rem}.g-res.on{display:block}.g-res .big{font:700 2.4rem "El Messiri",serif;color:#f8dc8e}
 .rcd{background:#fffaf0;border:2px dashed #b8914a;border-radius:16px;padding:12px 14px;margin-top:10px}
 .rcd .rh{font-weight:800;color:#7a4e0e;font-size:1.15rem;margin-bottom:8px}
 .rb{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.rb button,.rdl{background:#0b4f55;color:#f6d77a;border:0;border-radius:22px;padding:8px 16px;font-weight:800;font-size:1rem;font-family:inherit;cursor:pointer;text-decoration:none}.rb button:disabled{opacity:.4}.rb .rs{background:#b3402a;color:#fff}
@@ -306,6 +335,43 @@ function reveal(q,ans,sug){
   pr.total++;
   return `<div class="q"><div class="qt">${q}</div><button class="rv">🔑 الإجابة${sug?' (مقترحة)':''}</button><div class="ans">${ans}${sug?'<div class="sug">إجابة مقترحة من إعداد المعلم؛ يمكن صياغتها بأساليب أخرى.</div>':''}</div></div>`;
 }
+function evalModel(){
+ const EV=[
+  ['m','مرادف «أحلك»:',['أشد','أحقر','أضيق','أغلب'],'أحلك الظروف: أشدّها وأصعبها.','يحدد مرادف الكلمة'],
+  ['m','مضاد «التعصب»:',['التسامح','التعاون','التودد','التنافس'],'التعصب: التشدد، ومضادّه التسامح.','يحدد ضد الكلمة'],
+  ['e','ب) لماذا يعدّ غرس القيم في نفوس شبابنا صمام أمان للمجتمع؟','لأنه يبني شخصياتهم على النزاهة والترفع عن الدنايا والانتهازية، ويحوّل المجتمع إلى بيئة من التنافس الشريف.',1,'يفهم النص ويعلّل'],
+  ['e','ج) كيف فسّر النص مفهوم «النجاح الزائف»؟','هو النجاح القائم على استغلال آلام الآخرين، ويفتقر إلى الشرف.','يفسّر المفاهيم'],
+  ['e','د) أبيّن أثر التمسك بالقيم الأخلاقية في المجتمع كما ورد في النص.','يتحول المجتمع إلى بيئة من التنافس الشريف، وتختفي مظاهر التعصب الأعمى.','يستوعب الأفكار'],
+  ['e','هـ) ما الغاية الحقيقية من الرياضة كما يراها الكاتب؟','الارتقاء بروح الإنسان قبل بناء جسده.','يحدد غاية الكاتب'],
+  ['e','و) أستخرج من النص تعبيرًا يدلّ على استمرار أثر القدوة الحسنة.','«ستظل سيرة محمد رشوان حية في وجداننا» أو «بريق الأخلاق يزداد لمعانًا بمرور الزمن».',1,'يستخرج من النص'],
+  ['e','ز) أستنتج الفكرة الرئيسة للنص.','الأخلاق هي السياج الواقي للشباب، وغرس القيم يبني مجتمعًا قويًّا ويرتقي بروح الإنسان.',1,'يستنتج الفكرة الرئيسة'],
+  ['e','ح) هل الالتزام بالقيم الأخلاقية في المنافسة أهم من تحقيق الفوز المادي؟ أبدي رأيي، معلّلًا.','نعم؛ لأن الفوز الذي يفتقر إلى الشرف نجاح زائف، أما القيم فتبقى حية في وجدان الناس، كما حدث مع محمد رشوان.',1,'يبدي رأيه ويعلّله']
+ ];
+ const PASS=`<p style="font-size:1.35rem;line-height:2.1">«إن غرس هذه القيم في نفوس شبابنا يعدّ صمام أمان يبني شخصياتهم على النزاهة والترفّع عن الدنايا والانتهازية؛ فقصة رشوان تعلّم الشباب أن النجاح القائم على استغلال آلام الآخرين هو نجاح زائف يفتقر إلى الشرف، وبتمسّك جيلنا بهذه الآداب، يتحول المجتمع إلى بيئة من التنافس الشريف، وتختفي مظاهر التعصب الأعمى؛ ليدرك الجميع أن الغاية من الرياضة هي الارتقاء بروح الإنسان قبل بناء جسده. ختامًا ستظل سيرة محمد رشوان حية في وجداننا؛ لتذكّرنا بأن الآداب التي تحمي شبابنا ليست شعارات تُردَّد، بل مواقف تُمارَس في أحلك الظروف وأصعب التحديات، فالبطل الحقيقي هو من يضبط انفعالاته ويحكّم ضميره في لحظتي النصر والهزيمة، وما أحوج شبابنا اليوم إلى الاقتداء بهذه النماذج المشرّفة! ليواجهوا الحياة بقلوب رحيمة وأخلاق سامية، متيقّنين أن الذهب قد ينطفئ بريقه، لكن بريق الأخلاق يزداد لمعانًا بمرور الزمن.»</p>`;
+ pr.total+=EV.length;
+ window.__EV=EV.map((x,i)=>{let o=null,c=0;if(x[0]==='m'){const cor=x[2][0];o=x[2].slice();for(let j=o.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[o[j],o[r]]=[o[r],o[j]]}c=o.indexOf(cor)}return{k:x[0],q:x[1],o:o,c:c,a:x[0]==='m'?x[3]:x[2],sug:x[0]==='e'&&x[3]===1,d:x[x.length-1],st:0}});
+ window.__ei=0;
+ return `<div class="gm" id="gm">
+ <div class="g-hero"><small>التقييم الختامي للدرس · الصف الثالث الإعدادي · الترم الأول 2026 – 2027</small><h1>أغلى من الذهب</h1><p>${EV.length} بنود: بندان موضوعيان و${EV.length-2} مقالية · نص قراءة</p>
+ <div class="g-stats"><span>البنود الموضوعية تُصحَّح آليًّا</span><span>البنود المقالية بإجابة نموذجية</span></div>
+ <div class="g-stu"><b>① بيانات الطالب</b><input placeholder="اكتب اسمك الثلاثي"><input placeholder="الصف والشعبة"></div></div>
+ <div class="g-pass"><small>📖 أقرأ النص ثم أجيب</small><div style="text-align:center"><img class="img" src="${IMG}medal.jpg" style="max-width:240px;border-radius:12px;margin:6px auto" alt=""></div>${PASS}</div>
+ <div class="g-nav" id="g-nav"></div><div id="g-card"></div><div class="g-res" id="g-res"></div>
+ <div class="stamp">إعداد المعلم: محمد السيد محمد</div></div>`;
+}
+function evNav(){const n=document.getElementById('g-nav');if(!n)return;n.innerHTML=__EV.map((q,i)=>`<button class="${i===__ei?'cur ':''}${q.st==='ok'?'ok':q.st==='no'?'no':q.st==='seen'?'ans':''}" onclick="evGo(${i})">${i+1}</button>`).join('')}
+function evGo(i){__ei=Math.max(0,Math.min(__EV.length-1,i));evRender()}
+function evRender(){const q=__EV[__ei],box=document.getElementById('g-card');if(!box)return;const last=__ei===__EV.length-1;
+ const top=`<div class="g-top"><div class="g-meta"><b>${__ei+1}</b><span>القراءة</span><span>${q.d}</span></div>${q.k==='e'?'<button type="button" class="g-key" aria-pressed="'+(q.st==='seen')+'" onclick="evKey()" title="نموذج الإجابة">🔑</button>':''}</div>`;
+ let body='';
+ if(q.k==='m'){body=`<div class="g-q">${q.q}</div><div class="g-opts">${q.o.map((t,j)=>`<button class="g-opt${q.st&&j===q.c?' right':''}${q.st==='no'&&q.pick===j?' wrong':''}" ${q.st?'disabled':''} onclick="evPick(${j})"><span class="g-l">${'أبجد'[j]}</span>${t}</button>`).join('')}</div><div class="g-fb${q.st?' on':''}">💡 ${q.a||''}</div>`}
+ else{body=`<div class="g-q">${q.q}</div><textarea class="g-ans" placeholder="اكتب إجابتك هنا ثم اضغط 🔑 لرؤية الإجابة النموذجية"></textarea><div class="g-fb${q.st==='seen'?' on':''}">📝 <b>الإجابة النموذجية:</b> ${q.a}${q.sug?'<div style="font-size:.8em;opacity:.8;margin-top:4px">إجابة مقترحة من إعداد المعلم؛ يمكن صياغتها بأساليب أخرى.</div>':''}</div>`}
+ box.innerHTML=`<article class="g-card">${top}${body}<div class="g-ctl"><button class="g-btn" ${__ei===0?'disabled':''} onclick="evGo(__ei-1)">→ السابق</button><span style="align-self:center;font-weight:700">سؤال ${__ei+1} من ${__EV.length}</span>${last?'<button class="g-btn pri" onclick="evFinish()">إنهاء وعرض النتيجة</button>':'<button class="g-btn pri" onclick="evGo(__ei+1)">التالي ←</button>'}</div></article>`;
+ const ta=box.querySelector('textarea');if(ta&&q.txt)ta.value=q.txt;if(ta)ta.oninput=()=>{q.txt=ta.value};
+ evNav()}
+function evPick(j){const q=__EV[__ei];if(q.st)return;q.pick=j;q.st=j===q.c?'ok':'no';pr.done++;updProg();evRender()}
+function evKey(){const q=__EV[__ei];if(q.st==='seen'){q.st=0}else{if(!q.st){pr.done++;updProg()}q.st='seen'}evRender()}
+function evFinish(){const m=__EV.filter(q=>q.k==='m'),ok=m.filter(q=>q.st==='ok').length,es=__EV.filter(q=>q.k==='e'&&q.st==='seen').length,r=document.getElementById('g-res');r.classList.add('on');r.innerHTML=`<div class="big">${ok} / ${m.length}</div><div>في البنود الموضوعية (تُصحَّح آليًّا)</div><div style="margin-top:6px">اطّلعتَ على الإجابة النموذجية لـ <b>${es}</b> من ${__EV.length-m.length} بنود مقالية؛ قارن إجابتك بها وعدّلها.</div>`;r.scrollIntoView({behavior:'smooth',block:'center'})}
 function bindQ(root){
   root.querySelectorAll('.q').forEach(q=>{
     const ex=q.querySelector('.ex');
@@ -534,22 +600,7 @@ function lessonHTML(){
  <p><span class="m-l">ومن ثَمّ،</span> <span class="m-c">يجب أن نغرس هذه القيم في أبنائنا؛ فالبطل الحقيقي من يفوز بأخلاقه قبل أن يفوز بالكأس، وبريق الأخلاق يبقى حيًّا في وجدان الناس.</span></p></div>
  </div>`;
  /* التقييم */
- P.eval=`<h3>✅ تقييم على الدرس</h3>
- <div class="box"><h4>أولًا: القراءة — أقرأ ثم أجيب</h4>
- <div class="imgs"><img class="img" src="${IMG}medal.jpg" style="max-width:260px" alt=""></div>
- <div class="text"><p style="font-size:1.35rem;line-height:2.1">«إن غرس هذه القيم في نفوس شبابنا يعدّ صمام أمان يبني شخصياتهم على النزاهة والترفّع عن الدنايا والانتهازية؛ فقصة رشوان تعلّم الشباب أن النجاح القائم على استغلال آلام الآخرين هو نجاح زائف يفتقر إلى الشرف، وبتمسّك جيلنا بهذه الآداب، يتحول المجتمع إلى بيئة من التنافس الشريف، وتختفي مظاهر التعصب الأعمى؛ ليدرك الجميع أن الغاية من الرياضة هي الارتقاء بروح الإنسان قبل بناء جسده. ختامًا ستظل سيرة محمد رشوان حية في وجداننا؛ لتذكّرنا بأن الآداب التي تحمي شبابنا ليست شعارات تُردَّد، بل مواقف تُمارَس في أحلك الظروف وأصعب التحديات، فالبطل الحقيقي هو من يضبط انفعالاته ويحكّم ضميره في لحظتي النصر والهزيمة، وما أحوج شبابنا اليوم إلى الاقتداء بهذه النماذج المشرّفة! ليواجهوا الحياة بقلوب رحيمة وأخلاق سامية، متيقّنين أن الذهب قد ينطفئ بريقه، لكن بريق الأخلاق يزداد لمعانًا بمرور الزمن.»</p></div></div>
- <h3 style="font-size:1.35rem">أ) أختار الصواب</h3>
- ${mcq('مرادف «أحلك»:',['أشد','أحقر','أضيق','أغلب'],'أحلك الظروف: أشدّها وأصعبها.')}
- ${mcq('مضاد «التعصب»:',['التسامح','التعاون','التودد','التنافس'],'التعصب: التشدد، ومضادّه التسامح.')}
- <h3 style="font-size:1.35rem">الأسئلة المقالية</h3>
- ${reveal('ب) لماذا يعدّ غرس القيم في نفوس شبابنا صمام أمان للمجتمع؟','لأنه يبني شخصياتهم على النزاهة والترفع عن الدنايا والانتهازية، ويحوّل المجتمع إلى بيئة من التنافس الشريف.',1)}
- ${reveal('ج) كيف فسّر النص مفهوم «النجاح الزائف»؟','هو النجاح القائم على استغلال آلام الآخرين، ويفتقر إلى الشرف.')}
- ${reveal('د) أبيّن أثر التمسك بالقيم الأخلاقية في المجتمع كما ورد في النص.','يتحول المجتمع إلى بيئة من التنافس الشريف، وتختفي مظاهر التعصب الأعمى.')}
- ${reveal('هـ) ما الغاية الحقيقية من الرياضة كما يراها الكاتب؟','الارتقاء بروح الإنسان قبل بناء جسده.')}
- ${reveal('و) أستخرج من النص تعبيرًا يدلّ على استمرار أثر القدوة الحسنة.','«ستظل سيرة محمد رشوان حية في وجداننا» أو «بريق الأخلاق يزداد لمعانًا بمرور الزمن».',1)}
- ${reveal('ز) أستنتج الفكرة الرئيسة للنص.','الأخلاق هي السياج الواقي للشباب، وغرس القيم يبني مجتمعًا قويًّا ويرتقي بروح الإنسان.',1)}
- ${reveal('ح) هل الالتزام بالقيم الأخلاقية في المنافسة أهم من تحقيق الفوز المادي؟ أبدي رأيي، معلّلًا.','نعم؛ لأن الفوز الذي يفتقر إلى الشرف نجاح زائف، أما القيم فتبقى حية في وجدان الناس، كما حدث مع محمد رشوان.',1)}
- <div class="stamp">إعداد المعلم: محمد السيد محمد</div>`;
+ P.eval=evalModel();
  return `<div class="lh"><h2>🏅 أغلى من الذهب</h2><span class="prog" id="prog">✅ 0 / ${pr.total}</span></div>
  <div class="nav" id="nav">${TABS.map((t,i)=>`<button data-t="${t[0]}" aria-selected="${i===0}">${t[1]}</button>`).join('')}</div>
  ${TABS.map((t,i)=>`<section class="panel${i===0?' on':''}" id="p-${t[0]}">${P[t[0]]}</section>`).join('')}`;
@@ -585,7 +636,7 @@ function openL(id,tab){
  document.getElementById('bk').onclick=home;
  const tabs=[...app.querySelectorAll('#nav button')];
  tabs.forEach(b=>b.onclick=()=>{tabs.forEach(x=>x.setAttribute('aria-selected',x===b));app.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+b.dataset.t));scrollTo(0,0);const pp=document.getElementById('pop');if(pp)pp.style.display='none'});
- bindQ(app);sortGame();selfEval();immInit();
+ bindQ(app);sortGame();selfEval();immInit();if(document.getElementById("g-card"))evGo(0);
  let pop=document.getElementById('pop');if(!pop){pop=document.createElement('div');pop.id='pop';document.body.appendChild(pop)}
  const hide=()=>{pop.style.display='none';app.querySelectorAll('.gw.on').forEach(x=>x.classList.remove('on'))};
  document.onclick=e=>{if(!e.target.closest('.gw')&&!e.target.closest('#pop'))hide()};
