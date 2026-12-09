@@ -39290,6 +39290,17 @@ main:has(.tch-hero) {
   color: #0a4552;
   text-decoration: underline;
 }
+.p3t1 .qbg-crumbs {
+  color: #34524f;
+  font-size: 15px;
+}
+.p3t1 .qbg-crumbs button {
+  color: #8a5a00;
+  text-decoration: underline;
+}
+.p3t1 .qbg-crumbs b {
+  color: #0a4552;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
