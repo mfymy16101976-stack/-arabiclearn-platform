@@ -480,7 +480,7 @@ function selfEval(){
 /* ---------- الواجهة ---------- */
 const app=document.getElementById('app');
 function home(){
- app.innerHTML=`<div class="hero"><h1>كتاب اللغة العربية — الشرح التفاعلي</h1><small>الصف الثالث الإعدادي · الفصل الدراسي الأول · إعداد المعلم: محمد السيد محمد</small></div>
+ app.innerHTML=`
  <div class="ix"><div class="cv"><div class="bk"><img src="${IMG}cover.jpg" alt="غلاف كتاب اللغة العربية للصف الثالث الإعدادي"></div><div class="em">كتاب الطالب · الفصل الدراسي الأول<br>2026 – 2027</div></div>
  <div class="toc"><h2 style="color:var(--gold2);font-size:1.7rem">📑 فهرس الكتاب</h2>`+
  BOOK.map((u,ui)=>`<div class="tu"><div class="tuh"><span class="no">${u.u}</span><b>${u.t}</b></div>${u.ls.map(l=>`<button class="tl ${l.id?'open':'soon'}" ${l.id?`data-id="${l.id}"`:'disabled'}><span class="ln">${l.n}</span><span class="tt">${l.t}</span><span class="dots"></span><span class="pg2">${l.p}</span><span class="st">${l.id?'افتح الشرح ←':'قريبًا'}</span></button>${l.id?`<div class="subs">${TABS.map(t=>`<button data-id="${l.id}" data-tab="${t[0]}">${t[1]}</button>`).join('')}</div>`:''}`).join('')}</div>`).join('')+'</div></div>';
