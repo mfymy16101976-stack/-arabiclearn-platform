@@ -219,9 +219,11 @@ function lessonHTML(){
  P.vocab=`<h3>🔍 كلماتي الجديدة</h3><p>اضغط على البطاقة لتقلبها وتعرف المعنى.</p>
  <div class="fc">${GWK.map(k=>`<button data-k="${k}"><span class="w">${k}</span><span class="m">اضغط لمعرفة المعنى</span></button>`).join('')}</div>
  <h3>🧩 أطوّر قاموسي اللغوي</h3><p>أختار معنى الكلمة الملوّنة في الجملة مستعينًا بالسياق:</p>
+ <div class="pg" data-lbl="١,٢,٣">
  ${mcq('«احتُفِيَ به العالم أجمع بطلًا للقيم»: معنى «احتفى»',['أشاد','اقتدى','سمع','تفاعل'],'احتفى به: أشاد به وأكرمه.')}
  ${mcq('«يبني شخصياتهم على النزاهة والترفّع عن الدنايا والانتهازية»: معنى «الانتهازية»',['الاستغلال','الغرور','النفاق','العنف'],'الانتهازية: استغلال الفرص لتحقيق مصلحة شخصية دون مراعاة القيم.')}
  ${mcq('«تختفي مظاهر التعصب الأعمى»: معنى «التعصب»',['التشدد','التقليد','التنمر','التخلف'],'التعصب: التشدد في الرأي، ومضادّه: التسامح.')}
+ </div>
  <h3>📋 أضع المطلوب في جملة من إنشائي</h3>
  <table><tr><th>الكلمة</th><th>المطلوب</th><th>الإجابة</th></tr>
  <tr><td class="k">كفيلة</td><td>معناها</td><td>ضامنة</td></tr>
@@ -430,7 +432,7 @@ function openL(id,tab){
  bindQ(app);
  app.querySelectorAll('.pg').forEach(g=>{const qs=[...g.querySelectorAll(':scope>.q')],L=g.dataset.lbl.split(',');const nv=document.createElement('div');nv.className='pgn';g.prepend(nv);
   const show=i=>{qs.forEach((q,j)=>q.classList.toggle('cur',j===i));[...nv.children].forEach((b,j)=>b.classList.toggle('cur',j===i))};
-  qs.forEach((q,i)=>{const b=document.createElement('button');b.type='button';b.textContent=L[i]||(i+1);b.onclick=()=>show(i);nv.appendChild(b);const rv=q.querySelector('.rv');if(rv){const f=rv.onclick;rv.onclick=function(){f.call(this);b.classList.add('dn')}}});show(0)});
+  qs.forEach((q,i)=>{const b=document.createElement('button');b.type='button';b.textContent=L[i]||(i+1);b.onclick=()=>show(i);nv.appendChild(b);const rv=q.querySelector('.rv');if(rv){const f=rv.onclick;rv.onclick=function(){f.call(this);b.classList.add('dn')}};q.querySelectorAll('.o').forEach(o=>{const f=o.onclick;o.onclick=function(){f.call(this);b.classList.add('dn')}})});show(0)});
  updProg();
  if(tab){const tb=app.querySelector('#nav button[data-t="'+tab+'"]');if(tb)tb.click()}
 }
