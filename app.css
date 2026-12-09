@@ -39205,6 +39205,91 @@ main:has(.tch-hero) {
   font-weight: 700;
   color: #8a8f93;
 }
+.p3t1__h {
+  margin: 10px 0 12px;
+  font: 800 1.7rem "El Messiri",serif;
+  color: #0a4552;
+}
+.p3t1__tabs {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 14px;
+  padding: 6px;
+  border-radius: 18px;
+  background: linear-gradient(135deg,#083742,#0d5a6b);
+}
+.p3t1__tabs button {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 12px 8px;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  color: #e3f3ef;
+  font: 700 1rem "El Messiri",serif;
+  cursor: pointer;
+}
+.p3t1__tabs button[aria-selected="true"] {
+  background: linear-gradient(135deg,#c08a1e,#d4a032);
+  color: #2b1d02;
+}
+.p3t1__cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+}
+.p3t1__card {
+  width: 280px;
+  height: 190px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 14px;
+  border-radius: 22px;
+  border: 2px solid #d4a032;
+  background: linear-gradient(160deg,#0a4552,#0d5a6b);
+  color: #fff;
+  text-align: center;
+  cursor: pointer;
+  box-shadow: 0 14px 28px -18px rgba(8,55,66,.8);
+}
+.p3t1__card b {
+  font: 800 1.15rem "El Messiri",serif;
+}
+.p3t1__card small {
+  color: #cfe7ee;
+  line-height: 1.6;
+}
+.p3t1__card em {
+  font-style: normal;
+  color: #f6d77a;
+  font-weight: 700;
+}
+.p3t1__ic {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #ecdcb4;
+  color: #0a4552;
+}
+.p3t1__old {
+  margin: 10px 0 0;
+  text-align: center;
+  font-weight: 700;
+}
+.p3t1__old a {
+  color: #0a4552;
+  text-decoration: underline;
+}
 @property --tw-border-spacing-x {
   syntax: "<length>";
   inherits: false;
