@@ -356,7 +356,7 @@ function evalModel(){
  <div class="g-hero"><small>التقييم الختامي للدرس · الصف الثالث الإعدادي · الترم الأول 2026 – 2027</small><h1>أغلى من الذهب</h1><p>${EV.length} بنود: بندان موضوعيان و${EV.length-2} مقالية · نص قراءة</p>
  <div class="g-stats"><span>البنود الموضوعية تُصحَّح آليًّا</span><span>البنود المقالية بإجابة نموذجية</span></div>
  <div class="g-stu"><b>① بيانات الطالب</b><input placeholder="اكتب اسمك الثلاثي"><input placeholder="الصف والشعبة"></div></div>
- <div class="g-nav" id="g-nav"></div><div id="g-card"></div><div class="g-res" id="g-res"></div>
+ <div id="g-card"></div><div class="g-res" id="g-res"></div>
  <div class="stamp">إعداد المعلم: محمد السيد محمد</div></div>`;
 }
 function evNav(){const n=document.getElementById('g-nav');if(!n)return;n.innerHTML=__EV.map((q,i)=>`<button class="${i===__ei?'cur ':''}${q.st==='ok'?'ok':q.st==='no'?'no':q.st==='seen'?'ans':''}" onclick="evGo(${i})">${i+1}</button>`).join('')}
@@ -364,8 +364,8 @@ function evGo(i){__ei=Math.max(0,Math.min(__EV.length-1,i));evRender()}
 function evRender(){const q=__EV[__ei],box=document.getElementById('g-card');if(!box)return;const last=__ei===__EV.length-1;
  const top=`<div class="g-top"><div class="g-meta"><b>${__ei+1}</b><span>القراءة</span><span>${q.d}</span></div>${q.k==='e'?'<button type="button" class="g-key" aria-pressed="'+(q.st==='seen')+'" onclick="evKey()" title="نموذج الإجابة">🔑</button>':''}</div>`;
  let body='';
- if(q.k==='m'){body=`${__PASS}<div class="g-q">${q.q}</div><div class="g-ot">اختر الإجابة الصحيحة:</div><div class="g-opts">${q.o.map((t,j)=>`<button class="g-opt${q.st&&j===q.c?' right':''}${q.st==='no'&&q.pick===j?' wrong':''}" ${q.st?'disabled':''} onclick="evPick(${j})"><span class="g-l">${'أبجد'[j]}</span>${t}</button>`).join('')}</div><div class="g-fb${q.st?' on':''}">${q.st==='ok'?'✅ <b>إجابة صحيحة.</b>':'❌ <b>إجابة غير صحيحة.</b> الصواب: «'+q.o[q.c]+'».'} ${q.a||''}</div>`}
- else{body=`${__PASS}<div class="g-q">${q.q}</div><textarea class="g-ans" placeholder="اكتب إجابتك هنا ثم اضغط 🔑 لرؤية الإجابة النموذجية"></textarea><div class="g-fb${q.st==='seen'?' on':''}">📝 <b>الإجابة النموذجية:</b> ${q.a}${q.sug?'<div style="font-size:.8em;opacity:.8;margin-top:4px">إجابة مقترحة من إعداد المعلم؛ يمكن صياغتها بأساليب أخرى.</div>':''}</div>`}
+ if(q.k==='m'){body=`${__PASS}<div class="g-nav" id="g-nav"></div><div class="g-q">${q.q}</div><div class="g-ot">اختر الإجابة الصحيحة:</div><div class="g-opts">${q.o.map((t,j)=>`<button class="g-opt${q.st&&j===q.c?' right':''}${q.st==='no'&&q.pick===j?' wrong':''}" ${q.st?'disabled':''} onclick="evPick(${j})"><span class="g-l">${'أبجد'[j]}</span>${t}</button>`).join('')}</div><div class="g-fb${q.st?' on':''}">${q.st==='ok'?'✅ <b>إجابة صحيحة.</b>':'❌ <b>إجابة غير صحيحة.</b> الصواب: «'+q.o[q.c]+'».'} ${q.a||''}</div>`}
+ else{body=`${__PASS}<div class="g-nav" id="g-nav"></div><div class="g-q">${q.q}</div><textarea class="g-ans" placeholder="اكتب إجابتك هنا ثم اضغط 🔑 لرؤية الإجابة النموذجية"></textarea><div class="g-fb${q.st==='seen'?' on':''}">📝 <b>الإجابة النموذجية:</b> ${q.a}${q.sug?'<div style="font-size:.8em;opacity:.8;margin-top:4px">إجابة مقترحة من إعداد المعلم؛ يمكن صياغتها بأساليب أخرى.</div>':''}</div>`}
  box.innerHTML=`<article class="g-card">${top}${body}<div class="g-ctl"><button class="g-btn" ${__ei===0?'disabled':''} onclick="evGo(__ei-1)">→ السابق</button><span style="align-self:center;font-weight:700">سؤال ${__ei+1} من ${__EV.length}</span>${last?'<button class="g-btn pri" onclick="evFinish()">إنهاء وعرض النتيجة</button>':'<button class="g-btn pri" onclick="evGo(__ei+1)">التالي ←</button>'}</div></article>`;
  const ta=box.querySelector('textarea');if(ta&&q.txt)ta.value=q.txt;if(ta)ta.oninput=()=>{q.txt=ta.value};
  evNav()}
