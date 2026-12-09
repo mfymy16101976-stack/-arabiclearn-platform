@@ -471,6 +471,12 @@ function openL(id,tab){
   pop.classList.toggle('dn',dn);pop.style.setProperty('--ax',(r.left+r.width/2-l)+'px');
   pop.style.left=(l+scrollX)+'px';pop.style.top=(t+scrollY)+'px';};
  app.querySelectorAll('.fc button').forEach(b=>b.onclick=()=>{const k=b.dataset.k;b.classList.toggle('f');b.querySelector('.m').innerHTML=b.classList.contains('f')?GW[k].join('<br>'):'اضغط لمعرفة المعنى'});
+ /* نظام التنقّل بأيقونات أرقام الأسئلة في كل نشاط */
+ {const AR='٠١٢٣٤٥٦٧٨٩',num=n=>String(n).replace(/\d/g,d=>AR[d]);
+ app.querySelectorAll('.q+textarea').forEach(t=>{if(!t.closest('.pg,.qgroup'))t.previousElementSibling.appendChild(t)});
+ const ps=new Set();app.querySelectorAll('.q').forEach(q=>{if(!q.closest('.pg,.qgroup')&&q.parentElement)ps.add(q.parentElement)});
+ ps.forEach(par=>{let run=[];const flush=()=>{if(run.length>=2){const g=document.createElement('div');g.className='pg';g.dataset.lbl=run.map((_,i)=>num(i+1)).join(',');par.insertBefore(g,run[0]);run.forEach(x=>g.appendChild(x))}run=[]};
+  [...par.children].forEach(ch=>{if(ch.classList.contains('q'))run.push(ch);else if(ch.classList.contains('pg')||ch.tagName==='H3'||true)flush()});flush()})}
  app.querySelectorAll('.qgroup').forEach(g=>{const L=g.dataset.labels.split(','),qs=[...g.children].filter(x=>x.classList.contains('q'));const nav=document.createElement('div');nav.className='qnav';
   const show=i=>{qs.forEach((q,k)=>q.style.display=k===i?'':'none');[...nav.children].forEach((b,k)=>b.classList.toggle('on',k===i))};
   L.forEach((l,i)=>{const b=document.createElement('button');b.textContent=l;b.onclick=()=>show(i);nav.appendChild(b)});
