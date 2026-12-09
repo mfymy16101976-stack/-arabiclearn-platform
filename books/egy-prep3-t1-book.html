@@ -95,11 +95,11 @@ textarea{width:100%;min-height:120px;border-radius:14px;border:2px solid var(--s
 .cv{position:sticky;top:12px;align-self:start;text-align:center}
 .cv .bk{position:relative;display:inline-block;border-radius:6px 14px 14px 6px;box-shadow:-14px 18px 34px -10px #000,inset 0 0 0 1px rgba(255,255,255,.25);overflow:hidden;border:2px solid var(--gold)}
 .cv .bk::before{content:"";position:absolute;inset:0 auto 0 0;width:14px;background:linear-gradient(90deg,rgba(0,0,0,.35),transparent);z-index:2}
-.cv img{display:block;width:100%;max-width:340px}.ix{align-items:start}.toc{position:sticky;top:12px;min-height:0}.toc .tu{flex:1;min-height:0;display:flex;flex-direction:column}.tuh{flex:none}.tls{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}@media(max-width:820px){.toc{position:static}.tls{overflow:visible}}.gbg{position:relative;border-radius:20px;border:2px solid var(--gold);padding:24px 28px 18px;min-height:470px;display:flex;flex-direction:column;background:linear-gradient(270deg,rgba(3,24,32,.95) 0%,rgba(3,24,32,.88) 46%,rgba(3,24,32,.45) 78%,rgba(3,24,32,.15) 100%),url(/books/img/cover-judo.jpg) left center/cover no-repeat;color:#fff;box-shadow:0 16px 30px -18px #000}
+.cv img{display:block;width:100%;max-width:340px}.ix{align-items:start}.toc{position:sticky;top:12px;min-height:0}.toc .tu{flex:1;min-height:0;display:flex;flex-direction:column}.tuh{flex:none}.tls{flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}@media(max-width:820px){.toc{position:static}.tls{overflow:visible}}.gbg{position:relative;border-radius:20px;border:2px solid var(--gold);padding:24px 28px 18px;min-height:470px;display:flex;flex-direction:column;background:linear-gradient(270deg,rgba(3,24,32,.95) 0%,rgba(3,24,32,.88) 46%,rgba(3,24,32,.45) 78%,rgba(3,24,32,.15) 100%),var(--gimg,url(/books/img/cover-judo.jpg)) left var(--gpos,center)/cover no-repeat;color:#fff;box-shadow:0 16px 30px -18px #000}
 .gbg h4{margin:0 0 10px;color:var(--gold2);font:800 1.35rem "El Messiri",serif;text-shadow:0 2px 6px rgba(0,0,0,.8)}
 .gbg ul{max-width:62%;font-size:1.4rem;font-weight:700;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.9),0 0 2px #000}.gbg li::marker{color:var(--gold2)}
 .gbg .gcap{margin-top:auto;align-self:flex-start;padding:4px 14px;border-radius:999px;background:rgba(3,24,32,.78);border:1px solid var(--gold);color:var(--gold2);font:700 1rem "El Messiri",serif}
-@media(max-width:820px){.gbg{background:linear-gradient(180deg,rgba(3,24,32,.93),rgba(3,24,32,.82)),url(/books/img/cover-judo.jpg) center/cover}.gbg ul{max-width:100%;font-size:1.2rem}}
+@media(max-width:820px){.gbg{background:linear-gradient(180deg,rgba(3,24,32,.93),rgba(3,24,32,.82)),var(--gimg,url(/books/img/cover-judo.jpg)) center/cover}.gbg ul{max-width:100%;font-size:1.2rem}}
 .units{display:flex;flex-wrap:wrap;gap:10px;margin:2px 0 4px}.ub{display:flex;align-items:center;gap:8px;border:2px solid var(--gold);background:#0c5b61;color:#fff;border-radius:16px;padding:6px 16px 6px 12px;font:800 1.05rem "El Messiri";cursor:pointer;transition:.15s}.ub i{font-style:normal;font-size:1.5rem}.ub small{display:block;font:600 .8rem "El Messiri";opacity:.85}.ub:hover{transform:translateY(-2px)}.ub.on{background:var(--gold);color:#2b1d02;box-shadow:0 8px 18px -10px #000}
 .cv .em{margin-top:14px;color:var(--gold2);font:700 1.05rem/1.7 "El Messiri"}
 .toc{display:flex;flex-direction:column;gap:12px}
@@ -123,7 +123,7 @@ textarea{width:100%;min-height:120px;border-radius:14px;border:2px solid var(--s
 .vrec summary{cursor:pointer;font-weight:800;font-size:1.05rem}.vrec p{margin:8px 0;color:#fff;font-size:1rem}
 .vbt{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.vbt button,.vbt a{background:#d4a032;color:#073439;border:0;border-radius:24px;padding:8px 18px;font-weight:800;font-size:1rem;font-family:inherit;cursor:pointer;text-decoration:none}.vbt button:disabled{opacity:.45}
 .vrec audio{width:100%;margin-top:8px}.vrec .st{margin-top:6px;color:#fff;font-weight:700}
-.bk2{display:flex;gap:0;margin:8px 0;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.45);border:3px solid #8a6414;background:#e9d9b6 url(img/runners.jpg) center/cover no-repeat;align-items:stretch}
+.bk2{display:flex;gap:0;margin:8px 0;border-radius:18px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.45);border:3px solid #8a6414;background:#e9d9b6 var(--bkimg,url(img/runners.jpg)) center/cover no-repeat;align-items:stretch}
 .pgR,.pgL{flex:1;min-width:0;background:linear-gradient(180deg,rgba(247,236,211,.80),rgba(242,227,195,.74));color:#3a2a12;padding:22px 26px 46px;position:relative}
 .pgR{box-shadow:inset -22px 0 28px -22px rgba(90,60,10,.45)}
 .pgL{box-shadow:inset 22px 0 28px -22px rgba(90,60,10,.45)}
@@ -384,7 +384,7 @@ const BOOK=[
  {u:'الوحدة الأولى',t:'قِيَمٌ تَحمِي شَبابَنا',ls:[
   {n:'الدرس الأول',t:'نصّ استماع: آداب التعامل مع الوالدين',p:'ص 15'},
   {n:'الدرس الثاني',t:'أغلى من الذهب',p:'ص 20 – 34',id:'gold',d:'نص القراءة · اسم الفاعل · الألف اللينة · التحدث · النص الإقناعي'},
-  {n:'الدرس الثالث',t:'الصداقة — د. شوقي ضيف',p:'ص 36'},
+  {n:'الدرس الثالث',t:'الصداقة — د. شوقي ضيف',p:'ص 36 – 48',id:'friend',d:'نص القراءة · اسم المفعول · الألف اللينة · التحدث · النص الإقناعي'},
   {n:'الدرس الرابع',t:'نصّ شعري: تحية للشباب — أحمد شوقي',p:'ص 49'}]},
  {u:'الوحدة الثانية',t:'نَحوَ تَفكِيرٍ سَلِيم',ls:[
   {n:'الدرس الأول',t:'نصّ استماع: ثَمَرَةُ القراءة',p:'ص 60'},
