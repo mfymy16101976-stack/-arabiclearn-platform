@@ -221,8 +221,8 @@ textarea{width:100%;min-height:120px;border-radius:14px;border:2px solid var(--s
 .g-meta span{padding:2px 10px;border-radius:999px;border:1px solid rgba(214,176,106,.55);color:#f6d77a;font-size:.85rem;font-weight:700}
 .g-key{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:2px solid var(--gold);background:rgba(255,255,255,.08);color:#f6d77a;font-size:1rem;cursor:pointer}.g-key[aria-pressed="true"]{background:var(--gold);color:#3b2416}
 .g-q{margin:8px 0 0;padding:12px 18px;border-radius:18px;background:linear-gradient(180deg,#eef8ff,#dcefff);border:2px solid var(--skyb);color:#0b2540;font:700 clamp(1.5rem,3vw,1.9rem)/1.7 Amiri,"Noto Naskh Arabic",serif;text-align:center}
-.g-opts{display:grid;grid-template-columns:1fr;gap:10px;margin-top:10px}
-.g-opt{display:flex;align-items:center;gap:12px;min-height:76px;padding:12px 16px;border-radius:14px;background:var(--opt);border:2px solid var(--optb);color:#1f2a44;font:700 clamp(1.4rem,3vw,1.6rem)/1.7 "Noto Naskh Arabic",serif;text-align:right;cursor:pointer;box-shadow:0 4px 10px -6px rgba(0,0,0,.35)}
+.g-ot{margin:12px 0 6px;color:#fff8ec;font:800 1.2rem "El Messiri",serif}.g-opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}@media(max-width:700px){.g-opts{grid-template-columns:1fr}}.g-card .g-pass{margin:8px 0 6px}
+.g-opt{display:flex;align-items:center;gap:12px;min-height:84px;padding:12px 16px;border-radius:14px;background:var(--opt);border:2px solid var(--optb);color:#1f2a44;font:700 clamp(1.4rem,3vw,1.6rem)/1.7 "Noto Naskh Arabic",serif;text-align:right;cursor:pointer;box-shadow:0 4px 10px -6px rgba(0,0,0,.35)}
 .g-opt:hover:not(:disabled){border-color:var(--gold);transform:translateY(-2px)}
 .g-l{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#f7efd6;color:#5a4410;font:700 1.05rem "El Messiri",serif;border:1.5px solid #c9b27c}
 .g-opt.right{border-color:#16a34a;background:#f0fdf4;color:#14532d}.g-opt.right .g-l{background:#16a34a;color:#fff;border-color:#16a34a}
@@ -350,12 +350,12 @@ function evalModel(){
  const PASS=`<p style="font-size:1.35rem;line-height:2.1">«إن غرس هذه القيم في نفوس شبابنا يعدّ صمام أمان يبني شخصياتهم على النزاهة والترفّع عن الدنايا والانتهازية؛ فقصة رشوان تعلّم الشباب أن النجاح القائم على استغلال آلام الآخرين هو نجاح زائف يفتقر إلى الشرف، وبتمسّك جيلنا بهذه الآداب، يتحول المجتمع إلى بيئة من التنافس الشريف، وتختفي مظاهر التعصب الأعمى؛ ليدرك الجميع أن الغاية من الرياضة هي الارتقاء بروح الإنسان قبل بناء جسده. ختامًا ستظل سيرة محمد رشوان حية في وجداننا؛ لتذكّرنا بأن الآداب التي تحمي شبابنا ليست شعارات تُردَّد، بل مواقف تُمارَس في أحلك الظروف وأصعب التحديات، فالبطل الحقيقي هو من يضبط انفعالاته ويحكّم ضميره في لحظتي النصر والهزيمة، وما أحوج شبابنا اليوم إلى الاقتداء بهذه النماذج المشرّفة! ليواجهوا الحياة بقلوب رحيمة وأخلاق سامية، متيقّنين أن الذهب قد ينطفئ بريقه، لكن بريق الأخلاق يزداد لمعانًا بمرور الزمن.»</p>`;
  pr.total+=EV.length;
  window.__EV=EV.map((x,i)=>{let o=null,c=0;if(x[0]==='m'){const cor=x[2][0];o=x[2].slice();for(let j=o.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[o[j],o[r]]=[o[r],o[j]]}c=o.indexOf(cor)}return{k:x[0],q:x[1],o:o,c:c,a:x[0]==='m'?x[3]:x[2],sug:x[0]==='e'&&x[3]===1,d:x[x.length-1],st:0}});
+ window.__PASS=`<div class="g-pass"><small>📖 من درس «أغلى من الذهب» — أقرأ ثم أجيب</small><div style="text-align:center"><img class="img" src="${IMG}medal.jpg" style="max-width:240px;border-radius:12px;margin:6px auto" alt=""></div>${PASS}</div>`;
  window.__ei=0;
  return `<div class="gm" id="gm">
  <div class="g-hero"><small>التقييم الختامي للدرس · الصف الثالث الإعدادي · الترم الأول 2026 – 2027</small><h1>أغلى من الذهب</h1><p>${EV.length} بنود: بندان موضوعيان و${EV.length-2} مقالية · نص قراءة</p>
  <div class="g-stats"><span>البنود الموضوعية تُصحَّح آليًّا</span><span>البنود المقالية بإجابة نموذجية</span></div>
  <div class="g-stu"><b>① بيانات الطالب</b><input placeholder="اكتب اسمك الثلاثي"><input placeholder="الصف والشعبة"></div></div>
- <div class="g-pass"><small>📖 أقرأ النص ثم أجيب</small><div style="text-align:center"><img class="img" src="${IMG}medal.jpg" style="max-width:240px;border-radius:12px;margin:6px auto" alt=""></div>${PASS}</div>
  <div class="g-nav" id="g-nav"></div><div id="g-card"></div><div class="g-res" id="g-res"></div>
  <div class="stamp">إعداد المعلم: محمد السيد محمد</div></div>`;
 }
@@ -364,8 +364,8 @@ function evGo(i){__ei=Math.max(0,Math.min(__EV.length-1,i));evRender()}
 function evRender(){const q=__EV[__ei],box=document.getElementById('g-card');if(!box)return;const last=__ei===__EV.length-1;
  const top=`<div class="g-top"><div class="g-meta"><b>${__ei+1}</b><span>القراءة</span><span>${q.d}</span></div>${q.k==='e'?'<button type="button" class="g-key" aria-pressed="'+(q.st==='seen')+'" onclick="evKey()" title="نموذج الإجابة">🔑</button>':''}</div>`;
  let body='';
- if(q.k==='m'){body=`<div class="g-q">${q.q}</div><div class="g-opts">${q.o.map((t,j)=>`<button class="g-opt${q.st&&j===q.c?' right':''}${q.st==='no'&&q.pick===j?' wrong':''}" ${q.st?'disabled':''} onclick="evPick(${j})"><span class="g-l">${'أبجد'[j]}</span>${t}</button>`).join('')}</div><div class="g-fb${q.st?' on':''}">💡 ${q.a||''}</div>`}
- else{body=`<div class="g-q">${q.q}</div><textarea class="g-ans" placeholder="اكتب إجابتك هنا ثم اضغط 🔑 لرؤية الإجابة النموذجية"></textarea><div class="g-fb${q.st==='seen'?' on':''}">📝 <b>الإجابة النموذجية:</b> ${q.a}${q.sug?'<div style="font-size:.8em;opacity:.8;margin-top:4px">إجابة مقترحة من إعداد المعلم؛ يمكن صياغتها بأساليب أخرى.</div>':''}</div>`}
+ if(q.k==='m'){body=`${__PASS}<div class="g-q">${q.q}</div><div class="g-ot">اختر الإجابة الصحيحة:</div><div class="g-opts">${q.o.map((t,j)=>`<button class="g-opt${q.st&&j===q.c?' right':''}${q.st==='no'&&q.pick===j?' wrong':''}" ${q.st?'disabled':''} onclick="evPick(${j})"><span class="g-l">${'أبجد'[j]}</span>${t}</button>`).join('')}</div><div class="g-fb${q.st?' on':''}">${q.st==='ok'?'✅ <b>إجابة صحيحة.</b>':'❌ <b>إجابة غير صحيحة.</b> الصواب: «'+q.o[q.c]+'».'} ${q.a||''}</div>`}
+ else{body=`${__PASS}<div class="g-q">${q.q}</div><textarea class="g-ans" placeholder="اكتب إجابتك هنا ثم اضغط 🔑 لرؤية الإجابة النموذجية"></textarea><div class="g-fb${q.st==='seen'?' on':''}">📝 <b>الإجابة النموذجية:</b> ${q.a}${q.sug?'<div style="font-size:.8em;opacity:.8;margin-top:4px">إجابة مقترحة من إعداد المعلم؛ يمكن صياغتها بأساليب أخرى.</div>':''}</div>`}
  box.innerHTML=`<article class="g-card">${top}${body}<div class="g-ctl"><button class="g-btn" ${__ei===0?'disabled':''} onclick="evGo(__ei-1)">→ السابق</button><span style="align-self:center;font-weight:700">سؤال ${__ei+1} من ${__EV.length}</span>${last?'<button class="g-btn pri" onclick="evFinish()">إنهاء وعرض النتيجة</button>':'<button class="g-btn pri" onclick="evGo(__ei+1)">التالي ←</button>'}</div></article>`;
  const ta=box.querySelector('textarea');if(ta&&q.txt)ta.value=q.txt;if(ta)ta.oninput=()=>{q.txt=ta.value};
  evNav()}
