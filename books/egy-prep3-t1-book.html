@@ -385,7 +385,7 @@ const BOOK=[
   {n:'الدرس الأول',t:'نصّ استماع: آداب التعامل مع الوالدين',p:'ص 15'},
   {n:'الدرس الثاني',t:'أغلى من الذهب',p:'ص 20 – 34',id:'gold',d:'نص القراءة · اسم الفاعل · الألف اللينة · التحدث · النص الإقناعي'},
   {n:'الدرس الثالث',t:'الصداقة — د. شوقي ضيف',p:'ص 36 – 48',id:'friend',d:'نص القراءة · اسم المفعول · الألف اللينة · التحدث · النص الإقناعي'},
-  {n:'الدرس الرابع',t:'نصّ شعري: تحية للشباب — أحمد شوقي',p:'ص 49'}]},
+  {n:'الدرس الرابع',t:'نصّ شعري: تحية للشباب — أحمد شوقي',p:'ص 49 – 53',id:'youth',d:'القصيدة · الفهم والتذوّق · الجماليات'}]},
  {u:'الوحدة الثانية',t:'نَحوَ تَفكِيرٍ سَلِيم',ls:[
   {n:'الدرس الأول',t:'نصّ استماع: ثَمَرَةُ القراءة',p:'ص 60'},
   {n:'الدرس الثاني',t:'أفضل النعم',p:'ص 63'},
@@ -411,9 +411,10 @@ function lessonHTML(){
  LS.build(P);
  /* التقييم */
  P.eval=evalModel();
+ const TT=TABS.filter(t=>P[t[0]]);
  return `<div class="lh"><h2>${LS.title}</h2><span class="prog" id="prog">✅ 0 / ${pr.total}</span></div>
- <div class="nav" id="nav">${TABS.map((t,i)=>`<button data-t="${t[0]}" aria-selected="${i===0}">${t[1]}</button>`).join('')}</div>
- ${TABS.map((t,i)=>`<section class="panel${i===0?' on':''}" id="p-${t[0]}">${P[t[0]]}</section>`).join('')}`;
+ <div class="nav" id="nav">${TT.map((t,i)=>`<button data-t="${t[0]}" aria-selected="${i===0}">${t[1]}</button>`).join('')}</div>
+ ${TT.map((t,i)=>`<section class="panel${i===0?' on':''}" id="p-${t[0]}">${P[t[0]]}</section>`).join('')}`;
 }
 let fzv=0;function fz(d){fzv+=d;document.getElementById('txt').style.fontSize=(1+fzv*.1)+'em'}
 function sortGame(){
