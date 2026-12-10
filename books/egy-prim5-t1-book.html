@@ -298,6 +298,28 @@ mark{background:#ffe08a;color:#3b2a00;border-radius:6px;padding:0 6px}
 #zoomv{position:fixed;inset:0;background:rgba(0,0,0,.88);display:none;z-index:99;overflow:auto;padding:10px;text-align:center}
 #zoomv img{width:min(1100px,200%);max-width:none;border-radius:10px;background:#fff}
 #zoomv b{position:fixed;top:10px;left:14px;background:var(--gold);color:#3b2a00;border-radius:999px;padding:4px 18px;font:800 1.1rem "El Messiri";cursor:pointer}
+.hero{position:relative;border-radius:22px;overflow:hidden;border:3px solid var(--gold);margin:6px 0 16px;box-shadow:0 10px 26px rgba(0,0,0,.35);min-height:190px;background-size:cover;background-position:center}
+.hero:after{content:'';position:absolute;inset:0;background:linear-gradient(0deg,rgba(3,60,30,.8) 0%,rgba(3,60,30,.1) 55%,rgba(3,60,30,0) 100%)}
+.hero h2{position:absolute;z-index:2;right:0;left:0;bottom:12px;margin:0;text-align:center;color:#fff3c0;font-size:clamp(1.5rem,4.2vw,2.4rem);text-shadow:0 3px 10px rgba(0,0,0,.7)}
+.fig{margin:14px auto;border-radius:18px;overflow:hidden;border:3px solid var(--gold);box-shadow:0 8px 20px rgba(0,0,0,.28);background:#fff;max-width:760px;cursor:zoom-in}
+.fig img{display:block;width:100%;height:auto}
+.fig figcaption{background:linear-gradient(90deg,#0a6b38,#0a9d4c);color:#fff3c0;font-weight:800;padding:8px 14px;text-align:center;font-size:1.05rem;line-height:1.7}
+.fig.side{float:left;width:38%;margin:6px 18px 10px 0}
+.fig.tall{max-width:300px}
+.tclear{clear:both}
+@media(max-width:700px){.fig.side{float:none;width:100%;margin:12px auto}}
+.pgal{align-items:start;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin:12px 0}
+.pgal .pc{border-radius:18px;overflow:hidden;border:3px solid var(--gold);background:#fff;cursor:pointer;transition:.2s;position:relative;box-shadow:0 6px 16px rgba(0,0,0,.25)}
+.pgal .pc:hover{transform:translateY(-3px)}
+.pgal .pc img{display:block;width:100%;height:170px;object-fit:cover}
+.pgal .pc .cap{padding:8px 10px;font-weight:800;color:#0a4a27;text-align:center;line-height:1.6;background:#fffbe6}
+.pgal .pc .res{display:none;padding:8px 10px;font-weight:800;text-align:center;line-height:1.6}
+.pgal .pc.ok{border-color:#1fb85a}.pgal .pc.ok .res{display:block;background:#d9f7e4;color:#0b6b32}
+.pgal .pc.no{border-color:#e0453a}.pgal .pc.no .res{display:block;background:#ffe1de;color:#9b1c14}
+.figrow{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin:12px 0}
+.figrow .fig{flex:1 1 260px;max-width:340px;margin:0}
+.wrapfig{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.wrapfig .fig{flex:0 0 280px;margin:0}.wrapfig .tx{flex:1 1 300px}
 </style>
 </head>
 <body>
@@ -403,7 +425,9 @@ function bindQ(root){
 const BOOK=[{"u": "الوحدة الأولى", "t": "نيلنا أمانة", "ls": [{"n": "الدرس الأول", "t": "نصّ استماع: سرّ الحياة", "p": "ص 8 – 9", "id": "u1l1", "d": "الاستماع · أفهم · أتذوّق"}, {"n": "الدرس الثاني", "t": "لم ألوّث ماء النهر", "p": "ص 10 – 24", "id": "u1l2", "d": "النص · المفعول به · همزة القطع وألف الوصل · التحدث · الرسالة الرسمية"}, {"n": "الدرس الثالث", "t": "بطل حلّ المشكلات", "p": "ص 25 – 39", "id": "u1l3", "d": "النص · المفعول به المفرد وجمع التكسير · التطبيقات الإملائية · التحدث · الكتابة"}, {"n": "الدرس الرابع", "t": "نصّ شعري: حكاية عطاء — أحمد شوقي", "p": "ص 40 – 46", "id": "u1l4", "d": "القصيدة · المفردات · الفهم · الجماليات"}, {"n": "تقييم", "t": "تقييم الوحدة الأولى", "p": "ص 47 – 48", "id": "u1x1", "d": "أسئلة التقييم الختامي"}, {"n": "قصص للتوعية", "t": "الصواب أم إرضاء الصديق؟", "p": "ص 49 – 50", "id": "u1x2", "d": "قصة قصيرة عن الصدق والموقف الصحيح"}, {"n": "مع الأسرة", "t": "عودة للقراءة مع الأسرة: هيا نحمي نيلنا", "p": "ص 51 – 52", "id": "u1x3", "d": "نشاط قرائي مع الأسرة"}]}, {"u": "الوحدة الثانية", "t": "فنّ التواصل", "ls": [{"n": "الدرس الأول", "t": "نصّ استماع: جسر التواصل", "p": "ص 54 – 55", "id": "u2l1", "d": "الاستماع · أفهم · أتذوّق"}, {"n": "الدرس الثاني", "t": "لغة النصر", "p": "ص 56 – 70", "id": "u2l2", "d": "النص · جمع المؤنث السالم · الهمزة المتطرفة على السطر · التحدث · اليوميات"}, {"n": "الدرس الثالث", "t": "الرسالة عبر الزمن", "p": "ص 71 – 85", "id": "u2l3", "d": "النص · المثنى وجمع المذكر السالم · الهمزة · التحدث · الكتابة"}, {"n": "الدرس الرابع", "t": "نصّ شعري: أخي الإنسان", "p": "ص 86 – 92", "id": "u2l4", "d": "القصيدة · المفردات · الفهم · الجماليات"}, {"n": "تقييم", "t": "تقييم الوحدة الثانية", "p": "ص 93 – 94", "id": "u2x1", "d": "أسئلة التقييم الختامي"}, {"n": "قصص للتوعية", "t": "ثقتي أقوى من السخرية", "p": "ص 95 – 96", "id": "u2x2", "d": "قصة قصيرة عن الثقة بالنفس"}, {"n": "مع الأسرة", "t": "عودة للقراءة مع الأسرة: السرّ أمانة", "p": "ص 97 – 98", "id": "u2x3", "d": "نشاط قرائي مع الأسرة"}]}, {"u": "الوحدة الثالثة", "t": "جمال الاختلاف", "ls": [{"n": "الدرس الأول", "t": "نصّ استماع: التنوّع حياة", "p": "ص 100 – 101", "id": "u3l1", "d": "الاستماع · أفهم · أتذوّق"}, {"n": "الدرس الثاني", "t": "كيف يصبح العالم أجمل؟", "p": "ص 102 – 116", "id": "u3l2", "d": "النص · المفعول لأجله · الهمزة المتطرفة على الألف · التحدث · الرسالة الرسمية"}, {"n": "الدرس الثالث", "t": "حائر أمام بائع الزهور", "p": "ص 117 – 131", "id": "u3l3", "d": "النص · ظرفا الزمان والمكان · الهمزة المتطرفة · التحدث · اليوميات"}, {"n": "الدرس الرابع", "t": "نصّ شعري: جمال التنوّع", "p": "ص 132 – 138", "id": "u3l4", "d": "القصيدة · المفردات · الفهم · الجماليات"}, {"n": "تقييم", "t": "تقييم الوحدة الثالثة", "p": "ص 139 – 141", "id": "u3x1", "d": "أسئلة التقييم الختامي"}, {"n": "قصص للتوعية", "t": "الاختيار الصعب", "p": "ص 142 – 143", "id": "u3x2", "d": "قصة قصيرة عن اتخاذ القرار"}, {"n": "مع الأسرة", "t": "عودة للقراءة مع الأسرة: أصدقاء رغم الاختلاف", "p": "ص 144 – 145", "id": "u3x3", "d": "قصة سارة وعمر ومريم: الاختلاف يجعل الصداقة ممتعة"}]}, {"u": "ملحق", "t": "نصوص الاستماع", "ls": [{"n": "ملحق", "t": "نصوص الاستماع والإملاء", "p": "ص 147 – 150", "id": "ux", "d": "نصوص الوحدات لمعلّم الاستماع"}]}];
 /* ---------- الدرس: أغلى من الذهب ---------- */
 /* ---------- بنّاء الدرس القياسي للصف الخامس ---------- */
+const IMGF='/books/img/f5/';
 function mk(d){
+ const fig=(f,cap,cls)=>`<figure class="fig ${cls||''}" onclick="zoomImg(this.querySelector('img'))"><img loading="lazy" src="${IMGF}${f}.jpg" alt="${cap||''}">${cap?`<figcaption>${cap}</figcaption>`:''}</figure>`;
  const GWo=d.gw||{};
  const lbl=n=>Array.from({length:n},(_,i)=>'١٢٣٤٥٦٧٨٩١٠١١١٢١٣١٤١٥'.length&&(i<9?'١٢٣٤٥٦٧٨٩'[i]:String(i+1))).join(',');
  const grp=(arr)=>arr.length?`<div class="pg" data-lbl="${lbl(arr.length)}">${arr.map(q=>mcq(q[0],q[1],q[2])).join('')}</div>`:'';
@@ -419,21 +443,22 @@ function mk(d){
   }
   if(d.summary||d.txt){
    P.text=`<h3>📖 النص: ${d.t}</h3><div class="tsp on"><div class="fs"><button onclick="fz(1)">أ+</button><button onclick="fz(-1)">أ−</button><span class="pill">اضغط على الكلمة الحمراء لمعرفة معناها</span></div>
-   <div class="box text" id="txt">${(d.txt||d.summary).map(p=>`<p style="margin:.7em 0">${wrapW(p)}</p>`).join('')}</div>
+   ${d.hero?`<div class="hero" style="background-image:url(${IMGF}${d.hero}.jpg)"><h2>${d.t}</h2></div>`:''}<div class="box text" id="txt">${(d.txt||d.summary).map((p,i)=>`<p style="margin:.7em 0">${wrapW(p)}</p>`+((d.tfig||[]).filter(f=>f[0]===i).map(f=>fig(f[1],f[2],f[3])).join(''))).join('')}<div class="tclear"></div></div>
    ${d.expl?`<div class="box"><h4>شرحٌ مُجمَل للنص</h4>${d.expl.map(p=>`<p>${p}</p>`).join('')}</div>`:''}
    <div class="box"><h4>📚 صفحات النص في الكتاب</h4>تجد صفحات الكتاب الأصلية بصورها في تبويب «📚 صفحات الكتاب».</div></div>`;
   }
   if(d.gw){
    const ks=Object.keys(GWo);
    P.vocab=`<h3>🔍 كلماتي الجديدة</h3>${sub(d.vq&&d.vq.length?['🔍 بطاقات الكلمات','🧩 قاموسي اللغوي']:['🔍 بطاقات الكلمات'])}
-   <div class="tsp on"><p>اضغط على البطاقة لتقلبها وتعرف المعنى.</p><div class="fc">${ks.map(k=>`<button data-k="${k}"><span class="w">${k}</span><span class="m">اضغط لمعرفة المعنى</span></button>`).join('')}</div></div>
+   <div class="tsp on">${d.vfig?fig(d.vfig[0],d.vfig[1]):''}<p>اضغط على البطاقة لتقلبها وتعرف المعنى.</p><div class="fc">${ks.map(k=>`<button data-k="${k}"><span class="w">${k}</span><span class="m">اضغط لمعرفة المعنى</span></button>`).join('')}</div></div>
    ${d.vq&&d.vq.length?`<div class="tsp"><h3 style="font-size:1.35rem">🧩 أطوّر قاموسي اللغوي</h3>${grp(d.vq)}</div>`:''}`;
   }
-  if(d.subs||d.qa||d.uq||d.para||d.tf){
+  if(d.subs||d.qa||d.uq||d.para||d.tf||d.pics){
    const names=[];const parts=[];
    if(d.subs){names.push('🗺️ خريطة الأفكار');parts.push(`${d.wbText?WBV(d.wbText,'فكرة النص'):''}<div class="map"><div class="core">الفكرة الرئيسة<small>${d.main||''}</small></div>${d.subs.map((s,i)=>`<div class="node"><b>الفكرة الفرعية (${i+1})</b>${s[0]}<div class="d">${s[1]}</div></div>`).join('')}</div><p class="sug">اضغط على كل فكرة فرعية لتظهر تفاصيلها.</p>`)}
    if(d.qa){names.push('❓ أقرأ ثم أجيب');parts.push(`<div class="pg" data-lbl="${lbl(d.qa.length)}">${rev(d.qa)}</div>`)}
    if(d.para){names.push('📜 فقرة للتحليل');parts.push(`<div class="box text"><p style="margin:.5em 0">${d.para.text}</p></div><div class="pg" data-lbl="${lbl(d.para.qs.length)}">${rev(d.para.qs)}</div>`)}
+   if(d.pics){names.push('🖼️ أختار الصور');parts.push(`<p><b>${d.pics.q}</b></p><div class="pgal">${d.pics.items.map(it=>`<div class="pc" data-ok="${it[2]?1:0}" onclick="picPick(this)"><img loading="lazy" src="${IMGF}${it[0]}.jpg" alt=""><div class="cap">${it[1]}</div><div class="res">${(it[2]?'✅ ':'❌ ')+it[3]}</div></div>`).join('')}</div><p class="sug">اضغط على الصورة لتعرف: هل تعبّر عن اعترافات المصري القديم؟</p>`)}
    if(d.tf){names.push('✔️ صواب أم خطأ');parts.push(`<div class="pg" data-lbl="${lbl(d.tf.length)}">${d.tf.map(x=>mcq(x[0],x[1]?['صواب','خطأ']:['خطأ','صواب'],x[2])).join('')}</div>`)}
    if(d.uq){names.push('✅ اختر الإجابة');parts.push(grp(d.uq))}
    P.under=`<h3>🧠 أفهم المقروء وأحلّله</h3>${sub(names)}${parts.map((p,i)=>`<div class="tsp${i?'':' on'}">${p}</div>`).join('')}`;
@@ -446,6 +471,7 @@ function mk(d){
    else if(x.ex){names.push('🧪 أمثلة');parts.push(`<div class="box">${x.ex.map(e=>`<div class="vs2"><div class="sen">${e[0]}</div><div class="ef">${e[1]}</div></div>`).join('')}</div>`)}
    const ap=[];
    if(x.sortTitle)ap.push(`<h3 style="font-size:1.35rem">🧪 ${x.sortTitle}</h3><div id="sort"></div>`);
+   if(x.pics)ap.push(`<h3 style="font-size:1.35rem">🖼️ أعبّر عن كل صورة بجملة تشتمل على مفعول به</h3><div class="figrow">${x.pics.map(p=>fig(p[0],p[1])).join('')}</div>${reveal('أكتب جملة لكل صورة ثم أقارنها:',x.picsAns,1)}`);
    if(x.acts)ap.push(`<h3 style="font-size:1.35rem">✏️ أنشطة الدرس</h3><p>اضغط «الإجابة» بعد أن تجيب بنفسك. (إجابات الأنشطة المفتوحة مقترحة.)</p><div class="pg" data-lbl="${lbl(x.acts.length)}">${rev(x.acts)}</div>`);
    if(x.q)ap.push(`<h3 style="font-size:1.35rem">✅ اختر الإجابة الصحيحة</h3>${grp(x.q)}`);
    if(ap.length){names.push('✏️ التطبيق');parts.push(ap.join(''))}
@@ -453,7 +479,7 @@ function mk(d){
   rule('nahw','📘');rule('imla','✍️');
   if(d.talk){const T=d.talk;
    P.talk=`<h3>🎤 التحدّث: ${T.title}</h3>${sub(['🎯 المطلوب','🎙️ أسجّل وأقيّم'])}
-   <div class="tsp on">${T.quote?`<div class="box text"><p style="margin:.4em 0">${T.quote}</p></div>`:''}<div class="box"><h4>المطلوب</h4>${T.task}</div><div class="box"><h4>إرشادات الحديث الناجح</h4><ol style="margin:0;padding-inline-start:26px;line-height:2.1">${T.tips.map(t=>`<li>${t}</li>`).join('')}</ol></div></div>
+   <div class="tsp on">${T.fig?`<div class="wrapfig">${fig(T.fig,T.figCap)}<div class="tx">${T.quote?`<div class="box text"><p style="margin:.4em 0">${T.quote}</p></div>`:''}</div></div>`:(T.quote?`<div class="box text"><p style="margin:.4em 0">${T.quote}</p></div>`:'')}<div class="box"><h4>المطلوب</h4>${T.task}</div><div class="box"><h4>إرشادات الحديث الناجح</h4><ol style="margin:0;padding-inline-start:26px;line-height:2.1">${T.tips.map(t=>`<li>${t}</li>`).join('')}</ol></div></div>
    <div class="tsp"><div class="rcd"><div class="rh">🎬 أسجّل حديثي: ${T.title}</div><video class="rpv" playsinline muted hidden></video>
    <div class="rb"><button onclick="srec('v',this)">🎥 تسجيل فيديو</button><button onclick="srec('a',this)">🎙️ تسجيل صوت</button><button class="rs" onclick="srecStop(this)" disabled>⏹ إيقاف</button><span class="rt">00:00</span></div>
    <div class="rout" hidden><video class="rpl" controls playsinline></video><a class="rdl">⬇ حفظ التسجيل</a></div><div class="rst"></div></div>
@@ -461,7 +487,7 @@ function mk(d){
   }
   if(d.write){const W=d.write;
    P.write=`<h3>📝 الكتابة: ${W.title}</h3>${sub(W.model?['🧠 الشرح','📋 نموذج استرشادي','✏️ التطبيق']:['🧠 الشرح','✏️ التطبيق'])}
-   <div class="tsp on"><div class="box"><p>${W.intro}</p><table style="width:100%;border-collapse:collapse;text-align:center;line-height:2"><tr style="background:#fff3c4"><th style="padding:8px;border:1px solid #e0b23a;width:25%">العنصر</th><th style="padding:8px;border:1px solid #e0b23a">المحتوى</th></tr>${W.steps.map(s=>`<tr><td style="padding:8px;border:1px solid #e0b23a"><b>${s[0]}</b></td><td style="padding:8px;border:1px solid #e0b23a">${s[1]}</td></tr>`).join('')}</table></div></div>
+   <div class="tsp on">${W.fig?`<div class="wrapfig">${fig(W.fig,W.figCap)}<div class="tx"><div class="box"><p>${W.intro}</p></div></div></div><div class="box">`:'<div class="box"><p>'+W.intro+'</p>'}<table style="width:100%;border-collapse:collapse;text-align:center;line-height:2"><tr style="background:#fff3c4"><th style="padding:8px;border:1px solid #e0b23a;width:25%">العنصر</th><th style="padding:8px;border:1px solid #e0b23a">المحتوى</th></tr>${W.steps.map(s=>`<tr><td style="padding:8px;border:1px solid #e0b23a"><b>${s[0]}</b></td><td style="padding:8px;border:1px solid #e0b23a">${s[1]}</td></tr>`).join('')}</table></div></div>
    ${W.model?`<div class="tsp"><div class="box text"><h4>${W.modelTitle||'نموذج'}</h4>${W.model.map(p=>`<p style="margin:.5em 0">${p}</p>`).join('')}</div></div>`:''}
    <div class="tsp"><div class="box"><h4>المطلوب</h4>${W.prompt}</div>${W.ideas?`<div class="box"><h4>أستعين بالأفكار التالية</h4><ol style="margin:0;padding-inline-start:26px;line-height:2.1">${W.ideas.map(t=>`<li>${t}</li>`).join('')}</ol></div>`:''}${W.tips?`<div class="box"><h4>عليّ أن أراعي</h4><ul style="margin:0;padding-inline-start:24px;line-height:2.1">${W.tips.map(t=>`<li>${t}</li>`).join('')}</ul></div>`:''}<textarea placeholder="اكتب هنا..." style="width:100%;min-height:180px;border-radius:14px;border:2px solid var(--gold);padding:10px;font:700 1.25rem/1.9 'Noto Naskh Arabic',serif"></textarea></div>`;
   }
@@ -469,6 +495,8 @@ function mk(d){
  }};
 }
 function zoomImg(im){let z=document.getElementById('zoomv');if(!z){z=document.createElement('div');z.id='zoomv';z.innerHTML='<b onclick="this.parentNode.style.display=\'none\'">إغلاق ✕</b><img alt="">';document.body.appendChild(z)}z.querySelector('img').src=im.src;z.style.display='block';z.scrollTop=0}
+
+function picPick(c){if(c.classList.contains('ok')||c.classList.contains('no'))return;c.classList.add(c.dataset.ok==='1'?'ok':'no')}
 
 let GW={},GWK=[],TXT=[],LS=null;
 window.LES=window.LES||{};
