@@ -418,6 +418,7 @@ function wrapW(s){return s.replace(/<w>(.*?)<\/w>/g,'<span class="gw" data-k="$1
 const TABS=[
  ['goals','🎯 الأهداف'],['text','📖 النص'],['vocab','🔍 المفردات'],['under','🧠 الفهم'],['taste','💎 التذوق'],['nahw','📘 النحو'],['imla','✍️ الإملاء'],['talk','🎤 التحدث'],['write','📝 التعبير'],['eval','✅ التقييم']];
 
+const LTABS={"listen":["goals","text","under","taste","talk","write"],"gold":["goals","text","vocab","under","taste","nahw","imla","talk","write","eval"],"friend":["goals","text","vocab","under","taste","nahw","imla","talk","write","eval"],"youth":["goals","text","vocab","under","taste","eval"],"listen2":["goals","text","under","taste","write"],"best":["goals","text","vocab","under","taste","nahw","imla","talk","write","eval"],"jalis":["goals","text","vocab","under","taste","nahw","imla","talk","write","eval"],"taj":["goals","text","vocab","under","taste","eval"],"listen3":["goals","text","under","taste","write"],"hirfa":["goals","text","vocab","under","taste","nahw","imla","talk","write","eval"],"zera":["goals","text","vocab","under","taste","nahw","imla","talk","write","eval"],"rusafi":["goals","text","vocab","under","taste","eval"]};
 function lessonHTML(){
  pr={done:0,total:0};
  const P={};
@@ -454,7 +455,7 @@ function home(){
  <div class="ix"><div class="cv"><div class="bk"><img src="${IMG}cover.jpg" alt="غلاف كتاب اللغة العربية للصف الثالث الإعدادي"></div></div>
  <div class="toc"><h2 style="color:var(--gold2);font-size:1.7rem">📑 فهرس الكتاب</h2>`+
  `<div class="units">${BOOK.map((u,ui)=>`<button class="ub${ui===curU?' on':''}" data-u="${ui}"><i>${UI[ui%UI.length]}</i><span>${u.u}<small>${u.t}</small></span></button>`).join('')}</div>`+
- BOOK.map((u,ui)=>ui!==curU?'':`<div class="tu"><div class="tuh"><span class="no">${u.u}</span><b>${u.t}</b></div><div class="tls">${u.ls.map(l=>`<button class="tl ${l.id?'open':'soon'}" ${l.id?`data-id="${l.id}"`:'disabled'}><span class="ln">${l.n}</span><span class="tt">${l.t}</span><span class="dots"></span><span class="pg2">${l.p}</span><span class="st">${l.id?'افتح الشرح ←':'قريبًا'}</span></button>${l.id?`<div class="subs">${TABS.map(t=>`<button data-id="${l.id}" data-tab="${t[0]}">${t[1]}</button>`).join('')}</div>`:''}`).join('')}</div></div>`).join('')+'</div></div>';
+ BOOK.map((u,ui)=>ui!==curU?'':`<div class="tu"><div class="tuh"><span class="no">${u.u}</span><b>${u.t}</b></div><div class="tls">${u.ls.map(l=>`<button class="tl ${l.id?'open':'soon'}" ${l.id?`data-id="${l.id}"`:'disabled'}><span class="ln">${l.n}</span><span class="tt">${l.t}</span><span class="dots"></span><span class="pg2">${l.p}</span><span class="st">${l.id?'افتح الشرح ←':'قريبًا'}</span></button>${l.id?`<div class="subs">${TABS.filter(t=>(LTABS[l.id]||TABS.map(x=>x[0])).includes(t[0])).map(t=>`<button data-id="${l.id}" data-tab="${t[0]}">${t[1]}</button>`).join('')}</div>`:''}`).join('')}</div></div>`).join('')+'</div></div>';
  app.querySelectorAll('[data-id]').forEach(b=>b.onclick=()=>openL(b.dataset.id,b.dataset.tab));
  const fit=()=>{const bk=app.querySelector('.cv .bk'),tc=app.querySelector('.toc');if(!bk||!tc)return;if(matchMedia('(max-width:820px)').matches){tc.style.height='';return}tc.style.height=''};
  const im=app.querySelector('.cv img');if(im){im.complete?fit():im.addEventListener('load',fit)}fit();window.onresize=fit;
