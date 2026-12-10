@@ -409,18 +409,19 @@ function mk(d){
  const grp=(arr)=>arr.length?`<div class="pg" data-lbl="${lbl(arr.length)}">${arr.map(q=>mcq(q[0],q[1],q[2])).join('')}</div>`:'';
  const sub=(names)=>`<div class="tsub">${names.map((n,i)=>`<button${i?'':' class="on"'} onclick="tsw(${i},this)">${n}</button>`).join('')}</div>`;
  const pagesOf=a=>a.map(n=>`<div class="pgnum">صفحة ${n} من الكتاب</div><img class="pimg" loading="lazy" src="${IMG}${n}.jpg" alt="صفحة ${n}" onclick="zoomImg(this)">`).join('');
- const rev=(arr)=>arr.map((x,i)=>reveal((i+1)+'. '+x[0],x[1],1)).join('');
- return {title:d.t||'',GW:GWo,GWK:Object.keys(GWo),TXT:d.summary||[],sortW:[],sortMsg:function(){return ''},selfC:[],
+ const rev=(arr)=>arr.map((x,i)=>reveal((x[0].indexOf('<b>نشاط')===0?'':(i+1)+'. ')+x[0],x[1],1)).join('');
+ d.id=d.id||d.t;return {title:d.t||'',GW:GWo,GWK:Object.keys(GWo),TXT:d.txt||d.summary||[],sortW:(d.imla&&d.imla.sort)||[],sortMsg:function(ok){return 'النتيجة: '+ok+' من 5 — '+((d.imla&&d.imla.sortMsg)||'')},selfC:(d.talk&&d.talk.self)||[],
  build:function(P){
   if(d.goals){
    P.goals=`<h3>🎯 أهداف الدرس</h3>${sub(['🎯 الأهداف','💭 أتأمل وأتوقع'])}
    <div class="tsp on"><div class="gbg" style="--gimg:url(${IMG}${d.cover}.jpg);--gpos:center top"><h4>من المتوقع بعد نهاية الدرس أن أكون قادرًا على أن:</h4><ul style="margin:0;padding-inline-start:26px;line-height:2.1">${d.goals.map(g=>`<li>${g}</li>`).join('')}</ul><div class="gcap">${d.cap||''}</div></div></div>
    <div class="tsp"><h3 style="font-size:1.35rem">💭 أتأمّل وأتوقّع</h3>${reveal(d.think[0],d.think[1],1)}<textarea placeholder="اكتب إجابتك هنا..."></textarea></div>`;
   }
-  if(d.summary){
+  if(d.summary||d.txt){
    P.text=`<h3>📖 النص: ${d.t}</h3><div class="tsp on"><div class="fs"><button onclick="fz(1)">أ+</button><button onclick="fz(-1)">أ−</button><span class="pill">اضغط على الكلمة الحمراء لمعرفة معناها</span></div>
-   <div class="box text" id="txt">${d.summary.map(p=>`<p style="margin:.7em 0">${wrapW(p)}</p>`).join('')}</div>
-   <div class="box"><h4>📚 النص الأصلي</h4>النص بالتشكيل كما ورد في الكتاب في تبويب «📚 صفحات الكتاب»، وما فوقه ملخّص مبسّط لأفكاره.</div></div>`;
+   <div class="box text" id="txt">${(d.txt||d.summary).map(p=>`<p style="margin:.7em 0">${wrapW(p)}</p>`).join('')}</div>
+   ${d.expl?`<div class="box"><h4>شرحٌ مُجمَل للنص</h4>${d.expl.map(p=>`<p>${p}</p>`).join('')}</div>`:''}
+   <div class="box"><h4>📚 صفحات النص في الكتاب</h4>تجد صفحات الكتاب الأصلية بصورها في تبويب «📚 صفحات الكتاب».</div></div>`;
   }
   if(d.gw){
    const ks=Object.keys(GWo);
@@ -428,24 +429,41 @@ function mk(d){
    <div class="tsp on"><p>اضغط على البطاقة لتقلبها وتعرف المعنى.</p><div class="fc">${ks.map(k=>`<button data-k="${k}"><span class="w">${k}</span><span class="m">اضغط لمعرفة المعنى</span></button>`).join('')}</div></div>
    ${d.vq&&d.vq.length?`<div class="tsp"><h3 style="font-size:1.35rem">🧩 أطوّر قاموسي اللغوي</h3>${grp(d.vq)}</div>`:''}`;
   }
-  if(d.subs||d.qa||d.uq){
+  if(d.subs||d.qa||d.uq||d.para||d.tf){
    const names=[];const parts=[];
-   if(d.subs){names.push('🗺️ خريطة الأفكار');parts.push(`<div class="map"><div class="core">الفكرة الرئيسة<small>${d.main||''}</small></div>${d.subs.map((s,i)=>`<div class="node"><b>الفكرة الفرعية (${i+1})</b>${s[0]}<div class="d">${s[1]}</div></div>`).join('')}</div><p class="sug">اضغط على كل فكرة فرعية لتظهر تفاصيلها.</p>`)}
+   if(d.subs){names.push('🗺️ خريطة الأفكار');parts.push(`${d.wbText?WBV(d.wbText,'فكرة النص'):''}<div class="map"><div class="core">الفكرة الرئيسة<small>${d.main||''}</small></div>${d.subs.map((s,i)=>`<div class="node"><b>الفكرة الفرعية (${i+1})</b>${s[0]}<div class="d">${s[1]}</div></div>`).join('')}</div><p class="sug">اضغط على كل فكرة فرعية لتظهر تفاصيلها.</p>`)}
    if(d.qa){names.push('❓ أقرأ ثم أجيب');parts.push(`<div class="pg" data-lbl="${lbl(d.qa.length)}">${rev(d.qa)}</div>`)}
+   if(d.para){names.push('📜 فقرة للتحليل');parts.push(`<div class="box text"><p style="margin:.5em 0">${d.para.text}</p></div><div class="pg" data-lbl="${lbl(d.para.qs.length)}">${rev(d.para.qs)}</div>`)}
+   if(d.tf){names.push('✔️ صواب أم خطأ');parts.push(`<div class="pg" data-lbl="${lbl(d.tf.length)}">${d.tf.map(x=>mcq(x[0],x[1]?['صواب','خطأ']:['خطأ','صواب'],x[2])).join('')}</div>`)}
    if(d.uq){names.push('✅ اختر الإجابة');parts.push(grp(d.uq))}
    P.under=`<h3>🧠 أفهم المقروء وأحلّله</h3>${sub(names)}${parts.map((p,i)=>`<div class="tsp${i?'':' on'}">${p}</div>`).join('')}`;
   }
   const rule=(k,icon)=>{const x=d[k];if(!x)return;
-   const names=['📘 القاعدة'];const parts=[`<div class="box"><h4>${x.title}</h4><div style="line-height:2.1">${x.rule}</div></div>`];
-   if(x.ex){names.push('🧪 أمثلة');parts.push(`<div class="box">${x.ex.map(e=>`<div class="vs2"><div class="sen">${e[0]}</div><div class="ef">${e[1]}</div></div>`).join('')}</div>`)}
-   if(x.q){names.push('✏️ التطبيق');parts.push(grp(x.q))}
+   const names=[],parts=[];
+   if(x.wb){names.push('📺 الشرح');parts.push(`${WBV(x.wb,'شرح الدرس')}<div class="box"><h4>${x.title}</h4><div style="line-height:2.1">${x.rule}</div></div>${x.bex?`<details class="rl"><summary>📖 الأمثلة من الكتاب (اضغط للفتح)</summary><div class="box">${x.bex.map(e=>'• '+e).join('<br>')}</div></details>`:''}`)}
+   else{names.push('📘 القاعدة');parts.push(`<div class="box"><h4>${x.title}</h4><div style="line-height:2.1">${x.rule}</div></div>`)}
+   if(x.exs){names.push('🧪 التوضيح');parts.push(`<h3 style="font-size:1.35rem">🧪 أتأمّل الأمثلة المتحركة</h3>${EXS('exs-'+k+'-'+d.id,x.exs)}`)}
+   else if(x.ex){names.push('🧪 أمثلة');parts.push(`<div class="box">${x.ex.map(e=>`<div class="vs2"><div class="sen">${e[0]}</div><div class="ef">${e[1]}</div></div>`).join('')}</div>`)}
+   const ap=[];
+   if(x.sortTitle)ap.push(`<h3 style="font-size:1.35rem">🧪 ${x.sortTitle}</h3><div id="sort"></div>`);
+   if(x.acts)ap.push(`<h3 style="font-size:1.35rem">✏️ أنشطة الدرس</h3><p>اضغط «الإجابة» بعد أن تجيب بنفسك. (إجابات الأنشطة المفتوحة مقترحة.)</p><div class="pg" data-lbl="${lbl(x.acts.length)}">${rev(x.acts)}</div>`);
+   if(x.q)ap.push(`<h3 style="font-size:1.35rem">✅ اختر الإجابة الصحيحة</h3>${grp(x.q)}`);
+   if(ap.length){names.push('✏️ التطبيق');parts.push(ap.join(''))}
    P[k]=`<h3>${icon} ${x.title}</h3>${sub(names)}${parts.map((p,i)=>`<div class="tsp${i?'':' on'}">${p}</div>`).join('')}`;};
   rule('nahw','📘');rule('imla','✍️');
-  if(d.talk){
-   P.talk=`<h3>🎤 التحدّث: ${d.talk.title}</h3><div class="box"><h4>المطلوب</h4>${d.talk.task}</div><div class="box"><h4>نصائح للحديث الناجح</h4><ul style="margin:0;padding-inline-start:24px;line-height:2.1">${d.talk.tips.map(t=>`<li>${t}</li>`).join('')}</ul></div><div class="box"><h4>🎙️ أسجّل حديثي</h4><p>استخدم تسجيل الصوت في هاتفك أو جهازك، ثم استمع إلى حديثك وقيّم نفسك.</p></div>`;
+  if(d.talk){const T=d.talk;
+   P.talk=`<h3>🎤 التحدّث: ${T.title}</h3>${sub(['🎯 المطلوب','🎙️ أسجّل وأقيّم'])}
+   <div class="tsp on">${T.quote?`<div class="box text"><p style="margin:.4em 0">${T.quote}</p></div>`:''}<div class="box"><h4>المطلوب</h4>${T.task}</div><div class="box"><h4>إرشادات الحديث الناجح</h4><ol style="margin:0;padding-inline-start:26px;line-height:2.1">${T.tips.map(t=>`<li>${t}</li>`).join('')}</ol></div></div>
+   <div class="tsp"><div class="rcd"><div class="rh">🎬 أسجّل حديثي: ${T.title}</div><video class="rpv" playsinline muted hidden></video>
+   <div class="rb"><button onclick="srec('v',this)">🎥 تسجيل فيديو</button><button onclick="srec('a',this)">🎙️ تسجيل صوت</button><button class="rs" onclick="srecStop(this)" disabled>⏹ إيقاف</button><span class="rt">00:00</span></div>
+   <div class="rout" hidden><video class="rpl" controls playsinline></video><a class="rdl">⬇ حفظ التسجيل</a></div><div class="rst"></div></div>
+   <div id="selfe"></div></div>`;
   }
-  if(d.write){
-   P.write=`<h3>📝 الكتابة: ${d.write.title}</h3><div class="box"><p>${d.write.intro}</p><table style="width:100%;border-collapse:collapse;text-align:center;line-height:2"><tr style="background:#fff3c4"><th style="padding:8px;border:1px solid #e0b23a;width:25%">العنصر</th><th style="padding:8px;border:1px solid #e0b23a">المحتوى</th></tr>${d.write.steps.map(s=>`<tr><td style="padding:8px;border:1px solid #e0b23a"><b>${s[0]}</b></td><td style="padding:8px;border:1px solid #e0b23a">${s[1]}</td></tr>`).join('')}</table></div><div class="box"><h4>نشاط</h4>${d.write.prompt}</div><textarea placeholder="اكتب هنا..." style="width:100%;min-height:160px;border-radius:14px;border:2px solid var(--gold);padding:10px;font:700 1.25rem/1.9 'Noto Naskh Arabic',serif"></textarea>`;
+  if(d.write){const W=d.write;
+   P.write=`<h3>📝 الكتابة: ${W.title}</h3>${sub(W.model?['🧠 الشرح','📋 نموذج استرشادي','✏️ التطبيق']:['🧠 الشرح','✏️ التطبيق'])}
+   <div class="tsp on"><div class="box"><p>${W.intro}</p><table style="width:100%;border-collapse:collapse;text-align:center;line-height:2"><tr style="background:#fff3c4"><th style="padding:8px;border:1px solid #e0b23a;width:25%">العنصر</th><th style="padding:8px;border:1px solid #e0b23a">المحتوى</th></tr>${W.steps.map(s=>`<tr><td style="padding:8px;border:1px solid #e0b23a"><b>${s[0]}</b></td><td style="padding:8px;border:1px solid #e0b23a">${s[1]}</td></tr>`).join('')}</table></div></div>
+   ${W.model?`<div class="tsp"><div class="box text"><h4>${W.modelTitle||'نموذج'}</h4>${W.model.map(p=>`<p style="margin:.5em 0">${p}</p>`).join('')}</div></div>`:''}
+   <div class="tsp"><div class="box"><h4>المطلوب</h4>${W.prompt}</div>${W.ideas?`<div class="box"><h4>أستعين بالأفكار التالية</h4><ol style="margin:0;padding-inline-start:26px;line-height:2.1">${W.ideas.map(t=>`<li>${t}</li>`).join('')}</ol></div>`:''}${W.tips?`<div class="box"><h4>عليّ أن أراعي</h4><ul style="margin:0;padding-inline-start:24px;line-height:2.1">${W.tips.map(t=>`<li>${t}</li>`).join('')}</ul></div>`:''}<textarea placeholder="اكتب هنا..." style="width:100%;min-height:180px;border-radius:14px;border:2px solid var(--gold);padding:10px;font:700 1.25rem/1.9 'Noto Naskh Arabic',serif"></textarea></div>`;
   }
   P.pages=`<h3>📚 صفحات الكتاب</h3><p>اضغط على أي صفحة لتكبيرها.</p>${pagesOf(d.pages)}`;
  }};

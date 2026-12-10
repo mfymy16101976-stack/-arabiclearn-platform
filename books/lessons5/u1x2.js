@@ -1,2 +1,2 @@
 /* درس الصواب أم إرضاء الصديق؟ — بيانات الدرس فقط؛ المحرك في egy-prim5-t1-book.html */
-(window.LES=window.LES||{}).u1x2=mk({"t": "الصواب أم إرضاء الصديق؟", "cover": "49", "kind": "x", "pages": [49, 50]});
+(window.LES=window.LES||{}).u1x2=mk({"t": "الصواب أم إرضاء الصديق؟", "cover": "49", "kind": "x", "pages": [49, 50], "id": "u1x2"});
