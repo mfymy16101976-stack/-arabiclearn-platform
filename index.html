@@ -12,7 +12,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700&family=El+Messiri:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@500;700;800&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'"><noscript><link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700&family=El+Messiri:wght@400;500;600;700&family=Noto+Kufi+Arabic:wght@500;700;800&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet"></noscript>
 
-<style>html,body{margin:0;background:#123d32}#boot{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:#f6e7b4;font:700 1.35rem/1.8 Tahoma,Arial,sans-serif;text-align:center;padding:24px}#boot i{width:46px;height:46px;border:5px solid rgba(246,231,180,.25);border-top-color:#e6b84a;border-radius:50%;animation:bs 1s linear infinite}#boot small{font-weight:600;font-size:.95rem;opacity:.8}@keyframes bs{to{transform:rotate(360deg)}}</style></head>
+<style>html,body{margin:0;background:#123d32}#boot{background:#123d32;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;color:#f6e7b4;font:700 1.35rem/1.8 Tahoma,Arial,sans-serif;text-align:center;padding:24px}#boot i{width:46px;height:46px;border:5px solid rgba(246,231,180,.25);border-top-color:#e6b84a;border-radius:50%;animation:bs 1s linear infinite}#boot small{font-weight:600;font-size:.95rem;opacity:.8}@keyframes bs{to{transform:rotate(360deg)}}</style></head>
 <body>
 <div id="root"><div id="boot"><i></i><div>أتقن اللغة العربية ومارسها</div><small>جارٍ تحميل المنصة… قد يستغرق ثوانيَ عند أول فتح</small></div></div>
 <script>
@@ -23,6 +23,12 @@ document.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="
 (function(){var F="1796926165";function go(v){var l=document.createElement("link");l.rel="stylesheet";l.href="/app.css?v="+v;document.head.appendChild(l);var s=document.createElement("script");s.src="/app.js?v="+v;document.body.appendChild(s)}
 var done=0;function once(v){if(done)return;done=1;go(v)}
 try{var t=setTimeout(function(){once(F)},4000);fetch("/version.json?r="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){clearTimeout(t);once(String(j.v||F))}).catch(function(){clearTimeout(t);once(F)})}catch(e){once(F)}})();
+</script>
+<script>
+/* حارس التحميل: إن لم تظهر الواجهة خلال 25 ثانية أو وقع خطأ قبل ظهورها تُعرض رسالة وزر إصلاح */
+(function(){function fix(msg){var b=document.getElementById("boot");if(!b||b.dataset.f)return;b.dataset.f=1;var d=document.createElement("div");d.style.cssText="margin-top:8px;font:600 .95rem/1.8 Tahoma,Arial,sans-serif;color:#f6e7b4";d.textContent=msg;var k=document.createElement("button");k.textContent="إصلاح وإعادة التحميل";k.style.cssText="margin-top:12px;padding:10px 22px;border:0;border-radius:10px;background:#f6e7b4;color:#123d32;font:800 1rem Tahoma,Arial,sans-serif;cursor:pointer";k.onclick=function(){var p=[];try{if(navigator.serviceWorker)p.push(navigator.serviceWorker.getRegistrations().then(function(r){return Promise.all(r.map(function(x){return x.unregister()}))}))}catch(e){}try{if(window.caches)p.push(caches.keys().then(function(ks){return Promise.all(ks.map(function(x){return caches.delete(x)}))}))}catch(e){}Promise.all(p).then(function(){location.reload()},function(){location.reload()})};b.appendChild(d);b.appendChild(k)}
+setTimeout(function(){fix("تأخّر تحميل المنصة. اضغط الزر لمسح النسخة المخزّنة وإعادة المحاولة.")},25000);
+window.addEventListener("error",function(e){if(e&&e.message&&document.getElementById("boot"))fix("تعذّر تشغيل المنصة: "+String(e.message).slice(0,120))})})();
 </script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})}</script>
 </body>
