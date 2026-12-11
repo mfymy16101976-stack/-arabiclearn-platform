@@ -1,4 +1,4 @@
-const CACHE_NAME = "atqan-arabic-shell-v3";
+const CACHE_NAME = "atqan-arabic-shell-v4";
 const APP_SHELL = ["/", "/manifest.webmanifest"];
 
 self.addEventListener("install", (event) => {
@@ -25,11 +25,28 @@ self.addEventListener("fetch", (event) => {
   if (requestUrl.origin !== self.location.origin) return;
 
   const request = event.request;
-  const fetchOptions = request.mode === "navigate" ? { cache: "no-store" } : undefined;
+  const isNav = request.mode === "navigate";
+  const isVersioned = /^\/app\.(js|css)$/.test(requestUrl.pathname) && requestUrl.searchParams.has("v");
+
+  // الملفات ذات رقم الإصدار (app.js / app.css): من الذاكرة أولًا لسرعة فتح التطبيق المثبّت
+  if (isVersioned) {
+    event.respondWith(
+      caches.open(CACHE_NAME).then((cache) =>
+        cache.match(request).then((hit) =>
+          hit ||
+          fetch(request).then((res) => {
+            if (res && res.ok) cache.put(request, res.clone());
+            return res;
+          }),
+        ),
+      ),
+    );
+    return;
+  }
 
   event.respondWith(
-    fetch(request, fetchOptions).catch(() =>
-      caches.match(request).then((cached) => cached || caches.match("/")),
+    fetch(request, isNav ? { cache: "no-store" } : undefined).catch(() =>
+      caches.match(request).then((cached) => cached || (isNav ? caches.match("/") : Response.error())),
     ),
   );
 });
