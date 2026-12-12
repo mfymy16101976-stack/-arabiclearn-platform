@@ -39769,3 +39769,7 @@ main:has(.tch-hero) {
 .tq-empty b{font-size:1.2rem;color:#073b3a}
 .tq-empty span{font-weight:700;color:#5d6a66}
 @media(max-width:820px){.tq-grid{grid-template-columns:1fr}.tq-frame{padding:28px 16px 24px}}
+
+/* نافذة رأس السؤال — على نمط النماذج الاسترشادية */
+.rm-panel .rm-prompt:not(.rm-text + .rm-prompt),.qb-card .qb-text{display:block!important;box-sizing:border-box!important;width:100%!important;margin:10px 0 14px!important;padding:16px 24px!important;background:linear-gradient(180deg,#f2f9ff,#e1f1fd)!important;border:2px solid #7cc4ee!important;border-radius:18px!important;box-shadow:0 8px 18px -12px rgba(10,69,82,.55),inset 0 1px 0 #fff!important;color:#10243a!important;text-align:center!important;font-family:'Noto Naskh Arabic','Amiri','Traditional Arabic',serif!important;font-weight:700!important;font-size:clamp(1.6rem,3vw,2.2rem)!important;line-height:1.9!important}
+.qb-card .qb-text .qb-req,.qb-card .qb-text .qb-reqin{color:#c1121f!important}
