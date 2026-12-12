@@ -39780,3 +39780,11 @@ main:has(.tch-hero) {
 .qb-req p,.qb-choose{font-family:'Noto Naskh Arabic','Amiri',serif!important;font-weight:800!important;font-size:clamp(1.4rem,2.6vw,1.9rem)!important;-webkit-text-stroke:.4px currentColor}
 .qb-src,.qb-pill{font-weight:800!important;font-size:1.05rem!important}
 .mx-feedback p{font-weight:700!important;font-size:1.25rem!important;line-height:1.9!important}
+
+/* أسئلة المسار (التعرّف وغيرها): نافذة سماوية للسؤال وخط سميك واضح */
+.rm-panel .rm-prompt{margin:14px 0 14px!important;padding:16px 22px!important;border-radius:20px;background:linear-gradient(180deg,#e6f4ff 0%,#cfe9fb 100%)!important;border:2px solid #8cc8ee;box-shadow:0 8px 20px -12px rgba(0,0,0,.5);text-align:center;color:#0b1f33!important;font-family:'Noto Naskh Arabic','Amiri','Traditional Arabic',serif!important;font-weight:800!important;font-size:clamp(1.9rem,3.6vw,2.7rem)!important;line-height:1.9!important;-webkit-text-stroke:.7px currentColor}
+.rm-panel .rm-opt{font-family:'Noto Naskh Arabic','Amiri','Traditional Arabic',serif!important;font-weight:800!important;font-size:clamp(1.7rem,3.2vw,2.4rem)!important;line-height:1.7!important;color:#0b1f33!important;min-height:78px!important;-webkit-text-stroke:.6px currentColor}
+.rm-panel .rm-opt b{font-weight:800!important;font-size:1.3rem!important;-webkit-text-stroke:0}
+.rm-panel .rm-opt.right{color:#0f4d26!important}.rm-panel .rm-opt.wrong{color:#8a1c1c!important}
+.rm-panel .rm-count,.rm-panel .rm-lv{font-weight:800!important;font-size:1.1rem!important}
+.rm-panel .rm-fb{font-weight:700!important;font-size:1.3rem!important;line-height:1.9!important}
