@@ -1,4 +1,4 @@
-const CACHE_NAME = "atqan-arabic-shell-v4";
+const CACHE_NAME = "atqan-arabic-shell-v5";
 const APP_SHELL = ["/", "/manifest.webmanifest"];
 
 self.addEventListener("install", (event) => {
@@ -26,7 +26,7 @@ self.addEventListener("fetch", (event) => {
 
   const request = event.request;
   const isNav = request.mode === "navigate";
-  const isVersioned = /^\/app\.(js|css)$/.test(requestUrl.pathname) && requestUrl.searchParams.has("v");
+  const isVersioned = /^\/app\.(js|css)$/.test(requestUrl.pathname) && requestUrl.searchParams.has("v") && requestUrl.searchParams.get("v") !== "nf";
 
   // الملفات ذات رقم الإصدار (app.js / app.css): من الذاكرة أولًا لسرعة فتح التطبيق المثبّت
   if (isVersioned) {
