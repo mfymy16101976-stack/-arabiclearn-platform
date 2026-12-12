@@ -411,7 +411,7 @@ function lessonHTML(){
   if(isQ){const sm=(t.source||t.title||'').match(/سورة\s+[^:\u060C،\-–]+/),sn=sm?sm[0].trim():'سورة',rg=((t.source||'').match(/\d+\s*[–-]\s*\d+/)||[''])[0];
    P.text=`<h3>📖 النصّ القرآني</h3><div class="tsp on"><div class="fs"><button onclick="fz(1)">أ+</button><button onclick="fz(-1)">أ−</button><span class="pill">اضغط على الكلمة الحمراء لمعرفة معناها</span></div>
    <div class="mush" id="txt"><div class="mush-in"><div class="mush-hd"><span class="mo">❖</span><b>${esc(sn)}</b><span class="mo">❖</span></div>${rg?`<div class="mush-sub">الآيات ${num(rg.replace(/\s/g,'').replace('-','–'))}</div>`:''}
-   ${SUR[sn.replace('سورة','').trim()]?`<div class="qpl" data-s="${SUR[sn.replace('سورة','').trim()]}"><button type="button" class="qp1">🔊 استمع إلى الآيات</button><button type="button" class="qp2" hidden>⏹ إيقاف</button><label>السرعة <select class="qsp"><option value="0.85">بطيئة</option><option value="1" selected>عادية</option></select></label><label><input type="checkbox" class="qrp"> تكرار الآية</label><span class="qst">القارئ: مشاري العفاسي · اضغط على رقم أي آية لسماعها</span></div>`:''}<div class="mush-tx">${qfmt(t.lines.map(l=>markLine(l,voc)).join(' '))}</div></div></div>
+   ${SUR[sn.replace('سورة','').trim()]?`<div class="qpl" data-s="${SUR[sn.replace('سورة','').trim()]}"><button type="button" class="qp1">🔊 استمع إلى الآيات</button><button type="button" class="qp2" hidden>⏹ إيقاف</button><label>السرعة <select class="qsp"><option value="0.85">بطيئة</option><option value="1" selected>عادية</option></select></label><label><input type="checkbox" class="qrp"> تكرار الآية</label><span class="qst">القارئ: الشيخ سعد الغامدي · اضغط على رقم أي آية لسماعها</span></div>`:''}<div class="mush-tx">${qfmt(t.lines.map(l=>markLine(l,voc)).join(' '))}</div></div></div>
    <div class="box"><h4>شرحٌ مُجمَل للنص</h4><p>${nl(L.intro)}</p></div></div>`}
   else{
   const body=t.verse?'<table class="vrs">'+t.lines.map(l=>{const p=l.split(' ... ');return p.length>1?`<tr><td>${markLine(p[0],voc)}</td><td class="sp"></td><td>${markLine(p[1],voc)}</td></tr>`:`<tr><td colspan="3">${markLine(l,voc)}</td></tr>`}).join('')+'</table>':'<div class="prose">'+t.lines.map(l=>`<p style="margin:.7em 0">${markLine(l,voc)}</p>`).join('')+'</div>';
@@ -456,7 +456,7 @@ function qInit(){const w=document.querySelector('.qpl');if(!w)return;const s=+w.
  const clr=()=>ays.forEach(a=>a.classList.remove('pl'));
  function stop(){run=false;if(__qa){__qa.pause();__qa=null}clr();b1.hidden=false;b2.hidden=true}
  function play(i){if(i>=nums.length){stop();st.textContent='انتهت التلاوة ✓';return}idx=i;clr();ays[i].classList.add('pl');ays[i].scrollIntoView({block:'center',behavior:'smooth'});
-  if(__qa){__qa.pause()}const a=new Audio('https://everyayah.com/data/Alafasy_128kbps/'+p3(s)+p3(nums[i])+'.mp3');a.playbackRate=+sp.value;__qa=a;run=true;b1.hidden=true;b2.hidden=false;st.textContent='الآية '+nums[i];
+  if(__qa){__qa.pause()}const a=new Audio('https://everyayah.com/data/Ghamadi_40kbps/'+p3(s)+p3(nums[i])+'.mp3');a.playbackRate=+sp.value;__qa=a;run=true;b1.hidden=true;b2.hidden=false;st.textContent='الآية '+nums[i];
   a.onended=()=>{if(!run||__qa!==a)return;play(rp.checked?i:i+1)};a.onerror=()=>{stop();st.textContent='⚠️ تعذّر تشغيل الصوت؛ تأكد من الاتصال بالإنترنت.'};a.play().catch(()=>{})}
  b1.onclick=()=>play(0);b2.onclick=()=>{stop();st.textContent='تم الإيقاف'};sp.onchange=()=>{if(__qa)__qa.playbackRate=+sp.value};
  ays.forEach((a,i)=>{a.style.cursor='pointer';a.onclick=()=>play(i)})}
