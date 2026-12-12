@@ -39788,12 +39788,12 @@ main:has(.tch-hero) {
 .qb-head .qb-src,.rm-qhead .rm-lv,.rm-qhead .rm-count{font-size:.95rem!important;font-weight:800!important;line-height:1.5!important}
 .qb-pill{padding:3px 10px!important;font-size:.95rem!important;font-weight:800!important;min-height:0!important}
 .rm-bar{margin:4px 0!important}
-.qb-card .qb-text,.rm-panel .rm-prompt{display:flex!important;flex-direction:column;align-items:center;justify-content:center;width:min(640px,64%)!important;box-sizing:border-box;margin:8px auto!important;padding:9px 16px!important;text-align:center!important;border-radius:18px!important;background:linear-gradient(180deg,#e6f4ff 0%,#cfe9fb 100%)!important;border:2px solid #7dbbe4!important;box-shadow:0 10px 24px -14px rgba(0,0,0,.6),inset 0 0 0 4px rgba(255,255,255,.6)!important;color:#0b1f33!important;font-family:'Noto Naskh Arabic','Amiri','Traditional Arabic',serif!important;font-weight:800!important;font-size:clamp(1.35rem,2.5vw,1.9rem)!important;line-height:1.7!important;-webkit-text-stroke:.6px currentColor}
+.qb-card .qb-text,.rm-panel .rm-prompt{display:flex!important;flex-direction:column;align-items:center;justify-content:center;width:50%!important;min-width:min(360px,94%);box-sizing:border-box;margin:8px auto!important;padding:9px 16px!important;text-align:center!important;border-radius:18px!important;background:linear-gradient(180deg,#e6f4ff 0%,#cfe9fb 100%)!important;border:2px solid #7dbbe4!important;box-shadow:0 10px 24px -14px rgba(0,0,0,.6),inset 0 0 0 4px rgba(255,255,255,.6)!important;color:#0b1f33!important;font-family:'Noto Naskh Arabic','Amiri','Traditional Arabic',serif!important;font-weight:800!important;font-size:clamp(1.35rem,2.5vw,1.9rem)!important;line-height:1.7!important;-webkit-text-stroke:.6px currentColor}
 .qb-text .qb-reqin{display:block;width:100%;margin-top:5px;padding-top:5px;border-top:2px dashed rgba(179,18,27,.35);color:#c1121f;font-weight:800;font-size:.66em;line-height:1.8;-webkit-text-stroke:.4px #c1121f}
 .qb-text .qb-reqin b{color:#a10d16;margin-inline-end:6px}
 .qb-text .mx-mark{color:#7a3d00!important;background:rgba(245,197,66,.45)!important}
 .qb-choose{text-align:center!important;margin:4px auto!important;font-family:'Noto Naskh Arabic','Amiri',serif!important;font-weight:800!important;font-size:clamp(1rem,1.8vw,1.25rem)!important}
-.qb-opts,.rm-panel .rm-opts{display:grid!important;grid-template-columns:1fr 1fr!important;max-width:min(560px,58%)!important;gap:6px!important;margin:4px auto 8px!important}
+.qb-opts,.rm-panel .rm-opts{display:grid!important;grid-template-columns:1fr 1fr!important;width:50%!important;min-width:min(380px,96%);max-width:none!important;gap:6px!important;margin:4px auto 8px!important}
 .qb-opt,.rm-panel .rm-opt{min-height:34px!important;padding:3px 10px!important;border-radius:12px!important;justify-content:center!important;text-align:center!important;gap:8px!important;background:linear-gradient(180deg,#fffdf6,#f6ecd3)!important;border:2px solid #d9b45a!important;box-shadow:0 4px 10px -6px rgba(0,0,0,.5)}
 .qb-opt .qb-otext,.qb-otext,.rm-panel .rm-opt{font-family:'Noto Naskh Arabic','Amiri','Traditional Arabic',serif!important;font-weight:800!important;font-size:clamp(1.05rem,1.9vw,1.3rem)!important;line-height:1.4!important;color:#0b1f33!important;-webkit-text-stroke:.5px currentColor}
 .qb-opt .qb-otext{flex:0 1 auto!important}
@@ -39801,4 +39801,4 @@ main:has(.tch-hero) {
 .qb-opt[data-state="right"],.rm-panel .rm-opt.right{background:linear-gradient(180deg,#f0fdf4,#d7f5df)!important;border-color:#16a34a!important;color:#0f4d26!important}
 .qb-opt[data-state="wrong"],.rm-panel .rm-opt.wrong{background:linear-gradient(180deg,#fff1f1,#fbd9d9)!important;border-color:#c62828!important;color:#8a1c1c!important}
 .mx-feedback p,.rm-panel .rm-fb{font-weight:700!important;font-size:1.25rem!important;line-height:1.9!important}
-@media(max-width:700px){.qb-card .qb-text,.rm-panel .rm-prompt{width:94%!important}.qb-opts,.rm-panel .rm-opts{max-width:96%!important}}
+@media(max-width:700px){.qb-card .qb-text,.rm-panel .rm-prompt{width:94%!important}.qb-opts,.rm-panel .rm-opts{width:96%!important}}
