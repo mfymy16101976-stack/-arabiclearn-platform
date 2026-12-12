@@ -39811,3 +39811,9 @@ main:has(.tch-hero) {
 .rm-panel .rm-bayt{display:flex!important;justify-content:center;gap:28px;flex-wrap:wrap}
 .rm-panel .rm-text + .rm-prompt{width:62%!important;min-width:min(360px,94%);box-sizing:border-box;margin:0 auto 8px!important;padding:2px 16px 8px!important;border-radius:0 0 18px 18px!important;border-top:0!important;background:linear-gradient(180deg,#cfe9fb,#c3e1f7)!important;color:#c1121f!important;font-size:clamp(1.1rem,2vw,1.45rem)!important;-webkit-text-stroke:.4px #c1121f}
 @media(max-width:700px){.rm-panel .rm-text,.rm-panel .rm-text + .rm-prompt{width:94%!important}}
+
+/* محاذاة موحّدة: رقم الخيار على يمين كل مربع ونصه يليه، والمربعات متساوية */
+.qb-opt,.rm-panel .rm-opt{display:flex!important;align-items:center!important;justify-content:flex-start!important;text-align:right!important;padding:4px 12px!important;gap:10px!important}
+.qb-opt .qb-otext{flex:1 1 auto!important;text-align:right!important}
+.qb-opts,.rm-panel .rm-opts{align-items:stretch!important;justify-items:stretch!important}
+.qb-opt .qb-num,.rm-panel .rm-opt b{flex:none!important}
