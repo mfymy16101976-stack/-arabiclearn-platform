@@ -344,9 +344,9 @@ function evRender(){const q=__EV[__ei],box=document.getElementById('g-card');if(
  const top=`<div class="g-top"><div class="g-meta"><b>${__ei+1}</b><span>${q.s}</span><span>${q.d}</span></div>${q.k==='e'?'<button type="button" class="g-key" aria-pressed="'+(q.st==='seen')+'" onclick="evKey()" title="نموذج الإجابة">🔑</button>':''}</div>`;
  let body='';
  if(q.k==='m'){body=`${q.s==='القراءة'?__PASS:''}<div class="g-nav" id="g-nav"></div><div class="g-q">${q.q}</div><div class="g-ot">اختر الإجابة الصحيحة:</div><div class="g-opts">${q.o.map((t,j)=>`<button class="g-opt${q.st&&j===q.c?' right':''}${q.st==='no'&&q.pick===j?' wrong':''}" ${q.st?'disabled':''} onclick="evPick(${j})"><span class="g-l">${'أبجد'[j]}</span>${t}</button>`).join('')}</div><div class="g-fb${q.st?' on':''}">${q.st==='ok'?'✅ <b>إجابة صحيحة.</b>':'❌ <b>إجابة غير صحيحة.</b> الصواب: «'+q.o[q.c]+'».'} ${q.a||''}</div>`}
- else{body=`${q.s==='القراءة'?__PASS:''}<div class="g-nav" id="g-nav"></div><div class="g-q">${q.q}</div><textarea class="g-ans" placeholder="اكتب إجابتك هنا ثم اضغط 🔑 لرؤية الإجابة النموذجية"></textarea><div class="g-fb${q.st==='seen'?' on':''}">📝 <b>الإجابة النموذجية:</b> ${q.a}${q.sug?'<div style="font-size:.8em;opacity:.8;margin-top:4px">إجابة مقترحة من إعداد المعلم؛ يمكن صياغتها بأساليب أخرى.</div>':''}</div>`}
+ else{body=`${q.s==='القراءة'?__PASS:''}<div class="g-nav" id="g-nav"></div><div class="g-q">${q.q}</div><textarea class="g-ans${q.st==='seen'?' shown':''}" placeholder="اكتب إجابتك هنا ثم اضغط 🔑 لتظهر الإجابة النموذجية المختصرة"></textarea><div class="g-fb${q.st==='seen'&&q.sh&&q.sh!==q.a?' on':''}">📝 <b>تفصيل الإجابة:</b> ${q.a}${q.sug?'<div style="font-size:.8em;opacity:.8;margin-top:4px">إجابة مقترحة من إعداد المعلم؛ يمكن صياغتها بأساليب أخرى.</div>':''}</div>`}
  box.innerHTML=`<article class="g-card">${top}${body}<div class="g-ctl"><button class="g-btn" ${__ei===0?'disabled':''} onclick="evGo(__ei-1)">→ السابق</button><span style="align-self:center;font-weight:700">سؤال ${__ei+1} من ${__EV.length}</span>${last?'<button class="g-btn pri" onclick="evFinish()">إنهاء وعرض النتيجة</button>':'<button class="g-btn pri" onclick="evGo(__ei+1)">التالي ←</button>'}</div></article>`;
- const ta=box.querySelector('textarea');if(ta&&q.txt)ta.value=q.txt;if(ta)ta.oninput=()=>{q.txt=ta.value};
+ const ta=box.querySelector('textarea');if(ta){ta.value=(q.st==='seen'&&q.sh)?q.sh.replace(/<br>/g,'\n').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&'):(q.txt||'');ta.oninput=()=>{if(q.st!=='seen')q.txt=ta.value};if(q.st==='seen'){ta.style.height='auto';ta.style.height=Math.max(150,ta.scrollHeight+8)+'px'}};
  evNav()}
 function evPick(j){const q=__EV[__ei];if(q.st)return;q.pick=j;q.st=j===q.c?'ok':'no';pr.done++;updProg();evRender()}
 function evKey(){const q=__EV[__ei];if(q.st==='seen'){q.st=0}else{if(!q.st){pr.done++;updProg()}q.st='seen'}evRender()}
@@ -367,7 +367,7 @@ function evalModel(){
 
  const {EV,SK,PASS}=LS.ev;
  pr.total+=EV.length;
- window.__EV=EV.map((x,i)=>{let o=null,c=0;if(x[0]==='m'){const cor=x[2][0];o=x[2].slice();for(let j=o.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[o[j],o[r]]=[o[r],o[j]]}c=o.indexOf(cor)}return{k:x[0],q:x[1],o:o,c:c,a:x[0]==='m'?x[3]:x[2],sug:x[0]==='e'&&x[3]===1,d:x[x.length-1],s:SK[i],st:0}});
+ window.__EV=EV.map((x,i)=>{let o=null,c=0;if(x[0]==='m'){const cor=x[2][0];o=x[2].slice();for(let j=o.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[o[j],o[r]]=[o[r],o[j]]}c=o.indexOf(cor)}return{k:x[0],q:x[1],o:o,c:c,a:x[0]==='m'?x[3]:x[2],sug:x[0]==='e'&&x[3]===1,d:x[x.length-1],s:SK[i],sh:(x[0]==='e'&&x.length>5?x[4]:''),st:0}});
  window.__PASS=PASS?`<div class="g-pass"><small>📖 من درس «${LS.ev.name}» — أقرأ ثم أجيب</small><img class="img g-pimg" src="${IMG}${LS.ev.pimg}" alt="">${PASS}</div>`:'';
  window.__ei=0;
  return `<div class="gm" id="gm">
@@ -381,7 +381,7 @@ function evalAct(){
 
  const {EV,SK,PASS}=LS.av;
  pr.total+=EV.length;
- window.__EV=EV.map((x,i)=>{let o=null,c=0;if(x[0]==='m'){const cor=x[2][0];o=x[2].slice();for(let j=o.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[o[j],o[r]]=[o[r],o[j]]}c=o.indexOf(cor)}return{k:x[0],q:x[1],o:o,c:c,a:x[0]==='m'?x[3]:x[2],sug:x[0]==='e'&&x[3]===1,d:x[x.length-1],s:SK[i],st:0}});
+ window.__EV=EV.map((x,i)=>{let o=null,c=0;if(x[0]==='m'){const cor=x[2][0];o=x[2].slice();for(let j=o.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[o[j],o[r]]=[o[r],o[j]]}c=o.indexOf(cor)}return{k:x[0],q:x[1],o:o,c:c,a:x[0]==='m'?x[3]:x[2],sug:x[0]==='e'&&x[3]===1,d:x[x.length-1],s:SK[i],sh:(x[0]==='e'&&x.length>5?x[4]:''),st:0}});
  window.__PASS=PASS?`<div class="g-pass"><small>📖 من درس «${LS.av.name}» — أقرأ ثم أجيب</small><img class="img g-pimg" src="${IMG}${LS.av.pimg}" alt="">${PASS}</div>`:'';
  window.__ei=0;
  return `<div class="gm" data-id="gm">
@@ -411,6 +411,12 @@ const skillOf=(q,h,sec)=>{q=String(q);h=String(h||'');
  if(/استخرج|حدّد|حدد|عيّن|عين |أجد|اذكر|ما /.test(q)&&sec==='القراءة')return 'الاسترجاع والاستخراج';
  const D={'القراءة':'الفهم والاستيعاب','الاستماع':'الاستماع والفهم','المحادثة':'التحدّث والتواصل','الكتابة':'التعبير الكتابي'};
  return D[sec]||'الفهم والاستيعاب'};
+
+const nd2=h=>String(h||'').replace(/<br>/g,'\n');
+const shortAns=a=>{let t=String(a||'').replace(/\r/g,'').trim();const flat=t.replace(/\s+/g,' ');if(flat.length<=170)return t.replace(/^[•\-•]\s*/gm,'• ').trim();
+ const lines=t.split('\n').map(x=>x.trim()).filter(Boolean);const first=x=>{x=x.replace(/^[•\-•]\s*/,'');const m=x.split(/(?<=[.؟!؛])\s+/);let o=m[0];if(o.length<60&&m[1])o+=' '+m[1];return o.length>130?o.slice(0,130).replace(/\s+\S*$/,'')+'…':o};
+ if(lines.length>1){return lines.slice(0,7).map(l=>'• '+first(l)).join('\n')}
+ const ss=flat.split(/(?<=[.؟!])\s+/);let o='';for(const x of ss){if((o+' '+x).trim().length>190&&o)break;o=(o+' '+x).trim()}return o.length>230?o.slice(0,230).replace(/\s+\S*$/,'')+'…':o};
 const TABS=[['goals','🎯 الأهداف'],['text','📖 النص'],['wasaya','📜 الوصايا'],['cards','🃏 البطاقات'],['vocab','🔍 المفردات'],['under','🧠 الفهم'],['act','📝 أنشطة الكتاب'],['eval','✅ التقييم']];
 const UI=['📖','🎧','🗣️','✍️','📗','🎨','📘'];
 const SUR={'الفاتحة':1,'البقرة':2,'آل عمران':3,'النساء':4,'المائدة':5,'الأنعام':6,'الأعراف':7,'الأنفال':8,'التوبة':9,'يونس':10,'هود':11,'يوسف':12,'الرعد':13,'إبراهيم':14,'الحجر':15,'النحل':16,'الإسراء':17,'الكهف':18,'مريم':19,'طه':20,'الأنبياء':21,'الحج':22,'المؤمنون':23,'النور':24,'الفرقان':25,'الشعراء':26,'النمل':27,'القصص':28,'العنكبوت':29,'الروم':30,'لقمان':31,'السجدة':32,'الأحزاب':33,'سبأ':34,'فاطر':35,'يس':36,'الصافات':37,'ص':38,'الزمر':39,'غافر':40,'فصلت':41,'الشورى':42,'الزخرف':43,'الدخان':44,'الجاثية':45,'الأحقاف':46,'محمد':47,'الفتح':48,'الحجرات':49,'ق':50,'الذاريات':51,'الطور':52,'النجم':53,'القمر':54,'الرحمن':55,'الواقعة':56,'الحديد':57,'المجادلة':58,'الحشر':59,'الممتحنة':60,'الصف':61,'الجمعة':62,'المنافقون':63,'التغابن':64,'الطلاق':65,'التحريم':66,'الملك':67,'القلم':68,'الحاقة':69,'المعارج':70,'نوح':71,'الجن':72,'المزمل':73,'المدثر':74,'القيامة':75,'الإنسان':76,'المرسلات':77,'النبأ':78,'النازعات':79,'عبس':80,'التكوير':81,'الانفطار':82,'المطففين':83,'الانشقاق':84,'البروج':85,'الطارق':86,'الأعلى':87,'الغاشية':88,'الفجر':89,'البلد':90,'الشمس':91,'الليل':92,'الضحى':93,'الشرح':94,'التين':95,'العلق':96,'القدر':97,'البينة':98,'الزلزلة':99,'العاديات':100,'القارعة':101,'التكاثر':102,'العصر':103,'الهمزة':104,'الفيل':105,'قريش':106,'الماعون':107,'الكوثر':108,'الكافرون':109,'النصر':110,'المسد':111,'الإخلاص':112,'الفلق':113,'الناس':114};const AR='٠١٢٣٤٥٦٧٨٩',num=n=>String(n).replace(/\d/g,d=>AR[d]);
@@ -487,11 +493,11 @@ function lessonHTML(){
   P.under=`<h3>🧠 أفهم المقروء وأحلّله</h3><div class="tsub">${subs.map((x,i)=>`<button class="${i?'':'on'}" onclick="tsw(${i},this)">${x[0]}</button>`).join('')}</div>`+subs.map((x,i)=>`<div class="tsp${i?'':' on'}">${x[1]}</div>`).join('')}
  if(L.pages)P.pages='<h3>📚 صفحات الكتاب المدرسي</h3><div id="pv"></div>';
  if(L.quiz&&L.quiz.length){const EV=L.quiz.map(q=>['m',esc(q.q),[q.options[q.correct]].concat(q.options.filter((_,i)=>i!==q.correct)).map(esc),esc(q.why||''),'اختيار من متعدد']);
-  const es=[];(L.activities||[]).forEach(g=>g.items.forEach(x=>es.push(x)));shuf(es).slice(0,2).forEach(x=>EV.push(['e',nl(x.q),nl(x.a),1,'مقالي']));
+  const es=[];(L.activities||[]).forEach(g=>g.items.forEach(x=>es.push(x)));shuf(es).slice(0,2).forEach(x=>EV.push(['e',nl(x.q),nl(x.a),1,nl(shortAns(x.a)),'مقالي']));
   LS.ev={EV:EV,SK:EV.map(x=>x[0]==='m'?'الفهم':'التحليل'),PASS:'',pimg:'',name:L.title};P.eval=evalModel();window.__EVQ=window.__EV;window.__PASSQ=window.__PASS}
 
  window.__EVS={};if(L.quiz&&L.quiz.length){window.__EVS.eval={EV:window.__EVQ,ei:0,pass:window.__PASSQ};P.eval=P.eval.replace(/ id="(gm|g-card|g-res)"/g,' data-id="$1"')}
- if(L.activities&&L.activities.some(g=>g.items&&g.items.length)){const AE=[],AS=[];L.activities.forEach(g=>g.items.forEach(x=>{AE.push(['e',nl(x.q),nl(x.a),1,esc(g.heading||'نشاط')+(g.page?' · ص '+num(g.page):'')]);AS.push(skillOf(x.q,g.heading,L.section))}));
+ if(L.activities&&L.activities.some(g=>g.items&&g.items.length)){const AE=[],AS=[];L.activities.forEach(g=>g.items.forEach(x=>{AE.push(['e',nl(x.q),nl(x.a),1,nl(shortAns(x.a)),esc(g.heading||'نشاط')+(g.page?' · ص '+num(g.page):'')]);AS.push(skillOf(x.q,g.heading,L.section))}));
   LS.av={EV:AE,SK:AS,PASS:'',pimg:'',name:L.title};P.act=evalAct();window.__EVS.act={EV:window.__EV,ei:0,pass:window.__PASS}}
   if(window.__EVS.eval===undefined&&L.quiz&&L.quiz.length){}
  const TT=tabsOf(L);
