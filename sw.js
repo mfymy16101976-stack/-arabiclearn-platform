@@ -1,4 +1,4 @@
-const CACHE_NAME = "atqan-arabic-shell-v7";
+const CACHE_NAME = "atqan-arabic-shell-v8";
 const APP_SHELL = ["/", "/manifest.webmanifest"];
 
 self.addEventListener("install", (event) => {
@@ -44,8 +44,9 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
+  const fresh = isNav || request.destination === "iframe" || /\.(html|json)$/.test(requestUrl.pathname);
   event.respondWith(
-    fetch(request, isNav ? { cache: "no-store" } : undefined).catch(() =>
+    fetch(request, fresh ? { cache: "no-store" } : undefined).catch(() =>
       caches.match(request).then((cached) => cached || (isNav ? caches.match("/") : Response.error())),
     ),
   );
