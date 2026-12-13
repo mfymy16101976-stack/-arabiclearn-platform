@@ -81,6 +81,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(9em,1fr));gap:10px;margin:14px 0}
 .parts div{background:var(--soft);border-radius:12px;padding:8px;font-size:19px}
 .parts b{display:block;font-size:28px;color:var(--green)}
+.miss{outline:4px solid var(--red);outline-offset:5px;border-radius:12px;background:var(--red-bg)}
+.warn{background:#fff6dc;font-size:22px}
 .status{font-size:21px;margin:8px 0}
 .status.okk{color:var(--green)}.status.err{color:var(--red)}
 footer{font-size:16px;font-weight:500;text-align:center;padding-block:20px 40px;opacity:.8}
@@ -167,7 +169,7 @@ const UNITS = ALL.reduce((s, b) => s + (b.type === 'mcq' ? b.items.length : b.ty
 
 let S = {name: '', mcq: {}, order: {}, match: {}, done: false};
 let SENT = 'idle'; // idle | sending | ok | err
-let pickA = null;
+let pickA = null, WARNED = false;
 
 const esc = t => String(t).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const $ = id => document.getElementById(id);
@@ -257,6 +259,7 @@ function render() {
   $('send').hidden = S.done;
   $('name').disabled = S.done;
   if (S.done) showResult();
+  else if (WARNED) markMissing();
 }
 
 function sheet(parts, total) {
@@ -311,6 +314,7 @@ document.addEventListener('click', e => {
   if (t.id === 'retry') return submitToTeacher();
   if (t.id === 'send') return trySend(false);
   if (t.id === 'force') return trySend(true);
+  if (t.id === 'gomiss') { const m = document.querySelector('.miss'); if (m) m.scrollIntoView({block: 'center', behavior: 'smooth'}); return; }
   if (S.done) return;
   const d = t.dataset;
   if (d.mcq) S.mcq[d.mcq] = +d.j;
@@ -327,6 +331,11 @@ document.addEventListener('click', e => {
   const y = scrollY; render(); scrollTo(0, y);
 });
 
+function markMissing() {
+  document.querySelectorAll('.item').forEach(it => { if (!it.querySelector('.opt.on')) it.classList.add('miss'); });
+  document.querySelectorAll('.seq').forEach(q => { if (q.querySelectorAll('.sent.on').length < q.children.length) q.classList.add('miss'); });
+  document.querySelectorAll('.match').forEach(m => { const a = m.querySelectorAll('.col:first-child .chip'); if ([...a].some(c => !c.querySelector('.tag'))) m.classList.add('miss'); });
+}
 function trySend(force) {
   const left = UNITS - answered();
   if (!S.name.trim()) {
@@ -335,8 +344,10 @@ function trySend(force) {
     return;
   }
   if (left && !force) {
-    $('warn').innerHTML = `بقيت ${left} إجابة لم تُجب عنها.<div class="tools" style="justify-content:center"><button class="btn" id="force">تسليم على أي حال</button></div>`;
+    WARNED = true; render(); markMissing();
+    $('warn').innerHTML = `⚠️ تنبيه: لم تُنهِ الإجابة عن كل الأسئلة! بقيت ${left} إجابة بدون حلّ، وقد لُوِّنت بالأحمر.<div class="tools" style="justify-content:center"><button class="big" id="gomiss">اذهب إلى أول سؤال لم أحلّه</button><button class="btn" id="force">تسليم على أي حال</button></div>`;
     $('warn').className = 'warn show';
+    $('warn').scrollIntoView({block: 'center'});
     return;
   }
   S.done = true; pickA = null; $('warn').className = 'warn';
