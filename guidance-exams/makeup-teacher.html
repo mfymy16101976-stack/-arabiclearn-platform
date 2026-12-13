@@ -24,6 +24,10 @@ pre{white-space:pre-wrap;font:700 20px/1.9 "Noto Naskh Arabic","Traditional Arab
 </style></head><body>
 <h1>الاختبارات التعويضية — أصحاب الهمم</h1>
 <div class="card noprint">
+  <div class="row" style="justify-content:space-between"><b>حالة الامتحان:</b><span id="stt" style="font-size:22px">…</span><button id="tg">…</button></div>
+  <div class="note" id="stm">إذا كان غير مفعّل فيرى الطالب رسالة «الامتحان غير مفعّل» عند فتح الرابط.</div>
+</div>
+<div class="card noprint">
   <div style="font-size:18px;margin-bottom:6px">رابط الامتحان للطالب (الحادي عشر – يدخل مباشرة دون تسجيل):</div>
   <div class="row"><input class="lnk" id="lnk" readonly>
     <button id="cp">نسخ الرابط</button><button class="g" id="op">فتح الامتحان</button></div>
@@ -46,7 +50,18 @@ const $ = id => document.getElementById(id);
 $('lnk').value = LINK;
 $('cp').onclick = async () => { try { await navigator.clipboard.writeText(LINK); $('cpm').textContent = 'تم نسخ الرابط ✓'; } catch { $('lnk').select(); $('cpm').textContent = 'حدّد الرابط وانسخه'; } };
 $('op').onclick = () => window.open(LINK, '_blank');
-let rows = [], cur = null;
+let rows = [], cur = null, ON = false;
+const SURL = 'https://rscrkltibqfjwpwmmfup.supabase.co/storage/v1/object/public/voices/makeup/g11-state.json';
+function paintOn() { $('stt').textContent = ON ? '🟢 مفعّل' : '🔴 غير مفعّل'; $('tg').textContent = ON ? 'إيقاف الامتحان' : 'تفعيل الامتحان'; $('tg').className = ON ? 'r' : ''; }
+async function loadOn() { try { const r = await fetch(SURL + '?t=' + Date.now(), {cache: 'no-store'}); ON = r.ok ? !!(await r.json()).on : false; } catch (e) { ON = false; } paintOn(); }
+$('tg').onclick = async () => {
+  const v = window.parent.__voice; if (!v || !v.teacher()) { $('stm').textContent = 'سجّل دخول المعلم أولًا.'; return; }
+  const want = !ON; $('tg').disabled = true;
+  try { await v.put('makeup/g11-state.json', new Blob([JSON.stringify({on: want, at: Date.now()})], {type: 'application/json'}), 'application/json'); ON = want; $('stm').textContent = want ? 'تم التفعيل ✓ يستطيع الطلاب الدخول الآن.' : 'تم الإيقاف ✓ لن يستطيع الطلاب الدخول.'; }
+  catch (e) { $('stm').textContent = 'تعذّر الحفظ. تأكّد من تسجيل الدخول والإنترنت.'; }
+  $('tg').disabled = false; paintOn();
+};
+loadOn();
 const api = (p, o) => (window.parent && window.parent.__mk) ? window.parent.__mk.api(p, o) : Promise.reject(new Error('no-bridge'));
 const esc = t => String(t).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 async function load() {
