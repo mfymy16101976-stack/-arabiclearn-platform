@@ -15,6 +15,8 @@ button.r{background:#c62d1f}
 table{width:100%;border-collapse:collapse;font-size:19px}
 th,td{padding:8px;border-bottom:1px solid #dde7e1;text-align:right}
 th{background:#e3f3ea}
+input.dt{font:600 18px Arial;padding:6px;border:2px solid #c9d8cf;border-radius:10px}
+.bd{display:inline-block;padding:2px 10px;border-radius:20px;font-size:16px;background:#e3f3ea}.bd.w{background:#fff0c2}
 tr.sel td{background:#fff6dc}
 .sc{color:#b07800;font-size:24px}
 pre{white-space:pre-wrap;font:700 20px/1.9 "Noto Naskh Arabic","Traditional Arabic",Arial,sans-serif;margin:0}
@@ -24,8 +26,11 @@ pre{white-space:pre-wrap;font:700 20px/1.9 "Noto Naskh Arabic","Traditional Arab
 </style></head><body>
 <h1>الاختبارات التعويضية — أصحاب الهمم</h1>
 <div class="card noprint">
-  <div class="row" style="justify-content:space-between"><b>حالة الامتحان:</b><span id="stt" style="font-size:22px">…</span><button id="tg">…</button></div>
-  <div class="note" id="stm">إذا كان غير مفعّل فيرى الطالب رسالة «الامتحان غير مفعّل» عند فتح الرابط.</div>
+  <div class="row" style="justify-content:space-between"><b>حالة الامتحان:</b><span id="stt" style="font-size:22px">…</span></div>
+  <div class="row" style="margin:8px 0"><label><input type="checkbox" id="act" style="width:24px;height:24px;vertical-align:middle"> مفعّل (يعمل فقط داخل الفترة المحدّدة)</label></div>
+  <div class="row"><label>يبدأ: <input type="datetime-local" id="st" class="dt"></label><label>ينتهي: <input type="datetime-local" id="en" class="dt"></label></div>
+  <div class="row" style="margin-top:8px"><button id="sv">حفظ الإعدادات</button></div>
+  <div class="note" id="stm">التوقيت بتوقيت الإمارات. إن كان غير مفعّل أو خارج الفترة يرى الطالب رسالة «الامتحان غير مفعّل». يدخل الطالب مرة واحدة فقط.</div>
 </div>
 <div class="card noprint">
   <div style="font-size:18px;margin-bottom:6px">رابط الامتحان للطالب (الحادي عشر – يدخل مباشرة دون تسجيل):</div>
@@ -50,50 +55,69 @@ const $ = id => document.getElementById(id);
 $('lnk').value = LINK;
 $('cp').onclick = async () => { try { await navigator.clipboard.writeText(LINK); $('cpm').textContent = 'تم نسخ الرابط ✓'; } catch { $('lnk').select(); $('cpm').textContent = 'حدّد الرابط وانسخه'; } };
 $('op').onclick = () => window.open(LINK, '_blank');
-let rows = [], cur = null, ON = false;
-const SURL = 'https://rscrkltibqfjwpwmmfup.supabase.co/storage/v1/object/public/voices/makeup/g11-state.json';
-function paintOn() { $('stt').textContent = ON ? '🟢 مفعّل' : '🔴 غير مفعّل'; $('tg').textContent = ON ? 'إيقاف الامتحان' : 'تفعيل الامتحان'; $('tg').className = ON ? 'r' : ''; }
-async function loadOn() { try { const r = await fetch(SURL + '?t=' + Date.now(), {cache: 'no-store'}); ON = r.ok ? !!(await r.json()).on : false; } catch (e) { ON = false; } paintOn(); }
-$('tg').onclick = async () => {
-  const v = window.parent.__voice; if (!v || !v.teacher()) { $('stm').textContent = 'سجّل دخول المعلم أولًا.'; return; }
-  const want = !ON; $('tg').disabled = true;
-  try { await v.put('makeup/g11-state.json', new Blob([JSON.stringify({on: want, at: Date.now()})], {type: 'application/json'}), 'application/json'); ON = want; $('stm').textContent = want ? 'تم التفعيل ✓ يستطيع الطلاب الدخول الآن.' : 'تم الإيقاف ✓ لن يستطيع الطلاب الدخول.'; }
-  catch (e) { $('stm').textContent = 'تعذّر الحفظ. تأكّد من تسجيل الدخول والإنترنت.'; }
-  $('tg').disabled = false; paintOn();
-};
-loadOn();
+let rows = [], cur = null;
 const api = (p, o) => (window.parent && window.parent.__mk) ? window.parent.__mk.api(p, o) : Promise.reject(new Error('no-bridge'));
 const esc = t => String(t).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+
+const EXAM_ID = 'g11-sen-makeup-1';
+const toLocal = iso => iso ? new Date(new Date(iso).getTime() + 4*3600e3).toISOString().slice(0,16) : '';
+const toIso = v => v ? new Date(v + ':00+04:00').toISOString() : null;
+async function loadSettings() {
+  try {
+    const st = await api('rpc/mk_status', {method: 'POST', body: JSON.stringify({p_exam: EXAM_ID})});
+    const rr = await api('makeup_settings?select=active,starts_at,ends_at&exam_id=eq.' + EXAM_ID);
+    const c = (rr && rr[0]) || {active: false};
+    $('act').checked = !!c.active; $('st').value = toLocal(c.starts_at); $('en').value = toLocal(c.ends_at);
+    $('stt').textContent = st.open ? '🟢 مفتوح الآن للطلاب' : '🔴 مغلق الآن';
+  } catch (e) { $('stt').textContent = '⚠️ نفّذ ملف SQL الجديد في Supabase أوّلًا'; }
+}
+$('sv').onclick = async () => {
+  const act = $('act').checked, s1 = toIso($('st').value), e1 = toIso($('en').value);
+  if (act && (!s1 || !e1)) { $('stm').textContent = 'حدّد تاريخ ووقت البداية والنهاية قبل التفعيل.'; return; }
+  if (s1 && e1 && new Date(e1) <= new Date(s1)) { $('stm').textContent = 'وقت النهاية يجب أن يكون بعد البداية.'; return; }
+  $('sv').disabled = true;
+  try {
+    await api('makeup_settings?on_conflict=exam_id', {method: 'POST', headers: {Prefer: 'resolution=merge-duplicates,return=minimal'},
+      body: JSON.stringify({exam_id: EXAM_ID, active: act, starts_at: s1, ends_at: e1, updated_at: new Date().toISOString()})});
+    $('stm').textContent = 'تم الحفظ ✓'; await loadSettings();
+  } catch (e) { $('stm').textContent = 'تعذّر الحفظ. تأكّد من تسجيل الدخول وتنفيذ ملف SQL.'; }
+  $('sv').disabled = false;
+};
 async function load() {
   $('list').textContent = 'جارٍ التحميل…';
   try {
     if (!window.parent.__mk.teacher()) { $('list').innerHTML = '<span class="msg">هذه الصفحة للمعلم فقط.</span>'; return; }
-    rows = await api('makeup_submissions?select=id,student_name,score,part1,part2,created_at,sheet&order=created_at.desc&limit=300');
+    rows = await api('makeup_submissions?select=id,student_name,score,part1,part2,created_at,sheet,status,started_at,submitted_at&order=created_at.desc&limit=300');
     draw();
   } catch (e) {
     $('list').innerHTML = '<span class="msg">تعذّر تحميل الأوراق. إن كانت هذه أول مرة فنفّذ ملف SQL الخاص بالاختبارات التعويضية في Supabase مرة واحدة، أو سجّل دخول المعلم ثم حدّث.</span>';
   }
 }
 function draw() {
-  if (!rows.length) { $('list').textContent = 'لم يسلّم أي طالب حتى الآن.'; return; }
-  $('list').innerHTML = '<table><tr><th>الطالب</th><th>الدرجة من 100</th><th>الجزء 1 / 2</th><th>وقت التسليم</th></tr>' + rows.map(r =>
-    `<tr data-id="${r.id}" class="${cur && cur.id === r.id ? 'sel' : ''}" style="cursor:pointer"><td>${esc(r.student_name)}</td><td class="sc">${r.score}</td><td>${r.part1} / ${r.part2}</td><td>${new Date(r.created_at).toLocaleString('ar-AE', {dateStyle: 'short', timeStyle: 'short'})}</td></tr>`).join('') + '</table>';
+  if (!rows.length) { $('list').textContent = 'لم يدخل أي طالب حتى الآن.'; return; }
+  const fm = d => d ? new Date(d).toLocaleString('ar-AE', {dateStyle: 'short', timeStyle: 'short'}) : '—';
+  $('list').innerHTML = '<table><tr><th>الطالب</th><th>الحالة</th><th>الدرجة من 100</th><th>الجزء 1 / 2</th><th>الوقت</th></tr>' + rows.map(r => {
+    const sub = r.status !== 'started';
+    return `<tr data-id="${r.id}" class="${cur && cur.id === r.id ? 'sel' : ''}" style="cursor:pointer"><td>${esc(r.student_name)}</td><td>${sub ? '<span class="bd">سلّم</span>' : '<span class="bd w">دخل ولم يسلّم</span>'}</td><td class="sc">${sub ? r.score : '—'}</td><td>${sub ? r.part1 + ' / ' + r.part2 : '—'}</td><td>${fm(r.submitted_at || r.started_at || r.created_at)}</td></tr>`;
+  }).join('') + '</table>';
   document.querySelectorAll('tr[data-id]').forEach(tr => tr.onclick = () => { cur = rows.find(r => r.id === tr.dataset.id); draw(); show(); });
 }
 function show() {
   if (!cur) return;
   $('sheet').style.display = '';
-  $('sh-t').textContent = 'ورقة إجابة: ' + cur.student_name + ' — ' + cur.score + ' من 100';
-  $('sh-b').textContent = cur.sheet || '';
+  const started = cur.status === 'started';
+  $('sh-t').textContent = started ? cur.student_name + ' — دخل ولم يسلّم بعد' : 'ورقة إجابة: ' + cur.student_name + ' — ' + cur.score + ' من 100';
+  $('sh-b').textContent = started ? 'إن حدثت مشكلة في دخوله اضغط «السماح بدخول ثانٍ» ليتمكن من الدخول مرة أخرى بنفس الاسم.' : (cur.sheet || '');
+  $('dl').textContent = started ? 'السماح بدخول ثانٍ' : 'حذف / السماح بدخول ثانٍ';
   $('sheet').scrollIntoView({behavior: 'smooth'});
 }
 $('rf').onclick = load;
 $('pr').onclick = () => print();
 $('cs').onclick = () => cur && navigator.clipboard.writeText(cur.sheet || '');
 $('dl').onclick = async () => {
-  if (!cur || !confirm('حذف ورقة هذا الطالب نهائيًا؟')) return;
+  if (!cur || !confirm(cur.status === 'started' ? 'السماح لهذا الطالب بالدخول مرة أخرى؟' : 'سيُحذف سجل الطالب وورقته نهائيًا ويستطيع الدخول من جديد. متأكد؟')) return;
   try { await api('makeup_submissions?id=eq.' + cur.id, {method: 'DELETE', headers: {Prefer: 'return=minimal'}}); rows = rows.filter(r => r.id !== cur.id); cur = null; $('sheet').style.display = 'none'; draw(); }
   catch (e) { alert('تعذّر الحذف'); }
 };
-load();
+load(); loadSettings();
 </script></body></html>

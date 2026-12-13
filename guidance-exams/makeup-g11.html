@@ -85,11 +85,16 @@ button{font:inherit;color:inherit;cursor:pointer}
 .parts b{display:block;font-size:28px;color:var(--green)}
 .miss{outline:4px solid var(--red);outline-offset:5px;border-radius:12px;background:var(--red-bg)}
 .warn{background:#fff6dc;font-size:22px}
+.gated .bar,.gated #exam,.gated .submit,.gated footer{display:none}
+#gate{display:none;max-width:640px;margin:30px auto;border:3px solid var(--green);border-radius:18px;padding:22px;text-align:center}
+.gated #gate{display:block}
+#gate h2{margin:0 0 10px;font-size:28px}
+#gate input{font:700 24px "Noto Naskh Arabic",Arial,sans-serif;width:100%;padding:12px;border:2px solid var(--line);border-radius:12px;background:var(--soft);margin:12px 0;text-align:center}
 .status{font-size:21px;margin:8px 0}
 .status.okk{color:var(--green)}.status.err{color:var(--red)}
 footer{font-size:16px;font-weight:500;text-align:center;padding-block:20px 40px;opacity:.8}
 @media(max-width:600px){body{font-size:20px}.opts{grid-template-columns:1fr}.verse{grid-template-columns:1fr;text-align:center}.match{gap:10px 14px}.chip{font-size:20px;min-height:56px}.chip .pic{font-size:44px}.passage p,.verse{font-size:23px}}
-</style></head><body>
+</style></head><body class="gated">
 <header class="top"><div class="wrap">
   <div class="flagbar" aria-hidden="true"><i style="background:#c62d1f;flex:.35"></i><i style="background:#00703c"></i><i style="background:#ffffff;border-block:1px solid #ddd"></i><i style="background:#111"></i></div>
   <h1>الاختبار التعويضي – اللغة العربية – الصف الحادي عشر</h1>
@@ -102,7 +107,7 @@ footer{font-size:16px;font-weight:500;text-align:center;padding-block:20px 40px;
   <div class="prog"><span class="ring" id="ring" aria-hidden="true"><b id="pct">0%</b></span><span id="pc">أجبتَ 0 من 28</span><div class="track"><b id="pb"></b></div></div>
 </div></div>
 
-<main class="wrap">
+<main class="wrap"><section id="gate"></section>
   <section id="result" aria-live="polite"></section>
   <div id="exam"></div>
   <div class="submit">
@@ -283,20 +288,69 @@ function sheet(parts, total) {
   return out.join('\n');
 }
 
+const LS = 'mk_' + EXAM_ID;
+let TOKEN = null;
+const save = () => { try { localStorage.setItem(LS, JSON.stringify({token: TOKEN, S, done: S.done, sent: SENT === 'ok'})); } catch (e) {} };
+async function rpc(fn, args) {
+  const r = await fetch(SB_URL + '/rest/v1/rpc/' + fn, {method: 'POST',
+    headers: {'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json'}, body: JSON.stringify(args)});
+  const t = await r.text(); let j = null; try { j = JSON.parse(t); } catch (e) {}
+  if (!r.ok) throw new Error((j && (j.message || j.hint)) || ('http ' + r.status));
+  return j;
+}
 async function submitToTeacher() {
   const parts = partScores(), total = parts[0] + parts[1];
   SENT = 'sending'; showResult();
   try {
-    const r = await fetch(SB_URL + '/rest/v1/makeup_submissions', {
-      method: 'POST',
-      headers: {'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=minimal'},
-      body: JSON.stringify({exam_id: EXAM_ID, student_name: S.name.trim(), score: total, part1: parts[0], part2: parts[1],
-        answers: {mcq: S.mcq, order: S.order, match: S.match}, sheet: sheet(parts, total)})
-    });
-    if (!r.ok) throw new Error('http ' + r.status);
+    await rpc('mk_submit', {p_token: TOKEN, p_score: total, p_part1: parts[0], p_part2: parts[1],
+      p_answers: {mcq: S.mcq, order: S.order, match: S.match}, p_sheet: sheet(parts, total)});
     SENT = 'ok';
   } catch (e) { SENT = 'err'; }
-  showResult();
+  save(); showResult();
+}
+
+function gateMsg(h, p) { $('gate').innerHTML = `<h2>${h}</h2><p class="hint" style="font-size:21px">${p || ''}</p>`; document.body.classList.add('gated'); }
+const fmt = d => new Date(d).toLocaleString('ar-AE', {dateStyle: 'full', timeStyle: 'short'});
+function enterExam() { document.body.classList.remove('gated'); $('name').value = S.name || ''; render(); }
+
+async function boot() {
+  let saved = null; try { saved = JSON.parse(localStorage.getItem(LS) || 'null'); } catch (e) {}
+  if (saved && saved.token) {
+    let chk = 'offline';
+    try { chk = await rpc('mk_check', {p_token: saved.token}); } catch (e) {}
+    if (chk === 'none') { try { localStorage.removeItem(LS); } catch (e) {} saved = null; }
+  }
+  if (saved && saved.token) {
+    TOKEN = saved.token; S = saved.S || S;
+    if (saved.done) { SENT = saved.sent ? 'ok' : 'err'; document.body.classList.remove('gated'); render(); return; }
+    enterExam(); return; // resume the same attempt on the same device
+  }
+  let st;
+  try { st = await rpc('mk_status', {p_exam: EXAM_ID}); } catch (e) { return gateMsg('تعذّر الاتصال', 'تأكّد من الإنترنت ثم أعد فتح الصفحة.'); }
+  if (!st.open) {
+    if (st.active && st.starts_at && new Date(st.now) < new Date(st.starts_at)) return gateMsg('الامتحان لم يبدأ بعد', 'يبدأ الامتحان: ' + fmt(st.starts_at));
+    if (st.active && st.ends_at && new Date(st.now) > new Date(st.ends_at)) return gateMsg('انتهى وقت الامتحان', 'أغلق الامتحان: ' + fmt(st.ends_at));
+    return gateMsg('الامتحان غير مفعّل حاليًا', 'سيفعّله المعلم في موعده، ثم افتح الرابط مرة أخرى.');
+  }
+  $('gate').innerHTML = `<h2>الاختبار التعويضي</h2><p class="hint" style="font-size:21px">اكتب اسمك الكامل ثم اضغط «ابدأ». يمكنك الدخول مرة واحدة فقط.</p>
+    <input id="gname" autocomplete="off" placeholder="اسم الطالب"><div class="warn" id="gwarn"></div><button class="big" id="gstart">ابدأ الامتحان</button>`;
+  document.body.classList.add('gated');
+}
+async function startAttempt() {
+  const n = $('gname').value.trim();
+  const w = $('gwarn'); w.className = 'warn';
+  if (n.length < 2) { w.textContent = 'اكتب اسمك أوّلًا.'; w.className = 'warn show'; return; }
+  $('gstart').disabled = true;
+  try {
+    TOKEN = await rpc('mk_start', {p_exam: EXAM_ID, p_name: n});
+    S.name = n; save(); enterExam();
+  } catch (e) {
+    $('gstart').disabled = false;
+    const m = String(e.message);
+    w.textContent = m.includes('duplicate') ? 'هذا الاسم دخل الامتحان من قبل، ولا يمكن الدخول مرتين. راجع معلّمك.'
+      : m.includes('closed') ? 'الامتحان غير مفعّل الآن.' : 'تعذّر البدء. أعد المحاولة.';
+    w.className = 'warn show';
+  }
 }
 
 function showResult() {
@@ -317,6 +371,7 @@ function showResult() {
 document.addEventListener('click', e => {
   const t = e.target.closest('button');
   if (!t) return;
+  if (t.id === 'gstart') return startAttempt();
   if (t.id === 'retry') return submitToTeacher();
   if (t.id === 'send') return trySend(false);
   if (t.id === 'force') return trySend(true);
@@ -334,7 +389,7 @@ document.addEventListener('click', e => {
     else { for (const k in m) if (m[k] === j) delete m[k]; }
   } else return;
   $('warn').className = 'warn';
-  const y = scrollY; render(); scrollTo(0, y);
+  const y = scrollY; render(); scrollTo(0, y); save();
 });
 
 function markMissing() {
@@ -356,27 +411,13 @@ function trySend(force) {
     $('warn').scrollIntoView({block: 'center'});
     return;
   }
-  S.done = true; pickA = null; $('warn').className = 'warn';
+  S.done = true; save(); pickA = null; $('warn').className = 'warn';
   render(); scrollTo({top: 0, behavior: 'smooth'});
   submitToTeacher();
 }
 
-$('name').addEventListener('input', e => { S.name = e.target.value; });
-async function gate() {
-  const main = document.querySelector('main'), bar = document.querySelector('.bar');
-  main.hidden = true; bar.hidden = true;
-  let on = null;
-  try {
-    const r = await fetch(SB_URL + '/storage/v1/object/public/voices/makeup/g11-state.json?t=' + Date.now(), {cache: 'no-store'});
-    on = r.ok ? !!(await r.json()).on : false;
-  } catch (e) { on = null; }
-  if (on) { main.hidden = false; bar.hidden = false; render(); return; }
-  const box = document.createElement('div');
-  box.className = 'wrap';
-  box.innerHTML = `<div class="q" style="margin-top:30px;padding:26px;text-align:center;font-size:28px">${on === null ? 'تعذّر التحميل. تأكّد من الإنترنت ثم أعد فتح الصفحة.' : '🔒 هذا الامتحان غير مفعّل الآن.<div class="hint" style="font-size:21px;margin-top:10px">انتظر حتى يفعّله معلّمك ثم أعد فتح الصفحة.</div>'}</div>`;
-  main.after(box);
-}
-gate();
+$('name').readOnly = true;
+boot();
 window.__mkTest = {S: () => S, EXAM};
 }
 </script>
