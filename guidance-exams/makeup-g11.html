@@ -246,6 +246,7 @@ function partScores() { return EXAM.map(p => p.qs.reduce((s, q) => s + q.blocks.
 
 function render() {
   $('exam').className = S.done ? 'done' : '';
+  if (S.done) { $('exam').innerHTML = ''; $('send').hidden = true; $('name').disabled = true; $('pb').style.width = '100%'; $('pct').textContent = '100%'; $('ring').style.background = 'conic-gradient(var(--green) 360deg,var(--soft) 0)'; $('pc').textContent = 'تم التسليم'; showResult(); return; }
   $('exam').innerHTML = EXAM.map(p => `<div class="part"><span>${p.label}</span><span>${p.total} درجة</span></div>` +
     p.qs.map(q => {
       const got = S.done ? q.blocks.reduce((s, b) => s + blockScore(b), 0) + ' من ' : '';
@@ -307,11 +308,10 @@ function showResult() {
       <div class="tools" style="justify-content:center"><a class="big send" href="https://wa.me/?text=${encodeURIComponent(sheet(parts, total))}" target="_blank" rel="noopener">أو أرسلها عبر واتساب</a></div>` : '';
   const r = $('result');
   r.className = 'show';
-  r.innerHTML = `<div>${S.name ? 'الطالب: ' + esc(S.name) : 'النتيجة'}</div>
-    <div class="score">${total}<small> من 100</small></div>
-    <div class="parts"><div>الجزء الأول<b>${parts[0]} من 40</b></div><div>الجزء الثاني<b>${parts[1]} من 60</b></div></div>
-    ${st}
-    <p class="hint">الإجابات الصحيحة باللون الأخضر، والخاطئة باللون الأحمر.</p>`;
+  r.innerHTML = `<div class="score" style="font-size:64px">✅</div>
+    <div style="font-size:28px">${S.name ? 'شكرًا يا ' + esc(S.name) : 'شكرًا لك'}</div>
+    <p class="hint" style="font-size:22px">لقد سلّمتَ الامتحان.</p>
+    ${st}`;
 }
 
 document.addEventListener('click', e => {
