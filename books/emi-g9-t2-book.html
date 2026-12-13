@@ -527,7 +527,7 @@ var VCS={p:null};function VK(L,i){return location.pathname.split('/').pop().repl
 function vcV(){try{return parent.__voice||null}catch(e){return null}}
 function vcLoad(){const v=vcV();if(!v)return Promise.resolve({});return fetch(v.base+'lessons/manifest.json?t='+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.json():{}).catch(()=>({}))}
 function vcFill(el){el.dataset.i=1;VCS.p=VCS.p||vcLoad();VCS.p.then(m=>vcDraw(el,m))}
-function vcDraw(el,m){const k=el.dataset.k,u=m[k],v=vcV(),t=v&&v.teacher&&v.teacher(),rec=el._rec,blob=el._blob;
+function vcDraw(el,m){const k=el.dataset.k,u=m[k],v=vcV(),t=v&&v.teacher&&v.teacher(),rec=el._rec,blob=el._blob;el._tv=!!t;
  el.innerHTML=(u?`<button type="button" class="vc-b" data-act="play" data-u="${u}">🔊 استمع لقراءة المعلم</button>`:'')+(t?(rec?`<button type="button" class="vc-b vc-r" data-act="stop">⏹ إيقاف التسجيل</button>`:`<button type="button" class="vc-b vc-t" data-act="rec">🎙 ${u?'أعد التسجيل':'سجّل قراءتك'}</button>`)+(blob?`<button type="button" class="vc-b" data-act="prev">▶ معاينة</button><button type="button" class="vc-b vc-s" data-act="save">⬆ احفظ للطلاب</button>`:''):'')+'<span class="vc-m"></span>';el.hidden=!(u||t)}
 function vcMsg(el,t){const s=el.querySelector('.vc-m');if(s)s.textContent=t||''}
 document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.closest('.vc [data-act]');if(!b)return;e.stopPropagation();const el=b.closest('.vc'),a=b.dataset.act;
@@ -539,7 +539,7 @@ document.addEventListener('click',async e=>{const b=e.target.closest&&e.target.c
  else if(a==='save'){const v=vcV();vcMsg(el,'جارٍ الحفظ…');const ty=el._blob.type||'audio/webm',ext=/mp4/.test(ty)?'m4a':'webm',k=el.dataset.k,url=await v.put('lessons/'+k+'.'+ext,el._blob,ty.split(';')[0]);const m=await vcLoad();m[k]=url+'?v='+Date.now();await v.put('lessons/manifest.json',JSON.stringify(m),'application/json');el._blob=null;VCS.p=Promise.resolve(m);vcDraw(el,m);vcMsg(el,'✓ تم الحفظ وصار متاحًا للطلاب')}
  }catch(err){vcMsg(el,'تعذّر: '+(err&&err.message||err))}
 },true);
-new MutationObserver(()=>document.querySelectorAll('.vc:not([data-i])').forEach(vcFill)).observe(document.documentElement,{childList:true,subtree:true});
+new MutationObserver(()=>document.querySelectorAll('.vc:not([data-i])').forEach(vcFill)).observe(document.documentElement,{childList:true,subtree:true});setInterval(()=>{if(!VCS.p)return;VCS.p.then(m=>document.querySelectorAll('.vc[data-i]').forEach(el=>{const v=vcV(),t=!!(v&&v.teacher&&v.teacher());if(el._tv!==t&&!el._rec&&!el._blob)vcDraw(el,m)}))},1500);
 function lessonHTML(){
  pr={done:0,total:0};const L=LS,P={};
  const oc=(L.outcomes||[]).map(o=>`<li>${esc(o)}</li>`).join('');
