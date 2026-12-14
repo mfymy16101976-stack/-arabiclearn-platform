@@ -25,8 +25,9 @@ pre{white-space:pre-wrap;font:700 20px/1.9 "Noto Naskh Arabic","Traditional Arab
 @media print{body{background:#fff;padding:0}.noprint{display:none!important}.card{border:0}}
 </style></head><body>
 <h1>الاختبارات التعويضية — أصحاب الهمم</h1>
+<div class="card noprint"><div class="row" id="tabs"></div></div>
 <div class="card noprint">
-  <div class="row" style="justify-content:space-between"><b>حالة الامتحان:</b><span id="stt" style="font-size:22px">…</span></div>
+  <div class="row" style="justify-content:space-between"><b id="exn">حالة الامتحان:</b><span id="stt" style="font-size:22px">…</span></div>
   <div class="row" style="margin:8px 0"><label><input type="checkbox" id="act" style="width:24px;height:24px;vertical-align:middle"> مفعّل (يعمل فقط داخل الفترة المحدّدة)</label></div>
   <div class="row"><label>يبدأ: <input type="datetime-local" id="st" class="dt"></label><label>ينتهي: <input type="datetime-local" id="en" class="dt"></label></div>
   <div class="row" style="margin-top:8px"><button id="sv">حفظ الإعدادات</button></div>
@@ -50,22 +51,24 @@ pre{white-space:pre-wrap;font:700 20px/1.9 "Noto Naskh Arabic","Traditional Arab
   <pre id="sh-b"></pre>
 </div>
 <script>
-const LINK = location.origin + '/guidance-exams/makeup-g11.html';
+const EXAMS = [
+  {id: 'g11-sen-makeup-1', name: 'الاختبار التعويضي الأول – الحادي عشر (أصحاب الهمم)', file: 'makeup-g11.html'},
+  {id: 'g11-ld-makeup-1', name: 'الاختبار التعويضي – الحادي عشر (صعوبات التعلّم)', file: 'makeup-g11-ld.html'}];
+let cx = Math.max(0, EXAMS.findIndex(e => e.id === (new URLSearchParams(location.search).get('e') || '')));
+let LINK = '';
 const $ = id => document.getElementById(id);
-$('lnk').value = LINK;
 $('cp').onclick = async () => { try { await navigator.clipboard.writeText(LINK); $('cpm').textContent = 'تم نسخ الرابط ✓'; } catch { $('lnk').select(); $('cpm').textContent = 'حدّد الرابط وانسخه'; } };
 $('op').onclick = () => window.open(LINK, '_blank');
 let rows = [], cur = null;
 const api = (p, o) => (window.parent && window.parent.__mk) ? window.parent.__mk.api(p, o) : Promise.reject(new Error('no-bridge'));
 const esc = t => String(t).replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 
-const EXAM_ID = 'g11-sen-makeup-1';
 const toLocal = iso => iso ? new Date(new Date(iso).getTime() + 4*3600e3).toISOString().slice(0,16) : '';
 const toIso = v => v ? new Date(v + ':00+04:00').toISOString() : null;
 async function loadSettings() {
   try {
-    const st = await api('rpc/mk_status', {method: 'POST', body: JSON.stringify({p_exam: EXAM_ID})});
-    const rr = await api('makeup_settings?select=active,starts_at,ends_at&exam_id=eq.' + EXAM_ID);
+    const st = await api('rpc/mk_status', {method: 'POST', body: JSON.stringify({p_exam: EXAMS[cx].id})});
+    const rr = await api('makeup_settings?select=active,starts_at,ends_at&exam_id=eq.' + EXAMS[cx].id);
     const c = (rr && rr[0]) || {active: false};
     $('act').checked = !!c.active; $('st').value = toLocal(c.starts_at); $('en').value = toLocal(c.ends_at);
     $('stt').textContent = st.open ? '🟢 مفتوح الآن للطلاب' : '🔴 مغلق الآن';
@@ -78,7 +81,7 @@ $('sv').onclick = async () => {
   $('sv').disabled = true;
   try {
     await api('makeup_settings?on_conflict=exam_id', {method: 'POST', headers: {Prefer: 'resolution=merge-duplicates,return=minimal'},
-      body: JSON.stringify({exam_id: EXAM_ID, active: act, starts_at: s1, ends_at: e1, updated_at: new Date().toISOString()})});
+      body: JSON.stringify({exam_id: EXAMS[cx].id, active: act, starts_at: s1, ends_at: e1, updated_at: new Date().toISOString()})});
     $('stm').textContent = 'تم الحفظ ✓'; await loadSettings();
   } catch (e) { $('stm').textContent = 'تعذّر الحفظ. تأكّد من تسجيل الدخول وتنفيذ ملف SQL.'; }
   $('sv').disabled = false;
@@ -87,7 +90,7 @@ async function load() {
   $('list').textContent = 'جارٍ التحميل…';
   try {
     if (!window.parent.__mk.teacher()) { $('list').innerHTML = '<span class="msg">هذه الصفحة للمعلم فقط.</span>'; return; }
-    rows = await api('makeup_submissions?select=id,student_name,score,part1,part2,created_at,sheet,status,started_at,submitted_at&order=created_at.desc&limit=300');
+    rows = await api('makeup_submissions?exam_id=eq.' + EXAMS[cx].id + '&select=id,student_name,score,part1,part2,created_at,sheet,status,started_at,submitted_at&order=created_at.desc&limit=300');
     draw();
   } catch (e) {
     $('list').innerHTML = '<span class="msg">تعذّر تحميل الأوراق. إن كانت هذه أول مرة فنفّذ ملف SQL الخاص بالاختبارات التعويضية في Supabase مرة واحدة، أو سجّل دخول المعلم ثم حدّث.</span>';
@@ -119,5 +122,12 @@ $('dl').onclick = async () => {
   try { await api('makeup_submissions?id=eq.' + cur.id, {method: 'DELETE', headers: {Prefer: 'return=minimal'}}); rows = rows.filter(r => r.id !== cur.id); cur = null; $('sheet').style.display = 'none'; draw(); }
   catch (e) { alert('تعذّر الحذف'); }
 };
-load(); loadSettings();
+function pick(i) {
+  cx = i; cur = null; $('sheet').style.display = 'none'; $('stm').textContent = '';
+  LINK = location.origin + '/guidance-exams/' + EXAMS[cx].file; $('lnk').value = LINK; $('exn').textContent = EXAMS[cx].name;
+  $('tabs').innerHTML = EXAMS.map((e, k) => `<button class="${k === cx ? '' : 'g'}" data-k="${k}">${e.name}</button>`).join('');
+  document.querySelectorAll('#tabs button').forEach(b => b.onclick = () => pick(+b.dataset.k));
+  load(); loadSettings();
+}
+pick(cx);
 </script></body></html>
