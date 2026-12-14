@@ -39803,7 +39803,7 @@ main:has(.tch-hero) {
 }
 .fixed-page-frame__content--tests #tests-practice,
 .fixed-page-frame__content--tests [data-testid="tests-card-backdrop"] {
-  background: linear-gradient(160deg, rgba(8,24,60,.78), rgba(5,14,38,.88)) !important;
+  background: linear-gradient(160deg, rgba(15,118,110,.92), rgba(8,76,72,.95)) !important;
   border: 2px solid rgba(212,169,58,.75) !important;
   border-radius: 1.5rem !important;
   padding: 1rem !important;
