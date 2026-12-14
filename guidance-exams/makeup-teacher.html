@@ -4,27 +4,42 @@
 <title>الاختبارات التعويضية</title>
 <style>
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:#f4f8f6;color:#14201a;font:700 20px/1.7 "Noto Naskh Arabic","Traditional Arabic",Arial,sans-serif;padding:14px}
-h1{font-size:28px;margin:0 0 10px}
-.card{background:#fff;border:2px solid #c9d8cf;border-radius:16px;padding:14px;margin-bottom:14px}
+:root{--teal:#0b4a45;--teal2:#0f6a60;--gold:#d4a93a;--gold2:#f2d78a;--ink:#14201a}
+html{background:#08302d}
+body{margin:0;min-height:100vh;color:var(--ink);font:700 20px/1.7 "Noto Naskh Arabic","Traditional Arabic",Arial,sans-serif;padding:18px 16px 40px;
+background:
+ radial-gradient(circle at 85% 0%,rgba(242,215,138,.22),transparent 45%),
+ radial-gradient(circle at 10% 100%,rgba(242,215,138,.12),transparent 50%),
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'%3E%3Cg fill='none' stroke='%23f2d78a' stroke-opacity='.16' stroke-width='1.4'%3E%3Cpath d='M45 6l9 18 20-4-4 20 18 9-18 9 4 20-20-4-9 18-9-18-20 4 4-20-18-9 18-9-4-20 20 4z'/%3E%3Ccircle cx='45' cy='45' r='9'/%3E%3C/g%3E%3C/svg%3E"),
+ linear-gradient(160deg,#0b4a45,#08302d);
+background-attachment:fixed}
+.hero{max-width:980px;margin:0 auto 16px;text-align:center;padding:14px 10px 6px}
+.hero .t{display:inline-block;color:var(--gold2);font-size:34px;line-height:1.5;text-shadow:0 2px 8px rgba(0,0,0,.35)}
+.hero .s{color:#cfe8e0;font-size:19px;font-weight:600}
+.hero .o{height:3px;max-width:260px;margin:8px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
+.card{max-width:980px;margin:0 auto 14px;background:rgba(255,255,255,.97);border:2px solid var(--gold);border-radius:20px;padding:16px 18px;box-shadow:0 8px 24px rgba(0,0,0,.28)}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-input.lnk{flex:1 1 260px;font:600 16px Arial;direction:ltr;padding:8px;border:2px solid #c9d8cf;border-radius:10px;background:#f3f7f4}
-button,.b{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:8px 18px;background:#00703c;color:#fff;font-size:18px;text-decoration:none;display:inline-block}
-button.g{background:#f3f7f4;color:#14201a;border:2px solid #c9d8cf}
-button.r{background:#c62d1f}
+input.lnk{flex:1 1 260px;font:600 16px Arial;direction:ltr;padding:9px;border:2px solid #cdd8d2;border-radius:10px;background:#f4f8f6}
+input.dt{font:600 18px Arial;padding:7px;border:2px solid #cdd8d2;border-radius:10px}
+button,.b{font:inherit;cursor:pointer;border:0;border-radius:12px;padding:8px 20px;background:var(--teal2);color:#fff;font-size:18px;box-shadow:0 2px 0 rgba(0,0,0,.2)}
+button.g{background:#eef4f1;color:var(--teal);border:2px solid #c3d2ca}
+button.r{background:#b3261e}
+#tabs button{background:#eef4f1;color:var(--teal);border:2px solid #c3d2ca}
+#tabs button:not(.g){background:linear-gradient(180deg,var(--gold2),var(--gold));color:#3b2a00;border-color:var(--gold)}
+#tabs button.g{background:var(--teal);color:#fff;border-color:var(--teal)}
+b{color:var(--teal)}
 table{width:100%;border-collapse:collapse;font-size:19px}
-th,td{padding:8px;border-bottom:1px solid #dde7e1;text-align:right}
-th{background:#e3f3ea}
-input.dt{font:600 18px Arial;padding:6px;border:2px solid #c9d8cf;border-radius:10px}
-.bd{display:inline-block;padding:2px 10px;border-radius:20px;font-size:16px;background:#e3f3ea}.bd.w{background:#fff0c2}
-tr.sel td{background:#fff6dc}
-.sc{color:#b07800;font-size:24px}
+th,td{padding:9px;border-bottom:1px solid #dde7e1;text-align:right}
+th{background:var(--teal);color:#fff}
+tr.sel td{background:#fff3cf}
+.sc{color:#9a6b00;font-size:24px}
+.bd{display:inline-block;padding:2px 12px;border-radius:20px;font-size:16px;background:#dff1e8;color:#0b5a38}.bd.w{background:#ffeab8;color:#7a5200}
 pre{white-space:pre-wrap;font:700 20px/1.9 "Noto Naskh Arabic","Traditional Arabic",Arial,sans-serif;margin:0}
-.msg{color:#c62d1f}
+.msg{color:#b3261e}
 .note{font-weight:500;font-size:16px;color:#456}
-@media print{body{background:#fff;padding:0}.noprint{display:none!important}.card{border:0}}
+@media print{html,body{background:#fff!important}body{padding:0}.hero,.noprint{display:none!important}.card{border:0;box-shadow:none}}
 </style></head><body>
-<h1>الاختبارات التعويضية — أصحاب الهمم</h1>
+<div class="hero noprint"><span class="t">الاختبارات التعويضية</span><div class="s">اللغة العربية · الصف الحادي عشر · أصحاب الهمم</div><div class="o"></div></div>
 <div class="card noprint"><div class="row" id="tabs"></div></div>
 <div class="card noprint">
   <div class="row" style="justify-content:space-between"><b id="exn">حالة الامتحان:</b><span id="stt" style="font-size:22px">…</span></div>
