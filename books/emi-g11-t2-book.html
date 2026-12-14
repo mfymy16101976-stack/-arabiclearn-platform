@@ -620,7 +620,7 @@ const skillOf=(q,h,sec)=>{q=String(q);h=String(h||'');
 const bigSplit=t=>{t=String(t||'').replace(/\s+/g,' ').trim();if(t.length<=70)return{h:t,rows:[]};const parts=t.split(/[:؛]/).map(x=>x.trim()).filter(Boolean);let h=parts[0];const hw=h.split(' ');if(hw.length>13)h=hw.slice(0,12).join(' ');const rows=[];parts.slice(1).forEach(x=>x.split(/[،]/).map(y=>y.trim().replace(/[.]$/,'')).filter(Boolean).forEach(y=>rows.push(y)));return{h:h.replace(/[.]$/,''),rows:rows.slice(0,3)}};
 const wbRow=(r,ri)=>{r=String(r).replace(/\s+/g,' ').trim();const C=['#0a5a57','#9a4a00','#1b4fa0','#1d6b2a'];const k=r.indexOf(':');let lab='',t=r;if(k>0&&k<=34){lab=r.slice(0,k);t=r.slice(k+1).trim()}
  let ex='';const m=t.match(/[(（]([^)）]*)[)）]/);if(m){ex=m[1].split(/[،,]/).map(x=>x.trim()).filter(Boolean).slice(0,3).join('، ');t=t.replace(m[0],'').trim()}
- const w=t.split(/[،؛.؟]/)[0].trim().split(' ');t=w.slice(0,8).join(' ');
+ {let st=t.split(/[.؟!]/)[0].trim().replace(/\([^)]*$/,'').trim();if(st.split(' ').length>15){const ps=st.split(/[،؛]/);let a=ps[0];for(let q=1;q<ps.length&&a.trim().split(' ').length<5;q++)a+='، '+ps[q];st=a.trim()}t=st.replace(/\s+،/g,'،')}
  return `<div class="wb-r" style="--c:${C[ri%4]}">${lab?`<b>${esc(lab)}</b>`:''}<span>${esc(t)}</span>${ex?`<em>مثل: ${esc(ex)}</em>`:''}</div>`};
 const nd2=h=>String(h||'').replace(/<br>/g,'\n');
 const colorA=h=>{const C=['#0a5a57','#9a4a00','#1b4fa0','#5a2d91','#1d6b2a'];return String(h).split('<br>').map((l,i)=>{l=l.replace(/^[•\-•]\s*/,'').trim();if(!l)return '';const k=l.indexOf(':'),c=C[i%C.length];return k>0&&k<=34?`<div class="ln"><b style="color:${c}">${l.slice(0,k+1)}</b> ${l.slice(k+1).trim()}</div>`:`<div class="ln" style="color:${c}"><b>${l}</b></div>`}).join('')};
