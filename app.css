@@ -39777,13 +39777,13 @@ main:has(.tch-hero) {
 /* خط الاختيارات: نسخ سميك */
 .qb-opt .qb-otext,.qb-otext,.rm-panel .rm-opt{font-family:'Noto Naskh Arabic','Amiri','Traditional Arabic',serif!important;font-weight:800!important;-webkit-text-stroke:.5px currentColor;color:#0b1f33}
 
-/* خلفية احترافية لصفحة الاختبارات والتقييم: أخضر مزرق + زخرفة ذهبية */
+/* خلفية احترافية لصفحة الاختبارات والتقييم: كحلي ملكي + شبكة ونقاط وتوهّج ذهبي */
 .fixed-page-frame__content--tests {
   background:
-    radial-gradient(circle at 88% 0%, rgba(242,215,138,.26), transparent 46%),
-    radial-gradient(circle at 8% 100%, rgba(242,215,138,.14), transparent 50%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'%3E%3Cg fill='none' stroke='%23f2d78a' stroke-opacity='.17' stroke-width='1.4'%3E%3Cpath d='M45 6l9 18 20-4-4 20 18 9-18 9 4 20-20-4-9 18-9-18-20 4 4-20-18-9 18-9-4-20 20 4z'/%3E%3Ccircle cx='45' cy='45' r='9'/%3E%3C/g%3E%3C/svg%3E"),
-    linear-gradient(160deg, #0b4a45, #08302d) !important;
+    radial-gradient(circle at 12% 0%, rgba(120,170,255,.28), transparent 42%),
+    radial-gradient(circle at 92% 100%, rgba(242,215,138,.22), transparent 46%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23a9c4ff' stroke-opacity='.14' stroke-width='1'%3E%3Cpath d='M0 32h64M32 0v64'/%3E%3Cpath d='M32 14l18 18-18 18-18-18z' stroke='%23f2d78a' stroke-opacity='.2'/%3E%3C/g%3E%3Ccircle cx='32' cy='32' r='2' fill='%23f2d78a' fill-opacity='.35'/%3E%3C/svg%3E"),
+    linear-gradient(165deg, #12306b, #0a1d44 60%, #07142f) !important;
   background-attachment: local !important;
 }
 .fixed-page-frame__content--tests #tests-practice {
@@ -39793,5 +39793,5 @@ main:has(.tch-hero) {
 .fixed-page-frame__content--tests .test-card,
 .fixed-page-frame__content--tests #tests-practice article {
   border: 2px solid #d4a93a !important;
-  box-shadow: 0 8px 22px rgba(0,0,0,.28) !important;
+  box-shadow: 0 8px 22px rgba(0,0,0,.35) !important;
 }
