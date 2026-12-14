@@ -298,7 +298,7 @@ details.rl{border:2px solid var(--gold);border-radius:14px;padding:10px 16px;mar
 .ix{align-items:start}
 body.hlock .toc{overflow:auto}
 .vs2{padding:2px 12px;border-radius:999px;background:#fbf0cf;color:#4a3408;font:800 .95rem "El Messiri"}
-.vrs{width:100%;border-collapse:separate;border-spacing:0 6px}.vrs td{background:#fff;color:#10303a;padding:10px 14px;font:700 1.45rem/2 "Amiri",serif;text-align:center;border-radius:10px}.vrs td.sp{background:none;width:26px;padding:0}
+.vrs{width:100%;table-layout:fixed;border-collapse:separate;border-spacing:0 6px}.vrs td{background:#fff;color:#10303a;padding:10px 14px;font:700 1.45rem/2 "Amiri",serif;text-align:center;border-radius:10px}.vrs td.sp{background:none;width:26px;padding:0}.vrs td:not(.sp){width:calc(50% - 13px);text-wrap:balance}
 .prose p{font:600 1.45rem/2.2 "Noto Naskh Arabic",serif;margin:0 0 10px}
 .tx{background:#fffdf5;color:#10303a;border:2px solid var(--sandb);border-radius:18px;padding:12px 20px}
 .qt2{font:700 1.4rem/1.9 "Noto Naskh Arabic"}
@@ -325,12 +325,12 @@ body.hlock .toc{overflow:auto}
 .pv-o{color:#b8892b;font-size:1.2rem}
 .pv-sub{text-align:center;color:#6b5a3a;font:700 1rem "El Messiri",serif;margin-bottom:4px}
 .pv-bd{display:flex;flex-direction:column;justify-content:center;flex:1;gap:2px}
-.pv-b{display:grid;grid-template-columns:auto 1fr auto 1fr;align-items:center;gap:10px;padding:12px 6px;border-bottom:1px dashed #cdae62}
+.pv-b{display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:10px;padding:12px 6px;border-bottom:1px dashed #cdae62}
 .pv-b:last-child{border-bottom:0}
 .pv-n{width:34px;height:34px;border-radius:50%;background:#0a4552;color:#f6d77a;display:flex;align-items:center;justify-content:center;font:800 1rem "El Messiri",serif;border:2px solid #d9b866}
 .pv-m{color:#b8892b;font-size:1.2rem}
 .pv-h{font:700 clamp(1.15rem,1.8vw,1.5rem)/1.9 "Amiri","Noto Naskh Arabic",serif;color:#14110a;text-align:center}
-.pv-h{text-wrap:balance;text-wrap:balance;padding:0 2px}
+.pv-h{text-wrap:balance;padding:0 2px;min-width:0;overflow-wrap:anywhere}.pv-b:not(.one) .pv-h{display:flex;align-items:center;justify-content:center;min-height:3.8em}
 .pv-h+.pv-m+.pv-h{color:#5a3a00}
 @media(max-width:820px){.pv-b{grid-template-columns:auto 1fr;gap:4px 10px}.pv-b .pv-m{display:none}.pv-b .pv-n{grid-row:span 2}}
 .wa-rg{display:inline-block;margin:6px 0 4px;padding:4px 20px;border-radius:999px;background:rgba(244,232,204,.95);color:#073439;font:800 1.25rem "El Messiri",serif;border:2px solid #d9b866}
