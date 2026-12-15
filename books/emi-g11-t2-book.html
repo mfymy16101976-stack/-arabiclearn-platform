@@ -24,6 +24,7 @@ button{font-family:inherit;cursor:pointer}
 .lcard .go{align-self:flex-start;background:var(--gold);color:#2b1d02;border:0;border-radius:999px;padding:6px 18px;font:800 1.05rem "El Messiri"}
 .lcard.soon{opacity:.62}.lcard.soon .go{background:#9aa;color:#123;cursor:default}
 .back{background:#fbf0cf;border:2px solid var(--gold);color:#4a3408;border-radius:999px;padding:8px 20px;font:800 1.05rem "El Messiri";margin-bottom:10px}
+.planbtn{background:#fbf0cf;border:2px solid var(--gold);color:#4a3408;border-radius:999px;padding:2px 14px;font:800 1rem "El Messiri",sans-serif;cursor:pointer;display:inline-flex;align-items:center;gap:6px}.planbtn[hidden]{display:none}.planbtn:hover{background:#fff5d6}.planbtn i{font-style:normal;font-size:1.3rem}
 .lh{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:8px}
 .lh h2{color:#fff;font-size:clamp(1.6rem,3.4vw,2.2rem)}
 .prog{margin-inline-start:auto;background:#fbf0cf;color:#4a3408;border-radius:999px;padding:4px 16px;font:800 1rem "El Messiri"}
@@ -744,7 +745,7 @@ function lessonHTML(){
   LS.av={EV:AE,SK:AS,PASS:'',pimg:'',name:L.title};P.act=evalAct();window.__EVS.act={EV:window.__EV,ei:0,pass:window.__PASS}}
   if(window.__EVS.eval===undefined&&L.quiz&&L.quiz.length){}
  const TT=tabsOf(L);
- return `<div class="lh"><h2>${esc(L.title)}</h2><span class="prog" id="prog">✅ 0 / ${pr.total}</span></div><div class="stamp" style="margin:0 0 8px;text-align:start">إعداد المعلم: محمد السيد محمد</div>
+ return `<div class="lh"><h2>${esc(L.title)}</h2><span class="prog" id="prog">✅ 0 / ${pr.total}</span><button type="button" class="planbtn" id="planBtn" hidden title="التخطيط الدرسي" aria-label="التخطيط الدرسي"><i>🗓️</i><span>التخطيط الدرسي</span></button></div><div class="stamp" style="margin:0 0 8px;text-align:start">إعداد المعلم: محمد السيد محمد</div>
  <div class="lyt"><div class="nav" id="nav">${TT.map((t,i)=>`<button data-t="${t[0]}" aria-selected="${i===0}">${t[1]}</button>`).join('')}</div>
  <div class="pnls">${TT.map((t,i)=>`<section class="panel${i===0?' on':''}" id="p-${t[0]}">${P[t[0]]}</section>`).join('')}</div></div>`}
 function initPages(){const L=LS,a=L.pages[0],b=L.pages[1];let p=a;const el=document.getElementById('pv');if(!el||el.dataset.i)return;el.dataset.i=1;
@@ -772,7 +773,7 @@ function qInit(){const w=document.querySelector('.qpl');if(!w)return;const s=+w.
 function openL(i,tab){if(__qa){__qa.pause();__qa=null}
  document.body.classList.remove('hlock');LS=LES[i];document.body.classList.toggle('lx',(BOOK.svgs||[]).includes(LS.key));{const _pc=(BOOK.pbc||{})[LS.key];if(_pc){document.body.style.setProperty('--pbg','url(/books/img/lessons/'+LS.key+'-panel.svg)');document.body.style.setProperty('--pbc',_pc)}else{document.body.style.removeProperty('--pbg');document.body.style.removeProperty('--pbc')}}
  app.innerHTML=`<button class="back" id="bk">→ فهرس الكتاب</button>`+lessonHTML();
- document.getElementById('bk').onclick=home;
+ document.getElementById('bk').onclick=home;if(window.planInit)planInit();
  const tabs=[...app.querySelectorAll('#nav button')];
  const go=b=>{tabs.forEach(x=>x.setAttribute('aria-selected',x===b));app.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.id==='p-'+b.dataset.t));if(b.dataset.t==='eval'||b.dataset.t==='act')evCtx(b.dataset.t);scrollTo(0,0);const pp=document.getElementById('pop');if(pp)pp.style.display='none'};
  window.__evd=0;tabs.forEach(b=>b.onclick=()=>go(b));
@@ -803,4 +804,27 @@ function home(){document.body.classList.add('hlock');document.body.classList.rem
  const im=app.querySelector('.cimg'),tc=app.querySelector('.toc');const fit=()=>{if(!im||!tc)return;if(matchMedia('(max-width:820px)').matches){tc.style.removeProperty('height');return}tc.style.setProperty('height',im.getBoundingClientRect().height+'px','important')};if(im){im.complete?fit():im.addEventListener('load',fit);window.onresize=fit;fit()}
  scrollTo(0,0)}
 home();
-</script></body></html>
+</script><script>
+/* أيقونة التخطيط الدرسي: تظهر للمعلم فقط (تُقرأ خططه من حسابه ولا تظهر لغيره) */
+(function(){
+var U="https://rscrkltibqfjwpwmmfup.supabase.co",K="sb_publishable_Daxk49FDSzamuqRgcDDAmA_k98-WBRY",cache=null;
+function tok(){try{if(window.parent!==window&&window.parent.__atqanToken)return Promise.resolve(window.parent.__atqanToken())}catch(e){}try{var s=JSON.parse(localStorage.getItem("atqan-sb-session-v1")||"null");return Promise.resolve(s&&s.access_token)}catch(e){return Promise.resolve(null)}}
+function load(){if(cache)return cache;cache=tok().then(function(t){if(!t)return[];return fetch(U+"/rest/v1/app_docs?app=eq.plan-daily&coll=eq.plans&select=id,data",{headers:{apikey:K,Authorization:"Bearer "+t}}).then(function(r){return r.ok?r.json():[]})}).then(function(rows){return(Array.isArray(rows)?rows:[]).map(function(r){var d=r.data||{};d.id=r.id;return d})}).catch(function(){return[]});return cache}
+var nrm=function(s){return String(s||"").replace(/[ً-ْـ]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[^ء-ي0-9 ]/g," ").replace(/\s+/g," ").trim()};
+var STOP={"من":1,"في":1,"على":1,"الي":1,"عن":1,"مع":1,"او":1,"ان":1,"ما":1,"هذه":1,"هذا":1,"نص":1,"درس":1,"كتابه":1,"نحو":1,"استماع":1,"محادثه":1,"بلاغه":1,"مقال":1,"معلوماتي":1};
+var toks=function(s){var o={},n=0;nrm(s).split(" ").forEach(function(w){if(w.length>2&&!STOP[w]){o[w.replace(/^ال/,"")]=1;n++}});return o};
+function score(a,b){var na=Object.keys(a),nb=Object.keys(b);if(!na.length||!nb.length)return 0;var c=0;na.forEach(function(x){if(b[x])c++});return c/Math.min(na.length,nb.length)}
+function mine(P){var L=window.LS||(typeof LS!=="undefined"?LS:null);if(!L)return[];var lt=toks(L.title),r=[];P.forEach(function(p){if(!/الحادي عشر/.test(nrm(p.grade))&&nrm(p.grade).indexOf("الحادي عشر")<0)return;if(+p.term!==2)return;var s=score(toks(p.lesson),lt);if(p.bookPage&&L.pages&&+p.bookPage>=L.pages[0]&&+p.bookPage<=L.pages[1])s+=.2;if(s>=.6)r.push(p)});r.sort(function(a,b){return String(a.date||"9").localeCompare(String(b.date||"9"))});return r}
+function ov(){var o=document.getElementById("planOv");if(o)return o;o=document.createElement("div");o.id="planOv";o.setAttribute("dir","rtl");o.style.cssText="position:fixed;inset:0;z-index:99999;background:#000a;display:none;padding:8px";
+o.innerHTML='<div style="background:#fff;border-radius:14px;height:100%;display:flex;flex-direction:column;overflow:hidden;border:3px solid #b8862b"><div style="display:flex;gap:8px;align-items:center;padding:8px 12px;background:#173f31;color:#fff;flex-wrap:wrap"><b id="planT" style="flex:1;min-width:140px;font:800 1.1rem \'El Messiri\',sans-serif"></b><span id="planC" style="display:flex;gap:6px;flex-wrap:wrap"></span><button id="planX" type="button" style="background:#fbf0cf;border:2px solid #b8862b;color:#4a3408;border-radius:999px;padding:2px 14px;font:800 1rem \'El Messiri\',sans-serif;cursor:pointer">✕ إغلاق</button></div><div id="planM" style="padding:14px;font:700 1.05rem Tahoma,sans-serif;color:#4a3408;display:none"></div><iframe id="planF" title="التخطيط الدرسي" style="flex:1;border:0;width:100%;background:#fff"></iframe></div>';
+document.body.appendChild(o);o.querySelector("#planX").onclick=function(){o.style.display="none";o.querySelector("#planF").src="about:blank"};return o}
+function show(P){var L=LS,o=ov(),f=o.querySelector("#planF"),c=o.querySelector("#planC"),m=o.querySelector("#planM"),M=mine(P);
+o.querySelector("#planT").textContent="🗓️ التخطيط الدرسي — "+L.title;c.innerHTML="";
+function openP(p,btn){f.style.display="block";m.style.display="none";f.src="/teacher-library/plan-daily.html#plan-"+encodeURIComponent(p.id);[].forEach.call(c.children,function(x){x.style.outline="none"});if(btn)btn.style.outline="3px solid #f3d996"}
+if(M.length){M.forEach(function(p,i){var b=document.createElement("button");b.type="button";b.textContent=(p.day||"")+(p.date?" "+p.date:"")||("خطة "+(i+1));b.style.cssText="background:#e3efe8;border:2px solid #1d5c45;color:#173f31;border-radius:999px;padding:0 12px;font:700 .95rem Tahoma,sans-serif;cursor:pointer";b.onclick=function(){openP(p,b)};c.appendChild(b)});openP(M[0],c.children[0])}
+else{f.style.display="none";f.src="about:blank";m.style.display="block";m.innerHTML='لا توجد خطة يومية لهذا الدرس بعد (خطط الحادي عشر – الفصل الثاني).<br><button id="planO" type="button" style="margin-top:10px;background:#1d5c45;color:#fff;border:0;border-radius:10px;padding:6px 16px;font:700 1rem Tahoma,sans-serif;cursor:pointer">فتح ملف التخطيط الدرسي</button>';m.querySelector("#planO").onclick=function(){f.style.display="block";m.style.display="none";f.src="/teacher-library/plan-daily.html"}}
+o.style.display="block"}
+window.planInit=function(){var b=document.getElementById("planBtn");if(!b)return;load().then(function(P){if(!P.length)return;b.hidden=false;b.onclick=function(){show(P)}})};
+})();
+</script>
+</body></html>
