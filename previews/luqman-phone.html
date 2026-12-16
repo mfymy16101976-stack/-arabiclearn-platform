@@ -1,0 +1,14 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>معاينة الهاتف · وصايا لقمان</title></head>
+<body style="margin:0;background:#fbf7ec;font:700 1.2rem/2 Tahoma,Arial;color:#0d4f4a;text-align:center;padding:40px">جارٍ فتح المعاينة…
+<script>
+/* معاينة فقط: تقرأ الدرس المنشور كما هو وتعرضه بتصميم الهاتف، دون تغيير ملف الكتاب */
+fetch('/books/emi-g9-t2-book.html',{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){
+ var add='<script>document.documentElement.classList.add("pl");'+
+ 'function plFix(){var h;document.querySelectorAll(".g-hero").forEach(function(h){if(h.querySelector(".pl-i"))return;var b=document.createElement("button");b.type="button";b.className="pl-i";b.textContent="اكتب اسمك وشعبتك ▼";b.onclick=function(){b.textContent=h.classList.toggle("o")?"إخفاء البيانات ▲":"اكتب اسمك وشعبتك ▼"};h.insertBefore(b,h.querySelector(".g-stu"))});'+
+ 'document.querySelectorAll(".g-opts").forEach(function(o){var m=0;o.querySelectorAll(".g-opt").forEach(function(x){m=Math.max(m,x.textContent.replace(/[\\u064B-\\u0652]/g,"").trim().length)});o.classList.toggle("l1",m>27)})}'+
+ 'document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("#nav button");if(b)b.scrollIntoView({inline:"center",block:"nearest"});setTimeout(plFix,0);if(e.target.closest&&e.target.closest(".g-ctl,.g-nav")){var c=document.querySelector(".panel.on .g-card");c&&setTimeout(function(){c=document.querySelector(".panel.on .g-card");scrollTo(0,c.getBoundingClientRect().top+scrollY-70)},0)}});'+
+ 'openL(1);plFix();<\/script>';
+ t=t.replace('</head>','<link rel="stylesheet" href="/previews/phone-lesson.css?v=1"></head>');var i=t.lastIndexOf('</body>');t=t.slice(0,i)+add+t.slice(i);
+ document.open();document.write(t);document.close();
+}).catch(function(){document.body.textContent='تعذّر فتح المعاينة. تأكد من الإنترنت ثم أعد تحميل الصفحة.'});
+</script></body></html>
