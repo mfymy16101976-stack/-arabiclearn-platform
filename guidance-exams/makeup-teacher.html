@@ -57,6 +57,7 @@ pre{white-space:pre-wrap;font:700 20px/1.9 "Noto Naskh Arabic","Traditional Arab
 </div>
 <div class="card noprint">
   <div class="row" style="justify-content:space-between"><b>أوراق إجابات الطلاب</b><button class="g" id="rf">تحديث</button></div>
+  <div id="nw" style="display:none;background:#dff1e8;color:#0b5a38;border:2px solid #0b5a38;border-radius:12px;padding:8px 12px;font-weight:700;margin-bottom:8px"></div>
   <div id="list">جارٍ التحميل…</div>
 </div>
 <div class="card" id="sheet" style="display:none">
@@ -103,12 +104,29 @@ $('sv').onclick = async () => {
   } catch (e) { $('stm').textContent = 'تعذّر الحفظ. تأكّد من تسجيل الدخول وتنفيذ ملف SQL.'; }
   $('sv').disabled = false;
 };
+let SEEN = null;
+async function poll() {
+  if (document.hidden) return;
+  try {
+    if (!window.parent.__mk.teacher()) return;
+    const r = await api('makeup_submissions?exam_id=eq.' + EXAMS[cx].id + '&select=id,student_name,score,part1,part2,created_at,sheet,status,started_at,submitted_at&order=created_at.desc&limit=300');
+    const done = r.filter(x => x.status !== 'started').map(x => x.id);
+    const fresh = SEEN ? r.filter(x => x.status !== 'started' && !SEEN.has(x.id)) : [];
+    SEEN = new Set(done); rows = r; draw();
+    if (fresh.length) {
+      cur = fresh[0]; draw(); show();
+      $('nw').style.display = ''; $('nw').textContent = '✅ سلّم الآن: ' + fresh.map(x => x.student_name).join('، ');
+      try { new (window.AudioContext || window.webkitAudioContext)().resume(); if (navigator.vibrate) navigator.vibrate(200); } catch (e) {}
+    }
+  } catch (e) {}
+}
+setInterval(poll, 15000);
 async function load() {
   $('list').textContent = 'جارٍ التحميل…';
   try {
     if (!window.parent.__mk.teacher()) { $('list').innerHTML = '<span class="msg">هذه الصفحة للمعلم فقط.</span>'; return; }
     rows = await api('makeup_submissions?exam_id=eq.' + EXAMS[cx].id + '&select=id,student_name,score,part1,part2,created_at,sheet,status,started_at,submitted_at&order=created_at.desc&limit=300');
-    draw();
+    SEEN = new Set(rows.filter(x => x.status !== 'started').map(x => x.id)); draw();
   } catch (e) {
     $('list').innerHTML = '<span class="msg">تعذّر تحميل الأوراق. إن كانت هذه أول مرة فنفّذ ملف SQL الخاص بالاختبارات التعويضية في Supabase مرة واحدة، أو سجّل دخول المعلم ثم حدّث.</span>';
   }
