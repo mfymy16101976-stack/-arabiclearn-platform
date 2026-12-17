@@ -33,6 +33,7 @@ th,td{padding:9px;border-bottom:1px solid #dde7e1;text-align:right}
 th{background:var(--teal);color:#fff}
 tr.sel td{background:#fff3cf}
 .sc{color:#9a6b00;font-size:24px}
+.pc{flex:1;border:3px solid var(--gold);border-radius:16px;text-align:center;padding:8px 6px;background:#fffaf0}.pc small{display:block;font-size:17px;font-weight:700;color:#14345e}.pc b{font-size:38px;color:#9a6b00}.pc.t{background:#eaf3f1}.pc.t b{color:#0b5a38}
 .bd{display:inline-block;padding:2px 12px;border-radius:20px;font-size:16px;background:#dff1e8;color:#0b5a38}.bd.w{background:#ffeab8;color:#7a5200}
 pre{white-space:pre-wrap;font:700 20px/1.9 "Noto Naskh Arabic","Traditional Arabic",Arial,sans-serif;margin:0}
 .msg{color:#b3261e}
@@ -63,6 +64,7 @@ pre{white-space:pre-wrap;font:700 20px/1.9 "Noto Naskh Arabic","Traditional Arab
     <b id="sh-t"></b>
     <span class="row"><button class="g" id="pr">طباعة</button><button class="g" id="cs">نسخ</button><button class="r" id="dl">حذف</button></span>
   </div>
+  <div id="sh-p" style="display:none;gap:12px;margin-bottom:10px"></div>
   <pre id="sh-b"></pre>
 </div>
 <script>
@@ -124,7 +126,10 @@ function show() {
   if (!cur) return;
   $('sheet').style.display = '';
   const started = cur.status === 'started';
-  $('sh-t').textContent = started ? cur.student_name + ' — دخل ولم يسلّم بعد' : 'ورقة إجابة: ' + cur.student_name + ' — الجزء الأول: ' + cur.part1 + ' من 40 | الجزء الثاني: ' + cur.part2 + ' من 60 | المجموع: ' + cur.score + ' من 100';
+  $('sh-t').textContent = started ? cur.student_name + ' — دخل ولم يسلّم بعد' : 'ورقة إجابة: ' + cur.student_name;
+  const sp = $('sh-p');
+  if (started) sp.style.display = 'none';
+  else { sp.style.display = 'flex'; sp.innerHTML = '<div class="pc"><small>الجزء الأول</small><b>' + cur.part1 + '</b> من 40</div><div class="pc"><small>الجزء الثاني</small><b>' + cur.part2 + '</b> من 60</div><div class="pc t"><small>المجموع</small><b>' + cur.score + '</b> من 100</div>'; }
   $('sh-b').textContent = started ? 'إن حدثت مشكلة في دخوله اضغط «السماح بدخول ثانٍ» ليتمكن من الدخول مرة أخرى بنفس الاسم.' : (cur.sheet || '');
   $('dl').textContent = started ? 'السماح بدخول ثانٍ' : 'حذف / السماح بدخول ثانٍ';
   $('sheet').scrollIntoView({behavior: 'smooth'});
