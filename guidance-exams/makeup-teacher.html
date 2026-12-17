@@ -114,9 +114,9 @@ async function load() {
 function draw() {
   if (!rows.length) { $('list').textContent = 'لم يدخل أي طالب حتى الآن.'; return; }
   const fm = d => d ? new Date(d).toLocaleString('ar-AE', {dateStyle: 'short', timeStyle: 'short'}) : '—';
-  $('list').innerHTML = '<table><tr><th>الطالب</th><th>الحالة</th><th>الدرجة من 100</th><th>الجزء 1 / 2</th><th>الوقت</th></tr>' + rows.map(r => {
+  $('list').innerHTML = '<table><tr><th>الطالب</th><th>الحالة</th><th>الجزء الأول<br>من 40</th><th>الجزء الثاني<br>من 60</th><th>المجموع<br>من 100</th><th>الوقت</th></tr>' + rows.map(r => {
     const sub = r.status !== 'started';
-    return `<tr data-id="${r.id}" class="${cur && cur.id === r.id ? 'sel' : ''}" style="cursor:pointer"><td>${esc(r.student_name)}</td><td>${sub ? '<span class="bd">سلّم</span>' : '<span class="bd w">دخل ولم يسلّم</span>'}</td><td class="sc">${sub ? r.score : '—'}</td><td>${sub ? r.part1 + ' / ' + r.part2 : '—'}</td><td>${fm(r.submitted_at || r.started_at || r.created_at)}</td></tr>`;
+    return `<tr data-id="${r.id}" class="${cur && cur.id === r.id ? 'sel' : ''}" style="cursor:pointer"><td>${esc(r.student_name)}</td><td>${sub ? '<span class="bd">سلّم</span>' : '<span class="bd w">دخل ولم يسلّم</span>'}</td><td class="sc">${sub ? r.part1 : '—'}</td><td class="sc">${sub ? r.part2 : '—'}</td><td class="sc"><b>${sub ? r.score : '—'}</b></td><td>${fm(r.submitted_at || r.started_at || r.created_at)}</td></tr>`;
   }).join('') + '</table>';
   document.querySelectorAll('tr[data-id]').forEach(tr => tr.onclick = () => { cur = rows.find(r => r.id === tr.dataset.id); draw(); show(); });
 }
@@ -124,7 +124,7 @@ function show() {
   if (!cur) return;
   $('sheet').style.display = '';
   const started = cur.status === 'started';
-  $('sh-t').textContent = started ? cur.student_name + ' — دخل ولم يسلّم بعد' : 'ورقة إجابة: ' + cur.student_name + ' — ' + cur.score + ' من 100';
+  $('sh-t').textContent = started ? cur.student_name + ' — دخل ولم يسلّم بعد' : 'ورقة إجابة: ' + cur.student_name + ' — الجزء الأول: ' + cur.part1 + ' من 40 | الجزء الثاني: ' + cur.part2 + ' من 60 | المجموع: ' + cur.score + ' من 100';
   $('sh-b').textContent = started ? 'إن حدثت مشكلة في دخوله اضغط «السماح بدخول ثانٍ» ليتمكن من الدخول مرة أخرى بنفس الاسم.' : (cur.sheet || '');
   $('dl').textContent = started ? 'السماح بدخول ثانٍ' : 'حذف / السماح بدخول ثانٍ';
   $('sheet').scrollIntoView({behavior: 'smooth'});
