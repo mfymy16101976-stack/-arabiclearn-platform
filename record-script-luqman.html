@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>تسجيل التعليق الصوتي – وصايا لقمان</title><style>
+*{box-sizing:border-box}body{margin:0;background:#06302d;color:#fff;font-family:'Noto Naskh Arabic','Geeza Pro','Traditional Arabic',Tahoma,serif;padding:12px 12px 80px}
+h1{font-size:23px;margin:4px 0 2px;color:#ffe08a}.sub{font-size:15px;color:#bfe9de;margin-bottom:12px}
+.sc{background:#0b5c54;border:3px solid #d9a441;border-radius:18px;padding:12px 14px;margin-bottom:16px}
+.sc.on{box-shadow:0 0 0 4px #ffe08a}.h{display:flex;justify-content:space-between;align-items:center;font-weight:800;color:#ffe08a;font-size:19px}
+.tm{font-size:16px;background:#06302d;border-radius:999px;padding:2px 12px;color:#fff}.tm.rec{background:#d62828}
+.tx{background:#fff9e8;color:#14201f;border-radius:14px;padding:12px 14px;margin:10px 0;font-size:var(--fs,32px);font-weight:700;line-height:2.1}
+.bt{display:flex;flex-wrap:wrap;gap:8px}button{font:700 18px inherit;font-family:inherit;border:0;border-radius:12px;padding:10px 14px;background:#ffe08a;color:#06302d;flex:1 1 40%}
+button.r{background:#d62828;color:#fff}button.g{background:#fff;color:#0b5c54}button:disabled{opacity:.35}
+audio{width:100%;margin-top:8px}.fs{display:flex;gap:8px;margin-bottom:12px}.fs button{flex:0 0 auto;padding:6px 16px}
+.ok{color:#9be3b5;font-size:16px;margin-top:6px;min-height:20px}
+</style></head><body>
+<h1>🎙️ تسجيل التعليق الصوتي — وصايا لقمان</h1>
+<div class="sub">اقرأ النص ثم اضغط «سجّل». كل مشهد ملف مستقل. بعد التسجيل اضغط «حفظ / مشاركة» ثم أرسل الملفات في المحادثة.</div>
+<div class="fs"><button class="g" onclick="fz(4)">أ+</button><button class="g" onclick="fz(-4)">أ−</button></div><div id="l"></div>
+<script>
+const SC=[["١ · مقدمة", "السَّلامُ عَلَيْكُمْ يَا أَبْنَائِي الطُّلَّابَ. هَلْ تَعْلَمُونَ أَنَّ أَجْمَلَ نَصِيحَةٍ قَدَّمَهَا أَبٌ لِابْنِهِ خَلَّدَهَا الْقُرْآنُ الْكَرِيمُ؟ إِنَّهَا وَصَايَا لُقْمَانَ الْحَكِيمِ لِابْنِهِ."], ["٢ · مَنْ لُقْمَانُ؟", "لُقْمَانُ رَجُلٌ حَكِيمٌ آتَاهُ اللهُ الْحِكْمَةَ، وَسُمِّيَتْ سُورَةٌ كَامِلَةٌ بِاسْمِهِ. وَفِي الْآيَاتِ مِنَ الثَّانِيَةَ عَشْرَةَ إِلَى التَّاسِعَةَ عَشْرَةَ جَمَعَ لِابْنِهِ وَصَايَا فِي الْعَقِيدَةِ وَالْعِبَادَةِ وَالْأَخْلَاقِ."], ["٣ · التَّوْحِيدُ (الآية ١٣)", "بَدَأَ لُقْمَانُ بِأَعْظَمِ وَصِيَّةٍ: «لَا تُشْرِكْ بِاللَّهِ». وَالشِّرْكُ ظُلْمٌ عَظِيمٌ؛ لِأَنَّهُ يُسَوِّي الْمَخْلُوقَ بِالْخَالِقِ.\n(تلاوة الآية ١٣ سبق أن أرسلتَها، فاقرأ هنا الشرح فقط)"], ["٤ · بِرُّ الْوَالِدَيْنِ (١٤–١٥)", "ثُمَّ جَاءَتْ وَصِيَّةُ اللهِ بِالْوَالِدَيْنِ: حَمَلَتْهُ أُمُّهُ ضَعْفًا عَلَى ضَعْفٍ، وَفِطَامُهُ فِي عَامَيْنِ؛ فَنَشْكُرُ اللهَ ثُمَّ نَشْكُرُ الْوَالِدَيْنِ. وَلَكِنْ إِنْ دَعَوَاكَ إِلَى الشِّرْكِ فَلَا تُطِعْهُمَا، وَصَاحِبْهُمَا فِي الدُّنْيَا بِالْمَعْرُوفِ."], ["٥ · مُرَاقَبَةُ اللهِ (١٦)", "حَبَّةُ الْخَرْدَلِ صَغِيرَةٌ جِدًّا، وَمَعَ ذَلِكَ يَأْتِي بِهَا اللهُ، وَلَوْ كَانَتْ فِي صَخْرَةٍ أَوْ فِي السَّمَاوَاتِ أَوْ فِي الْأَرْضِ. فَاللهُ لَطِيفٌ خَبِيرٌ، يُرَاقِبُنَا فِي السِّرِّ وَالْعَلَنِ."], ["٦ · الصَّلَاةُ وَالْإِصْلَاحُ (١٧)", "ثُمَّ أَوْصَاهُ بِإِقَامَةِ الصَّلَاةِ، وَالْأَمْرِ بِالْمَعْرُوفِ، وَالنَّهْيِ عَنِ الْمُنْكَرِ، وَالصَّبْرِ عَلَى الْأَذَى، وَقَالَ: «إِنَّ ذَٰلِكَ مِنْ عَزْمِ الْأُمُورِ»."], ["٧ · الْأَخْلَاقُ (١٨–١٩)", "وَخَتَمَ بِالْأَخْلَاقِ: لَا تُمِلْ وَجْهَكَ عَنِ النَّاسِ كِبْرًا، وَلَا تَمْشِ فِي الْأَرْضِ بَطَرًا، وَتَوَسَّطْ فِي مَشْيِكَ، وَاخْفِضْ مِنْ صَوْتِكَ."], ["٨ · خُلَاصَةٌ وَسُؤَالٌ", "تَذَكَّرُوا: عَقِيدَةٌ، ثُمَّ بِرٌّ، ثُمَّ مُرَاقَبَةٌ، ثُمَّ عِبَادَةٌ، ثُمَّ أَخْلَاقٌ. وَالْآنَ سُؤَالٌ: مَا أَوَّلُ وَصَايَا لُقْمَانَ لِابْنِهِ؟ فَكِّرُوا، ثُمَّ أَجِيبُوا فِي الْمِنَصَّةِ."]];let fs=32;function fz(d){fs=Math.max(22,Math.min(56,fs+d));document.body.style.setProperty('--fs',fs+'px')}
+const mt=['audio/mp4','audio/webm;codecs=opus','audio/webm','audio/ogg'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t))||'';
+const ext=mt.includes('mp4')?'m4a':mt.includes('ogg')?'ogg':'webm';let st=null,rec=null,wl=null;
+const L=document.getElementById('l');
+SC.forEach((s,i)=>{const d=document.createElement('div');d.className='sc';d.id='s'+i;
+d.innerHTML='<div class="h"><span>'+s[0]+'</span><span class="tm" id="t'+i+'">00:00</span></div><div class="tx">'+s[1].replace(/\n/g,'<br>')+'</div><div class="bt"><button class="r" id="r'+i+'" onclick="go('+i+')">⏺ سجّل</button><button id="x'+i+'" disabled onclick="stop()">⏹ إيقاف</button></div><audio id="a'+i+'" controls hidden></audio><div class="bt" style="margin-top:8px"><button class="g" id="h'+i+'" disabled onclick="share('+i+')">💾 حفظ / مشاركة</button></div><div class="ok" id="o'+i+'"></div>';L.appendChild(d)});
+let blobs={},tm=null;
+async function go(i){if(rec)return;try{st=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}catch(e){alert('لم يُسمح بالميكروفون. فعّله من إعدادات المتصفح ثم أعد المحاولة.');return}
+try{wl=await navigator.wakeLock.request('screen')}catch(e){}
+const ch=[];rec=new MediaRecorder(st,mt?{mimeType:mt}:{});rec.ondataavailable=e=>e.data.size&&ch.push(e.data);
+rec.onstop=()=>{st.getTracks().forEach(t=>t.stop());const b=new Blob(ch,{type:rec.mimeType||mt});blobs[i]=b;const a=document.getElementById('a'+i);a.src=URL.createObjectURL(b);a.hidden=false;document.getElementById('h'+i).disabled=false;document.getElementById('o'+i).textContent='✅ تم التسجيل — استمع إليه، أو اضغط «سجّل» لإعادته';rec=null;clearInterval(tm);document.getElementById('t'+i).classList.remove('rec');document.getElementById('x'+i).disabled=true;document.querySelectorAll('.sc button.r').forEach(b=>b.disabled=false);try{wl&&wl.release()}catch(e){}document.getElementById('s'+i).classList.remove('on')};
+rec.start();document.getElementById('s'+i).classList.add('on');document.getElementById('x'+i).disabled=false;document.querySelectorAll('.sc button.r').forEach(b=>b.disabled=true);
+const t0=Date.now(),te=document.getElementById('t'+i);te.classList.add('rec');tm=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);te.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},250)}
+function stop(){if(rec&&rec.state!=='inactive')rec.stop()}
+async function share(i){const b=blobs[i];if(!b)return;const f=new File([b],'scene-'+(i+1)+'.'+ext,{type:b.type});
+if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f],title:f.name});return}catch(e){if(e.name==='AbortError')return}}
+const u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=f.name;document.body.appendChild(a);a.click();a.remove()}
+</script></body></html>
