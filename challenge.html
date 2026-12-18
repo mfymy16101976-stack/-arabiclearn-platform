@@ -1,0 +1,139 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0d3b3a"><title>تحدّي اليوم | أتقن اللغة العربية</title>
+<style>
+@font-face{font-family:NN;font-weight:700;src:url(/teacher-library/fonts/noto-naskh-arabic-arabic-700-normal.woff2) format("woff2")}
+*{box-sizing:border-box;margin:0;font-family:NN,'Noto Naskh Arabic',Tahoma,serif;font-weight:700}
+body{background:#0d3b3a;background:linear-gradient(#0d3b3a,#0a2c3d);color:#fff;min-height:100vh;padding:12px 12px 40px;max-width:560px;margin:auto}
+a.back{display:inline-block;color:#f6e7b4;text-decoration:none;font-size:18px;margin:2px 4px 8px}
+.top{display:flex;gap:10px;align-items:center;background:rgba(255,255,255,.08);border-radius:16px;padding:10px 12px}
+.av{width:54px;height:54px;border-radius:50%;background:#f4c542;display:flex;align-items:center;justify-content:center;font-size:30px}
+.nm{flex:1}.nm b{font-size:20px;display:block}.nm small{font-size:15px;color:#bfe3dc}
+.bar{height:12px;background:rgba(255,255,255,.15);border-radius:8px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#f4c542,#ffdf7a);border-radius:8px;transition:width .5s}
+.st{display:flex;gap:8px;margin:10px 0}
+.st div{flex:1;background:rgba(255,255,255,.08);border-radius:14px;padding:8px;text-align:center;font-size:15px;color:#bfe3dc}
+.st b{display:block;font-size:26px;color:#fff}
+.card{background:#fff;color:#12343b;border-radius:20px;padding:16px;margin:10px 0;box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.card h2{font-size:22px;margin-bottom:6px;color:#0d6b66}
+.q{font-size:26px;line-height:1.9;margin:8px 0}
+.o{display:block;width:100%;text-align:right;background:#eef6f5;border:3px solid #cfe5e2;border-radius:14px;padding:12px 14px;font-size:24px;color:#12343b;margin:8px 0;cursor:pointer}
+.o.ok{background:#c9f2d8;border-color:#1f9d55}.o.no{background:#fde0c8;border-color:#e0782b}
+.btn{display:block;width:100%;background:#0d6b66;color:#fff;border:0;border-radius:14px;padding:13px;font-size:23px;margin-top:10px;cursor:pointer}
+.fb{font-size:21px;margin-top:6px;line-height:1.8}.fb small{display:block;font-size:19px;color:#35575d}
+.pg{display:flex;gap:6px;margin-bottom:6px}.pg span{flex:1;height:10px;border-radius:6px;background:#d7e6e4}.pg .d{background:#1f9d55}.pg .c{background:#f4c542}
+.bd{display:flex;gap:8px;overflow:auto;padding:4px 0}
+.b{min-width:96px;text-align:center;background:#eef6f5;border-radius:14px;padding:8px 4px;font-size:15px}
+.b em{display:block;font-style:normal;font-size:34px}.b.l{filter:grayscale(1);opacity:.45}
+.r{display:flex;align-items:center;gap:10px;padding:8px 6px;border-bottom:1px solid #e3eeed;font-size:21px}
+.r .n{width:34px;text-align:center;font-size:24px}.r .p{margin-right:auto;color:#0d6b66}.r.me{background:#fff3cd;border-radius:10px}
+.big{text-align:center;font-size:56px}.res{text-align:center;font-size:24px;line-height:1.8}
+.note{font-size:17px;color:#35575d;text-align:center;padding:6px}
+</style></head><body>
+<a class="back" href="/">← العودة للمنصة</a>
+<div class="top"><div class="av">🦉</div><div class="nm"><b id="nm">طالب</b><small id="lv"></small><div class="bar"><i id="xp"></i></div></div></div>
+<div class="st"><div><b id="fl">0</b>أيام متتالية 🔥</div><div><b id="pt">0</b>نقطة</div><div><b id="rk">—</b>ترتيبك</div></div>
+<div class="card" id="ch"><div class="note">جارٍ التحميل…</div></div>
+<div class="card"><h2>🏅 شاراتي</h2><div class="bd" id="bd"></div></div>
+<div class="card" id="lbc" style="display:none"><h2>🏆 لوحة الشرف</h2><div id="lb"></div><div class="note">الترتيب بمجموع النقاط، ويُعرض الاسم الأول فقط</div></div>
+<script>
+/* ===== نظام التقدّم المشترك مع المنصة (نفس المفتاح ونفس الجدول) ===== */
+var KEY="atqan-progress-v1",SK="atqan-sb-session-v1",PK="atqan-sb-profile-v1",URL0="https://rscrkltibqfjwpwmmfup.supabase.co",AK="sb_publishable_Daxk49FDSzamuqRgcDDAmA_k98-WBRY";
+var LV=[["مبتدئ",0],["متعلّم",100],["مجتهد",250],["متمكّن",500],["متقن",900],["أديب",1500],["علّامة",2500]];
+function J(k){try{var v=localStorage.getItem(k);return v?JSON.parse(v):null}catch(e){return null}}
+function W(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function blank(){return{points:0,streak:{last:"",count:0,best:0},badges:{},done:{},counters:{},mistakes:{},mastered:0,log:[]}}
+function load(){var d=J(KEY);return d?Object.assign(blank(),d):blank()}
+function mx(a,b){var c=Object.assign({},a);for(var k in b)c[k]=Math.max(c[k]||0,b[k]||0);return c}
+function merge(e,t){if(!t)return e;var a=Object.assign(blank(),t),m=new Map();e.log.concat(a.log).forEach(function(i){m.set(i.t+"|"+i.why,i)});
+var s=e.streak.last>=a.streak.last?e.streak:a.streak;
+return{points:Math.max(e.points,a.points),streak:Object.assign({},s,{best:Math.max(e.streak.best,a.streak.best)}),badges:mx(e.badges,a.badges),done:mx(e.done,a.done),counters:mx(e.counters,a.counters),mistakes:Object.assign({},a.mistakes,e.mistakes),mastered:Math.max(e.mastered,a.mastered),log:Array.from(m.values()).sort(function(x,y){return y.t-x.t}).slice(0,200),papers:Object.assign({},a.papers||{},e.papers||{})}}
+function today(){return new Date().toLocaleDateString("en-CA")}
+function dayDiff(a,b){return Math.round((new Date(b)-new Date(a))/864e5)}
+var BADGES=[["first","👣","أول خطوة",function(e){return(e.counters.lessons||0)+(e.counters.quizzes||0)>=1}],["streak3","🔥","مثابر",function(e){return e.streak.best>=3}],["streak7","⚡","عزيمة لا تلين",function(e){return e.streak.best>=7}],["perfect","⭐","العلامة الكاملة",function(e){return(e.counters.perfect||0)>=1}],["perfect5","🎯","دقّة الصقر",function(e){return(e.counters.perfect||0)>=5}],["daily7","📅","أسبوع من التحدّي",function(e){return(e.counters.daily||0)>=7}],["p500","💎","خمسمئة نقطة",function(e){return e.points>=500}]];
+function lvlOf(p){var i=0;LV.forEach(function(l,j){if(p>=l[1])i=j});return i}
+/* ===== الجلسة ومزامنة الخادم ===== */
+var S0=J(SK),P=load(),synced=false;
+async function token(){var s=J(SK);if(!s)return null;if(s.expires_at-60>Date.now()/1e3)return s.access_token;
+try{var r=await fetch(URL0+"/auth/v1/token?grant_type=refresh_token",{method:"POST",headers:{apikey:AK,"Content-Type":"application/json"},body:JSON.stringify({refresh_token:s.refresh_token})});if(!r.ok)return null;var j=await r.json();var n={access_token:j.access_token,refresh_token:j.refresh_token,expires_at:j.expires_at||Math.floor(Date.now()/1e3)+(j.expires_in||3600),user:j.user||s.user};W(SK,n);return n.access_token}catch(e){return null}}
+async function rest(path,opt,t){var r=await fetch(URL0+"/rest/v1/"+path,Object.assign({},opt,{headers:Object.assign({apikey:AK,"Content-Type":"application/json",Authorization:"Bearer "+t},(opt||{}).headers||{})}));if(!r.ok)throw new Error(r.status);var x=await r.text();return x?JSON.parse(x):null}
+async function pull(){var s=J(SK);if(!s)return;try{var t=await token();if(!t)return;var d=await rest("progress?user_id=eq."+s.user.id+"&select=data",{},t);P=merge(load(),d&&d[0]&&d[0].data);W(KEY,P)}catch(e){}synced=true}
+async function push(){var s=J(SK);if(!s)return;try{var t=await token();if(!t)return;await rest("progress?on_conflict=user_id",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({user_id:s.user.id,data:P,points:P.points,updated_at:new Date().toISOString()})},t)}catch(e){}}
+async function board(){var s=J(SK);if(!s)return;try{var t=await token();if(!t)return;var rows=await rest("progress?select=user_id,points&order=points.desc&limit=10",{},t);if(!rows||rows.length<2)return;
+var ids=rows.map(function(r){return r.user_id}).join(",");var pr=await rest("profiles?id=in.("+ids+")&select=id,full_name",{},t);var nm={};(pr||[]).forEach(function(p){nm[p.id]=p.full_name});
+var me=rows.findIndex(function(r){return r.user_id===s.user.id});var m=["🥇","🥈","🥉"];
+document.getElementById("lb").innerHTML=rows.map(function(r,i){var n=(nm[r.user_id]||"طالب").trim().split(/\s+/)[0];var you=r.user_id===s.user.id;return'<div class="r'+(you?' me':'')+'"><span class="n">'+(m[i]||i+1)+'</span>'+n+(you?' (أنت)':'')+'<span class="p">'+r.points+' نقطة</span></div>'}).join("");
+document.getElementById("lbc").style.display="block";if(me>=0)document.getElementById("rk").textContent="#"+(me+1)}catch(e){}}
+/* ===== بنك الأسئلة (الأول في كل سؤال هو الصحيح، ويُخلط عند العرض) ===== */
+var Q=[
+["إعراب «المجتهدُ» في: نجحَ المجتهدُ؟",["فاعل مرفوع","مفعول به منصوب","مبتدأ مرفوع","مضاف إليه مجرور"],"الفاعل اسم مرفوع يأتي بعد الفعل."],
+["علامة رفع «يكتبون» في: الطلابُ يكتبون؟",["ثبوت النون","الضمة الظاهرة","الفتحة الظاهرة","حذف النون"],"«يكتبون» من الأفعال الخمسة وتُرفع بثبوت النون."],
+["إعراب «نورٌ» في: إنّ العلمَ نورٌ؟",["خبر إنّ مرفوع","مبتدأ مرفوع","خبر كان منصوب","مفعول به منصوب"],"الخبر بعد إنّ واسمها يبقى مرفوعًا."],
+["إعراب «جميلًا» في: كان الجوُّ جميلًا؟",["خبر كان منصوب","نعت منصوب","حال منصوبة","مفعول به منصوب"],"خبر كان يكون منصوبًا."],
+["علامة نصب «المعلمين» في: رأيتُ المعلمينَ؟",["الياء","الفتحة","الكسرة","الألف"],"جمع المذكر السالم يُنصب ويُجرّ بالياء."],
+["إعراب «المجتهدِ» في: مررتُ بالطالبِ المجتهدِ؟",["نعت مجرور","حال منصوبة","خبر مرفوع","مفعول به منصوب"],"النعت يتبع منعوته في الإعراب، والطالبِ مجرور."],
+["أيّ الكلمات الآتية ممنوعة من الصرف؟",["مساجدُ","كتابٌ","طالبٌ","معلّمٌ"],"«مساجد» على صيغة منتهى الجموع فتُمنع من الصرف."],
+["الفعل «يكتبْ» في: لم يكتبْ، مجزوم بـ:",["لم وعلامته السكون","لن وعلامته الفتحة","لا وعلامته الضمة","إنّ وعلامته الكسرة"],"«لم» تجزم المضارع وعلامة جزمه السكون."],
+["علامة نصب «يخيبَ» في: لن يخيبَ المجتهدُ؟",["الفتحة","الضمة","السكون","حذف النون"],"«لن» تنصب المضارع وعلامة نصبه الفتحة."],
+["الفعل «تُشرِكْ» في: لا تُشرِكْ باللهِ، مجزوم بـ:",["لا الناهية","لم الجازمة","لن الناصبة","لا النافية"],"«لا» الناهية تجزم الفعل المضارع بعدها."],
+["وزن الفعل «استخرج»:",["استفعل","افتعل","انفعل","تفاعل"],"الفعل من الأحرف الأصلية (خ ر ج) مع زيادة الألف والسين والتاء."],
+["اسم الفاعل من الفعل «كتب»:",["كاتب","مكتوب","كتّاب","مكتب"],"اسم الفاعل من الثلاثي على وزن فاعل."],
+["جمع التكسير للكلمة «كتاب»:",["كُتُب","كاتبون","كتابات","كتابين"],"«كُتُب» جمع تكسير لتغيّر بناء المفرد."],
+["المصدر من الفعل «انطلق»:",["انطلاق","طلوع","إطلاق","تطليق"],"مصدر انفعل: انفعال، ومنه انطلق انطلاقًا."],
+["اسم المفعول من الفعل «قال»:",["مقول","قائل","قوّال","مقال"],"اسم المفعول من الأجوف الثلاثي على وزن مفعول: مقول."],
+["نوع الفعل «وعد» من حيث الحرف المعتل:",["مثال","أجوف","ناقص","سالم"],"المثال هو ما كانت فاؤه حرف علة، والواو هنا في أوله."],
+["مثنى «معلّم» في حالة الرفع:",["معلّمان","معلّمين","معلّمون","معلّمات"],"المثنى يُرفع بالألف."],
+["نوع الصورة البيانية في: الحياةُ مدرسةٌ كبيرةٌ:",["تشبيه بليغ","استعارة مكنية","كناية","مجاز مرسل"],"حُذفت الأداة ووجه الشبه فصار تشبيهًا بليغًا."],
+["«فلانٌ كثيرُ الرمادِ» كناية عن:",["الكرم","الفقر","الإهمال","النظافة"],"كثرة الرماد كناية عن كثرة الطبخ للضيوف، أي الكرم."],
+["نوع الصورة في: ضحكَ الزهرُ؟",["استعارة مكنية","استعارة تصريحية","تشبيه تمثيلي","كناية"],"شُبّه الزهر بإنسان وحُذف المشبّه به وبقي لازمه (الضحك)."],
+["المحسّن البديعي في: الصبرُ مرٌّ وعاقبتُه حلوةٌ؟",["طباق","جناس","سجع","توكيد"],"الجمع بين «مرّ» و«حلوة» المتضادّتين طباق."],
+["المحسّن في: ويومَ تقومُ الساعةُ يُقسمُ المجرمون ما لبثوا غيرَ ساعةٍ؟",["جناس تام","طباق","مقابلة","سجع"],"لفظ «الساعة» تكرر بمعنيين مختلفين، وهذا جناس تام."],
+["مرادف كلمة «الجَلَد»:",["الصبر والقوة","الكسل","الخوف","الحزن"],"الجَلَد: الصبر والقوة على تحمّل الشدائد."],
+["معنى «تُصَعِّرْ خدَّك للناس» في وصايا لقمان:",["تُعرض عنهم تكبّرًا","تبتسم لهم","تُسرع نحوهم","تحزن منهم"],"التصعير: إمالة الخدّ عن الناس كِبرًا وتعاليًا."],
+["ضدّ كلمة «الكَرَم»:",["البخل","الشجاعة","الصدق","الحِلم"],"الكرم هو العطاء، وضدّه البخل."],
+["معنى الفعل «يَعِظُهُ»:",["ينصحه","يوبّخه","يتبعه","يسأله"],"الوعظ: النصح والتذكير بالخير."],
+["مفرد كلمة «ألوان»:",["لون","لوّن","ملوّن","تلوين"],"ألوان جمع، ومفردها لون."],
+["مرادف كلمة «الوَجَل»:",["الخوف","الفرح","الغضب","الشوق"],"الوجل هو الخوف والفزع."],
+["كلمة تدلّ على الكرم والعطاء:",["السخاء","الشحّ","القناعة","الحذر"],"السخاء: بذل المال والخير عن طيب نفس."],
+["كتابة الهمزة في «سُئِلَ»:",["على ياء","على ألف","على واو","على السطر"],"الهمزة مكسورة بعد ضمّ، والكسرة أقوى، فتُكتب على ياء."],
+["اسم الإشارة المناسب: ___ الطالبتانِ مجتهدتانِ:",["هاتانِ","هذانِ","هؤلاءِ","ذلكَ"],"المثنى المؤنث (رفعًا): هاتانِ."],
+["الأسلوب في: ما أجملَ الربيعَ!",["تعجّب","استفهام","نهي","نداء"],"«ما أفعلَه» من صيغ التعجّب."],
+["الأسلوب في: يا طالبَ العلمِ اجتهدْ:",["نداء","تعجّب","شرط","قسم"],"بدأت الجملة بأداة النداء «يا»."],
+["الأسلوب في: لا تُهملْ واجبَك:",["نهي","نفي","استفهام","تمنٍّ"],"«لا» الناهية مع الفعل المضارع تفيد النهي."],
+["أداة الشرط في: مَنْ يجتهدْ ينجحْ:",["مَنْ","يجتهدْ","ينجحْ","لا توجد أداة"],"«مَنْ» اسم شرط جازم يجزم فعلين."],
+["العلامة التي توضع بعد جملة الاستفهام:",["علامة الاستفهام (؟)","الفاصلة (،)","النقطة (.)","علامة التعجّب (!)"],"تنتهي جملة الاستفهام بعلامة الاستفهام."]
+];
+function rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;var t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuf(a,r){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(r()*(i+1));var x=a[i];a[i]=a[j];a[j]=x}return a}
+function dayQs(){var d=today().split("-").map(Number),n=Math.floor(Date.UTC(d[0],d[1]-1,d[2])/864e5),r=rng(n*7919+13);
+var ids=shuf(Q.map(function(_,i){return i}),r).slice(0,5);return ids.map(function(i){var q=Q[i];var o=shuf(q[1].map(function(t,k){return{t:t,ok:k===0}}),r);return{id:i,q:q[0],o:o,why:q[2]}})}
+/* ===== الواجهة ===== */
+var T=null,cur=0,corr=0,wrong=[];
+function el(i){return document.getElementById(i)}
+function head(){var l=lvlOf(P.points),n=LV[l+1],lo=LV[l][1];el("lv").textContent="المستوى: "+LV[l][0];el("xp").style.width=(n?Math.min(100,(P.points-lo)/(n[1]-lo)*100):100)+"%";
+el("pt").textContent=P.points;el("fl").textContent=P.streak.count||0;
+var pf=J(PK);var nm=(pf&&pf.full_name)||(S0&&S0.user&&S0.user.user_metadata&&S0.user.user_metadata.full_name)||"طالب";el("nm").textContent=nm.trim().split(/\s+/)[0];
+el("bd").innerHTML=BADGES.map(function(b){return'<div class="b '+(b[3](P)?'':'l')+'"><em>'+b[1]+'</em>'+b[2]+'</div>'}).join("")}
+function show(){var c=el("ch"),k="daily:"+today();
+if(P.done[k]){var s=P.counters["dq:"+today()]||0;c.innerHTML='<h2>✅ أنهيتَ تحدّي اليوم</h2><div class="big">'+(s===5?'🏆':'👏')+'</div><div class="res">نتيجتك: '+s+' من ٥<br>عُد غدًا بأسئلة جديدة وحافظ على سلسلتك 🔥</div>';return}
+if(!T)T=dayQs();
+if(cur>=5){finish();return}
+var q=T[cur],pg="";for(var i=0;i<5;i++)pg+='<span class="'+(i<cur?'d':i===cur?'c':'')+'"></span>';
+c.innerHTML='<h2>⚡ تحدّي اليوم — دقيقتان</h2><div class="pg">'+pg+'</div><div class="q">'+q.q+'</div>'+q.o.map(function(o,i){return'<button class="o" data-i="'+i+'">'+o.t+'</button>'}).join("")+'<div class="fb" id="fb"></div>';
+c.querySelectorAll(".o").forEach(function(b){b.onclick=function(){pick(+b.dataset.i)}})}
+var lock=false;
+function pick(i){if(lock)return;lock=true;var q=T[cur],bs=document.querySelectorAll(".o");
+bs.forEach(function(b,j){if(q.o[j].ok)b.classList.add("ok")});
+var f=el("fb");if(q.o[i].ok){corr++;f.innerHTML="✅ أحسنت! +٥ نقاط<small>"+q.why+"</small>"}else{bs[i].classList.add("no");wrong.push({q:q,pick:i});f.innerHTML="❌ الإجابة الصحيحة مظلّلة بالأخضر<small>"+q.why+"</small>"}
+var b=document.createElement("button");b.className="btn";b.textContent=cur===4?"اعرف نتيجتك":"السؤال التالي";b.onclick=function(){cur++;lock=false;show()};el("ch").appendChild(b)}
+function finish(){var t=today(),k="daily:"+t;if(P.done[k]){show();return}
+var perfect=corr===5,add=corr*5+(perfect?10:0),bonus=0;
+if(P.streak.last!==t){var g=P.streak.last?dayDiff(P.streak.last,t):99;P.streak.count=g===1?P.streak.count+1:1;P.streak.best=Math.max(P.streak.best,P.streak.count);P.streak.last=t;bonus=5}
+var tot=add+bonus;P.points+=tot;P.done[k]=Date.now();P.counters.daily=(P.counters.daily||0)+1;P.counters.quizzes=(P.counters.quizzes||0)+1;P.counters["dq:"+t]=corr;if(perfect)P.counters.perfect=(P.counters.perfect||0)+1;
+wrong.forEach(function(w){var id="daily::"+t+":"+w.q.id;if(!P.mistakes[id])P.mistakes[id]={id:id,q:w.q.q,options:w.q.o.map(function(o){return o.t}),correct:w.q.o.findIndex(function(o){return o.ok}),why:w.q.why,source:"التحدّي اليومي",box:0,due:Date.now()+864e5,added:Date.now()}});
+BADGES.forEach(function(b){if(!P.badges[b[0]]&&b[3](P))P.badges[b[0]]=Date.now()});
+if(tot>0)P.log=[{t:Date.now(),pts:tot,why:"التحدّي اليومي: "+corr+" من 5"}].concat(P.log).slice(0,200);
+W(KEY,P);head();
+el("ch").innerHTML='<h2>🎉 أحسنتَ!</h2><div class="big">'+(perfect?'🏆':'👏')+'</div><div class="res">'+corr+' من ٥ صحيحة<br>+'+tot+' نقطة'+(perfect?' (منها ١٠ مكافأة العلامة الكاملة)':'')+(bonus?' (و٥ مكافأة أول نشاط اليوم)':'')+'<br>سلسلتك الآن 🔥 '+P.streak.count+(wrong.length?'<br><small style="font-size:19px">الأسئلة التي أخطأتَ فيها أُضيفت لمراجعتك لاحقًا</small>':'')+'</div>';push().then(board)}
+head();show();
+Promise.race([pull(),new Promise(function(r){setTimeout(r,3500)})]).then(function(){head();if(!T)show();board()});
+</script></body></html>
