@@ -200,8 +200,16 @@ footer b{color:var(--gold2)}
 .act-wrap .act-title{background:linear-gradient(90deg,var(--acs),#fff)!important;border-inline-start:5px solid var(--ac)!important;color:var(--ac)}
 .act-wrap .act-n{background:var(--ac);color:#fff}
 .act-wrap .q{border-inline-start:4px solid var(--ac2)}
+.txbtn{margin-right:10px;border:2px solid #c9a227;background:#fff7dc;color:#0b1f3a;border-radius:99px;padding:4px 14px;font:700 15px "Noto Kufi Arabic",sans-serif;cursor:pointer;vertical-align:middle}
+.txbtn.on{background:#c9a227;color:#fff}
+.txpanel{background:#fffdf5;border:2px solid #e6c65c;border-radius:14px;padding:14px 18px;margin:10px 0}
+.txpanel[hidden]{display:none}
+.txh{font:800 17px "Noto Kufi Arabic",sans-serif;color:#13315c}.txh small{font-weight:500;color:#5b6780;font-size:13px;margin-right:6px}
+.txr{font-size:14px;color:#8a5a00;margin:4px 0 8px}
+.txpanel p{font-family:Amiri,"Noto Naskh Arabic",serif;font-size:24px;line-height:2.1;margin:6px 0;color:#14213a;font-weight:700}
 </style>
 <script src="skill-tools.js"></script>
+<script src="taqyimat-texts.js"></script>
 </head>
 <body>
 <header class="hero" hidden style="display:none"><div class="in">
@@ -319,16 +327,20 @@ function bind(){
  document.querySelectorAll('[data-go]').forEach(a=>a.onclick=e=>{e.preventDefault();st.skill=null;go(a.dataset.go)});
 }
 const ACOL=[['#0f766e','#14b8a6','#e6f6f3'],['#1d4ed8','#60a5fa','#eaf1fe'],['#b45309','#f59e0b','#fdf4e3'],['#6d28d9','#a78bfa','#f2edfd'],['#15803d','#4ade80','#e9f8ee'],['#0e7490','#22d3ee','#e4f6fa'],['#9a3412','#fb923c','#fcefe6'],['#4d7c0f','#a3e635','#f1f8e3']];
+function txKey(p,g){return p+':'+g.hi}
+function txBtn(p,g){return (window.TXMAP&&TXMAP[txKey(p,g)])?`<button class="txbtn" data-tx="${txKey(p,g)}" aria-expanded="false">📖 النص</button>`:''}
+function txPanel(p,g){const id=window.TXMAP&&TXMAP[txKey(p,g)];const t=id&&TX[id];if(!t)return '';return `<div class="txpanel" id="tx-${txKey(p,g).replace(':','-')}" hidden><div class="txh">من نص «${esc(t.n)}» <small>${esc(t.pg)}</small></div><div class="txr">${esc(t.r)}</div>${t.p.map(x=>`<p>${esc(x)}</p>`).join('')}</div>`}
+document.addEventListener('click',e=>{const b=e.target.closest('.txbtn');if(!b)return;const pn=document.getElementById('tx-'+b.dataset.tx.replace(':','-'));if(!pn)return;const o=pn.hasAttribute('hidden');if(o)pn.removeAttribute('hidden');else pn.setAttribute('hidden','');b.setAttribute('aria-expanded',o?'true':'false');b.classList.toggle('on',o)});
 function renderPage(){
  const p=st.page,list=DATA[p];
  let h=`<div class="phead"><span class="pg">صفحة ${+p}</span><h2>${UNITS[unitOf(p)].n}: ${UNITS[unitOf(p)].t}</h2><span class="ptopic">— ${topicOf(p)}</span>
    <span class="sp"></span><button class="btn mob-toggle" id="imgtog">عرض صفحة الكتاب</button></div>`;
  h+=`<div class="grid"><section class="panel"><div class="ttl"><span class="g">✦</span> الإجابات النموذجية <span style="opacity:.75;font-weight:500;font-size:13px">(${list.filter(x=>x.n).length} سؤالًا)</span></div><div class="ans">`;
- const groups=[];list.forEach((it,i)=>{if(it.h||!groups.length)groups.push({h:it.h||'أسئلة الصفحة',items:[]});if(!it.h)groups[groups.length-1].items.push([i,it])});
+ const groups=[];list.forEach((it,i)=>{if(it.h||!groups.length)groups.push({h:it.h||'أسئلة الصفحة',hi:it.h?i:-1,items:[]});if(!it.h)groups[groups.length-1].items.push([i,it])});
  const G=groups.filter(g=>g.items.length);st.act=st.act&&st.act.p===p&&st.act.i<G.length?st.act:{p,i:0};const cur=G[st.act.i]||G[0];
  const short=t=>{const m=t.match(/^(نشاط\s*\d+|[^—:–-]{1,22})/);return (m?m[1]:t).trim()};
  h+=`<nav class="acts" role="tablist" aria-label="أنشطة الصفحة">${G.map((g,k)=>{const done=g.items.filter(([i])=>st.mc[p+'-'+i]).length;return `<button role="tab" style="--ac:${ACOL[k%ACOL.length][0]};--ac2:${ACOL[k%ACOL.length][1]};--acs:${ACOL[k%ACOL.length][2]}" class="act${k===st.act.i?' on':''}" data-act="${k}" aria-selected="${k===st.act.i}" title="${esc(g.h)}"><b>${k+1}</b><span>${esc(short(g.h))}</span><small>${g.items.length} س${done?` · ✓${done}`:''}</small></button>`}).join('')}</nav>`;
- if(cur){const C=ACOL[st.act.i%ACOL.length];h+=`<div class="act-wrap" style="--ac:${C[0]};--ac2:${C[1]};--acs:${C[2]}"><div class="sec act-title"><span class="act-n">${st.act.i+1}</span>${esc(cur.h)}</div>`;cur.items.forEach(([i,it])=>{h+=qHTML(p,i,it)});
+ if(cur){const C=ACOL[st.act.i%ACOL.length];h+=`<div class="act-wrap" style="--ac:${C[0]};--ac2:${C[1]};--acs:${C[2]}"><div class="sec act-title"><span class="act-n">${st.act.i+1}</span>${esc(cur.h)}${txBtn(p,cur)}</div>${txPanel(p,cur)}`;cur.items.forEach(([i,it])=>{h+=qHTML(p,i,it)});
   h+=`<div class="act-nav">${st.act.i>0?`<button class="btn" data-act="${st.act.i-1}">→ النشاط السابق</button>`:'<span></span>'}${st.act.i<G.length-1?`<button class="btn gold" data-act="${st.act.i+1}">النشاط التالي ←</button>`:''}</div></div>`}
  h+=`</div></section><aside class="imgwrap"><div class="panel imgbox" id="imgbox"><div class="ttl"><span class="g">▣</span> صفحة الكتاب الأصلية</div>
    <img class="page-img" id="pimg" onerror="this.outerHTML='<div class=&quot;imgmiss&quot;>صورة الصفحة ستُضاف قريبًا</div>'" src="pages/p-${p}.jpg" alt="صفحة ${+p} من كتاب الأداءات والتقييمات"><div class="imgnote"><span>اضغط على الصفحة لتكبيرها</span><span>ص ${+p}</span></div></div></aside></div>`;
