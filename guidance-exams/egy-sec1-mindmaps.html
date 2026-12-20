@@ -1,0 +1,223 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>الخرائط الذهنية التفاعلية – الأول الثانوي</title>
+<style>
+@font-face{font-family:NaskhB;src:url(/teacher-library/fonts/noto-naskh-arabic-arabic-700-normal.woff2) format("woff2");font-weight:700}
+@font-face{font-family:KufiB;src:url(/teacher-library/fonts/noto-kufi-arabic-arabic-800-normal.woff2) format("woff2");font-weight:800}
+:root{--navy:#0f2a43;--g:#0b6e4f;--ink:#10241c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;font:700 18px/1.8 NaskhB,"Noto Naskh Arabic",serif;color:var(--ink);background:#0b1f33}
+#app{position:fixed;inset:0;display:flex;flex-direction:column}
+header{flex:none;display:flex;align-items:center;gap:10px;padding:8px 12px;background:linear-gradient(90deg,#0a2a6b,#0f8a6e);color:#eafff5;z-index:5}
+header h1{margin:0;font:800 1rem KufiB,sans-serif;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tabs{flex:none;display:flex;gap:6px;overflow-x:auto;padding:8px 10px;background:#0f2a43}
+.tabs button{flex:none;padding:7px 16px;border-radius:999px;border:2px solid #2c5679;background:transparent;color:#cfe6f7;font:800 .9rem KufiB,sans-serif;cursor:pointer}
+.tabs button.on{background:linear-gradient(135deg,#10b981,#06b6d4);border-color:#5eead4;color:#fff}
+#stage{position:relative;flex:1;overflow:hidden;touch-action:none;cursor:grab;background:
+radial-gradient(circle at 85% 15%,#2b4fa8 0,transparent 42%),radial-gradient(circle at 10% 85%,#0f8a6e 0,transparent 42%),radial-gradient(circle at 50% 50%,#3a2a86 0,transparent 55%),#0a1630}
+#stage:active{cursor:grabbing}
+#stage:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.09) 1.2px,transparent 1.2px);background-size:26px 26px;pointer-events:none}
+#world{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+svg#links{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.n{position:absolute;display:flex;align-items:center;justify-content:center;text-align:center;border-radius:16px;padding:6px 14px;color:#fff;cursor:pointer;user-select:none;white-space:nowrap;transition:transform .2s,box-shadow .2s,opacity .35s;box-shadow:0 8px 18px -8px rgba(0,0,0,.6);animation:pop .45s both}
+@keyframes pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+.n:hover{transform:scale(1.06)}
+.n.root{font:800 1.5rem KufiB,sans-serif;background:radial-gradient(circle at 30% 30%,#5eead4,#10b981 55%,#047857);border:4px solid #a7f3d0;border-radius:50%;box-shadow:0 0 0 10px rgba(52,211,153,.22),0 0 0 22px rgba(52,211,153,.1),0 0 50px rgba(52,211,153,.75)}
+.n.b{font:800 1.25rem KufiB,sans-serif;border:3px solid rgba(255,255,255,.55)}
+.n.l{font-size:1.25rem;background:#f4fbf8;color:#10241c;border:2.5px solid var(--c);border-radius:12px;white-space:normal;max-width:210px;line-height:1.55;padding:5px 12px}
+.n.l{background:linear-gradient(180deg,#fff,color-mix(in srgb,var(--c) 14%,#fff));box-shadow:0 0 14px color-mix(in srgb,var(--c) 45%,transparent),0 6px 12px -6px rgba(0,0,0,.5)}.n.l.has{background:linear-gradient(180deg,#fff,color-mix(in srgb,var(--c) 14%,#fff))}
+.n .bd{position:absolute;inset-inline-start:-9px;top:-9px;min-width:22px;height:22px;border-radius:11px;background:#fff;color:var(--navy);font:800 .75rem/22px KufiB,sans-serif;text-align:center;padding:0 5px;box-shadow:0 2px 6px rgba(0,0,0,.4)}
+.n.sel{outline:4px solid #fff;outline-offset:3px}
+.n.done:after{content:"✓";position:absolute;inset-inline-end:-8px;top:-8px;width:22px;height:22px;border-radius:50%;background:#0f8a4b;color:#fff;font:800 .8rem/22px KufiB;text-align:center}
+.tools{position:absolute;inset-inline-start:10px;bottom:10px;display:flex;flex-direction:column;gap:6px;z-index:4}
+.tools button{width:44px;height:44px;border-radius:14px;border:2px solid #2c5679;background:#0f2a43e6;color:#d9efff;font:800 1.2rem KufiB;cursor:pointer}
+.prog{position:absolute;inset-inline-end:10px;top:10px;z-index:4;background:#0f2a43e6;border:2px solid #2c5679;border-radius:14px;padding:6px 12px;color:#d9efff;font:800 .8rem KufiB,sans-serif;min-width:120px}
+.prog i{display:block;height:7px;border-radius:9px;background:#1b3d5c;margin-top:5px;overflow:hidden}.prog i b{display:block;height:100%;width:0;background:linear-gradient(90deg,#10a37f,#a7f3d0);transition:width .4s}
+.hint{position:absolute;left:64px;right:64px;text-align:center;bottom:14px;white-space:normal;border-radius:16px;font-size:.78rem;background:#0f2a43e6;color:#cfe6f7;border:2px solid #2c5679;border-radius:999px;padding:4px 16px;font:700 .85rem KufiB,sans-serif;z-index:3;transition:opacity .6s;white-space:nowrap}
+#sheet{position:absolute;inset-inline:0;bottom:0;z-index:6;max-height:56%;overflow:auto;background:#fff;border-radius:24px 24px 0 0;box-shadow:0 -18px 40px rgba(0,0,0,.5);padding:14px 18px 20px;transform:translateY(105%);transition:transform .3s}
+#sheet.on{transform:none}
+#sheet .bar{width:46px;height:5px;border-radius:5px;background:#cfe3d8;margin:0 auto 8px}
+#sheet h3{margin:0 0 4px;font:800 1.25rem KufiB,sans-serif;color:var(--c,#0b6e4f)}
+#sheet .d{font-size:1.3rem;line-height:2.1}
+#sheet .ex{margin-top:8px;padding:10px 14px;border-radius:14px;background:#e8f6ef;border-inline-start:6px solid var(--c,#0b6e4f);font-size:1.3rem;line-height:2.1}
+#sheet .ex small{display:block;font:800 .75rem KufiB;color:#4b6358}
+#sheet .row{display:flex;gap:8px;margin-top:12px}
+#sheet button{padding:9px 20px;border-radius:999px;border:2px solid #0b6e4f;background:#fff;color:#064e3b;font:800 .9rem KufiB;cursor:pointer}
+#sheet button.p{background:#0b6e4f;color:#fff}
+.tag{display:inline-block;padding:1px 12px;border-radius:99px;background:var(--c);color:#fff;font:800 .75rem KufiB;margin-bottom:4px}
+</style></head><body><div id="app">
+<header><h1>🧠 الخرائط الذهنية – الأول الثانوي (الترم الأول)</h1></header>
+<div class="tabs" id="tabs"></div>
+<div id="stage"><div id="world"><svg id="links"></svg></div>
+<div class="prog"><span id="pt">0 / 0</span><i><b id="pb"></b></i></div>
+<div class="tools"><button id="zi">+</button><button id="zo">−</button><button id="fit" title="ملاءمة">⤢</button><button id="ex" title="فتح الكل">✦</button></div>
+<div class="hint" id="hint">اضغط فرعًا لفتحه · اسحب للتحريك · اضغط ورقة للشرح</div>
+<div id="sheet"><div class="bar"></div><div id="sc"></div></div></div></div>
+<script>
+var MAPS={
+nahw:{t:"النحو",c:[
+{t:"كان وأخواتها",col:"#10b981",c:[
+ {t:"العمل",d:"تدخل على المبتدأ والخبر: ترفع المبتدأ ويسمى اسمها، وتنصب الخبر ويسمى خبرها.",ex:"كان الجوُّ جميلًا"},
+ {t:"أخواتها",d:"أصبح، أضحى، أمسى، ظلّ، بات، صار، ليس.",ex:"أصبحَ الطالبُ نشيطًا"},
+ {t:"ما زال وأخواتها",d:"زال، برح، فتئ، انفك: لا تعمل إلا مسبوقة بنفي أو نهي أو دعاء، وتفيد الاستمرار.",ex:"ما زالَ العلمُ نافعًا"},
+ {t:"ما دام",d:"تعمل إذا سُبقت بـ«ما» المصدرية الظرفية، وتفيد التوقيت.",ex:"أحسِنْ إلى الناسِ ما دمتَ حيًّا"}]},
+{t:"المقاربة والرجاء والشروع",col:"#06b6d4",c:[
+ {t:"المقاربة",d:"تدل على قرب وقوع الخبر: كاد، أوشك، كرب.",ex:"كادَ المطرُ يهطلُ"},
+ {t:"الرجاء",d:"تدل على طمع في حصول الخبر: عسى، حرى، اخلولق. خبر «عسى» غالبًا مع «أن».",ex:"عسى اللهُ أن يشفيَه"},
+ {t:"الشروع",d:"تدل على الابتداء بالفعل: بدأ، شرع، أخذ، طفق، جعل، أنشأ.",ex:"شرعَ الطلابُ يكتبون"},
+ {t:"الخبر",d:"خبرها جملة فعلية فعلها مضارع، في محل نصب."}]},
+{t:"اسم الفاعل",col:"#3b82f6",c:[
+ {t:"من الثلاثي",d:"يُصاغ على وزن «فاعِل».",ex:"كتبَ ← كاتِب · فهمَ ← فاهِم"},
+ {t:"من غير الثلاثي",d:"من المضارع بإبدال حرف المضارعة ميمًا مضمومة وكسر ما قبل الآخر.",ex:"يستخرجُ ← مُسْتخرِج"},
+ {t:"عمله",d:"يعمل عمل فعله (يرفع فاعلًا وينصب مفعولًا) إذا دلّ على الحال أو الاستقبال.",ex:"هذا طالبٌ كاتبٌ دَرْسَه"}]},
+{t:"صيغ المبالغة",col:"#8b5cf6",c:[
+ {t:"فَعّال",d:"للدلالة على الكثرة والمبالغة.",ex:"غفّار · كذّاب"},
+ {t:"مِفْعال",ex:"مِعطاء · مِقدام",d:"تدل على كثرة الفعل."},
+ {t:"فَعول",ex:"شَكور · غَفور",d:"من صيغ المبالغة المشهورة."},
+ {t:"فَعيل",ex:"رحيم · عليم",d:"تدل على مبالغة الصفة."},
+ {t:"فَعِل",ex:"حَذِر · فَطِن",d:"تدل على مبالغة الصفة."}]},
+{t:"اسم المفعول",col:"#f59e0b",c:[
+ {t:"من الثلاثي",d:"يُصاغ على وزن «مفعول».",ex:"كتبَ ← مكتوب"},
+ {t:"من غير الثلاثي",d:"من المضارع بإبدال حرف المضارعة ميمًا مضمومة وفتح ما قبل الآخر.",ex:"يُستخرَج ← مُسْتخرَج"},
+ {t:"عمله",d:"يعمل عمل الفعل المبني للمجهول: يرفع نائب فاعل.",ex:"الدرسُ مفهومٌ معناه"}]}
+]},
+bal:{t:"البلاغة",c:[
+{t:"التشبيه",col:"#10b981",c:[
+ {t:"أركانه",d:"المشبَّه، المشبَّه به، الأداة، وجه الشبه.",ex:"العلمُ كالنورِ في الهداية"},
+ {t:"المفصَّل والمجمل",d:"المفصّل: يُذكر وجه الشبه. المجمل: يُحذف وجه الشبه."},
+ {t:"المرسَل والمؤكَّد",d:"المرسل: تُذكر الأداة. المؤكد: تُحذف الأداة."},
+ {t:"البليغ",d:"تُحذف الأداة ووجه الشبه معًا، وهو أقوى أنواع التشبيه.",ex:"العلمُ نورٌ"},
+ {t:"التمثيلي",d:"وجه الشبه صورة منتزعة من متعدد."}]},
+{t:"الاستعارة",col:"#06b6d4",c:[
+ {t:"التصريحية",d:"يُحذف المشبَّه ويُصرَّح بالمشبَّه به.",ex:"رأيتُ أسدًا يخطب (رجلًا شجاعًا)"},
+ {t:"المكنية",d:"يُحذف المشبَّه به ويُرمز إليه بشيء من لوازمه.",ex:"ضحِكَ المشيبُ برأسه"},
+ {t:"سرّ الجمال",d:"التشخيص والتجسيم والإيجاز وإبراز المعنى في صورة حيّة."}]},
+{t:"علم البديع",col:"#3b82f6",c:[
+ {t:"الطباق",d:"الجمع بين الشيء وضدّه.",ex:"يضحكون / يبكون"},
+ {t:"المقابلة",d:"الجمع بين معنيين أو أكثر وما يقابلهما على الترتيب.",ex:"فليضحكوا قليلًا وليبكوا كثيرًا"},
+ {t:"الجناس",d:"تشابه اللفظين مع اختلاف المعنى."},
+ {t:"السجع",d:"توافق الفاصلتين في الحرف الأخير في النثر."}]},
+{t:"علم المعاني",col:"#8b5cf6",c:[
+ {t:"التوكيد",d:"تقوية الحكم في ذهن المخاطب بالمؤكِّدات: إنّ، القسم، النون، اللام."},
+ {t:"القصر",d:"تخصيص أمر بآخر بطرق منها: النفي والاستثناء، إنما، التقديم."},
+ {t:"الإيجاز",d:"التعبير بألفاظ قليلة عن معانٍ كثيرة، وهو إيجاز قصر أو إيجاز حذف."}]}
+]}
+,adab:{t:"الأدب",c:[
+{t:"العصر الجاهلي",col:"#10b981",c:[
+ {t:"الزمان",d:"الفترة التي سبقت الإسلام بنحو مئة وخمسين عامًا (قرن ونصف تقريبًا)."},
+ {t:"سبب التسمية",d:"نسبةً إلى «الجهالة»: فعل القبيح بعلم وإرادة، وتدل على الحمق والسفه."},
+ {t:"المكان",d:"الجزيرة العربية، وأقسامها الخمسة: الحجاز، تهامة، نجد، اليمامة، اليمن."},
+ {t:"المعلقات",d:"قصائد طوال من أجود الشعر الجاهلي جمعت عدة أغراض، والأرجح أنها عُلّقت بالأذهان لجمالها.",ex:"امرؤ القيس · طرفة · زهير · لبيد · عنترة"},
+ {t:"النثر الجاهلي",d:"فنونه: الوصايا والخطابة والأمثال والحكم. خصائصه: الإيجاز ودقة الألفاظ ووضوح المعاني."}]},
+{t:"صدر الإسلام",col:"#06b6d4",c:[
+ {t:"الحدود",d:"من بعثة النبي ﷺ إلى نهاية عهد الخلفاء الراشدين."},
+ {t:"أثر الإسلام",d:"ظهر في الألفاظ والمعاني والأساليب والأغراض."},
+ {t:"فنونه",d:"ازدهرت الخطابة للدعوة والدولة، وظهرت الرسائل والوصايا والنصائح."}]},
+{t:"العصر الأموي",col:"#3b82f6",c:[
+ {t:"الحدود",d:"من سنة 41هـ إلى 132هـ."},
+ {t:"النقائض",d:"نشطت الأحزاب السياسية فازدهر شعر النقائض.",ex:"جرير · الفرزدق · الأخطل"},
+ {t:"التنوع",d:"تنوعت الأغراض والمذاهب الفنية في الشعر."}]}
+]},
+read:{t:"القراءة والنصوص",c:[
+{t:"أسئلة النص",col:"#10b981",c:[
+ {t:"الفكرة العامة",d:"ما يدور حوله النص كله، وتُصاغ في جملة واحدة."},
+ {t:"العنوان المناسب",d:"قصير يعبّر عن الفكرة الرئيسة ويشدّ القارئ."},
+ {t:"الفكرة الجزئية",d:"ما تدور حوله فقرة بعينها."},
+ {t:"معنى الكلمة",d:"يُستنتج من السياق (ما قبلها وما بعدها) ثم يُتأكد منه بالمعجم."}]},
+{t:"التحليل الفني",col:"#3b82f6",c:[
+ {t:"الصورة البلاغية",d:"حدّد أطرافها (مشبه/مشبه به) ثم النوع وسرّ جمالها."},
+ {t:"الأسلوب",d:"خبري أو إنشائي، وغرضه البلاغي يُعرف من السياق."}]},
+{t:"النص الشعري",col:"#8b5cf6",c:[
+ {t:"خطوات التناول",d:"اقرأ البيت مرتين، حوّله إلى نثر، ثم استخرج الصورة والعاطفة والقيمة."}]}
+]},
+story:{t:"القصة (عنترة)",c:[
+{t:"الشخصيات",col:"#10b981",c:[
+ {t:"عنترة",d:"بطل القصة، يصارع من أجل الاعتراف به حرًّا ابنًا لأبيه، ومن أجل حبه لعبلة."},
+ {t:"شداد وزبيبة",d:"شداد أبوه، وزبيبة أمه الحرة الحبشية التي جاءت مخطوفة."},
+ {t:"شيبوب",d:"أخوه من أمه، ينصحه بالتعقل ويخبره بخطبة عمارة لعبلة."},
+ {t:"عبلة وعمارة",d:"عبلة ابنة عم عنترة، وعمارة بن زياد جاء يخطبها من أبيها مالك بن قراد."}]},
+{t:"الأحداث",col:"#06b6d4",c:[
+ {t:"زبيبة",d:"تخبره بأنها ليست أمَة وبحقيقة نسبه."},
+ {t:"حوار ساخن",d:"يعترف شداد بأن عنترة ابنه، ويطلب منه التريث حتى يحمل قومه على الاعتراف به."},
+ {t:"البطل الحر",d:"يخرج عبس مع الملك زهير لغزو طيء، فيثب عنترة على فرسه بعد اعتراف أبيه."},
+ {t:"انتصار",d:"يهزم عنترة الأعداء وينقذ عبلة من الفرسان الثلاثة."}]},
+{t:"عناصر القصة",col:"#3b82f6",c:[
+ {t:"الأركان",d:"الشخصيات، الأحداث المتتابعة، الزمان والمكان، العقدة والحل."}]}
+]},
+exp:{t:"التعبير",c:[
+{t:"التعبير الوظيفي",col:"#10b981",c:[
+ {t:"التلخيص",d:"اختصار النص مع الحفاظ على فكرته الرئيسة وأسلوبه ومعناه العام، ويُعطى عنوانًا."},
+ {t:"البرقية",d:"رسالة موجزة جدًّا بلا حشو، تذكر المرسِل والمرسَل إليه والعنوان."},
+ {t:"التقرير",d:"وصف منظم لحدث أو زيارة: العنوان، التاريخ، المكان، الأحداث، التوصيات."},
+ {t:"الدعوة",d:"بطاقة موجزة تحدد المدعوّ والمناسبة والزمان والمكان."}]},
+{t:"التعبير الإبداعي",col:"#8b5cf6",c:[
+ {t:"بنية الموضوع",d:"مقدمة جاذبة، عرض متسلسل، خاتمة مؤثرة، مع شواهد من القرآن والحديث والشعر."},
+ {t:"خطوات الكتابة",d:"فهم المطلوب ← جمع الأفكار ← ترتيبها ← الكتابة ← المراجعة اللغوية."}]}
+]}};
+var $=function(s){return document.querySelector(s)},world=$("#world"),svg=$("#links"),stage=$("#stage"),sheet=$("#sheet");
+var cur,state,tx=0,ty=0,sc=1,NW=[],done={},selN=null;
+var tabs=$("#tabs");Object.keys(MAPS).forEach(function(k){var b=document.createElement("button");b.textContent=MAPS[k].t;b.onclick=function(){load(k)};b.dataset.k=k;tabs.appendChild(b)});
+function load(k){cur=MAPS[k];state={};done={};[].forEach.call(tabs.children,function(b){b.classList.toggle("on",b.dataset.k==k)});sheet.classList.remove("on");draw(true)}
+function total(){var n=0;cur.c.forEach(function(b){n+=b.c.length});return n}
+function prog(){var d=Object.keys(done).length,t=total();$("#pt").textContent="أنجزتَ "+d+" / "+t;$("#pb").style.width=(d/t*100)+"%"}
+function draw(fit){
+  world.querySelectorAll(".n").forEach(function(e){e.remove()});svg.innerHTML="";
+  var RX=0,L=[],gapY=18,x0=0;
+  // layout: root at right (x=0), branches to the left
+  var rootH=110,bw=[],y=0,items=[];
+  cur.c.forEach(function(b,bi){
+    var open=state[bi],kids=open?b.c.length:0,h=Math.max(60,kids*(64+gapY)-gapY);
+    items.push({b:b,bi:bi,y:y,h:h,open:open});y+=h+34});
+  var H=y-34,rootY=H/2;
+  var root=mk("root",cur.t,0,rootY,0);root.style.width="150px";root.style.height="150px";
+  items.forEach(function(it){
+    var by=it.y+it.h/2,bx=-250;
+    var bn=mk("b",it.b.t,bx,by,0,it.b.col);bn.style.background="linear-gradient(135deg,"+it.b.col+",color-mix(in srgb,"+it.b.col+" 62%,#000))";bn.style.boxShadow="0 0 26px "+it.b.col+"88,0 8px 18px -8px rgba(0,0,0,.6)";
+    if(!it.open){var bd=document.createElement("span");bd.className="bd";bd.textContent=it.b.c.length;bn.appendChild(bd)}
+    bn.onclick=function(e){e.stopPropagation();state[it.bi]=!state[it.bi];draw();};
+    link(0,rootY,bx,by,it.b.col,5);
+    if(it.open)it.b.c.forEach(function(l,li){
+      var ly=it.y+li*(64+gapY)+32,lx=-560;
+      var ln=mk("l",l.t,lx,ly,li*60,it.b.col);ln.style.setProperty("--c",it.b.col);
+      if(l.d)ln.classList.add("has");
+      var key=it.bi+"-"+li;if(done[key])ln.classList.add("done");if(selN===key)ln.classList.add("sel");
+      ln.onclick=function(e){e.stopPropagation();selN=key;openSheet(l,it.b,key);draw()};
+      link(bx,by,lx,ly,it.b.col,3)});
+  });
+  NW={w:1000,h:H};
+  if(fit)fitView();else apply();prog()}
+function mk(cls,txt,x,y,delay,col){var e=document.createElement("div");e.className="n "+cls;e.textContent=txt;e.style.left="0";e.style.top="0";
+  e.style.animationDelay=(delay||0)+"ms";e.dataset.x=x;e.dataset.y=y;world.appendChild(e);
+  var w=e.offsetWidth,h=e.offsetHeight;e.style.left=(x-w/2)+"px";e.style.top=(y-h/2)+"px";e._w=w;return e}
+function link(x1,y1,x2,y2,col,w){var m=(x1+x2)/2;var p=document.createElementNS("http://www.w3.org/2000/svg","path");
+  p.setAttribute("d","M"+x1+","+y1+" C"+m+","+y1+" "+m+","+y2+" "+x2+","+y2);p.setAttribute("stroke",col);p.setAttribute("stroke-width",w+1);p.setAttribute("fill","none");p.setAttribute("stroke-linecap","round");p.setAttribute("opacity",".85");
+  var len=2000;p.style.strokeDasharray=len;p.style.strokeDashoffset=len;p.style.transition="stroke-dashoffset .8s ease";svg.appendChild(p);requestAnimationFrame(function(){requestAnimationFrame(function(){p.style.strokeDashoffset=0})})}
+function openSheet(l,b,key){
+  $("#sc").innerHTML='<span class="tag" style="--c:'+b.col+'">'+b.t+'</span><h3 style="--c:'+b.col+'">'+l.t+'</h3><div class="d">'+(l.d||"")+'</div>'+(l.ex?'<div class="ex" style="--c:'+b.col+'"><small>مثال</small>'+l.ex+'</div>':'')+'<div class="row"><button class="p" id="dn">'+(done[key]?"✓ تمّ الحفظ":"فهمتُها ✓")+'</button><button id="cl">إغلاق</button></div>';
+  sheet.style.setProperty("--c",b.col);sheet.classList.add("on");
+  $("#dn").onclick=function(){done[key]=1;prog();draw();$("#dn").textContent="✓ تمّ الحفظ"};
+  $("#cl").onclick=function(){sheet.classList.remove("on");selN=null;draw()}}
+function apply(){world.style.transform="translate("+tx+"px,"+ty+"px) scale("+sc+")"}
+function fitView(){var W=stage.clientWidth,Hh=stage.clientHeight;var b=bbox();
+  sc=Math.max(Math.min(W/(b.w+80),Hh/(b.h+80),1.1),W<500?.72:.5);tx=W/2-(b.x+b.w/2)*sc;ty=Hh/2-(b.y+b.h/2)*sc;apply()}
+function bbox(){var x1=1e9,y1=1e9,x2=-1e9,y2=-1e9;world.querySelectorAll(".n").forEach(function(e){var l=parseFloat(e.style.left),t=parseFloat(e.style.top);x1=Math.min(x1,l);y1=Math.min(y1,t);x2=Math.max(x2,l+e.offsetWidth);y2=Math.max(y2,t+e.offsetHeight)});return{x:x1,y:y1,w:x2-x1,h:y2-y1}}
+// pan & pinch
+var P={},pd=0,moved=false;
+stage.addEventListener("pointerdown",function(e){P[e.pointerId]={x:e.clientX,y:e.clientY};moved=false;pd=0});
+stage.addEventListener("pointermove",function(e){var p=P[e.pointerId];if(!p)return;var ids=Object.keys(P);
+  if(ids.length==2){var a=P[ids[0]],b=P[ids[1]];if(e.pointerId==ids[0]){a={x:e.clientX,y:e.clientY}}else b={x:e.clientX,y:e.clientY};
+    var d=Math.hypot(a.x-b.x,a.y-b.y);if(pd){zoomAt((a.x+b.x)/2,(a.y+b.y)/2,d/pd)}pd=d}
+  else{tx+=e.clientX-p.x;ty+=e.clientY-p.y;if(Math.abs(e.clientX-p.x)+Math.abs(e.clientY-p.y)>2)moved=true;apply()}
+  P[e.pointerId]={x:e.clientX,y:e.clientY};fade()});
+["pointerup","pointercancel"].forEach(function(t){stage.addEventListener(t,function(e){delete P[e.pointerId];pd=0})});
+function zoomAt(cx,cy,f){var r=stage.getBoundingClientRect();cx-=r.left;cy-=r.top;var ns=Math.max(.3,Math.min(2.2,sc*f));f=ns/sc;tx=cx-(cx-tx)*f;ty=cy-(cy-ty)*f;sc=ns;apply()}
+stage.addEventListener("wheel",function(e){e.preventDefault();zoomAt(e.clientX,e.clientY,e.deltaY<0?1.1:.9)},{passive:false});
+$("#zi").onclick=function(){var r=stage.getBoundingClientRect();zoomAt(r.left+r.width/2,r.top+r.height/2,1.2)};
+$("#zo").onclick=function(){var r=stage.getBoundingClientRect();zoomAt(r.left+r.width/2,r.top+r.height/2,.83)};
+$("#fit").onclick=fitView;
+$("#ex").onclick=function(){var all=cur.c.every(function(b,i){return state[i]});cur.c.forEach(function(b,i){state[i]=!all});draw(true)};
+stage.addEventListener("click",function(e){if(!moved&&e.target==stage||e.target==world){sheet.classList.remove("on");selN=null}});
+function fade(){$("#hint").style.opacity=0}
+setTimeout(fade,7000);
+window.addEventListener("resize",function(){fitView()});
+load("nahw");
+</script></body></html>

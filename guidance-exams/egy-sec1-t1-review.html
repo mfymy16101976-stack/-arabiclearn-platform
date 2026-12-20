@@ -96,7 +96,7 @@ var total=0;SECS.forEach(function(s){total+=s.q.length});
 $("#stats").innerHTML='<span>'+total+' سؤال اختيار من متعدد</span><span>'+D.sections.reduce(function(a,s){return a+(s.ess?s.ess.length:0)},0)+' أسئلة مقالية بنموذج إجابة</span><span>نموذج استرشادي شامل عشوائي</span>';
 var tabs=$("#tabs"),main=$("#main");
 function addTab(id,label){var b=document.createElement("button");b.textContent=label;b.setAttribute("role","tab");b.dataset.id=id;b.onclick=function(){openTab(id)};tabs.appendChild(b)}
-SECS.forEach(function(s){addTab(s.id,s.title)});addTab("exam","النموذج الشامل");
+SECS.forEach(function(s){addTab(s.id,s.title)});addTab("exam","النموذج الشامل");addTab("maps","🧠 الخرائط الذهنية");
 function openTab(id){[].forEach.call(tabs.children,function(b){b.setAttribute("aria-selected",b.dataset.id==id)});[].forEach.call(main.children,function(p){p.style.display=p.dataset.id==id?"block":"none"});try{history.replaceState(null,"","#"+id)}catch(e){}window.scrollTo({top:0})}
 function mkQuiz(box,items,opt){
   opt=opt||{};var n=items.length,cur=0,st=items.map(function(){return null}),ord=items.map(function(it){return sh([0,1,2,3])});
@@ -146,5 +146,7 @@ SECS.forEach(mkSection);
   function start(){d.innerHTML='<div class="intro"><b>النموذج الاسترشادي الشامل:</b> ٤٠ سؤالًا تُسحب عشوائيًّا من كل المحاور (نحو ١٢، بلاغة ١٠، أدب ٦، نصوص وقراءة ٤، قصة ٤، تعبير ٤). يظهر الزمن في الأعلى، وتظهر نتيجتك بحسب كل محور في النهاية.</div><div class="ex"></div>';
     mkQuiz($(".ex",d),build(),{timer:true,again:"نموذج جديد",onAgain:start})}
   start()})();
-var hid=(location.hash||"").slice(1);openTab(hid&&(hid=="exam"||SECS.some(function(s){return s.id==hid}))?hid:SECS[0].id);
+(function(){var d=document.createElement("section");d.dataset.id="maps";d.style.display="none";d.innerHTML='<iframe id="mmf" title="الخرائط الذهنية" style="width:100%;height:calc(100vh - 150px);min-height:480px;border:0;border-radius:20px;background:#0b1f33"></iframe>';main.appendChild(d)})();
+var _ot=openTab;openTab=function(id){if(id=="maps"){var f=document.getElementById("mmf");if(!f.src)f.src="/guidance-exams/egy-sec1-mindmaps.html"}_ot(id)};
+var hid=(location.hash||"").slice(1);openTab(hid&&(hid=="exam"||hid=="maps"||SECS.some(function(s){return s.id==hid}))?hid:SECS[0].id);
 </script></body></html>
