@@ -22,7 +22,7 @@ h1,h2,h3,.kufi{font-family:var(--ui);line-height:1.5}
 button{font-family:inherit;cursor:pointer}
 .q-ar,.ar,.shq{font-family:var(--ar)!important;font-weight:700}
 .q-ar{font-size:1.3em}.ar{font-size:27px!important}
-.app{height:100dvh;display:flex;flex-direction:column;background:radial-gradient(1200px 500px at 90% -10%,#cfe0f5,transparent 60%),linear-gradient(160deg,#e9eef5,#dde6f1)}
+.app{height:var(--vh,100dvh);display:flex;flex-direction:column;background:radial-gradient(1200px 500px at 90% -10%,#cfe0f5,transparent 60%),linear-gradient(160deg,#e9eef5,#dde6f1)}
 /* top bar */
 .topbar{flex:none;display:flex;align-items:center;gap:14px;padding:10px 18px;background:var(--navy);color:#fff;position:relative;box-shadow:0 6px 20px rgba(10,35,66,.35);z-index:30}
 .topbar .brand{font:800 20px var(--ui);color:var(--gold2);display:flex;align-items:center;gap:10px}
@@ -49,12 +49,12 @@ button{font-family:inherit;cursor:pointer}
 .tip b{color:var(--navy)}
 .warn{border-inline-start:6px solid var(--bad);background:var(--bads);border-radius:16px;padding:14px 20px;margin-top:16px}
 /* cover */
-.cover{min-height:calc(100dvh - 170px);display:none;align-items:center}
+.cover{display:none;align-items:center}
 .cover.on{display:grid;grid-template-columns:1.15fr 1fr;gap:30px;max-width:1180px}
 .cv{position:relative;padding:34px 36px;border-radius:30px;color:#fff;background:radial-gradient(700px 300px at 85% 0,rgba(240,201,74,.35),transparent 60%),linear-gradient(135deg,var(--navy),var(--navy2) 60%,var(--navy3));border:3px solid var(--gold);box-shadow:0 30px 60px -30px rgba(10,35,66,.8);overflow:hidden}
 .cv::after{content:"ذو";position:absolute;left:-30px;bottom:-60px;font:700 280px var(--ar);color:rgba(255,255,255,.06)}
 .cv .eyebrow{display:inline-block;background:rgba(240,201,74,.18);border:1px solid rgba(240,201,74,.6);color:var(--gold2);padding:3px 18px;border-radius:99px;font:700 16px var(--ui)}
-.cv h1{margin:12px 0 8px;font-size:clamp(44px,7vw,84px);color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.25)}
+.cv h1{margin:12px 0 8px;font-size:clamp(42px,6vw,72px);color:#fff;text-shadow:0 4px 0 rgba(0,0,0,.25)}
 .cv h1 span{color:var(--gold2)}
 .cv p{margin:0;color:#d4e3f7;font-size:21px;max-width:560px}
 .cv .go{margin-top:22px;border:0;border-radius:16px;padding:12px 34px;background:linear-gradient(160deg,var(--gold2),var(--gold));color:var(--navy);font:800 22px var(--ui);box-shadow:0 10px 0 #9a7208,0 18px 30px -10px rgba(0,0,0,.5)}
@@ -153,6 +153,7 @@ td.r{background:var(--rafs);color:var(--raf);font-weight:700}td.n{background:var
 .drawer a b{width:32px;height:32px;border-radius:10px;background:var(--goldsoft);display:grid;place-items:center;font-size:16px;color:var(--navy)}
 .drawer a.on{background:var(--navy);color:#fff}.drawer a.on b{background:var(--gold2)}
 .veil{position:fixed;inset:0;background:rgba(10,35,66,.5);z-index:40;display:none}.veil.on{display:block}
+@media (max-height:760px){.cv{padding:22px 28px}.cv h1{font-size:54px;margin:8px 0 4px}.cv p{font-size:18px}.cv .go{margin-top:14px;padding:8px 28px;font-size:20px}.credit{margin-top:12px}.five b{font-size:42px;line-height:1.3}.five div{padding:8px}.five small{font-size:17px}.five{gap:10px}.sh{padding:10px 16px;margin-bottom:12px}.sh .n{width:48px;height:48px;font-size:23px}.sh h2{font-size:25px}}
 @media (max-width:860px){
  #wcards{grid-template-columns:1fr 1fr!important}table{font-size:16px}th,td{padding:8px 6px}th{font-size:15px}.ar{font-size:22px!important}.dots{display:none}.ctrl{justify-content:space-between}.ctrl .nb{flex:1}
 
@@ -464,6 +465,9 @@ function quiz(){
 }
 quiz();
 $('#reset').onclick=()=>{score=0;for(const k in ans)delete ans[k];$('#sc').textContent=0;$('#scbar').style.width='0';quiz()};
+/* fit inside platform iframe */
+function fitH(){try{if(parent!==window){const H=Math.max(560,Math.min(innerHeight||9999,parent.innerHeight-170));document.documentElement.style.setProperty('--vh',H+'px')}}catch(e){}}
+fitH();try{parent.addEventListener('resize',fitH)}catch(e){}
 /* deck */
 const SL=[...document.querySelectorAll('.slide')];const TT=SL.map((s,i)=>i===0?'الغلاف':(s.querySelector('h2')?s.querySelector('h2').childNodes[0].textContent.trim():'شريحة'));
 const AR='٠١٢٣٤٥٦٧٨٩';const ar=n=>String(n).replace(/\d/g,d=>AR[d]);let cur=0;const seen=new Set([0]);
