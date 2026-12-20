@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>لوحة المعلم</title>
+<link rel="stylesheet" href="bank-font.css?v=1"><script src="hub-manifest.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b2540;font-family:"Noto Naskh Arabic","Amiri","Cairo",serif;color:#0b2540}
+.frame{min-height:100vh;border:5px double #c9a227;padding:14px;background:linear-gradient(180deg,#0b2540,#0d3a4f)}
+h1{margin:0 0 10px;font-size:1.6rem;color:#f6d77a}
+.tabs{display:flex;gap:8px;margin-bottom:12px}.tabs button{flex:1;background:#16507a;color:#fff;border:0;border-radius:14px;padding:10px;font:inherit;font-size:1.1rem;cursor:pointer}.tabs button.on{background:#c9a227;color:#0b2540;font-weight:700}
+.box{background:#fff;border-radius:16px;padding:14px;margin-bottom:12px;border:2px solid #c9a227}
+.row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}
+label{font-size:.9rem;color:#4b5a66;display:block}select,input,textarea{width:100%;font:inherit;font-size:1.05rem;padding:8px;border:1px solid #b9c6cc;border-radius:10px;background:#fff;color:#0b2540}
+.m{background:#eef4f6;border-radius:10px;padding:10px}.m b{display:block;font-size:1.5rem}
+.les{background:#fff;border:1px solid #d5dfe3;border-radius:12px;padding:10px;margin-bottom:8px}.les h4{margin:0 0 8px;font-size:1.1rem}
+.ch{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.ch button{border:1px solid #d5dfe3;background:#fff;border-radius:10px;padding:6px 2px;font:inherit;font-size:.8rem;cursor:pointer;color:#0b2540}.ch span{display:block;font-size:1.3rem}
+.st0{color:#8a96a0}.st1{color:#b7791f}.st2{color:#0d8467}
+.stu{display:flex;align-items:center;gap:10px;padding:10px;border-bottom:1px solid #e3ebee;cursor:pointer}.stu:hover{background:#f3f8f9}
+.av{width:38px;height:38px;border-radius:50%;background:#dfeef6;color:#16507a;display:flex;align-items:center;justify-content:center;font-weight:700}
+.lv{font-size:.85rem;padding:3px 10px;border-radius:10px;background:#fff3cd;color:#7a5a00}
+.bar{display:flex;align-items:center;gap:8px;margin:6px 0;font-size:.95rem}.bar i{flex:1;height:10px;border-radius:5px;background:#e3ebee;overflow:hidden;display:block}.bar u{display:block;height:100%}
+button.go{background:#0d8467;color:#fff;border:0;border-radius:12px;padding:12px;font:inherit;font-size:1.1rem;width:100%;cursor:pointer}
+button.back{background:#16507a;color:#fff;border:0;border-radius:20px;padding:6px 14px;font:inherit;cursor:pointer;margin-bottom:10px}
+.err{color:#b3261e;font-size:.95rem;min-height:20px}.hint{font-size:.85rem;color:#4b5a66}
+table{width:100%;border-collapse:collapse;font-size:.95rem}td{padding:6px 2px;border-bottom:1px solid #eef2f4}
+</style></head><body><div class="frame"><h1>🎛️ لوحة المعلم</h1>
+<div class="tabs"><button id="t1" class="on" onclick="tab(1)">شجرة الدروس</button><button id="t2" onclick="tab(2)">أداء الطلاب</button></div>
+<div id="p1"></div><div id="p2" style="display:none"></div></div>
+<script>
+var H=window.HUB,SB="https://rscrkltibqfjwpwmmfup.supabase.co",KEY="sb_publishable_Daxk49FDSzamuqRgcDDAmA_k98-WBRY",SK="atqan-sb-session-v1";
+function tab(n){document.getElementById('p1').style.display=n==1?'':'none';document.getElementById('p2').style.display=n==2?'':'none';document.getElementById('t1').className=n==1?'on':'';document.getElementById('t2').className=n==2?'on':'';if(n==2&&!window._loaded){window._loaded=1;loadStudents()}}
+/* ---- tree ---- */
+var ST={};try{ST=JSON.parse(localStorage.getItem('hub-status')||'{}')}catch(e){}
+var IC=['ti-circle-dashed','🔲','✅'],LB=['⬜','🟨','✅'];
+function tree(){var ls=H.lessons['egyptian/sec1/t1'],tot=0,miss=0,h='<div class="box"><div class="row"><div><label>المنهج</label><select disabled><option>المنهج المصري</option></select></div><div><label>الصف</label><select disabled><option>الأول الثانوي</option></select></div></div><div><label>الفصل</label><select disabled><option>الفصل الدراسي الأول</option></select></div></div>';var body='';
+ ls.forEach(function(l,i){body+='<div class="les"><h4>'+l.icon+' '+l.title+'</h4><div class="ch">'+H.sections.map(function(s){var k=l.id+':'+s[0];var auto=l.s[s[0]]?2:0;var v=ST[k]!=null?ST[k]:auto;tot+=v;if(v==0)miss++;return '<button onclick="tg(\''+k+'\','+auto+')"><span class="st'+v+'">'+LB[v]+'</span>'+s[1]+'</button>'}).join('')+'</div></div>'});
+ var pc=Math.round(tot/(ls.length*5*2)*100);
+ h+='<div class="row"><div class="m">اكتمال الفصل<b>'+pc+'%</b></div><div class="m">أقسام ناقصة<b>'+miss+'</b></div></div><div class="hint" style="margin-bottom:8px">⬜ ناقص · 🟨 قيد العمل · ✅ موجود. الحالة تُحسب من الروابط الموجودة، واضغط القسم لتغييرها يدويًا.</div>'+body+'<div class="box" style="margin-top:10px">نهاية الفصل: النماذج الاسترشادية (4) · المراجعة الشاملة (1)</div>';
+ document.getElementById('p1').innerHTML=h}
+function tg(k,auto){var v=ST[k]!=null?ST[k]:auto;ST[k]=(v+1)%3;localStorage.setItem('hub-status',JSON.stringify(ST));tree()}
+tree();
+/* ---- students ---- */
+var ALL=[],TOK=null,ME=null;
+function sess(){try{return JSON.parse(localStorage.getItem(SK))}catch(e){return null}}
+async function api(p,o){o=o||{};var r=await fetch(SB+p,{method:o.method||'GET',body:o.body,headers:Object.assign({apikey:KEY,'Content-Type':'application/json',Authorization:'Bearer '+TOK},o.headers||{})});var t=await r.text();var j=null;try{j=t?JSON.parse(t):null}catch(e){j=t}if(!r.ok)throw new Error((j&&(j.message||j.msg))||('HTTP '+r.status));return j}
+async function token(){var s=sess();if(!s)return null;if(s.expires_at-60>Date.now()/1e3)return s.access_token;try{var r=await fetch(SB+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:s.refresh_token})});var j=await r.json();if(!j.access_token)return null;localStorage.setItem(SK,JSON.stringify({access_token:j.access_token,refresh_token:j.refresh_token,expires_at:j.expires_at||Math.floor(Date.now()/1e3)+3600,user:j.user||s.user}));return j.access_token}catch(e){return null}}
+async function loadStudents(){var p=document.getElementById('p2');p.innerHTML='<div class="box">جارٍ التحميل…</div>';
+ try{TOK=await token();if(!TOK)throw new Error('سجّل الدخول في المنصة ثم أعد فتح هذه الصفحة.');var s=sess();var me=await api('/rest/v1/profiles?id=eq.'+s.user.id+'&select=role');if(!me||!me[0]||me[0].role!=='teacher')throw new Error('هذه اللوحة للمعلم فقط.');
+ var a=await Promise.all([api('/rest/v1/profiles?select=*&role=eq.student&order=grade.asc,full_name.asc'),api('/rest/v1/progress?select=user_id,data,points,updated_at')]);var pm={};a[1].forEach(function(x){pm[x.user_id]=x});ALL=a[0].map(function(u){u._p=pm[u.id]||null;u.ana=analyze(u._p&&u._p.data);return u});listUI()}
+ catch(e){p.innerHTML='<div class="box err">'+esc(e.message)+'</div>'}}
+function esc(t){var d=document.createElement('div');d.textContent=t==null?'':t;return d.innerHTML}
+function analyze(d){d=d||{};var c=d.counters||{},sk=[],R=0,T=0;Object.keys(c).forEach(function(k){if(k.indexOf('sr:')==0){var n=k.slice(3),t=c['st:'+n]||0,r=c[k]||0;if(t>0){sk.push({n:n,pct:Math.round(r/t*100),t:t});R+=r;T+=t}}});sk.sort(function(a,b){return a.pct-b.pct});
+ var avg=T?Math.round(R/T*100):null,lv=T<10?'بيانات غير كافية':avg>=85?'متفوق':avg>=70?'جيد':avg>=50?'متوسط':'يحتاج دعمًا';
+ var done=Object.keys(d.done||{});return{sk:sk,avg:avg,T:T,lv:lv,lessons:done.filter(function(x){return x.indexOf('lesson:')==0}).length,acts:(c.activities||0),quizzes:(c.quizzes||0),mist:Object.keys(d.mistakes||{}).length,weak:sk.filter(function(x){return x.pct<70&&x.t>=3}).slice(0,3)}}
+function listUI(){var gs=[];ALL.forEach(function(u){if(u.grade&&gs.indexOf(u.grade)<0)gs.push(u.grade)});
+ document.getElementById('p2').innerHTML='<div class="box"><label>الصف</label><select id="gf" onchange="rl()"><option value="">كل الصفوف</option>'+gs.map(function(g){return '<option>'+esc(g)+'</option>'}).join('')+'</select><label style="margin-top:8px">بحث بالاسم</label><input id="q" oninput="rl()"><div id="lst" style="margin-top:8px"></div></div>';rl()}
+function rl(){var g=document.getElementById('gf').value,q=document.getElementById('q').value.trim();var L=ALL.filter(function(u){return(!g||u.grade===g)&&(!q||(u.full_name||'').indexOf(q)>=0)});
+ document.getElementById('lst').innerHTML=L.length?L.map(function(u){var i=ALL.indexOf(u);return '<div class="stu" onclick="show('+i+')"><div class="av">'+esc((u.full_name||'؟').slice(0,1))+'</div><div style="flex:1"><b>'+esc(u.full_name||'بدون اسم')+'</b><div class="hint">'+esc(u.grade||'')+'</div></div><span class="lv">'+u.ana.lv+'</span></div>'}).join(''):'<div class="hint">لا يوجد طلاب.</div>'}
+function gphone(u){return u.guardian_phone||localStorage.getItem('hub-gp:'+u.id)||''}
+function show(i){var u=ALL[i],a=u.ana;var bars=a.sk.length?a.sk.map(function(k){var c=k.pct>=75?'#0d8467':k.pct>=60?'#b7791f':'#b3261e';return '<div class="bar"><span style="width:90px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(k.n)+'</span><i><u style="width:'+k.pct+'%;background:'+c+'"></u></i><span>'+k.pct+'%</span></div>'}).join(''):'<div class="hint">لم يحلّ أسئلة مسجّلة بعد.</div>';
+ var need=a.weak.length?a.weak.map(function(x){return esc(x.n)}).join(' · '):(a.T?'لا توجد نقاط ضعف واضحة':'—');
+ document.getElementById('p2').innerHTML='<button class="back" onclick="listUI()">→ القائمة</button><div class="box"><div style="display:flex;align-items:center;gap:10px"><div class="av">'+esc((u.full_name||'؟').slice(0,1))+'</div><div style="flex:1"><b style="font-size:1.2rem">'+esc(u.full_name||'')+'</b><div class="hint">'+esc(u.grade||'')+'</div></div><span class="lv">'+a.lv+'</span></div></div>'+
+ '<div class="box"><div class="row"><div class="m">متوسط الإجابات الصحيحة<b>'+(a.avg==null?'—':a.avg+'%')+'</b></div><div class="m">أسئلة محلولة<b>'+a.T+'</b></div><div class="m">دروس مكتملة<b>'+a.lessons+'</b></div><div class="m">أخطاء محفوظة<b>'+a.mist+'</b></div></div><b>الأداء حسب المهارة</b>'+bars+'<div style="margin-top:10px"><b>يحتاج إلى:</b> '+need+'</div></div>'+
+ '<div class="box"><b>📲 التواصل مع ولي الأمر</b><label style="margin-top:8px">رقم ولي الأمر (بصيغة دولية، مثال: 201012345678 أو 971501234567)</label><input id="ph" dir="ltr" type="tel" value="'+esc(gphone(u))+'"><button class="go" style="margin:8px 0;background:#16507a" onclick="savePh('+i+')">حفظ الرقم</button><label>نوع الرسالة</label><select id="tp" onchange="msg('+i+')"><option value="0">تقرير مستوى الطالب</option><option value="1">تنبيه: ضعف في مهارات</option><option value="2">تشجيع على التحسن</option></select><textarea id="tx" rows="5" style="margin:8px 0"></textarea><div class="err" id="er"></div><button class="go" onclick="wa('+i+')">فتح واتساب بالرسالة</button><div class="hint" style="margin-top:6px">يُفتح واتساب والرسالة جاهزة، وتضغط أنت «إرسال».</div></div>';msg(i)}
+function msg(i){var u=ALL[i],a=u.ana,n=u.full_name||'الطالب',w=a.weak.map(function(x){return x.n}).join('، ');var T=['السلام عليكم ولي أمر الطالب '+n+'، تقرير اللغة العربية: متوسط إجاباته الصحيحة '+(a.avg==null?'غير متاح بعد':a.avg+'%')+' (المستوى: '+a.lv+'). '+(w?'يحتاج إلى مراجعة: '+w+'. ':'')+'مع تحياتي، الأستاذ محمد السيد.','السلام عليكم ولي أمر الطالب '+n+'، نود تنبيهكم إلى ضعف في '+(w||'بعض المهارات')+' في اللغة العربية، ونرجو متابعته في الواجبات. مع تحياتي، الأستاذ محمد السيد.','السلام عليكم ولي أمر الطالب '+n+'، لاحظنا اجتهاده وتحسنه في اللغة العربية ونشجعه على الاستمرار. مع تحياتي، الأستاذ محمد السيد.'];document.getElementById('tx').value=T[document.getElementById('tp').value]}
+function norm(p){var d=(p||'').replace(/[^0-9]/g,'');if(d.indexOf('00')==0)d=d.slice(2);return d}
+async function savePh(i){var u=ALL[i],d=norm(document.getElementById('ph').value),e=document.getElementById('er');e.textContent='';if(d.length<10||d.charAt(0)=='0'){e.textContent='اكتب الرقم بصيغة دولية بدون صفر في البداية.';return}
+ try{await api('/rest/v1/profiles?id=eq.'+u.id,{method:'PATCH',body:JSON.stringify({guardian_phone:d}),headers:{Prefer:'return=minimal'}});u.guardian_phone=d;e.style.color='#0d8467';e.textContent='تم حفظ الرقم.'}catch(x){localStorage.setItem('hub-gp:'+u.id,d);e.style.color='#b7791f';e.textContent='حُفظ الرقم على هذا الجهاز فقط. لحفظه في قاعدة البيانات شغّل في Supabase: alter table profiles add column guardian_phone text;'}}
+function wa(i){var d=norm(document.getElementById('ph').value),e=document.getElementById('er');e.style.color='#b3261e';if(d.length<10||d.charAt(0)=='0'){e.textContent='أدخل رقم ولي الأمر بصيغة دولية أولًا.';return}e.textContent='';window.open('https://wa.me/'+d+'?text='+encodeURIComponent(document.getElementById('tx').value),'_blank')}
+</script></body></html>

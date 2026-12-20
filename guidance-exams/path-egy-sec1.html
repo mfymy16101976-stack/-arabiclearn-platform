@@ -1,0 +1,39 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>مساري</title>
+<link rel="stylesheet" href="bank-font.css?v=1"><script src="hub-manifest.js"></script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b2540;font-family:"Noto Naskh Arabic","Amiri","Cairo",serif;color:#0b2540}
+.frame{min-height:100vh;border:5px double #c9a227;margin:0;padding:14px;background:linear-gradient(180deg,#0b2540,#0d3a4f)}
+h1{margin:0 0 4px;font-size:1.7rem;color:#f6d77a;font-weight:700}.sub{color:#cfe6e0;font-size:1.05rem;margin-bottom:12px}
+.crumb{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px;font-size:1.05rem}.crumb button{background:#16507a;color:#fff;border:0;border-radius:20px;padding:7px 14px;font:inherit;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.card{display:flex;align-items:center;gap:12px;background:#fff;border:2px solid #c9a227;border-radius:16px;padding:16px;font:inherit;font-size:1.25rem;font-weight:700;text-align:right;cursor:pointer;color:#0b2540;width:100%}
+.card small{display:block;font-weight:400;font-size:.95rem;color:#4b5a66}.card .ic{font-size:2rem}.card[disabled]{opacity:.55;cursor:default;background:#e7eef0}
+.card .n{width:34px;height:34px;border-radius:50%;background:#0d8467;color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.05rem;flex:none}
+.soon{margin-inline-start:auto;font-size:.85rem;background:#f6d77a;border-radius:10px;padding:2px 8px;color:#5a4300}
+.viewer{display:none;position:fixed;inset:0;background:#0b2540;z-index:5;flex-direction:column}.viewer.on{display:flex}
+.viewer .bar{padding:8px 12px;background:#0d3a4f;border-bottom:2px solid #c9a227}.viewer .bar button{background:#c9a227;color:#0b2540;border:0;border-radius:20px;padding:8px 18px;font:inherit;font-weight:700;cursor:pointer}
+.viewer iframe{flex:1;border:0;background:#fff;width:100%}
+.note{color:#cfe6e0;font-size:.95rem;margin-top:14px}
+</style></head><body><div class="frame"><h1>🧭 مساري</h1><div class="sub">اختر طريقك: المنهج، ثم الصف، ثم الفصل، ثم الدرس</div>
+<div class="crumb" id="crumb"></div><div id="view"></div></div>
+<div class="viewer" id="vw"><div class="bar"><button onclick="closeV()">→ رجوع</button></div><iframe id="fr" title="المحتوى"></iframe></div>
+<script>
+var S=[],H=window.HUB,D=null;
+function el(h){return h}
+function crumbs(){var c=document.getElementById('crumb');var names=[];var cur=H.curricula.find(function(x){return x.id==S[0]});if(S[0])names.push([cur.name,1]);if(S[1]){names.push([H.grades[S[0]].find(function(x){return x.id==S[1]}).name,2])}if(S[2]){names.push([H.terms[S[0]+'/'+S[1]].find(function(x){return x.id==S[2]}).name,3])}if(S[3]){names.push([S[3].title,4])}
+ c.innerHTML='<button onclick="go(0)">الرئيسية</button>'+names.map(function(n){return '<button onclick="go('+n[1]+')">'+n[0]+'</button>'}).join('')}
+function go(n){S=S.slice(0,n);draw()}
+function pick(v){S.push(v);draw()}
+function cardBtn(ic,t,sub,on,fn){return '<button class="card" '+(on?'onclick="'+fn+'"':'disabled')+'><span class="ic">'+ic+'</span><span>'+t+(sub?'<small>'+sub+'</small>':'')+'</span>'+(on?'':'<span class="soon">قريبًا</span>')+'</button>'}
+function draw(){crumbs();var v=document.getElementById('view'),h='';
+ if(!S[0]){h='<div class="grid">'+H.curricula.map(function(c){return cardBtn(c.icon,c.name,'',c.on,"pick('"+c.id+"')")}).join('')+'</div><div class="note">هذه النسخة التجريبية مفعّلة للمنهج المصري: الصف الأول الثانوي.</div>'}
+ else if(!S[1]){h='<div class="grid">'+H.grades[S[0]].map(function(g){return cardBtn('🎓',g.name,'',g.on,"pick('"+g.id+"')")}).join('')+'</div>'}
+ else if(!S[2]){h='<div class="grid">'+H.terms[S[0]+'/'+S[1]].map(function(t){return cardBtn('📅',t.name,'',t.on,"pick('"+t.id+"')")}).join('')+'</div>'}
+ else if(!S[3]){var L=H.lessons[S.join('/')];h='<div class="grid">'+L.map(function(l,i){return '<button class="card" onclick="pick(H.lessons[\''+S.join('/')+'\']['+i+'])"><span class="n">'+(i+1)+'</span><span class="ic">'+l.icon+'</span><span>'+l.title+'<small>5 أقسام داخل الدرس</small></span></button>'}).join('')+'</div><div class="note">وفي نهاية الفصل: <a href="#" style="color:#f6d77a" onclick="openModels();return false">النماذج الاسترشادية والمراجعة الشاملة</a></div>'}
+ else{var l=S[3];h='<div class="grid">'+H.sections.map(function(s,i){var f=l.s[s[0]];var on=!!f;var fn=f=='models'?'openModels()':"openV('"+f+"')";return cardBtn(s[2],s[1],on?'':'',on,fn).replace('<span class="ic">','<span class="n">'+(i+1)+'</span><span class="ic">')}).join('')+'</div>'}
+ v.innerHTML=h}
+function openV(f){document.getElementById('fr').src=f;document.getElementById('vw').classList.add('on')}
+function closeV(){document.getElementById('vw').classList.remove('on');document.getElementById('fr').src='about:blank'}
+function openModels(){var h='<div style="padding:14px;background:#0b2540;min-height:100%;font-family:inherit"></div>';var w=document.getElementById('fr');var doc='<!DOCTYPE html><html dir="rtl"><head><meta charset="utf-8"><link rel="stylesheet" href="bank-font.css"><style>body{margin:0;background:#0b2540;font-family:serif;padding:14px}a{display:block;background:#fff;border:2px solid #c9a227;border-radius:14px;padding:16px;margin-bottom:10px;font-size:1.3rem;font-weight:700;color:#0b2540;text-decoration:none}h2{color:#f6d77a}</style></head><body><h2>النماذج الاسترشادية والمراجعة</h2>'+H.models.map(function(m){return '<a href="'+m.f+'">'+m.t+'</a>'}).join('')+'</body></html>';w.srcdoc=doc;w.removeAttribute('src');document.getElementById('vw').classList.add('on')}
+draw();
+</script></body></html>
