@@ -20,7 +20,7 @@ h1{margin:0 0 4px;font-size:1.7rem;color:#f6d77a;font-weight:700}.sub{color:#cfe
 <script>
 var S=[],H=window.HUB,D=null;
 function el(h){return h}
-function crumbs(){var c=document.getElementById('crumb');var names=[];var cur=H.curricula.find(function(x){return x.id==S[0]});if(S[0])names.push([cur.name,1]);if(S[1]){names.push([H.grades[S[0]].find(function(x){return x.id==S[1]}).name,2])}if(S[2]){names.push([H.terms[S[0]+'/'+S[1]].find(function(x){return x.id==S[2]}).name,3])}if(S[3]){names.push([S[3].title,4])}
+function crumbs(){var c=document.getElementById('crumb');var names=[];var cur=H.curricula.find(function(x){return x.id==S[0]});if(S[0])names.push([cur.name,1]);if(S[1]){names.push([H.grades[S[0]].find(function(x){return x.id==S[1]}).name,2])}if(S[2]){names.push([H.terms[S[0]+'/'+S[1]].find(function(x){return x.id==S[2]}).name,3])}if(S[3]){names.push(['🎒 '+S[3].title,4])}
  c.innerHTML='<button onclick="go(0)">الرئيسية</button>'+names.map(function(n){return '<button onclick="go('+n[1]+')">'+n[0]+'</button>'}).join('')}
 function go(n){S=S.slice(0,n);draw()}
 function pick(v){S.push(v);draw()}
@@ -29,8 +29,8 @@ function draw(){crumbs();var v=document.getElementById('view'),h='';
  if(!S[0]){h='<div class="grid">'+H.curricula.map(function(c){return cardBtn(c.icon,c.name,'',c.on,"pick('"+c.id+"')")}).join('')+'</div><div class="note">هذه النسخة التجريبية مفعّلة للمنهج المصري: الصف الأول الثانوي.</div>'}
  else if(!S[1]){h='<div class="grid">'+H.grades[S[0]].map(function(g){return cardBtn('🎓',g.name,'',g.on,"pick('"+g.id+"')")}).join('')+'</div>'}
  else if(!S[2]){h='<div class="grid">'+H.terms[S[0]+'/'+S[1]].map(function(t){return cardBtn('📅',t.name,'',t.on,"pick('"+t.id+"')")}).join('')+'</div>'}
- else if(!S[3]){var L=H.lessons[S.join('/')];h='<div class="grid">'+L.map(function(l,i){return '<button class="card" onclick="pick(H.lessons[\''+S.join('/')+'\']['+i+'])"><span class="n">'+(i+1)+'</span><span class="ic">'+l.icon+'</span><span>'+l.title+'<small>5 أقسام داخل الدرس</small></span></button>'}).join('')+'</div><div class="note">وفي نهاية الفصل: <a href="#" style="color:#f6d77a" onclick="openModels();return false">النماذج الاسترشادية والمراجعة الشاملة</a></div>'}
- else{var l=S[3];h='<div class="grid">'+H.sections.map(function(s,i){var f=l.s[s[0]];var on=!!f;var fn=f=='models'?'openModels()':"openV('"+f+"')";return cardBtn(s[2],s[1],on?'':'',on,fn).replace('<span class="ic">','<span class="n">'+(i+1)+'</span><span class="ic">')}).join('')+'</div>'}
+ else if(!S[3]){var L=H.lessons[S.join('/')];h='<div class="grid">'+L.map(function(l,i){return '<button class="card" onclick="pick(H.lessons[\''+S.join('/')+'\']['+i+'])"><span class="n">'+(i+1)+'</span><span class="ic">'+l.icon+'</span><span>حقيبة درس: '+l.title+'<small>🎒 5 مكونات داخل الحقيبة</small></span></button>'}).join('')+'</div><div class="note">وفي نهاية الفصل: <a href="#" style="color:#f6d77a" onclick="openModels();return false">النماذج الاسترشادية والمراجعة الشاملة</a></div>'}
+ else{var l=S[3];h='<div style="color:#f6d77a;font-size:1.4rem;font-weight:700;margin-bottom:10px">🎒 حقيبة درس: '+l.title+'</div><div class="grid">'+H.sections.map(function(s,i){var f=l.s[s[0]];var on=!!f;var fn=f=='models'?'openModels()':"openV('"+f+"')";return cardBtn(s[2],s[1],on?'':'',on,fn).replace('<span class="ic">','<span class="n">'+(i+1)+'</span><span class="ic">')}).join('')+'</div>'}
  v.innerHTML=h}
 function openV(f){document.getElementById('fr').src=f;document.getElementById('vw').classList.add('on')}
 function closeV(){document.getElementById('vw').classList.remove('on');document.getElementById('fr').src='about:blank'}
