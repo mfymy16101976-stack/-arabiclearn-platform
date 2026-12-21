@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>حقيبة درس</title>
+<style>html,body{margin:0;height:100%;background:#0b2540}iframe{border:0;width:100%;height:100%;background:#fff;display:block}#m{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#f6d77a;font:700 1.4rem serif;background:#0b2540}</style></head><body>
+<div id="m">جارٍ فتح الدرس…</div><iframe id="f" title="الدرس"></iframe>
+<script>
+(function(){
+var q=new URLSearchParams(location.search),B=q.get('b'),L=q.get('l'),SEC=q.get('sec')==='hw'?'hw':'lesson',HW=['eval','act'];
+if(!/^[a-z0-9-]+$/i.test(B||'')||!L){document.getElementById('m').textContent='رابط غير صالح';return}
+var f=document.getElementById('f');
+f.onload=function(){var w=f.contentWindow,d=f.contentDocument,t=0;
+ var st=d.createElement('style');st.textContent='.back{display:none!important}';d.head.appendChild(st);
+ (function a(){t++;
+  if(typeof w.openL!=='function'){if(t<=80)setTimeout(a,150);else document.getElementById('m').textContent='تعذّر فتح الدرس';return}
+  var i=L,E=null;try{E=w.eval('typeof LES!=="undefined"?LES:null')}catch(e){}
+  if(E&&w.Array.isArray(E)){i=E.findIndex(function(x){return x.key===L});if(i<0){document.getElementById('m').textContent='الدرس غير موجود';return}}
+  try{w.openL(i)}catch(e){if(t<=80)setTimeout(a,150);else document.getElementById('m').textContent='تعذّر فتح الدرس';return}
+  var n=0;(function b(){n++;var bs=[].slice.call(d.querySelectorAll('#nav button'));
+   if(!bs.length&&n<60){setTimeout(b,100);return}
+   var keep=[];bs.forEach(function(x){var h=HW.indexOf(x.dataset.t)>=0;if(h===(SEC==='hw'))keep.push(x);else x.remove()});
+   [].slice.call(d.querySelectorAll('.panel')).forEach(function(p){var h=HW.indexOf((p.id||'').replace('p-',''))>=0;if(h!==(SEC==='hw'))p.remove()});
+   if(keep[0])keep[0].click();
+   document.getElementById('m').style.display='none'})();
+ })()};
+f.src='/books/'+B+'.html';
+})();
+</script></body></html>
