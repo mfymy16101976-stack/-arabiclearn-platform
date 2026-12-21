@@ -24,7 +24,7 @@ document.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="
 </script>
 <script>
 /* تحميل ذكي: يقرأ رقم الإصدار من version.json بدون تخزين مؤقت ثم يحمّل الواجهة، فلا تظهر نسخة قديمة بعد أي نشر */
-(function(){var F="1797869792";function go(v){window.__APPV=v;var l=document.createElement("link");l.rel="stylesheet";l.href="/app.css?v="+v;document.head.appendChild(l);var s=document.createElement("script");s.src="/app.js?v="+v;s.charset="utf-8";document.body.appendChild(s)}
+(function(){var F="1797870497";function go(v){window.__APPV=v;var l=document.createElement("link");l.rel="stylesheet";l.href="/app.css?v="+v;document.head.appendChild(l);var s=document.createElement("script");s.src="/app.js?v="+v;s.charset="utf-8";document.body.appendChild(s)}
 var done=0;function once(v){if(done)return;done=1;go(v)}
 try{var t=setTimeout(function(){once(F)},4000);fetch("/version.json?r="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){clearTimeout(t);once(String(j.v||F))}).catch(function(){clearTimeout(t);once(F)})}catch(e){once(F)}})();
 </script>
@@ -37,5 +37,7 @@ window.addEventListener("error",function(e){if(e&&e.message&&document.getElement
 </script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})}</script>
 <script>/* زر تحدّي اليوم */(function(){var a=document.createElement("a");a.href="/challenge.html";a.textContent="⚡ تحدّي اليوم";a.style.cssText="position:fixed;bottom:14px;left:12px;z-index:9000;background:#e6b84a;color:#123d32;font:800 15px Tahoma,Arial,sans-serif;padding:10px 14px;border-radius:24px;box-shadow:0 4px 14px rgba(0,0,0,.3);text-decoration:none";document.body.appendChild(a);setInterval(function(){a.style.display=/^\/(login|admin|teacher)/.test(location.pathname)?"none":"block"},1000)})();</script>
+<script>(function(){function fit(){try{var fs=document.querySelectorAll('main iframe[src^="/guidance-exams/"]');for(var i=0;i<fs.length;i++){var f=fs[i],t=f.getBoundingClientRect().top+(window.pageYOffset||0),h=Math.max(420,window.innerHeight-t);if(f.__h!==h){f.__h=h;f.style.setProperty('height',h+'px','important');f.style.setProperty('min-height','0','important')}}}catch(e){}}
+window.addEventListener('resize',fit);window.addEventListener('orientationchange',function(){setTimeout(fit,300)});setInterval(fit,700);fit()})()</script>
 </body>
 </html>
