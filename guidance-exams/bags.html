@@ -46,7 +46,7 @@ h1{margin:0;font-size:1.75rem;color:#0b2540;font-weight:700;display:flex;align-i
 .viewer iframe{flex:1;border:0;background:#fff;width:100%}
 @media(min-width:760px){.sheetbg{align-items:center}.sheet{max-width:760px;border-radius:26px;border:4px solid #c9a227}.secs{grid-template-columns:1fr 1fr}.secs .sec:last-child:nth-child(odd){grid-column:1/-1}.hero{height:240px}}
 @media(min-width:1100px){.grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));max-width:1320px;gap:18px}.top{max-width:1320px}.ttl{font-size:1.25rem}}
-.vpan{margin:14px;background:#fff8e1;border:2px dashed #c9a227;border-radius:16px;padding:12px;color:#0b2540}.vpan b{display:block;font-size:1.15rem;margin-bottom:8px}.vpan input{width:100%;box-sizing:border-box;border:2px solid #d9c27a;border-radius:10px;padding:10px;font:inherit;font-size:1rem}.vb{display:flex;gap:8px;margin-top:8px}.vb button{flex:1;border:0;border-radius:10px;padding:10px;font:inherit;font-weight:700;background:#0f7b6c;color:#fff}.vb .d{background:#8a5a5a}#vmsg{margin-top:6px;font-size:.95rem}
+.vpan{margin:14px;background:#fff8e1;border:2px dashed #c9a227;border-radius:16px;padding:12px;color:#0b2540}.vpan b{display:block;font-size:1.15rem;margin-bottom:8px}.vpan input{width:100%;box-sizing:border-box;border:2px solid #d9c27a;border-radius:10px;padding:10px;font:inherit;font-size:1rem}.vb{display:flex;gap:8px;margin-top:8px}.vb button{flex:1;border:0;border-radius:10px;padding:10px;font:inherit;font-weight:700;background:#0f7b6c;color:#fff}.vb .d{background:#8a5a5a}#vmsgbox{margin-top:6px}.vs{font-size:.95rem;border-radius:10px;padding:7px 10px;margin-bottom:8px}.vs.ok{background:#e3f4ea;color:#14633b}.vs.bad{background:#fdeaea;color:#8a2b2b}.vc{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid #e2d3a0;border-radius:10px;padding:8px;margin-bottom:8px;font-size:.9rem;flex-wrap:wrap}.vc.none{color:#6b5a1f}.vc a{flex:1;min-width:120px;overflow:hidden;color:#0b2540}.vc button{border:0;border-radius:8px;padding:7px 10px;font:inherit;background:#c9a227;color:#0b2540;font-weight:700}.vm{margin-top:6px;font-size:1rem;font-weight:700}.vm.o{color:#14633b}.vm.e{color:#8a2b2b}.vd{font-size:.8rem;color:#777;direction:ltr;word-break:break-all}.vq{margin-top:8px;font-size:.9rem}.vq textarea{width:100%;box-sizing:border-box;font-size:.75rem;margin:6px 0}.vq button{border:0;border-radius:8px;padding:7px 12px;background:#0b2540;color:#fff;font:inherit}
 </style></head><body>
 <div class="top"><h1>🎒 الحقائب التعليمية</h1><div class="sub">لكل درس حقيبة مستقلة: الدرس، والفيديو، والخريطة، والواجبات، وأسئلة الامتحان</div>
 <div class="chips" id="c1"></div><div class="chips" id="c2"></div><div class="chips" id="c3"></div><div class="chips" id="c4"></div>
@@ -161,18 +161,56 @@ function vEmbed(u){u=(u||'').trim();var m;
  return{t:'f',u:u}}
 function openVid(u){var e=vEmbed(u);if(e.t==='v'){var d='<!DOCTYPE html><html><body style="margin:0;background:#000;display:flex;align-items:center;height:100vh"><video src="'+e.u.replace(/"/g,'&quot;')+'" controls playsinline autoplay style="width:100%;max-height:100vh"></video></body></html>';nf(function(n){n.srcdoc=d});document.getElementById('vw').classList.add('on');history.pushState({b:'viewer'},'')}else{nf(function(n){n.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';n.allowFullscreen=true});openV(e.u)}}
 function isT(){try{var pf=JSON.parse(localStorage.getItem('atqan-sb-profile-v1')||'null');return !!(pf&&pf.role==='teacher')}catch(e){return false}}
-async function tkn(){try{var s=JSON.parse(localStorage.getItem(SK)||'null');return s&&s.access_token}catch(e){return null}}
-async function loadCV(){try{var t=await tkn();var q=await fetch(SB+'/rest/v1/bag_videos?select=item_key,url,title',{headers:{apikey:KEY,Authorization:'Bearer '+(t||KEY)}});if(!q.ok)return;var a=await q.json();CV={};(a||[]).forEach(function(x){CV[x.item_key]=x})}catch(e){}}
-async function saveVid(del){var L=CUR,k=bagKey(L),m=document.getElementById('vmsg'),u=(document.getElementById('vurl').value||'').trim(),t=await tkn();
- if(!del&&!/^https?:\/\//i.test(u)){m.textContent='⚠️ الصق رابطًا صحيحًا يبدأ بـ https://';return}
- m.textContent='جارٍ الحفظ…';
- try{var h={apikey:KEY,Authorization:'Bearer '+t,'Content-Type':'application/json'},r;
-  if(del)r=await fetch(SB+'/rest/v1/bag_videos?item_key=eq.'+encodeURIComponent(k),{method:'DELETE',headers:h});
-  else r=await fetch(SB+'/rest/v1/bag_videos?on_conflict=item_key',{method:'POST',headers:Object.assign({Prefer:'resolution=merge-duplicates,return=minimal'},h),body:JSON.stringify({item_key:k,url:u,title:L.title})});
-  if(!r.ok){var tx=await r.text();m.textContent=/bag_videos/.test(tx)&&/exist|schema|relation/i.test(tx)?'⚠️ جدول الفيديوهات غير مُنشأ بعد في Supabase (نفّذ ملف SQL المرسل لك مرة واحدة).':'⚠️ تعذّر الحفظ: '+tx.slice(0,120);return}
-  if(del)delete CV[k];else CV[k]={item_key:k,url:u,title:L.title};
-  m.textContent=del?'✅ حُذف الفيديو':'✅ تم حفظ الفيديو';var i=(H.lessons[scope()]||[]).indexOf(L),mm=m.textContent;openSBody(i);draw();document.getElementById('vmsg').textContent=mm}catch(e){m.textContent='⚠️ تعذّر الاتصال: '+e.message}}
-function vpanel(L){if(!isT())return '';var c=CV[bagKey(L)];return '<div class="vpan"><b>🎬 إدراج فيديو في محطة الفيديو</b><input id="vurl" dir="ltr" placeholder="الصق رابط الفيديو (YouTube / Vimeo / Drive / mp4)" value="'+(c?c.url.replace(/"/g,'&quot;'):'')+'"><div class="vb"><button onclick="saveVid(0)">حفظ الفيديو</button>'+(c?'<button class="d" onclick="saveVid(1)">حذف</button>':'')+'</div><div id="vmsg"></div></div>'}
+async function tkn(){try{var s=JSON.parse(localStorage.getItem(SK)||'null');if(!s)return null;
+ if(s.expires_at-60<=Date.now()/1e3&&s.refresh_token){var r=await fetch(SB+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:s.refresh_token})});var j=await r.json();
+  if(j&&j.access_token){s={access_token:j.access_token,refresh_token:j.refresh_token||s.refresh_token,expires_at:j.expires_at||Math.floor(Date.now()/1e3)+3600,user:j.user||s.user};try{localStorage.setItem(SK,JSON.stringify(s))}catch(e){}}}
+ return s.access_token}catch(e){return null}}
+var VK='bagvid',LK='bagvid-local-v1',VST={a:null,b:null},VMSG={},DELQ=false,VSQL='create table if not exists public.bag_videos(item_key text primary key, url text not null, title text, updated_at timestamptz default now());\nalter table public.bag_videos enable row level security;\ndrop policy if exists bv_read on public.bag_videos;\ncreate policy bv_read on public.bag_videos for select using (true);\ndrop policy if exists bv_write on public.bag_videos;\ncreate policy bv_write on public.bag_videos for all to authenticated using (exists(select 1 from public.profiles p where p.id=auth.uid() and p.role=\'teacher\')) with check (exists(select 1 from public.profiles p where p.id=auth.uid() and p.role=\'teacher\'));';
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
+function lcGet(){try{return JSON.parse(localStorage.getItem(LK)||'{}')||{}}catch(e){return {}}}
+function lcSet(o){try{localStorage.setItem(LK,JSON.stringify(o))}catch(e){}}
+function hd(t){return {apikey:KEY,Authorization:'Bearer '+(t||KEY),'Content-Type':'application/json'}}
+async function rq(p,o){try{var r=await fetch(SB+'/rest/v1/'+p,o),x='';try{x=await r.text()}catch(e){}return{ok:r.ok,tx:x}}catch(e){return{ok:false,tx:'NET '+e.message}}}
+function js(x){try{return JSON.parse(x)}catch(e){return null}}
+async function loadCV(){var t=await tkn(),h=hd(t);
+ var q=await Promise.all([rq('bag_videos?select=item_key,url,title',{headers:h}),rq('live_rooms?select=id,url&c=eq.'+VK,{headers:h})]);
+ VST.a=q[0].ok;VST.b=q[1].ok;CV={};
+ if(q[1].ok)(js(q[1].tx)||[]).forEach(function(x){if(x&&x.id&&x.url)CV[x.id]={item_key:x.id,url:x.url,src:'b'}});
+ if(q[0].ok)(js(q[0].tx)||[]).forEach(function(x){if(x&&x.item_key&&x.url)CV[x.item_key]={item_key:x.item_key,url:x.url,title:x.title,src:'a'}});
+ if(isT()){var lc=lcGet();Object.keys(lc).forEach(function(k){if(!CV[k]&&lc[k]&&lc[k].url)CV[k]={item_key:k,url:lc[k].url,src:'l'}})}}
+function wr(be,k,u,t,ti){var h=Object.assign({Prefer:'resolution=merge-duplicates,return=minimal'},hd(t));
+ return be==='a'?rq('bag_videos?on_conflict=item_key',{method:'POST',headers:h,body:JSON.stringify({item_key:k,url:u,title:ti})}):rq('live_rooms?on_conflict=c,id',{method:'POST',headers:h,body:JSON.stringify({c:VK,id:k,url:u})})}
+async function rd(be,k,t){var h=hd(t),r=be==='a'?await rq('bag_videos?select=url&item_key=eq.'+encodeURIComponent(k),{headers:h}):await rq('live_rooms?select=url&c=eq.'+VK+'&id=eq.'+encodeURIComponent(k),{headers:h});
+ if(!r.ok)return null;var a=js(r.tx)||[];return a.length?a[0].url:''}
+function rm(be,k,t){var h=hd(t);return be==='a'?rq('bag_videos?item_key=eq.'+encodeURIComponent(k),{method:'DELETE',headers:h}):rq('live_rooms?c=eq.'+VK+'&id=eq.'+encodeURIComponent(k),{method:'DELETE',headers:h})}
+function cleanUrl(u){u=(u||'').trim();var m=u.match(/src=["']([^"']+)["']/i);if(m)u=m[1];if(u.indexOf('//')===0)u='https:'+u;return u}
+function vmsg(t,c,d){var k=bagKey(CUR);VMSG[k]={t:t,c:c,d:d};var e=document.getElementById('vmsgbox');if(e)e.innerHTML=vm(k)}
+function vm(k){var m=VMSG[k];if(!m)return '';return '<div class="vm '+(m.c||'')+'">'+esc(m.t)+'</div>'+(m.d?'<div class="vd">'+esc(m.d)+'</div>':'')}
+function rer(){var sb=document.getElementById('sb'),sh=document.getElementById('sh'),a=sb.scrollTop,b=sh.scrollTop,i=(H.lessons[scope()]||[]).indexOf(CUR);openSBody(i);draw();sb.scrollTop=a;sh.scrollTop=b}
+async function saveVid(){var L=CUR,k=bagKey(L),u=cleanUrl(document.getElementById('vurl').value),t=await tkn();DELQ=false;
+ if(!/^https?:\/\/\S+$/i.test(u)){vmsg('⚠️ الصق رابطًا صحيحًا يبدأ بـ https://','e');return}
+ if(!t){vmsg('⚠️ انتهت جلسة الدخول — سجّل الدخول من جديد ثم أعد المحاولة','e');return}
+ vmsg('جارٍ الحفظ والتحقق…','');var ok=null,err=[],bes=['a','b'];
+ for(var n=0;n<bes.length&&!ok;n++){var w=await wr(bes[n],k,u,t,L.title);
+  if(w.ok){var v=await rd(bes[n],k,t);if(v===u)ok=bes[n];else err.push('لم يثبت الحفظ (صلاحيات الجدول)')}else err.push(w.tx.slice(0,90))}
+ if(ok){await rm(ok==='a'?'b':'a',k,t);var lc=lcGet();delete lc[k];lcSet(lc);CV[k]={item_key:k,url:u,title:L.title,src:ok};VST[ok]=true;
+  VMSG[k]={t:'✅ تم حفظ الفيديو وتحققتُ من وجوده في قاعدة البيانات — يراه كل الطلاب الذين فُتحت لهم الحقيبة',c:'o'};rer();return}
+ var l2=lcGet();l2[k]={url:u};lcSet(l2);CV[k]={item_key:k,url:u,src:'l'};
+ VMSG[k]={t:'⚠️ لم يُحفظ في قاعدة البيانات، فحُفظ على هذا الجهاز فقط ولن يراه الطلاب. انسخ كود الإعداد أدناه ونفّذه مرة واحدة في Supabase ثم أعد الحفظ.',c:'e',d:err.join(' | ')};rer()}
+async function delVid(){var L=CUR,k=bagKey(L),t=await tkn();
+ if(!DELQ){DELQ=true;rer();return}
+ DELQ=false;var c=CV[k],lc=lcGet();delete lc[k];lcSet(lc);
+ var r=await Promise.all([rm('a',k,t),rm('b',k,t)]),va=await rd('a',k,t),vb=await rd('b',k,t);
+ if((va&&va.length)||(vb&&vb.length)){VMSG[k]={t:'⚠️ لم يُحذف من قاعدة البيانات (صلاحية الحذف) — لم يتغيّر شيء على الطلاب',c:'e'};rer();return}
+ if(!r[0].ok&&!r[1].ok&&c&&c.src!=='l'){VMSG[k]={t:'⚠️ تعذّر الوصول لقاعدة البيانات لحذف الفيديو',c:'e'};rer();return}
+ delete CV[k];VMSG[k]={t:'✅ حُذف الفيديو وتحققتُ من ذلك. يمكنك إدراج فيديو آخر بدلًا منه.',c:'o'};rer()}
+function prevVid(){var c=CV[bagKey(CUR)];if(c)openVid(c.url)}
+function cpSQL(){var ta=document.getElementById('vsql'),m=document.getElementById('vcp');ta.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}if(!ok&&navigator.clipboard){navigator.clipboard.writeText(VSQL);ok=true}m.textContent=ok?'✅ تم النسخ':'ظلّل النص يدويًا وانسخه'}
+function vpanel(L){if(!isT())return '';var k=bagKey(L),c=CV[k],ok=VST.a||VST.b,st=ok?'<div class="vs ok">✅ الحفظ في قاعدة البيانات جاهز — يظهر الفيديو لكل الطلاب</div>':'<div class="vs bad">⚠️ قاعدة بيانات الفيديو غير جاهزة — سيُحفظ على هذا الجهاز فقط حتى تُنشأ (الكود أدناه)</div>';
+ var cur=c?'<div class="vc"><span>'+(c.src==='l'?'🟠 على هذا الجهاز فقط':'🟢 محفوظ ويظهر للطلاب')+'</span><a dir="ltr">'+esc(c.url.length>46?c.url.slice(0,46)+'…':c.url)+'</a><button onclick="prevVid()">▶ معاينة</button></div>':'<div class="vc none">'+(L.s&&L.s.video?'يوجد فيديو افتراضي لهذه الحقيبة — إدراج فيديو جديد يحلّ محله وحذفه يعيده':'لا يوجد فيديو مُدرج بعد')+'</div>';
+ var sql=(!ok||(VMSG[k]&&VMSG[k].c==='e'))?'<details class="vq"><summary>كود إعداد قاعدة البيانات (مرة واحدة)</summary><textarea id="vsql" readonly dir="ltr" rows="6">'+esc(VSQL)+'</textarea><button onclick="cpSQL()">نسخ الكود</button> <span id="vcp"></span></details>':'';
+ return '<div class="vpan"><b>🎬 محطة الفيديو — إدراج واستبدال وحذف</b>'+st+cur+'<input id="vurl" dir="ltr" placeholder="الصق رابط الفيديو (YouTube / Vimeo / Drive / mp4)" value="">'
+  +'<div class="vb"><button onclick="saveVid()">'+(c?'استبدال بالفيديو الجديد':'حفظ الفيديو')+'</button>'+(c?'<button class="d" onclick="delVid()">'+(DELQ?'اضغط للتأكيد: حذف':'حذف')+'</button>':'')+'</div><div id="vmsgbox">'+vm(k)+'</div>'+sql+'</div>'}
 function nf(fn){var o=document.getElementById('fr'),n=document.createElement('iframe');n.id='fr';n.title='المحتوى';if(fn)fn(n);o.replaceWith(n)}
 function openV(f){nf(function(n){n.src=f});document.getElementById('vw').classList.add('on');history.pushState({b:'viewer'},'')}
 function hideV(){document.getElementById('vw').classList.remove('on');nf()}
