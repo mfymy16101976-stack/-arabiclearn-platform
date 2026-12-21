@@ -125,6 +125,35 @@ body{margin:0;background:var(--bg);color:var(--ink);font:700 19px/1.95 var(--ar)
 .pop i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:fall 1.6s ease-in forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.6}}
 @media print{.tabs,.sub,.ctl,.nav{display:none}.pane{display:block!important}}
+
+/* ===== وضع حقيبة الدرس الإلكتروني ===== */
+.bag .hero,.bag .tabs,.bag .sub{display:none}
+.bag .wrap{padding-top:8px}.bag .rvtop{top:0}
+.bag .hero2{min-height:230px;display:flex;flex-direction:column;justify-content:flex-end;padding:22px 24px 20px;border-radius:30px;background:linear-gradient(0deg,rgba(5,18,28,.92) 0%,rgba(5,18,28,.55) 45%,rgba(5,18,28,.08) 100%),var(--cover,linear-gradient(135deg,var(--c),#0a1630));background-size:cover;background-position:center;box-shadow:0 24px 40px -26px #000}
+.bag .hero2:before,.bag .hero2:after{display:none}
+.bag .hero2 small{font-size:.95rem;color:#ffe9a8;text-shadow:0 1px 3px #000}
+.bag .hero2 h2{font-size:clamp(1.9rem,4.2vw,2.6rem);line-height:1.5;text-shadow:0 2px 6px rgba(0,0,0,.7)}
+.bag .hero2 p{font-size:1.3rem;text-shadow:0 1px 4px rgba(0,0,0,.8)}
+.bag .sc{border:3px solid color-mix(in srgb,var(--s) 40%,#fff);border-radius:30px;margin:20px 0;box-shadow:0 18px 32px -22px color-mix(in srgb,var(--s) 80%,#000)}
+.bag .sc>h3{padding:12px 18px;font-size:1.3rem;color:#fff;background:linear-gradient(90deg,color-mix(in srgb,var(--s) 62%,#000),color-mix(in srgb,var(--s) 40%,#000));border:0}
+.bag .sc>h3 em{width:44px;height:44px;border-radius:14px;background:#fff;font-size:1.5rem}
+.bag .stg{margin-inline-start:auto;font:800 .82rem var(--ui);background:rgba(255,255,255,.22);padding:2px 14px;border-radius:999px;white-space:nowrap}
+.bag .sc .tip{font-size:.95rem}
+.bag .cz{font-size:1.6rem;line-height:2.5}.bag .cz u{min-width:90px}
+.bag .fls{gap:14px}.bag .fl{width:176px;height:108px}.bag .fl .f{font-size:1.4rem}.bag .fl .k{font-size:1.25rem}
+.bag .xcs{grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+.bag .xc{padding:16px 18px;border-radius:22px;box-shadow:0 8px 0 color-mix(in srgb,var(--s) 35%,#fff)}.bag .xc>b{font-size:1.35rem}.bag .xc .x{font-size:1.32rem;line-height:2.1}.bag .xc .h{font-size:.9rem}
+.bag .step{font-size:1.45rem;min-height:130px;border-radius:22px;padding:18px 20px}
+.bag .dots i{width:14px;height:14px}.bag .dots i.on{width:34px}
+.bag .w{font-size:1.9rem;padding:4px 20px;border-radius:18px}
+.bag .role{font-size:1.3rem;min-height:80px;border-radius:20px}
+.bag .txt{font-size:1.32rem;line-height:2.2}.bag .nt{font-size:1.25rem}
+.bag .rq .qq{font-size:1.5rem;line-height:2.1}.bag .o2{font-size:1.4rem;padding:14px 18px;border-radius:18px;margin-top:10px}
+.bag .o2.r{animation:pop .4s}@keyframes pop{50%{transform:scale(1.04)}}
+.bag .btn{font-size:1.05rem;padding:12px 26px}
+.bag .rail button{font-size:1.02rem;padding:8px 18px 8px 9px}
+.bag .fin button{font-size:1.3rem;padding:18px 44px}
+@media(max-width:680px){.bag .fl{width:calc(50% - 7px)}.bag .hero2{min-height:190px}}
 </style></head><body><div class="wrap">
 <header class="hero"><small>اللغة العربية · الصف الأول الثانوي · المنهاج المصري · الترم الأول</small>
 <h1>المراجعة الشاملة والنماذج الاسترشادية</h1>
@@ -242,4 +271,9 @@ SECS.forEach(mkSection);
 var _ot=openTab;openTab=function(id){if(id=="maps"){var f=document.getElementById("mmf");if(!f.src)f.src="/guidance-exams/egy-sec1-mindmaps.html"}_ot(id)};
 var hid=(location.hash||"").slice(1);openTab(hid&&(hid=="exam"||hid=="maps"||SECS.some(function(s){return s.id==hid}))?hid:SECS[0].id);
 (function(){try{var q=new URLSearchParams(location.search),s=q.get("s"),l=q.get("l"),p=q.get("p");if(s&&SECS.some(function(x){return x.id==s})){openTab(s);var sec=main.querySelector('section[data-id="'+s+'"]');if(sec){if(p){var b=sec.querySelector('.sub button[data-p="'+p+'"]');if(b)b.click()}if(l!=null){var rl=sec.querySelector(".rail");if(rl&&rl.children[+l])rl.children[+l].click()}}}}catch(e){}})();
+
+(function(){try{var q=new URLSearchParams(location.search);if(!(q.get("s")&&q.get("l")!=null))return;document.body.classList.add("bag");var bg=q.get("bag");if(bg)document.documentElement.style.setProperty("--cover","url(/books/img/bg/sec1t1-"+String(bg).replace(/[^a-z0-9]/gi,"")+".jpg)");
+var IC=["🧩","🃏","🎴","🪜","🔍","🎯","⭐"];
+function dec(){[].forEach.call(document.querySelectorAll(".lv>div:not([data-dec])"),function(r){r.dataset.dec=1;var all=r.querySelectorAll(".sc"),n=0;[].forEach.call(all,function(sc){n++;var h=sc.querySelector("h3"),em=h&&h.querySelector("em");if(!h)return;var k=sc.querySelector(".cz")?0:sc.querySelector(".fls")?1:sc.querySelector(".xcs")?2:sc.querySelector(".step")?3:sc.querySelector(".sent")?4:sc.querySelector(".rqs")?5:6;if(em)em.textContent=IC[k];var b=document.createElement("span");b.className="stg";b.textContent="المرحلة "+n+" من "+all.length;h.appendChild(b)})})}
+new MutationObserver(dec).observe(document.getElementById("main"),{childList:true,subtree:true});dec()}catch(e){}})();
 </script></body></html>
