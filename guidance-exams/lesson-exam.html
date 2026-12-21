@@ -1,0 +1,57 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>أسئلة بنمط الامتحان</title>
+<style>
+:root{--bg:#f7f3e8;--ink:#1c2b3a;--tl:#0f766e;--tl2:#e3f1ee;--gd:#b7791f;--gd2:#fbf1da;--ok:#15803d;--no:#b91c1c;--ln:#e2dac3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Naskh Arabic","Amiri","Traditional Arabic",serif;font-weight:700;font-size:22px;line-height:2}
+.top{position:sticky;top:0;z-index:5;background:var(--tl);color:#fff;padding:10px 14px;display:flex;gap:10px;align-items:center}
+.top b{font-size:20px;flex:1}.top span{background:#fff3;border-radius:20px;padding:2px 12px;font-size:17px}
+.wrap{max-width:860px;margin:0 auto;padding:12px}
+.card{background:#fff;border:2px solid var(--ln);border-radius:18px;padding:14px 16px;margin:0 0 14px}
+.n{display:inline-block;background:var(--tl);color:#fff;border-radius:50%;width:38px;height:38px;line-height:38px;text-align:center;font-size:20px;margin-left:8px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 8px}
+.ib{border:2px solid var(--gd);background:var(--gd2);color:#7a4b06;border-radius:12px;padding:2px 12px;font:inherit;font-size:18px;cursor:pointer}
+.ib.on{background:var(--gd);color:#fff}
+.ps{display:none;background:var(--gd2);border-right:6px solid var(--gd);border-radius:12px;padding:10px 14px;margin:8px 0;font-size:21px;max-height:55vh;overflow:auto}
+.ps.on{display:block}.ps hr{border:0;border-top:2px dashed var(--gd);margin:10px 0}
+.q{font-size:23px}.q p{margin:0}
+.o{display:block;width:100%;text-align:right;font:inherit;font-size:21px;background:#fff;border:2px solid var(--ln);border-radius:12px;padding:6px 12px;margin:6px 0;cursor:pointer;color:var(--ink)}
+.o.ok{background:#dcfce7;border-color:var(--ok)}.o.no{background:#fee2e2;border-color:var(--no)}
+.fb{display:none;background:var(--tl2);border-right:6px solid var(--tl);border-radius:12px;padding:8px 14px;margin-top:8px;font-size:20px}.fb.on{display:block}
+.empty{text-align:center;padding:50px 10px;font-size:22px}
+</style></head><body>
+<div class="top"><b id="tt">أسئلة بنمط الامتحان</b><span id="ct"></span></div>
+<div class="wrap" id="w"><div class="empty">جارٍ التحميل…</div></div>
+<script>
+(function(){
+var u=new URLSearchParams(location.search),s=u.get('s'),l=u.get('l'),w=document.getElementById('w');
+function esc(x){return x}
+fetch('/guidance-exams/lesson-exams/'+encodeURIComponent(s)+'.json').then(function(r){return r.json()}).then(function(d){
+  var qs=(d.L||{})[l]||[];
+  if(!qs.length){w.innerHTML='<div class="empty">لا توجد بعدُ أسئلة على مهارة هذا الدرس في النماذج الاسترشادية.</div>';return}
+  document.getElementById('ct').textContent=qs.length+' سؤالًا';
+  w.innerHTML='';
+  qs.forEach(function(q,i){
+    var c=document.createElement('div');c.className='card';
+    var h='<div class="q"><span class="n">'+(i+1)+'</span>'+q.q+'</div><div class="bar">';
+    if(q.pi!=null)h+='<button class="ib" data-k="p">📄 النص</button>';
+    if(q.tip)h+='<button class="ib" data-k="t">💡 تذكير</button>';
+    if(q.t==='frq')h+='<button class="ib" data-k="a">🔑 الإجابة النموذجية</button>';
+    h+='</div>';
+    if(q.pi!=null)h+='<div class="ps" data-b="p">'+d.P[q.pi]+'</div>';
+    if(q.tip)h+='<div class="fb" data-b="t">'+q.tip+'</div>';
+    if(q.t==='mcq'){q.o.forEach(function(o,j){h+='<button class="o" data-j="'+j+'">'+o+'</button>'});h+='<div class="fb" data-b="a">'+(q.key||'')+'</div>'}
+    else h+='<div class="fb" data-b="a">'+(q.key||'')+'</div>';
+    c.innerHTML=h;
+    c.addEventListener('click',function(e){
+      var b=e.target.closest('button');if(!b)return;
+      if(b.dataset.k){var t=c.querySelector('[data-b="'+b.dataset.k+'"]');t.classList.toggle('on');b.classList.toggle('on');return}
+      if(b.dataset.j!=null){
+        var os=c.querySelectorAll('.o');if(c.dataset.done)return;c.dataset.done=1;
+        os.forEach(function(x,j){if(j===q.a)x.classList.add('ok')});
+        if(+b.dataset.j!==q.a)b.classList.add('no');
+        c.querySelector('[data-b="a"]').classList.add('on')}
+    });
+    w.appendChild(c)});
+}).catch(function(){w.innerHTML='<div class="empty">تعذّر تحميل الأسئلة.</div>'});
+})();
+</script></body></html>
