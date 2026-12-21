@@ -173,6 +173,10 @@ function openSBody(i){var L=(H.lessons[scope()]||[])[i];if(!L)return;CUR=L;var o
  document.getElementById('sh').innerHTML=h+'</div>'+vpanel(L)}
 function shut(){document.getElementById('sb').classList.remove('on');document.body.style.overflow=''}
 function closeS(){if(document.getElementById('sb').classList.contains('on'))history.back()}
+function fitV(){var v=document.getElementById('vw');if(!v)return;var t=0,b=0;try{var fe=window.frameElement;if(fe){var P=window.parent,r=fe.getBoundingClientRect(),h=P.document.querySelector('header'),hb=0;if(h){var cs=P.getComputedStyle(h);if(cs.position==='sticky'||cs.position==='fixed')hb=h.getBoundingClientRect().bottom}
+ t=Math.max(0,hb-r.top);b=Math.max(0,r.bottom-P.innerHeight)+8}}catch(e){}
+ v.style.top=t+'px';v.style.bottom=b+'px';v.style.height='auto'}
+try{window.addEventListener('resize',fitV);window.parent.addEventListener('scroll',fitV,{passive:true});window.parent.addEventListener('resize',fitV)}catch(e){}
 function VT(k){var S=H.sections.filter(function(x){return x[0]===k})[0]||[k,'المحتوى','📄'];document.getElementById('vtt').textContent=k==='video'?'فيديو تعليمي':S[1];document.getElementById('vti').textContent=k==='video'?'▶':S[2];document.getElementById('vts').textContent=CUR.title;document.getElementById('vti').style.setProperty('--vc',COL[k]||'#e8590c')}
 function openSec(k){VT(k);var f=sec(CUR,k);if(Array.isArray(f)&&f.length===1&&k==='video')openVid(new URL(f[0][1],location.href).href);else if(Array.isArray(f))openList(f,CUR.title);else if(k==='video'&&CV[bagKey(CUR)])openVid(f);else openV(f)}
 function vEmbed(u){u=(u||'').trim();var m;
@@ -181,7 +185,7 @@ function vEmbed(u){u=(u||'').trim();var m;
  if(m=u.match(/drive\.google\.com\/file\/d\/([\w-]+)/))return{t:'f',u:'https://drive.google.com/file/d/'+m[1]+'/preview'};
  if(/\.(mp4|webm|ogg|mov)(\?|#|$)/i.test(u))return{t:'v',u:u};
  return{t:'f',u:u}}
-function openVid(u){var e=vEmbed(u);if(e.t==='v'){var d='<!DOCTYPE html><html><body style="margin:0;height:100vh;display:flex;align-items:center;justify-content:center;background:transparent"><video src="'+e.u.replace(/"/g,'&quot;')+'" controls playsinline autoplay style="max-width:96vw;max-height:92vh;border-radius:20px;border:5px solid #f0b429;background:#000;box-shadow:0 14px 40px rgba(0,0,0,.55)"></video></body></html>';nf(function(n){n.srcdoc=d});document.getElementById('vw').classList.add('on');history.pushState({b:'viewer'},'')}else{nf(function(n){n.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';n.allowFullscreen=true});openV(e.u)}}
+function openVid(u){fitV();var e=vEmbed(u);if(e.t==='v'){var d='<!DOCTYPE html><html><body style="margin:0;height:100vh;display:flex;align-items:center;justify-content:center;background:transparent"><video src=\"'+e.u.replace(/\"/g,'&quot;')+'\" controls playsinline autoplay style=\"display:block;max-width:calc(100vw - 44px);max-height:calc(100vh - 44px);width:auto;height:auto;border-radius:18px;background:#000;outline:5px solid #f0b429;outline-offset:0;box-shadow:0 0 0 12px rgba(255,255,255,.14),0 18px 44px rgba(0,0,0,.6)\"></video></body></html>';nf(function(n){n.srcdoc=d});document.getElementById('vw').classList.add('on');history.pushState({b:'viewer'},'')}else{nf(function(n){n.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';n.allowFullscreen=true});openV(e.u)}}
 function isT(){try{var pf=JSON.parse(localStorage.getItem('atqan-sb-profile-v1')||'null');return !!(pf&&pf.role==='teacher')}catch(e){return false}}
 async function tkn(){try{var s=JSON.parse(localStorage.getItem(SK)||'null');if(!s)return null;
  if(s.expires_at-60<=Date.now()/1e3&&s.refresh_token){var r=await fetch(SB+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:s.refresh_token})});var j=await r.json();
@@ -244,13 +248,13 @@ function vpanel(L){if(!isT())return '';var k=bagKey(L),c=CV[k],ok=VST.a||VST.b,s
  return '<div class="vpan"><b>🎬 محطة الفيديو — إدراج واستبدال وحذف</b>'+st+cur+'<label class="vup">📤 رفع فيديو من جهازك<input id="vfile" type="file" accept="video/*" onchange="upVid(this)" style="display:none"></label><div class="vor">أو الصق رابطًا:</div><input id="vurl" dir="ltr" placeholder="الصق رابط الفيديو (YouTube / Vimeo / Drive / mp4)" value="">'
   +'<div class="vb"><button onclick="saveVid()">'+(c?'استبدال بالفيديو الجديد':'حفظ الفيديو')+'</button>'+(c?'<button class="d" onclick="delVid()">'+(DELQ?'اضغط للتأكيد: حذف':'حذف')+'</button>':'')+'</div><div id="vmsgbox">'+vm(k)+'</div>'+sql+'</div>'}
 function nf(fn){var o=document.getElementById('fr'),n=document.createElement('iframe');n.id='fr';n.title='المحتوى';if(fn)fn(n);o.replaceWith(n)}
-function openV(f){nf(function(n){n.src=f});document.getElementById('vw').classList.add('on');history.pushState({b:'viewer'},'')}
+function openV(f){fitV();nf(function(n){n.src=f});document.getElementById('vw').classList.add('on');history.pushState({b:'viewer'},'')}
 function hideV(){document.getElementById('vw').classList.remove('on');nf()}
 function closeV(){if(document.getElementById('vw').classList.contains('on'))history.back()}
 window.addEventListener('popstate',function(){var v=document.getElementById('vw'),sb=document.getElementById('sb');var st=history.state&&history.state.b;
  if(v.classList.contains('on')&&st!=='viewer'){hideV();return}
  if(sb.classList.contains('on')&&st!=='sheet'&&st!=='viewer')shut()});
-function openList(arr,t){var D2='<!DOCTYPE html><html dir="rtl"><head><meta charset="utf-8"><link rel="stylesheet" href="bank-font.css"><style>body{margin:0;background:transparent;font-family:serif;padding:18px}a{display:block;background:#fff;border:2px solid #f0b429;border-radius:16px;padding:16px;margin-bottom:12px;font-size:1.35rem;font-weight:700;color:#0b2540;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.3)}h2{color:#ffd86b}</style></head><body><h2>'+t+'</h2>'+arr.map(function(m){return '<a href="'+m[1]+'">'+m[0]+'</a>'}).join('')+'</body></html>';nf(function(n){n.srcdoc=D2});document.getElementById('vw').classList.add('on');history.pushState({b:'viewer'},'')}
+function openList(arr,t){fitV();var D2='<!DOCTYPE html><html dir="rtl"><head><meta charset="utf-8"><link rel="stylesheet" href="bank-font.css"><style>body{margin:0;background:transparent;font-family:serif;padding:18px}a{display:block;background:#fff;border:2px solid #f0b429;border-radius:16px;padding:16px;margin-bottom:12px;font-size:1.35rem;font-weight:700;color:#0b2540;text-decoration:none;box-shadow:0 4px 12px rgba(0,0,0,.3)}h2{color:#ffd86b}</style></head><body><h2>'+t+'</h2>'+arr.map(function(m){return '<a href="'+m[1]+'">'+m[0]+'</a>'}).join('')+'</body></html>';nf(function(n){n.srcdoc=D2});document.getElementById('vw').classList.add('on');history.pushState({b:'viewer'},'')}
 Promise.all([loadGrants(),loadCV()]).then(draw);
 window.addEventListener('focus',function(){var o=ST.c;syncC();if(ST.c!==o){save();draw()}});window.addEventListener('storage',function(){var o=ST.c;syncC();if(ST.c!==o){save();draw()}});
 </script></body></html>
