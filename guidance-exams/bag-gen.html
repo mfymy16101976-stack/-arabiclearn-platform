@@ -1,0 +1,48 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حقيبة درس</title>
+<style>
+:root{--bg:#f7f3e8;--ink:#1c2b3a;--tl:#0f766e;--tl2:#e3f1ee;--gd:#b7791f;--gd2:#fbf1da;--ok:#15803d;--no:#b91c1c;--ln:#e2dac3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Naskh Arabic","Amiri","Traditional Arabic",serif;font-weight:700;font-size:23px;line-height:2.05}
+.top{position:sticky;top:0;z-index:5;background:var(--tl);color:#fff;padding:10px 14px;display:flex;gap:10px;align-items:center}
+.top b{font-size:21px;flex:1}.top span{background:#fff3;border-radius:20px;padding:2px 12px;font-size:17px}
+.wrap{max-width:880px;margin:0 auto;padding:12px}
+.card{background:#fff;border:2px solid var(--ln);border-radius:18px;padding:12px 16px;margin:0 0 12px}
+.rule{display:flex;gap:10px;align-items:flex-start}.rule i{flex:none;background:var(--tl);color:#fff;border-radius:50%;width:36px;height:36px;line-height:36px;text-align:center;font-style:normal;font-size:19px;margin-top:6px}
+h2{margin:14px 0 8px;font-size:24px;color:var(--tl)}
+.ex{background:var(--gd2);border-right:6px solid var(--gd);border-radius:12px;padding:8px 14px;margin:0 0 10px}.ex b{display:block;font-size:25px}.ex span{font-size:21px;color:#5b4a1d}
+.tree{background:#fff;border:2px solid var(--ln);border-radius:18px;padding:14px}
+.ctr{background:var(--tl);color:#fff;text-align:center;border-radius:16px;padding:8px;font-size:26px;margin-bottom:12px}
+.br{border-right:6px solid var(--gd);background:var(--gd2);border-radius:12px;padding:6px 14px;margin:0 0 10px}.br b{color:#7a4b06;font-size:23px}
+.lf{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}.lf span{background:#fff;border:2px solid var(--ln);border-radius:20px;padding:0 12px;font-size:20px}
+.n{display:inline-block;background:var(--tl);color:#fff;border-radius:50%;width:38px;height:38px;line-height:38px;text-align:center;font-size:20px;margin-left:8px}
+.o{display:block;width:100%;text-align:right;font:inherit;font-size:22px;background:#fff;border:2px solid var(--ln);border-radius:12px;padding:6px 12px;margin:6px 0;cursor:pointer;color:var(--ink)}
+.o.ok{background:#dcfce7;border-color:var(--ok)}.o.no{background:#fee2e2;border-color:var(--no)}
+.fb{display:none;background:var(--tl2);border-right:6px solid var(--tl);border-radius:12px;padding:8px 14px;margin-top:8px;font-size:21px}.fb.on{display:block}
+.empty{text-align:center;padding:50px 10px}
+</style></head><body>
+<div class="top"><b id="tt">حقيبة درس</b><span id="ct"></span></div>
+<div class="wrap" id="w"><div class="empty">جارٍ التحميل…</div></div>
+<script>
+(function(){
+var u=new URLSearchParams(location.search),l=u.get('l'),sec=u.get('sec')||'lesson',w=document.getElementById('w');
+var AR=function(n){return String(n).replace(/\d/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[c]})};
+fetch('/guidance-exams/gen-bac/data.json').then(function(r){return r.json()}).then(function(D){
+ var d=D[l];if(!d){w.innerHTML='<div class="empty">الدرس غير موجود</div>';return}
+ document.getElementById('tt').textContent=d.title;var h='';
+ if(sec==='lesson'){
+  h+='<h2>📘 القاعدة</h2>';d.rules.forEach(function(r,i){h+='<div class="card rule"><i>'+AR(i+1)+'</i><div>'+r+'</div></div>'});
+  h+='<h2>✏️ أمثلة وإعراب</h2>';d.ex.forEach(function(e){h+='<div class="ex"><b>'+e[0]+'</b><span>'+e[1]+'</span></div>'});
+ }else if(sec==='map'){
+  var m=d.map;h+='<div class="tree"><div class="ctr">'+m[0]+'</div>';
+  m[1].forEach(function(b){h+='<div class="br"><b>'+b[0]+'</b><div class="lf">'+b[1].map(function(x){return '<span>'+x+'</span>'}).join('')+'</div></div>'});
+  h+='</div>';
+ }else{
+  document.getElementById('ct').textContent=AR(d.hw.length)+' أسئلة';
+  d.hw.forEach(function(q,i){h+='<div class="card" data-a="'+q.a+'"><div><span class="n">'+AR(i+1)+'</span>'+q.q+'</div>'+q.o.map(function(o,j){return '<button class="o" data-j="'+j+'">'+o+'</button>'}).join('')+'<div class="fb">'+q.key+'</div></div>'});
+ }
+ w.innerHTML=h;
+ w.addEventListener('click',function(e){var b=e.target.closest('.o');if(!b)return;var c=b.closest('.card');if(c.dataset.done)return;c.dataset.done=1;
+  var a=+c.dataset.a;[].forEach.call(c.querySelectorAll('.o'),function(o,j){if(j===a)o.classList.add('ok');else if(o===b)o.classList.add('no')});c.querySelector('.fb').classList.add('on')});
+});
+})();
+</script></body></html>
