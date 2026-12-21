@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>حقيبة درس</title>
+<style>html,body{margin:0;height:100%;background:#0b2540}iframe{border:0;width:100%;height:100%;background:#fff;display:block}#m{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;color:#f6d77a;font:700 1.4rem serif;background:#0b2540}</style></head><body>
+<div id="m">جارٍ فتح الدرس…</div><iframe id="f" title="الدرس"></iframe>
+<script>
+(function(){
+var q=new URLSearchParams(location.search),P=q.get('l'),SEC=q.get('sec')||'lesson';
+if(!/^[a-z0-9-]+$/i.test(P||'')||['lesson','map','hw'].indexOf(SEC)<0){document.getElementById('m').textContent='رابط غير صالح';return}
+var HWR=/اختبر نفسك|حصاد قراءتي/,MPR=/^\s*(الخلاصة في خريطة|الخريطة الذهنية)/;
+function kind(t){t=(t||'').replace(/^[^\u0600-\u06FF]+/,'');return HWR.test(t)?'hw':MPR.test(t)?'map':'lesson'}
+var f=document.getElementById('f');
+f.onload=function(){var w=f.contentWindow,d=f.contentDocument,ok=function(){document.getElementById('m').style.display='none'};
+ var st=d.createElement('style');d.head.appendChild(st);
+ setTimeout(function(){
+  var tabs=d.getElementById('tabs');
+  if(tabs&&tabs.querySelector('[data-v]')){ /* قصص: تبويبات */
+   var map={harvest:'hw',quiz:'hw',map:'map'},first=null,css='';
+   [].slice.call(tabs.querySelectorAll('[data-v]')).forEach(function(b){var k=map[b.dataset.v]||'lesson';if(k!==SEC){b.remove();css+='#v-'+b.dataset.v+'{display:none!important}'}else if(!first)first=b});
+   st.textContent=css;if(first)first.click();return ok()}
+  var SL=null;try{SL=w.eval('typeof SL!=="undefined"?SL:null')}catch(e){}
+  if(SL&&SL.length){ /* شرائح */
+   var TT=w.eval('TT'),keep=[];TT.forEach(function(t,i){if(i===0?SEC==='lesson':kind(t)===SEC)keep.push(i)});
+   var els=[].slice.call(SL);
+   if(!keep.length){document.getElementById('m').textContent='لا يوجد في هذا الدرس';return}
+   els.forEach(function(e,i){if(keep.indexOf(i)<0)e.style.display='none'});
+   var bef=keep[0]>0&&SEC!=='lesson';
+   w.eval('(function(){var K='+JSON.stringify(keep)+';var n=SL.filter(function(s,i){return K.indexOf(i)>=0});var t=TT.filter(function(s,i){return K.indexOf(i)>=0});SL.length=0;n.forEach(function(x){SL.push(x)});TT.length=0;t.forEach(function(x){TT.push(x)})})()');
+   d.querySelectorAll('.slide.on').forEach(function(x){x.classList.remove('on')});
+   var dl=d.getElementById('dl');if(dl)dl.innerHTML=TT_html(w,d);
+   var dots=d.getElementById('dots');if(dots)dots.innerHTML=SL.length>1?[].slice.call(SL).map(function(x,i){return '<i data-i="'+i+'"></i>'}).join(''):'';
+   if(SL.length<2){['prev','next','menuBtn'].forEach(function(i){var e=d.getElementById(i);if(e)e.style.display='none'})}
+   try{w.eval('show(0,true)')}catch(e){try{w.eval('show(0)')}catch(e2){}}
+   return ok()}
+  /* صفحات تمرير بفهرس */
+  var secs=[].slice.call(d.querySelectorAll('section.s,section.sec'));
+  if(secs.length){var css2='',links=[].slice.call(d.querySelectorAll('#toc a'));
+   secs.forEach(function(s,i){var h=s.querySelector('h1,h2,h3');var k=kind(h?h.textContent:'');if(i===0&&SEC==='lesson'){k='lesson'}
+    if(k!==SEC){s.style.display='none';if(links[i])links[i].style.display='none'}});
+   d.querySelectorAll('.cover,.hero').forEach(function(x){if(SEC!=='lesson')x.style.display='none'});
+   return ok()}
+  ok()},700)};
+function TT_html(w,d){var ar=function(n){return String(n).replace(/\d/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[c]})};var TT=w.eval('TT');return TT.map(function(t,i){return '<a data-i="'+i+'"><b>'+ar(i+1)+'</b>'+t+'</a>'}).join('')}
+f.src='/bac-lessons/'+P+'.html';
+})();
+</script></body></html>

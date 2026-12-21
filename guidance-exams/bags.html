@@ -1,0 +1,108 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>الحقائب التعليمية</title>
+<link rel="stylesheet" href="bank-font.css?v=1"><script src="hub-manifest.js"></script>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#081c33;font-family:"Noto Naskh Arabic","Amiri","Cairo",serif;color:#fff}
+.top{position:sticky;top:0;z-index:4;background:linear-gradient(180deg,#081c33 82%,rgba(8,28,51,0));padding:14px 14px 10px}
+h1{margin:0;font-size:1.75rem;color:#f6d77a;font-weight:700;display:flex;align-items:center;gap:10px}
+.sub{color:#b8d4cf;font-size:1.02rem;margin:2px 0 10px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:2px solid #29506f;background:#0e2d4b;color:#d7e8ee;border-radius:22px;padding:7px 15px;font:inherit;font-size:1.05rem;font-weight:700;cursor:pointer}
+.chip.on{background:#f6d77a;border-color:#f6d77a;color:#0b2540}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:#b8d4cf;font-size:1rem}
+.sw{display:inline-flex;align-items:center;gap:6px;cursor:pointer;user-select:none}.sw i{width:38px;height:22px;border-radius:12px;background:#29506f;position:relative;transition:.2s}.sw i:after{content:"";position:absolute;top:3px;right:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s}.sw.on i{background:#1fae86}.sw.on i:after{right:19px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;padding:6px 14px 40px}
+@media(min-width:620px){.grid{grid-template-columns:repeat(3,1fr)}}@media(min-width:960px){.grid{grid-template-columns:repeat(4,1fr)}}
+.bag{position:relative;aspect-ratio:3/4;border:0;border-radius:20px;overflow:hidden;cursor:pointer;padding:0;text-align:right;color:#fff;font:inherit;box-shadow:0 8px 18px rgba(0,0,0,.35);transition:transform .15s;background:#123}
+.bag:active{transform:scale(.97)}
+.art{position:absolute;inset:0}
+.art:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 15%,rgba(255,255,255,.28),transparent 45%),radial-gradient(circle at 10% 100%,rgba(0,0,0,.35),transparent 55%)}
+.art .pat{position:absolute;inset:0;opacity:.16}
+.art .em{position:absolute;top:13%;left:50%;transform:translateX(-50%);font-size:5.2rem;line-height:1;opacity:.9;filter:drop-shadow(0 6px 14px rgba(0,0,0,.45));text-align:center;width:100%}.art .ring{position:absolute;top:calc(13% - 14px);left:50%;transform:translateX(-50%);width:112px;height:112px;border-radius:50%;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.35)}
+.shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 25%,rgba(4,16,30,.88) 100%)}
+.tag{position:absolute;top:10px;right:10px;background:rgba(246,215,122,.95);color:#0b2540;font-size:.82rem;font-weight:700;border-radius:12px;padding:3px 10px}
+.num{position:absolute;top:8px;left:10px;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.2);border:2px solid rgba(255,255,255,.6);display:flex;align-items:center;justify-content:center;font-size:1rem;font-weight:700}
+.info{position:absolute;right:0;left:0;bottom:0;padding:12px}
+.ttl{font-size:1.28rem;font-weight:700;line-height:1.5;text-shadow:0 2px 6px rgba(0,0,0,.6);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.dots{display:flex;gap:5px;margin-top:8px}.dots span{width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:.8rem;opacity:.45}.dots span.y{background:#fff;opacity:1;box-shadow:0 0 0 2px rgba(246,215,122,.9)}
+.lock{position:absolute;inset:0;background:rgba(5,15,28,.62);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:1.05rem;text-align:center;padding:10px}.lock b{font-size:2rem}
+.bag.soon{filter:grayscale(.55) brightness(.8)}.bag.soon .tag{background:#cfd8dc}
+.empty{grid-column:1/-1;text-align:center;color:#b8d4cf;font-size:1.2rem;padding:40px 14px}.empty button{margin-top:12px}
+.sheetbg{position:fixed;inset:0;background:rgba(2,10,20,.72);z-index:8;display:none;align-items:flex-end;justify-content:center}.sheetbg.on{display:flex}
+.sheet{width:100%;max-width:640px;max-height:92vh;overflow:auto;background:#0b2540;border-radius:26px 26px 0 0;border-top:4px solid #c9a227;animation:up .22s ease-out}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.hero{position:relative;height:190px;overflow:hidden}.hero .art .em{font-size:6.4rem;top:8%}.hero .art .ring{width:136px;height:136px;top:calc(8% - 12px)}
+.hero .info{padding:16px}.hero .ttl{font-size:1.65rem;-webkit-line-clamp:3}
+.x{position:absolute;top:12px;left:12px;z-index:3;width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.5);color:#fff;font-size:1.3rem;cursor:pointer}
+.sub2{padding:12px 16px 4px;color:#f6d77a;font-size:1.1rem;font-weight:700}
+.secs{padding:4px 14px 22px;display:grid;gap:10px}
+.sec{display:flex;align-items:center;gap:12px;background:#fff;color:#0b2540;border:0;border-radius:16px;padding:12px 14px;font:inherit;text-align:right;cursor:pointer;width:100%;border-inline-start:7px solid var(--c)}
+.sec .ic{width:50px;height:50px;border-radius:14px;background:var(--c);display:flex;align-items:center;justify-content:center;font-size:1.7rem;flex:none}
+.sec b{display:block;font-size:1.3rem}.sec small{display:block;font-size:.95rem;color:#51606b;font-weight:400}
+.sec .st{margin-inline-start:auto;font-size:.9rem;font-weight:700;border-radius:12px;padding:3px 11px;background:#d9f3e8;color:#0d6b4e;white-space:nowrap}
+.sec[disabled]{opacity:.55;cursor:default}.sec[disabled] .st{background:#eceff1;color:#607d8b}
+.viewer{display:none;position:fixed;inset:0;background:#0b2540;z-index:12;flex-direction:column}.viewer.on{display:flex}
+.viewer .bar{padding:8px 12px;background:#0d3a4f;border-bottom:2px solid #c9a227}.viewer .bar button{background:#c9a227;color:#0b2540;border:0;border-radius:20px;padding:8px 18px;font:inherit;font-weight:700;cursor:pointer}
+.viewer iframe{flex:1;border:0;background:#fff;width:100%}
+</style></head><body>
+<div class="top"><h1>🎒 الحقائب التعليمية</h1><div class="sub">لكل درس حقيبة مستقلة: الدرس، والفيديو، والخريطة، والواجبات، وأسئلة الامتحان</div>
+<div class="chips" id="c1"></div><div class="chips" id="c2"></div><div class="chips" id="c3"></div>
+<div class="row"><span class="sw on" id="sw" onclick="tgl()"><i></i> الحقائب الجاهزة فقط</span><span id="cnt"></span></div></div>
+<div class="grid" id="g"></div>
+<div class="sheetbg" id="sb" onclick="if(event.target===this)closeS()"><div class="sheet" id="sh"></div></div>
+<div class="viewer" id="vw"><div class="bar"><button onclick="closeV()">→ رجوع إلى الحقيبة</button></div><iframe id="fr" title="المحتوى"></iframe></div>
+<script>
+var H=window.HUB,SB='https://rscrkltibqfjwpwmmfup.supabase.co',KEY='sb_publishable_Daxk49FDSzamuqRgcDDAmA_k98-WBRY',SK='atqan-sb-session-v1',OPEN=null,ST={c:'egyptian',g:'bac',t:'t1',only:true},CUR=null;
+try{var sv=JSON.parse(localStorage.getItem('bags-scope')||'null');if(sv&&H.lessons[sv.c+'/'+sv.g+'/'+sv.t])ST=sv}catch(e){}
+var TH=[
+ [/قرآن|الوصية في|سورة|وصيّة|وصية/,'#0b5d4b','#23a07a','📖','القرآن والوصايا'],
+ [/شعر|قصيدة|استعارة|الاستعارة|بلاغة|التشبيه|البديع|الناس والزمان|أغنية/,'#3b2f86','#6e5bd0','🪶','الأدب والبلاغة'],
+ [/قصة|حكاية|حكايات|رحلة|رحلات|سيرة|أسطورة|عباءة|الحكاية|عوشة|وداعًا/,'#8a4b0f','#d9962b','📜','القصة والسيرة'],
+ [/استماع|الاستماع/,'#0e4f8c','#2d9be0','🎧','الاستماع'],
+ [/محادثة|تحدث|التحدث/,'#0a6670','#27b5b0','🎤','المحادثة'],
+ [/كتابة|تعبير|مقال|الإنشائي|رسالة/,'#2b5a1a','#6bb04a','✍️','الكتابة'],
+ [/نحو|إعراب|الأسماء|الممنوع|الهمزة|النداء|البدل|التوكيد|العدد|الأفعال|كاد|الصرف|النعت|العطف|القواعد|المضارع|اسم الفاعل|اسم المفعول/,'#0d2f5e','#2f6fbf','أ','النحو والصرف'],
+ [/معلوم|نص معلوماتي|النصوص حولنا|قراءة/,'#274a5c','#4f95ad','📰','النصوص المعلوماتية'],
+ [/تقييم|تقويم|مراجعة|خصائص|مهارات/,'#6b5200','#c9a227','🏅','التقويم والمهارات']];
+var IC=[[/الأسماء الخمسة/,'٥'],[/الممنوع من الصرف/,'🚫'],[/الهمزة/,'ء'],[/الأسلوب الإنشائي/,'🗣️'],[/البلاغة/,'🎨'],[/خصائص النصوص/,'🧩'],[/النحو والصرف|تأسيس النحو/,'🧱'],[/عبقرية عمر/,'🕌'],[/العبرات/,'💧'],[/الأرض/,'🌾'],[/عودة الروح/,'🕊️'],[/الغريب/,'🧳'],[/كفاح طيبة/,'🏛️'],[/تحت الصفر/,'❄️'],[/صح النوم/,'⏰'],[/شمس وليل/,'🌗'],[/وا إسلاماه/,'⚔️'],[/الشعر النبطي|نبطي/,'🏜️'],[/البحر|السفن|اللؤلؤ/,'⛵'],[/النهر|النيل/,'🌊'],[/الذهب/,'🪙'],[/الصداقة|صديق/,'🤝'],[/الحرفة|حرفتك/,'🛠️'],[/الزراعة/,'🌱'],[/الشباب/,'🌟'],[/القراءة|جليس/,'📚'],[/السكري|التمريض/,'🩺'],[/الوقت|عادة/,'⏳'],[/الوالدين|برّ/,'🤲'],[/الطبيعة/,'🌿'],[/البلاستيك/,'♻️'],[/قطار/,'🚆'],[/الفكاهة/,'😄'],[/الحيوان/,'🐾'],[/الهند/,'🕌'],[/العنقاء|الأساطير|أسطورة/,'🔥'],[/السندباد/,'🧭']];
+function theme(t){var r=null;for(var i=0;i<TH.length;i++)if(TH[i][0].test(t)){r=TH[i].slice();break}if(!r)r=[0,'#243a73','#4a63b8','📘','درس'];for(var k=0;k<IC.length;k++)if(IC[k][0].test(t)){r[3]=IC[k][1];break}return r}
+var IMGS={listen:1,listen2:1,listen3:1,best:1,friend:1,hirfa:1,jalis:1,rusafi:1,taj:1,youth:1,zera:1},BGS={'al-teen':1,'araka-asiyya-addam':1,'g9-mutanabbi':1,'g9-nazik':1,'g9-wasiyya-quran':1,'hadith-arbaat-nafar':1};
+function img(l){if(ST.g==='prep3'&&IMGS[l.id])return '/books/img/'+l.id+'-cover.jpg';if(BGS[l.id])return '/books/img/bg/'+l.id+'.jpg';return ''}
+var PAT="url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M30 4l6 14 14-6-6 14 14 6-14 6 6 14-14-6-6 14-6-14-14 6 6-14-14-6 14-6-6-14 14 6z' fill='none' stroke='%23fff' stroke-width='1.2'/%3E%3C/svg%3E\")";
+function art(l,big){var t=theme(l.title),im=img(l),bgi=(im?'url('+im+') center/cover,':'')+'linear-gradient(135deg,'+t[1]+','+t[2]+')';
+ return '<div class="art" style="background:'+bgi+'"><div class="pat" style="background:'+PAT+'"></div>'+(im?'':'<div class="ring"></div><div class="em">'+t[3]+'</div>')+'</div>'}
+function scope(){return ST.c+'/'+ST.g+'/'+ST.t}
+function bagKey(l){var s=scope();return 'bag:'+(s=='egyptian/sec1/t1'?'sec1t1':s.replace(/\//g,'-'))+':'+l.id}
+function isOpen(l){return OPEN===true||!!(OPEN&&OPEN[bagKey(l)])}
+function ready(l){return H.sections.some(function(s){var f=l.s[s[0]];return f&&f.length})}
+async function loadGrants(){try{var pf=JSON.parse(localStorage.getItem('atqan-sb-profile-v1')||'null');if(pf&&pf.role==='teacher'){OPEN=true;return}var s=JSON.parse(localStorage.getItem(SK)||'null');if(!s){OPEN={};return}var t=s.access_token;if(s.expires_at-60<=Date.now()/1e3){var r=await fetch(SB+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:s.refresh_token})});var j=await r.json();t=j.access_token;if(t)localStorage.setItem(SK,JSON.stringify({access_token:t,refresh_token:j.refresh_token,expires_at:j.expires_at||Math.floor(Date.now()/1e3)+3600,user:j.user||s.user}))}var q=await fetch(SB+'/rest/v1/grants?select=item_key,expires_at&user_id=eq.'+s.user.id,{headers:{apikey:KEY,Authorization:'Bearer '+t}});var g=await q.json();OPEN={};(g||[]).forEach(function(x){if(!x.expires_at||new Date(x.expires_at)>new Date()){OPEN[x.item_key]=1;if(x.item_key==='*')OPEN=true}});if(OPEN===true)return}catch(e){OPEN={}}}
+function chips(){
+ document.getElementById('c1').innerHTML=H.curricula.map(function(c){return '<button class="chip'+(c.id==ST.c?' on':'')+'" onclick="setC(\''+c.id+'\')">'+c.icon+' '+c.name+'</button>'}).join('');
+ document.getElementById('c2').innerHTML=H.grades[ST.c].map(function(g){return '<button class="chip'+(g.id==ST.g?' on':'')+'" onclick="setG(\''+g.id+'\')">'+g.name+'</button>'}).join('');
+ document.getElementById('c3').innerHTML=H.terms[ST.c+'/'+ST.g].map(function(t){return '<button class="chip'+(t.id==ST.t?' on':'')+'" onclick="setT(\''+t.id+'\')">'+t.name+'</button>'}).join('')}
+function save(){try{localStorage.setItem('bags-scope',JSON.stringify(ST))}catch(e){}}
+function setC(c){ST.c=c;ST.g=H.grades[c][0].id;ST.t=H.terms[c+'/'+ST.g][0].id;save();draw()}
+function setG(g){ST.g=g;ST.t=H.terms[ST.c+'/'+g][0].id;save();draw()}
+function setT(t){ST.t=t;save();draw()}
+function tgl(){ST.only=!ST.only;save();draw()}
+function ar(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
+function draw(){chips();document.getElementById('sw').className='sw'+(ST.only?' on':'');
+ var L=H.lessons[scope()]||[],all=L.length,rd=L.filter(ready),show=ST.only?rd:L,g=document.getElementById('g');
+ document.getElementById('cnt').textContent=ar(rd.length)+' جاهزة من '+ar(all);
+ if(!show.length){g.innerHTML='<div class="empty">'+(all?'لا توجد حقائب جاهزة في هذا الفصل بعد.':'لم تُضَف دروس هذا الفصل بعد.')+(all?'<br><button class="chip" onclick="tgl()">عرض كل الحقائب</button>':'')+'</div>';return}
+ g.innerHTML=show.map(function(l){var i=L.indexOf(l),t=theme(l.title),o=isOpen(l),r=ready(l);
+  return '<button class="bag'+(r?'':' soon')+'" onclick="openS('+i+')">'+art(l)+'<div class="shade"></div><span class="tag">'+(l.unit?String(l.unit).split(':')[0].slice(0,18):t[4])+'</span><span class="num">'+ar(i+1)+'</span>'+(r&&!o?'<div class="lock"><b>🔒</b>يفتحها لك معلمك</div>':'')+'<div class="info"><div class="ttl">'+l.title+'</div><div class="dots">'+H.sections.map(function(s){var f=l.s[s[0]];return '<span class="'+(f&&f.length?'y':'')+'">'+s[2]+'</span>'}).join('')+'</div></div></button>'}).join('')}
+var SUBT={lesson:'اقرأ الشرح التفاعلي خطوة بخطوة',video:'شاهد شرح الدرس',map:'راجع الدرس في صفحة واحدة',hw:'طبّق ما تعلمته واختبر نفسك',exam:'تدرّب على أسئلة بنمط الامتحان'},COL={lesson:'#7fc8f8',video:'#f5b36b',map:'#9ee0b8',hw:'#f6d77a',exam:'#b9b4f0'};
+function openS(i){var L=(H.lessons[scope()]||[])[i];if(!L)return;CUR=L;var o=isOpen(L),t=theme(L.title);
+ var h='<div class="hero">'+art(L)+'<div class="shade"></div><button class="x" onclick="closeS()">×</button><div class="info"><span class="tag" style="position:static;display:inline-block;margin-bottom:6px">🎒 حقيبة درس</span><div class="ttl">'+L.title+'</div></div></div>';
+ h+='<div class="sub2">'+(o?'محتويات الحقيبة':'🔒 هذه الحقيبة لم تُفتح لك بعد — يفتحها لك معلمك')+'</div><div class="secs">';
+ H.sections.forEach(function(s,k){var f=L.s[s[0]],on=!!(f&&f.length)&&o;
+  h+='<button class="sec" style="--c:'+COL[s[0]]+'" '+(on?'onclick="openSec(\''+s[0]+'\')"':'disabled')+'><span class="ic">'+s[2]+'</span><span><b>'+s[1]+'</b><small>'+(f&&f.length?SUBT[s[0]]:'سيُضاف قريبًا')+'</small></span><span class="st">'+(f&&f.length?(o?'افتح':'مقفلة'):'قريبًا')+'</span></button>'});
+ document.getElementById('sh').innerHTML=h+'</div>';document.getElementById('sb').classList.add('on');document.body.style.overflow='hidden'}
+function closeS(){document.getElementById('sb').classList.remove('on');document.body.style.overflow=''}
+function openSec(k){var f=CUR.s[k];if(Array.isArray(f))openList(f,CUR.title);else openV(f)}
+function openV(f){document.getElementById('fr').removeAttribute('srcdoc');document.getElementById('fr').src=f;document.getElementById('vw').classList.add('on')}
+function closeV(){document.getElementById('vw').classList.remove('on');document.getElementById('fr').src='about:blank'}
+function openList(arr,t){var w=document.getElementById('fr');w.srcdoc='<!DOCTYPE html><html dir="rtl"><head><meta charset="utf-8"><link rel="stylesheet" href="bank-font.css"><style>body{margin:0;background:#0b2540;font-family:serif;padding:14px}a{display:block;background:#fff;border:2px solid #c9a227;border-radius:14px;padding:16px;margin-bottom:10px;font-size:1.3rem;font-weight:700;color:#0b2540;text-decoration:none}h2{color:#f6d77a}</style></head><body><h2>'+t+'</h2>'+arr.map(function(m){return '<a href="'+m[1]+'">'+m[0]+'</a>'}).join('')+'</body></html>';w.removeAttribute('src');document.getElementById('vw').classList.add('on')}
+loadGrants().then(draw);
+</script></body></html>
