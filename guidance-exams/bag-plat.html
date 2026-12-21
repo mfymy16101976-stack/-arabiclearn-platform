@@ -1,0 +1,69 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حقيبة درس</title>
+<style>
+:root{--bg:#f7f3e8;--ink:#1c2b3a;--tl:#0f766e;--tl2:#e3f1ee;--gd:#b7791f;--gd2:#fbf1da;--ok:#15803d;--no:#b91c1c;--ln:#e2dac3}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Naskh Arabic","Amiri","Traditional Arabic",serif;font-weight:700;font-size:23px;line-height:2.05}
+.top{position:sticky;top:0;z-index:5;background:var(--tl);color:#fff;padding:10px 14px;display:flex;gap:10px;align-items:center}
+.top b{font-size:21px;flex:1}.top span{background:#fff3;border-radius:20px;padding:2px 12px;font-size:17px}
+.wrap{max-width:880px;margin:0 auto;padding:12px}
+.card{background:#fff;border:2px solid var(--ln);border-radius:18px;padding:12px 16px;margin:0 0 12px}
+.rule{display:flex;gap:10px;align-items:flex-start}.rule i{flex:none;background:var(--tl);color:#fff;border-radius:50%;width:36px;height:36px;line-height:36px;text-align:center;font-style:normal;font-size:19px;margin-top:6px}
+h2{margin:14px 0 8px;font-size:24px;color:var(--tl)}
+.ex{background:var(--gd2);border-right:6px solid var(--gd);border-radius:12px;padding:8px 14px;margin:0 0 10px}.ex b{display:block;font-size:25px}.ex span{font-size:21px;color:#5b4a1d}
+.tree{background:#fff;border:2px solid var(--ln);border-radius:18px;padding:14px}
+.ctr{background:var(--tl);color:#fff;text-align:center;border-radius:16px;padding:8px;font-size:26px;margin-bottom:12px}
+.br{border-right:6px solid var(--gd);background:var(--gd2);border-radius:12px;padding:6px 14px;margin:0 0 10px}.br b{color:#7a4b06;font-size:23px}
+.lf{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}.lf span{background:#fff;border:2px solid var(--ln);border-radius:20px;padding:0 12px;font-size:20px}
+.n{display:inline-block;background:var(--tl);color:#fff;border-radius:50%;width:38px;height:38px;line-height:38px;text-align:center;font-size:20px;margin-left:8px}
+.o{display:block;width:100%;text-align:right;font:inherit;font-size:22px;background:#fff;border:2px solid var(--ln);border-radius:12px;padding:6px 12px;margin:6px 0;cursor:pointer;color:var(--ink)}
+.o.ok{background:#dcfce7;border-color:var(--ok)}.o.no{background:#fee2e2;border-color:var(--no)}
+.fb{display:none;background:var(--tl2);border-right:6px solid var(--tl);border-radius:12px;padding:8px 14px;margin-top:8px;font-size:21px}.fb.on{display:block}
+.empty{text-align:center;padding:50px 10px}
+.tag{display:inline-block;background:var(--gd2);color:#7a4b06;border:1px solid var(--gd);border-radius:20px;padding:0 10px;font-size:15px;margin-inline-start:8px;vertical-align:middle}
+.blk h3{margin:0 0 4px;font-size:25px;color:var(--tl)}.blk p{margin:4px 0}.blk .ex{display:inline-block;background:var(--gd2);border-radius:10px;padding:0 10px;margin:2px 4px;font-size:22px}
+table.t{width:100%;border-collapse:collapse;font-size:21px}table.t th{background:var(--tl);color:#fff;padding:4px 8px}table.t td{border:1px solid var(--ln);padding:4px 8px}
+.cd{border-right:6px solid var(--tl);background:var(--tl2);border-radius:10px;padding:4px 12px;margin:6px 0;font-size:21px}
+.ans{background:#fff;border:2px dashed var(--gd);border-radius:12px;padding:6px 14px;margin:6px 0}.ans small{display:block;color:#7a4b06;font-size:17px}
+.note{background:#fff8e1;border:2px solid var(--gd);border-radius:12px;padding:8px 14px;font-size:20px;margin:8px 0}
+</style></head><body>
+<div class="top"><b id="tt">حقيبة درس</b><span id="ct"></span></div>
+<div class="wrap" id="w"><div class="empty">جارٍ التحميل…</div></div>
+<script>
+(function(){
+var u=new URLSearchParams(location.search),l=u.get('l'),sec=u.get('sec')||'lesson',w=document.getElementById('w');
+var AR=function(n){return String(n).replace(/\d/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[c]})};
+function empty(m){w.innerHTML='<div class="empty card">'+m+'</div>'}
+fetch('/guidance-exams/plat-bac/data.json').then(function(r){return r.json()}).then(function(D){
+ var d=D[l];if(!d){empty('الدرس غير موجود');return}
+ document.getElementById('tt').textContent=d.icon+' '+d.title;var h='';
+ if(sec==='lesson'){
+  if(!d.lesson.length){empty('لا يوجد شرح لهذا الدرس داخل المنصة بعد.');return}
+  d.lesson.forEach(function(b){
+   h+='<div class="card blk"><h3>'+b.h+'<span class="tag">'+b.tag+'</span></h3>';
+   if(b.html)b.html.forEach(function(x){if(x)h+='<p>'+x+'</p>'});
+   if(b.ex)b.ex.forEach(function(e){h+='<div class="ex"><b>'+e[0]+'</b><br><span>'+e[1]+'</span></div>'});
+   if(b.table){h+='<table class="t"><tr>'+b.table.head.map(function(x){return '<th>'+x+'</th>'}).join('')+'</tr>'+b.table.rows.map(function(r){return '<tr>'+r.map(function(x){return '<td>'+x+'</td>'}).join('')+'</tr>'}).join('')+'</table>'}
+   if(b.cond)b.cond.forEach(function(c){h+='<div class="cd">'+c.text+' ← <b>'+c.yes+'</b>'+(c.no&&c.no!=='—'?' / وإلا: '+c.no:'')+'</div>'});
+   h+='</div>'});
+  h+='<div class="note">مصادر هذه الحقيبة: '+d.src.join(' · ')+'</div>';
+ }else if(sec==='map'){
+  var m=d.map;if(!m.b.length){empty('لا توجد خريطة ذهنية لهذا الدرس داخل المنصة بعد.');return}
+  h+='<div class="tree"><div class="ctr">'+m.c+'</div>';
+  m.b.forEach(function(b){h+='<div class="br"><b>'+b[0]+'</b><div class="lf">'+b[1].map(function(x){return '<span>'+x+'</span>'}).join('')+'</div></div>'});
+  h+='</div>';
+ }else{
+  var q=d.hw.mcq,A=d.hw.act,T=d.hw.taq;
+  if(!q.length&&!A.length&&!T.length){empty('لا توجد واجبات لهذا الدرس داخل المنصة بعد.');return}
+  document.getElementById('ct').textContent=AR(q.length)+' أسئلة';
+  if(q.length)h+='<h2>✅ أسئلة اختيار من متعدد</h2>';
+  q.forEach(function(x,i){h+='<div class="card" data-a="'+x.a+'"><div><span class="n">'+AR(i+1)+'</span>'+x.q+'</div>'+x.o.map(function(o,j){return '<button class="o" data-j="'+j+'">'+o+'</button>'}).join('')+'<div class="fb">'+x.key+'</div></div>'});
+  if(A.length){h+='<h2>✍️ نشاط كتابي (مسار الإتقان)</h2>';A.forEach(function(a){h+='<div class="card"><div>'+a.prompt+'</div>'+(a.hint?'<div class="cd">تلميح: '+a.hint+'</div>':'')+(a.model.length?'<div class="ans"><small>نموذج</small>'+a.model.join('<br>')+'</div>':'')+(a.rubric.length?'<div class="ans"><small>راجع إجابتك</small>'+a.rubric.map(function(r){return '☐ '+r}).join('<br>')+'</div>':'')+'</div>'})}
+  if(T.length){h+='<h2>📒 أنشطة كتاب الأداءات والتقييمات</h2><div class="note">تظهر هنا نماذج الإجابة كما في الكتاب؛ نصوص الأسئلة نفسها غير متاحة داخل المنصة.</div>';
+   T.forEach(function(b){h+='<div class="card blk"><h3>'+b.h+'<span class="tag">صفحة '+AR(+b.pg)+'</span></h3>'+b.items.map(function(i){return '<div class="ans"><small>'+(i.n?'بند '+AR(i.n):'نموذج إجابة')+'</small>'+i.a.replace(/\n/g,'<br>')+(i.w?'<br><span style="color:#7a4b06;font-size:19px">'+i.w+'</span>':'')+'</div>'}).join('')+'</div>'})}
+ }
+ w.innerHTML=h;
+ w.addEventListener('click',function(e){var b=e.target.closest('.o');if(!b)return;var c=b.closest('.card');if(c.dataset.done)return;c.dataset.done=1;
+  var a=+c.dataset.a;[].forEach.call(c.querySelectorAll('.o'),function(o,j){if(j===a)o.classList.add('ok');else if(o===b)o.classList.add('no')});c.querySelector('.fb').classList.add('on')});
+});
+})();
+</script></body></html>
