@@ -173,7 +173,7 @@ function openSBody(i){var L=(H.lessons[scope()]||[])[i];if(!L)return;CUR=L;var o
  document.getElementById('sh').innerHTML=h+'</div>'+vpanel(L)}
 function shut(){document.getElementById('sb').classList.remove('on');document.body.style.overflow=''}
 function closeS(){if(document.getElementById('sb').classList.contains('on'))history.back()}
-function openSec(k){var f=sec(CUR,k);if(Array.isArray(f))openList(f,CUR.title);else if(k==='video'&&CV[bagKey(CUR)])openVid(f);else openV(f)}
+function openSec(k){var f=sec(CUR,k);if(Array.isArray(f)&&f.length===1&&k==='video')openVid(new URL(f[0][1],location.href).href);else if(Array.isArray(f))openList(f,CUR.title);else if(k==='video'&&CV[bagKey(CUR)])openVid(f);else openV(f)}
 function vEmbed(u){u=(u||'').trim();var m;
  if(m=u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/))return{t:'f',u:'https://www.youtube.com/embed/'+m[1]+'?rel=0'};
  if(m=u.match(/vimeo\.com\/(?:video\/)?(\d+)/))return{t:'f',u:'https://player.vimeo.com/video/'+m[1]};
