@@ -24,13 +24,13 @@ h1{margin:0;font-size:1.75rem;color:#0b2540;font-weight:700;display:flex;align-i
 .info{position:absolute;z-index:3;right:0;left:0;bottom:0;padding:10px 11px}
 .ttl{font-size:1.14rem;font-weight:700;line-height:1.5;text-shadow:0 2px 6px rgba(0,0,0,.6);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .dots{display:flex;gap:5px;margin-top:8px}.dots span{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:.8rem;opacity:.45}.dots span.y{background:#fff;opacity:1;box-shadow:0 0 0 2px rgba(246,215,122,.9)}
-.lock{position:absolute;z-index:4;inset:0;background:rgba(5,15,28,.62);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;font-size:1.05rem;text-align:center;padding:10px}.lock b{font-size:2rem}
+.lock{position:absolute;z-index:4;top:8px;left:8px;width:30px;height:30px;border-radius:50%;background:rgba(5,15,28,.82);border:2px solid #f6d77a;display:flex;align-items:center;justify-content:center;font-size:0;padding:0}.lock b{font-size:.9rem;line-height:1}.bag:has(.lock) .num{display:none}.bag:has(.lock){filter:saturate(.8) brightness(.92)}
 .bag.soon{filter:grayscale(.55) brightness(.8)}.bag.soon .tag{background:#cfd8dc}
 .empty{grid-column:1/-1;text-align:center;color:#4a5a66;font-size:1.2rem;padding:40px 14px}.empty button{margin-top:12px}
 .sheetbg{position:fixed;inset:0;background:rgba(2,10,20,.72);z-index:8;display:none;align-items:flex-end;justify-content:center}.sheetbg.on{display:flex}
 .sheet{width:100%;max-width:640px;max-height:92vh;overflow:auto;background:#0b2540;border-radius:26px 26px 0 0;border-top:4px solid #c9a227;animation:up .22s ease-out}
 @keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
-.hero{position:relative;height:190px;overflow:hidden}.hero .art .em{font-size:3.6rem;line-height:108px;height:108px;top:6%}.hero .art .ring{width:108px;height:108px;margin-left:-54px;top:6%}
+.hero{position:relative;height:210px;overflow:hidden;color:#fff}.hero .art .em{font-size:3.6rem;line-height:108px;height:108px;top:6%}.hero .art .ring{width:108px;height:108px;margin-left:-54px;top:6%}
 .hero .info{padding:16px}.hero .ttl{font-size:1.65rem;-webkit-line-clamp:3}
 .x{position:absolute;top:12px;left:12px;z-index:3;width:38px;height:38px;border-radius:50%;border:0;background:rgba(0,0,0,.5);color:#fff;font-size:1.3rem;cursor:pointer}
 .sub2{padding:12px 16px 4px;color:#f6d77a;font-size:1.1rem;font-weight:700}
@@ -43,6 +43,8 @@ h1{margin:0;font-size:1.75rem;color:#0b2540;font-weight:700;display:flex;align-i
 .viewer{display:none;position:fixed;inset:0;background:#0b2540;z-index:12;flex-direction:column}.viewer.on{display:flex}
 .viewer .bar{padding:8px 12px;background:#0d3a4f;border-bottom:2px solid #c9a227}.viewer .bar button{background:#c9a227;color:#0b2540;border:0;border-radius:20px;padding:8px 18px;font:inherit;font-weight:700;cursor:pointer}
 .viewer iframe{flex:1;border:0;background:#fff;width:100%}
+@media(min-width:760px){.sheetbg{align-items:center}.sheet{max-width:760px;border-radius:26px;border:4px solid #c9a227}.secs{grid-template-columns:1fr 1fr}.secs .sec:last-child:nth-child(odd){grid-column:1/-1}.hero{height:240px}}
+@media(min-width:1100px){.grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));max-width:1320px;gap:18px}.top{max-width:1320px}.ttl{font-size:1.25rem}}
 </style></head><body>
 <div class="top"><h1>🎒 الحقائب التعليمية</h1><div class="sub">لكل درس حقيبة مستقلة: الدرس، والفيديو، والخريطة، والواجبات، وأسئلة الامتحان</div>
 <div class="chips" id="c1"></div><div class="chips" id="c2"></div><div class="chips" id="c3"></div>
