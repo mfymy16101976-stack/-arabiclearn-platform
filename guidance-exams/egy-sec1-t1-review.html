@@ -241,4 +241,5 @@ SECS.forEach(mkSection);
 (function(){var d=document.createElement("section");d.dataset.id="maps";d.style.display="none";d.innerHTML='<iframe id="mmf" title="الخرائط الذهنية" style="width:100%;height:calc(100vh - 150px);min-height:480px;border:0;border-radius:20px;background:#0b1f33"></iframe>';main.appendChild(d)})();
 var _ot=openTab;openTab=function(id){if(id=="maps"){var f=document.getElementById("mmf");if(!f.src)f.src="/guidance-exams/egy-sec1-mindmaps.html"}_ot(id)};
 var hid=(location.hash||"").slice(1);openTab(hid&&(hid=="exam"||hid=="maps"||SECS.some(function(s){return s.id==hid}))?hid:SECS[0].id);
+(function(){try{var q=new URLSearchParams(location.search),s=q.get("s"),l=q.get("l"),p=q.get("p");if(s&&SECS.some(function(x){return x.id==s})){openTab(s);var sec=main.querySelector('section[data-id="'+s+'"]');if(sec){if(p){var b=sec.querySelector('.sub button[data-p="'+p+'"]');if(b)b.click()}if(l!=null){var rl=sec.querySelector(".rail");if(rl&&rl.children[+l])rl.children[+l].click()}}}}catch(e){}})();
 </script></body></html>
