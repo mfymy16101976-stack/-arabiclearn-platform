@@ -154,6 +154,11 @@ body{margin:0;background:var(--bg);color:var(--ink);font:700 19px/1.95 var(--ar)
 .bag .rail button{font-size:1.02rem;padding:8px 18px 8px 9px}
 .bag .fin button{font-size:1.3rem;padding:18px 44px}
 @media(max-width:680px){.bag .fl{width:calc(50% - 7px)}.bag .hero2{min-height:190px}}
+body.bag .btabs{position:sticky;top:0;z-index:9;display:flex;gap:8px;overflow-x:auto;padding:8px 2px 10px;margin:12px 0 4px;background:rgba(241,247,244,.96)}
+body.bag .btab{flex:1 0 auto;min-width:104px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 12px;border-radius:18px;border:3px solid color-mix(in srgb,var(--t) 45%,#fff);background:#fff;color:#1b3a2d;font-weight:800;font-size:1.1rem;line-height:1.4;font-family:inherit;cursor:pointer;white-space:nowrap}
+body.bag .btab em{font-style:normal;font-size:1.5rem;line-height:1}body.bag .btab.on{background:var(--t);border-color:var(--t);color:#fff;box-shadow:0 8px 16px -8px var(--t)}
+body.bag .bhid{display:none!important}
+body.bag .bnav{display:flex;justify-content:space-between;gap:10px;margin:14px 0 4px}body.bag .bnav button{padding:12px 26px;border-radius:999px;border:2px solid #0b6e4f;background:#fff;color:#064e3b;font-weight:800;font-size:1.15rem;font-family:inherit;cursor:pointer}body.bag .bnav button.p{background:#0b6e4f;color:#fff}body.bag .bnav button:disabled{opacity:.35}
 </style></head><body><div class="wrap">
 <header class="hero"><small>اللغة العربية · الصف الأول الثانوي · المنهاج المصري · الترم الأول</small>
 <h1>المراجعة الشاملة والنماذج الاسترشادية</h1>
@@ -274,6 +279,12 @@ var hid=(location.hash||"").slice(1);openTab(hid&&(hid=="exam"||hid=="maps"||SEC
 
 (function(){try{var q=new URLSearchParams(location.search);if(!(q.get("s")&&q.get("l")!=null))return;document.body.classList.add("bag");var bg=q.get("bag");if(bg)document.documentElement.style.setProperty("--cover","url(/books/img/bg/sec1t1-"+String(bg).replace(/[^a-z0-9]/gi,"")+".jpg)");
 var IC=["🧩","🃏","🎴","🪜","🔍","🎯","⭐"];
-function dec(){[].forEach.call(document.querySelectorAll(".lv>div:not([data-dec])"),function(r){r.dataset.dec=1;var all=r.querySelectorAll(".sc"),n=0;[].forEach.call(all,function(sc){n++;var h=sc.querySelector("h3"),em=h&&h.querySelector("em");if(!h)return;var k=sc.querySelector(".cz")?0:sc.querySelector(".fls")?1:sc.querySelector(".xcs")?2:sc.querySelector(".step")?3:sc.querySelector(".sent")?4:sc.querySelector(".rqs")?5:6;if(em)em.textContent=IC[k];var b=document.createElement("span");b.className="stg";b.textContent="المرحلة "+n+" من "+all.length;h.appendChild(b)})})}
+function dec(){[].forEach.call(document.querySelectorAll(".lv>div:not([data-dec])"),function(r){r.dataset.dec=1;var all=r.querySelectorAll(".sc"),n=0;[].forEach.call(all,function(sc){n++;var h=sc.querySelector("h3"),em=h&&h.querySelector("em");if(!h)return;var k=sc.querySelector(".cz")?0:sc.querySelector(".fls")?1:sc.querySelector(".xcs")?2:sc.querySelector(".step")?3:sc.querySelector(".sent")?4:sc.querySelector(".rqs")?5:6;if(em)em.textContent=IC[k];var b=document.createElement("span");b.className="stg";b.textContent="المرحلة "+n+" من "+all.length;h.appendChild(b)});tabify(r,all)})}
+var TC=["#10b981","#06b6d4","#8b5cf6","#f59e0b","#3b82f6","#c2410c","#0b6e4f"];
+function tabify(r,all){if(all.length<2||r.querySelector(".btabs"))return;var nav=document.createElement("nav");nav.className="btabs";var arr=[].slice.call(all);
+function go(i){arr.forEach(function(sc,j){sc.classList.toggle("bhid",j!=i)});[].forEach.call(nav.children,function(t,j){t.classList.toggle("on",j==i)});nav.children[i].scrollIntoView({inline:"center",block:"nearest"});var y=nav.getBoundingClientRect().top+window.scrollY-8;if(window.scrollY>y)window.scrollTo({top:y,behavior:"smooth"})}
+arr.forEach(function(sc,i){var h=sc.querySelector("h3"),em=h&&h.querySelector("em"),tt=h?(h.cloneNode(true)):null;if(tt){[].forEach.call(tt.querySelectorAll("em,.stg"),function(x){x.remove()})}var t=document.createElement("button");t.type="button";t.className="btab";t.style.setProperty("--t",TC[i%7]);t.innerHTML="<em>"+(em?em.textContent:"•")+"</em><span>"+(tt?tt.textContent.trim():("المرحلة "+(i+1)))+"</span>";t.onclick=function(){go(i)};nav.appendChild(t);
+var nv=document.createElement("div");nv.className="bnav";var pb=document.createElement("button");pb.type="button";pb.textContent="→ السابق";pb.disabled=i==0;pb.onclick=function(){go(i-1)};var nb=document.createElement("button");nb.type="button";nb.className="p";nb.textContent="التالي ←";nb.disabled=i==arr.length-1;nb.onclick=function(){go(i+1)};nv.appendChild(pb);nv.appendChild(nb);sc.appendChild(nv)});
+arr[0].parentNode.insertBefore(nav,arr[0]);go(0)}
 new MutationObserver(dec).observe(document.getElementById("main"),{childList:true,subtree:true});dec()}catch(e){}})();
 </script></body></html>
