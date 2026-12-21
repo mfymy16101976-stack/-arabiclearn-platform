@@ -68,7 +68,7 @@ var TH=[
 var IC=[[/الأسماء الخمسة/,'٥'],[/الممنوع من الصرف/,'🚫'],[/الهمزة/,'ء'],[/الأسلوب الإنشائي/,'🗣️'],[/البلاغة/,'🎨'],[/خصائص النصوص/,'🧩'],[/النحو والصرف|تأسيس النحو/,'🧱'],[/عبقرية عمر/,'🕌'],[/العبرات/,'💧'],[/الأرض/,'🌾'],[/عودة الروح/,'🕊️'],[/الغريب/,'🧳'],[/كفاح طيبة/,'🏛️'],[/تحت الصفر/,'❄️'],[/صح النوم/,'⏰'],[/شمس وليل/,'🌗'],[/وا إسلاماه/,'⚔️'],[/الشعر النبطي|نبطي/,'🏜️'],[/البحر|السفن|اللؤلؤ/,'⛵'],[/النهر|النيل/,'🌊'],[/الذهب/,'🪙'],[/الصداقة|صديق/,'🤝'],[/الحرفة|حرفتك/,'🛠️'],[/الزراعة/,'🌱'],[/الشباب/,'🌟'],[/القراءة|جليس/,'📚'],[/السكري|التمريض/,'🩺'],[/الوقت|عادة/,'⏳'],[/الوالدين|برّ/,'🤲'],[/الطبيعة/,'🌿'],[/البلاستيك/,'♻️'],[/قطار/,'🚆'],[/الفكاهة/,'😄'],[/الحيوان/,'🐾'],[/الهند/,'🕌'],[/العنقاء|الأساطير|أسطورة/,'🔥'],[/السندباد/,'🧭']];
 function theme(t){var r=null;for(var i=0;i<TH.length;i++)if(TH[i][0].test(t)){r=TH[i].slice();break}if(!r)r=[0,'#243a73','#4a63b8','📘','درس'];for(var k=0;k<IC.length;k++)if(IC[k][0].test(t)){r[3]=IC[k][1];break}return r}
 var IMGS={listen:1,listen2:1,listen3:1,best:1,friend:1,hirfa:1,jalis:1,rusafi:1,taj:1,youth:1,zera:1},BGS={'al-teen':1,'araka-asiyya-addam':1,'g9-mutanabbi':1,'g9-nazik':1,'g9-wasiyya-quran':1,'hadith-arbaat-nafar':1};
-function img(l){if(/النصوص حولنا/.test(l.title))return '/books/img/bg/texts-around-us.jpg';if(ST.g==='prep3'&&IMGS[l.id])return '/books/img/'+l.id+'-cover.jpg';if(BGS[l.id])return '/books/img/bg/'+l.id+'.jpg';return ''}
+function img(l){if(/النصوص حولنا/.test(l.title))return '/books/img/bg/texts-around-us.jpg#top';if(ST.g==='prep3'&&IMGS[l.id])return '/books/img/'+l.id+'-cover.jpg';if(BGS[l.id])return '/books/img/bg/'+l.id+'.jpg';return ''}
 var PAT="url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60'%3E%3Cpath d='M30 4l6 14 14-6-6 14 14 6-14 6 6 14-14-6-6 14-6-14-14 6 6-14-14-6 14-6-6-14 14 6z' fill='none' stroke='%23fff' stroke-width='1.2'/%3E%3C/svg%3E\")";
 function star8(x,y,r,c,o){var p=[];for(var i=0;i<16;i++){var a=Math.PI*i/8,rr=i%2?r*.5:r;p.push((x+rr*Math.sin(a)).toFixed(1)+','+(y-rr*Math.cos(a)).toFixed(1))}return '<polygon points="'+p.join(' ')+'" fill="'+c+'" opacity="'+(o||1)+'"/>'}
 function stars(c,n){var s='',sd=7;for(var i=0;i<n;i++){sd=(sd*9301+49297)%233280;var x=sd/233280*200;sd=(sd*9301+49297)%233280;var y=sd/233280*120;s+='<circle cx="'+x.toFixed(0)+'" cy="'+y.toFixed(0)+'" r="'+(i%4?0.9:1.6)+'" fill="'+c+'" opacity="'+(.45+(i%3)*.2)+'"/>'}return s}
@@ -100,7 +100,7 @@ function scene(k){var P=PL[k]||PL.def,g='<svg viewBox="0 0 200 250" preserveAspe
  else g+=stars(L,16)+crescent(164,32,12,L)+skyline(D);
  g+='<path d="M12 250V96Q12 26 100 10Q188 26 188 96V250" fill="none" stroke="#f6d77a" stroke-width="1.6" opacity=".75"/><path d="M19 250V98Q19 36 100 20Q181 36 181 98V250" fill="none" stroke="#f6d77a" stroke-width=".8" opacity=".45"/></svg>';return g}
 function art(l,big){var t=theme(l.title),im=img(l);
- if(im)return '<div class="art" style="background:url('+im+') center/cover"><div class="pat" style="background:'+PAT+'"></div></div>';
+ if(im)return '<div class="art" style="background:url('+im.replace('#top','')+') '+(/#top/.test(im)?'top':'center')+'/cover"><div class="pat" style="background:'+PAT+'"></div></div>';
  return '<div class="art">'+scene(kindOf(l.title))+'<div class="pat" style="background:'+PAT+'"></div><div class="ring"></div><div class="em">'+t[3]+'</div></div>'}
 function scope(){return ST.c+'/'+ST.g+'/'+ST.t}
 function bagKey(l){var s=scope();return 'bag:'+(s=='egyptian/sec1/t1'?'sec1t1':s.replace(/\//g,'-'))+':'+l.id}
