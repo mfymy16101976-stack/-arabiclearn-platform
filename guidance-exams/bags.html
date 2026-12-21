@@ -9,6 +9,19 @@ h1{margin:0;font-size:1.75rem;color:#0b2540;font-weight:700;display:flex;align-i
 .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
 .chip{flex:none;border:2px solid #dccb92;background:#fff;color:#0b2540;border-radius:22px;padding:7px 15px;font:inherit;font-size:1.05rem;font-weight:700;cursor:pointer}
 .chip.on{background:#0b2540;border-color:#0b2540;color:#f6d77a}
+.flt{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0 10px}
+.fs{position:relative;min-width:0}
+.dd{width:100%;box-sizing:border-box;background:#fff;border:2px solid #dccb92;border-radius:16px;padding:8px 12px;cursor:pointer;text-align:right;font:inherit;box-shadow:0 2px 6px rgba(60,45,10,.10)}
+.dd.on{background:#0b2540;border-color:#0b2540}
+.dd small{display:block;font-size:.85rem;color:#7a6420;font-weight:700}.dd.on small{color:#f6d77a}
+.dd b{display:flex;justify-content:space-between;align-items:center;gap:6px;font-size:1.15rem;color:#0b2540;font-weight:700;margin-top:2px}.dd.on b{color:#fff}
+.dd b span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dd b i{font-style:normal;font-size:.8rem;transition:transform .2s}.dd.on b i{transform:rotate(180deg)}
+.dl{display:none;position:absolute;top:calc(100% + 6px);right:0;min-width:100%;width:max-content;max-width:min(260px,86vw);max-height:60vh;overflow:auto;background:#fff;border:2px solid #0b2540;border-radius:16px;padding:6px;z-index:20;box-shadow:0 12px 28px rgba(11,37,64,.28)}
+.fs:last-child .dl{right:auto;left:0}.fs.open .dl{display:block}.fs.open{z-index:21}
+.gh{display:inline-block;font-size:.8rem;font-weight:700;color:#fff;background:#c9a227;border-radius:8px;padding:2px 10px;margin:6px 2px 4px}.gh.m{background:#1f8f84}.gh.h{background:#0b2540}
+.op{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 12px;border-radius:10px;font-size:1.1rem;font-weight:700;color:#0b2540;cursor:pointer;white-space:nowrap}
+.op:hover{background:#f5efdf}.op.sel{background:#fff0bf;box-shadow:inset -4px 0 0 #c9a227}
+@media(max-width:520px){.flt{gap:6px}.dd{padding:7px 9px}.dd b{font-size:1rem}.dd small{font-size:.78rem}}
 .row{display:flex;align-items:center;gap:10px;flex-wrap:wrap;color:#4a5a66;font-size:1rem}
 .sw{display:inline-flex;align-items:center;gap:6px;cursor:pointer;user-select:none}.sw i{width:38px;height:22px;border-radius:12px;background:#b9b09a;position:relative;transition:.2s}.sw i:after{content:"";position:absolute;top:3px;right:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.2s}.sw.on i{background:#1fae86}.sw.on i:after{right:19px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(156px,1fr));gap:14px;padding:6px 16px 40px;max-width:1180px;margin:0 auto}
@@ -49,7 +62,7 @@ h1{margin:0;font-size:1.75rem;color:#0b2540;font-weight:700;display:flex;align-i
 .vpan{margin:14px;background:#fff8e1;border:2px dashed #c9a227;border-radius:16px;padding:12px;color:#0b2540}.vpan b{display:block;font-size:1.15rem;margin-bottom:8px}.vpan input{width:100%;box-sizing:border-box;border:2px solid #d9c27a;border-radius:10px;padding:10px;font:inherit;font-size:1rem}.vb{display:flex;gap:8px;margin-top:8px}.vb button{flex:1;border:0;border-radius:10px;padding:10px;font:inherit;font-weight:700;background:#0f7b6c;color:#fff}.vb .d{background:#8a5a5a}#vmsgbox{margin-top:6px}.vs{font-size:.95rem;border-radius:10px;padding:7px 10px;margin-bottom:8px}.vs.ok{background:#e3f4ea;color:#14633b}.vs.bad{background:#fdeaea;color:#8a2b2b}.vc{display:flex;align-items:center;gap:8px;background:#fff;border:1.5px solid #e2d3a0;border-radius:10px;padding:8px;margin-bottom:8px;font-size:.9rem;flex-wrap:wrap}.vc.none{color:#6b5a1f}.vc a{flex:1;min-width:120px;overflow:hidden;color:#0b2540}.vc button{border:0;border-radius:8px;padding:7px 10px;font:inherit;background:#c9a227;color:#0b2540;font-weight:700}.vm{margin-top:6px;font-size:1rem;font-weight:700}.vm.o{color:#14633b}.vm.e{color:#8a2b2b}.vd{font-size:.8rem;color:#777;direction:ltr;word-break:break-all}.vq{margin-top:8px;font-size:.9rem}.vq textarea{width:100%;box-sizing:border-box;font-size:.75rem;margin:6px 0}.vq button{border:0;border-radius:8px;padding:7px 12px;background:#0b2540;color:#fff;font:inherit}
 </style></head><body>
 <div class="top"><h1>🎒 الحقائب التعليمية</h1><div class="sub">لكل درس حقيبة مستقلة: الدرس، والفيديو، والخريطة، والواجبات، وأسئلة الامتحان</div>
-<div class="chips" id="c1"></div><div class="chips" id="c2"></div><div class="chips" id="c3"></div><div class="chips" id="c4"></div>
+<div class="chips" id="c1"></div><div class="flt"><div class="fs" id="c2"></div><div class="fs" id="c3"></div><div class="fs" id="c4"></div></div>
 <div class="row"><span class="sw on" id="sw" onclick="tgl()"><i></i> الحقائب الجاهزة فقط</span><span id="cnt"></span></div></div>
 <div class="grid" id="g"></div>
 <div class="sheetbg" id="sb" onclick="if(event.target===this)closeS()"><div class="sheet" id="sh"></div></div>
@@ -113,10 +126,18 @@ function isOpen(l){return OPEN===true||!!(OPEN&&OPEN[bagKey(l)])}
 var CV={};function sec(l,k){if(k==='video'){var c=CV[bagKey(l)];if(c&&c.url)return c.url}return l.s[k]}
 function ready(l){return H.sections.some(function(s){var f=sec(l,s[0]);return f&&f.length})}
 async function loadGrants(){try{var pf=JSON.parse(localStorage.getItem('atqan-sb-profile-v1')||'null');if(pf&&pf.role==='teacher'){OPEN=true;return}var s=JSON.parse(localStorage.getItem(SK)||'null');if(!s){OPEN={};return}var t=s.access_token;if(s.expires_at-60<=Date.now()/1e3){var r=await fetch(SB+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:s.refresh_token})});var j=await r.json();t=j.access_token;if(t)localStorage.setItem(SK,JSON.stringify({access_token:t,refresh_token:j.refresh_token,expires_at:j.expires_at||Math.floor(Date.now()/1e3)+3600,user:j.user||s.user}))}var q=await fetch(SB+'/rest/v1/grants?select=item_key,expires_at&user_id=eq.'+s.user.id,{headers:{apikey:KEY,Authorization:'Bearer '+t}});var g=await q.json();OPEN={};(g||[]).forEach(function(x){if(!x.expires_at||new Date(x.expires_at)>new Date()){OPEN[x.item_key]=1;if(x.item_key==='*')OPEN=true}});if(OPEN===true)return}catch(e){OPEN={}}}
+function grp(n){return /ابتدائي/.test(n)?['ابتدائي','']:/إعدادي/.test(n)?['إعدادي','m']:/ثانوي|بكالوريا/.test(n)?['ثانوي','h']:['','']}
+function dd(id,lab,opts,cur,cb){var el=document.getElementById(id),cu=opts.filter(function(o){return o.v==cur})[0]||opts[0],last='',h='<button class="dd" type="button" aria-haspopup="listbox"><small>'+lab+'</small><b><span>'+(cu?(cu.s||cu.t):'')+'</span><i>▼</i></b></button><div class="dl" role="listbox">';
+ opts.forEach(function(o,n){if(o.g&&o.g[0]&&o.g[0]!==last){last=o.g[0];h+='<div class="gh '+o.g[1]+'">'+last+'</div>'}h+='<div class="op'+(o.v==cur?' sel':'')+'" role="option" data-i="'+n+'"><span>'+o.t+'</span>'+(o.v==cur?'<span>✔</span>':'')+'</div>'});
+ el.className='fs';el.innerHTML=h+'</div>';var b=el.querySelector('.dd');
+ b.onclick=function(e){e.stopPropagation();var w=el.classList.contains('open');closeDD();if(!w){el.classList.add('open');b.classList.add('on')}};
+ el.querySelectorAll('.op').forEach(function(p){p.onclick=function(e){e.stopPropagation();closeDD();cb(opts[+p.getAttribute('data-i')].v)}})}
+function closeDD(){document.querySelectorAll('.fs.open').forEach(function(e){e.classList.remove('open');var d=e.querySelector('.dd');if(d)d.classList.remove('on')})}
+document.addEventListener('click',closeDD);
 function chips(){
- document.getElementById('c1').style.display='none';document.getElementById('c1').innerHTML=H.curricula.map(function(c){return '<button class="chip'+(c.id==ST.c?' on':'')+'" onclick="setC(\''+c.id+'\')">'+c.icon+' '+c.name+'</button>'}).join('');
- document.getElementById('c2').innerHTML=H.grades[ST.c].map(function(g){return '<button class="chip'+(g.id==ST.g?' on':'')+'" onclick="setG(\''+g.id+'\')">'+g.name+'</button>'}).join('');
- document.getElementById('c3').innerHTML=H.terms[ST.c+'/'+ST.g].map(function(t){return '<button class="chip'+(t.id==ST.t?' on':'')+'" onclick="setT(\''+t.id+'\')">'+t.name+'</button>'}).join('')}
+ document.getElementById('c1').style.display='none';
+ dd('c2','الصف',H.grades[ST.c].map(function(g){return{v:g.id,t:g.name,g:grp(g.name)}}),ST.g,setG);
+ dd('c3','الفصل',H.terms[ST.c+'/'+ST.g].map(function(t){return{v:t.id,t:t.name,s:t.name.replace(/^الفصل\s+(الدراسي\s+)?/,''),g:['','']}}),ST.t,setT)}
 var SKO=['النحو','البلاغة','الإملاء','الكتابة','التذوق الأدبي','الشعر','القصة والسرد','النص المعلوماتي','الاستماع','التحدث','القرآن والحديث','التقويم','دروس أخرى'],SKF={quran:'القرآن والحديث',poem:'الشعر',story:'القصة والسرد',listen:'الاستماع',talk:'التحدث',write:'الكتابة',grammar:'النحو',info:'النص المعلوماتي',eval:'التقويم'};
 function skillOf(l){var t=l.title||'';
  if(/المدح والذم|كم الاستفهامية/.test(t))return 'النحو';
@@ -127,8 +148,8 @@ function skillOf(l){var t=l.title||'';
  if(/الإعراب|الجملة|الفعل|الفاعل|المفعول|الحال|الظرف|كان|كاد|إن وأخواتها|النعت|البدل|العطف|الأسماء|الممنوع|المبتدأ|الملحقات|اللازم|المبني|نائب|التوكيد|المضاف|الصرف|النداء|الاستثناء|العدد|ظن|النحو|القواعد/.test(t))return 'النحو';
  if(/عبقرية|العبرات|عودة الروح|كفاح|الأرض|شمس وليل|وا إسلاماه|رجل تحت|صح النوم|حكايات|الشيخ والبحر|رواية|قصة/.test(t))return 'القصة والسرد';
  return SKF[kindOf(t)]||'دروس أخرى'}
-function skchips(L){var c={};L.forEach(function(l){var s=skillOf(l);c[s]=(c[s]||0)+1});var h='<button class="chip'+(!ST.sk?' on':'')+'" onclick="setK(\'\')">كل المهارات</button>';
- SKO.forEach(function(s){if(c[s])h+='<button class="chip'+(ST.sk===s?' on':'')+'" onclick="setK(\''+s+'\')">'+s+' · '+ar(c[s])+'</button>'});document.getElementById('c4').innerHTML=h}
+function skchips(L){var c={};L.forEach(function(l){var s=skillOf(l);c[s]=(c[s]||0)+1});var o=[{v:'',t:'كل المهارات · '+ar(L.length),s:'كل المهارات',g:['','']}];
+ SKO.forEach(function(s){if(c[s])o.push({v:s,t:s+' · '+ar(c[s]),s:s,g:['','']})});dd('c4','المهارة',o,ST.sk||'',setK)}
 function setK(s){ST.sk=s;draw()}
 function save(){try{localStorage.setItem('bags-scope',JSON.stringify(ST))}catch(e){}}
 function setC(c){ST.sk='';ST.c=c;ST.g=H.grades[c][0].id;ST.t=H.terms[c+'/'+ST.g][0].id;save();draw()}
