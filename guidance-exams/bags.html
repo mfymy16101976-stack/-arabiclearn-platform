@@ -48,7 +48,7 @@ h1{margin:0;font-size:1.75rem;color:#0b2540;font-weight:700;display:flex;align-i
 @media(min-width:1100px){.grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));max-width:1320px;gap:18px}.top{max-width:1320px}.ttl{font-size:1.25rem}}
 </style></head><body>
 <div class="top"><h1>🎒 الحقائب التعليمية</h1><div class="sub">لكل درس حقيبة مستقلة: الدرس، والفيديو، والخريطة، والواجبات، وأسئلة الامتحان</div>
-<div class="chips" id="c1"></div><div class="chips" id="c2"></div><div class="chips" id="c3"></div>
+<div class="chips" id="c1"></div><div class="chips" id="c2"></div><div class="chips" id="c3"></div><div class="chips" id="c4"></div>
 <div class="row"><span class="sw on" id="sw" onclick="tgl()"><i></i> الحقائب الجاهزة فقط</span><span id="cnt"></span></div></div>
 <div class="grid" id="g"></div>
 <div class="sheetbg" id="sb" onclick="if(event.target===this)closeS()"><div class="sheet" id="sh"></div></div>
@@ -56,6 +56,9 @@ h1{margin:0;font-size:1.75rem;color:#0b2540;font-weight:700;display:flex;align-i
 <script>
 var H=window.HUB,SB='https://rscrkltibqfjwpwmmfup.supabase.co',KEY='sb_publishable_Daxk49FDSzamuqRgcDDAmA_k98-WBRY',SK='atqan-sb-session-v1',OPEN=null,ST={c:'egyptian',g:'bac',t:'t1',only:true},CUR=null;
 try{var sv=JSON.parse(localStorage.getItem('bags-scope')||'null');if(sv&&H.lessons[sv.c+'/'+sv.g+'/'+sv.t])ST=sv}catch(e){}
+function syncC(){var m=null;try{m=localStorage.getItem('atqan-manual-curriculum')}catch(e){}
+ if((m==='egyptian'||m==='emirati'||m==='saudi')&&m!==ST.c&&H.grades[m]){ST.sk='';ST.c=m;ST.g=H.grades[m][0].id;ST.t=H.terms[m+'/'+ST.g][0].id}}
+syncC();
 var TH=[
  [/قرآن|الوصية في|سورة|وصيّة|وصية/,'#0b5d4b','#23a07a','📖','القرآن والوصايا'],
  [/شعر|قصيدة|استعارة|الاستعارة|بلاغة|التشبيه|البديع|الناس والزمان|أغنية/,'#3b2f86','#6e5bd0','🪶','الأدب والبلاغة'],
@@ -109,21 +112,34 @@ function isOpen(l){return OPEN===true||!!(OPEN&&OPEN[bagKey(l)])}
 function ready(l){return H.sections.some(function(s){var f=l.s[s[0]];return f&&f.length})}
 async function loadGrants(){try{var pf=JSON.parse(localStorage.getItem('atqan-sb-profile-v1')||'null');if(pf&&pf.role==='teacher'){OPEN=true;return}var s=JSON.parse(localStorage.getItem(SK)||'null');if(!s){OPEN={};return}var t=s.access_token;if(s.expires_at-60<=Date.now()/1e3){var r=await fetch(SB+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:s.refresh_token})});var j=await r.json();t=j.access_token;if(t)localStorage.setItem(SK,JSON.stringify({access_token:t,refresh_token:j.refresh_token,expires_at:j.expires_at||Math.floor(Date.now()/1e3)+3600,user:j.user||s.user}))}var q=await fetch(SB+'/rest/v1/grants?select=item_key,expires_at&user_id=eq.'+s.user.id,{headers:{apikey:KEY,Authorization:'Bearer '+t}});var g=await q.json();OPEN={};(g||[]).forEach(function(x){if(!x.expires_at||new Date(x.expires_at)>new Date()){OPEN[x.item_key]=1;if(x.item_key==='*')OPEN=true}});if(OPEN===true)return}catch(e){OPEN={}}}
 function chips(){
- document.getElementById('c1').innerHTML=H.curricula.map(function(c){return '<button class="chip'+(c.id==ST.c?' on':'')+'" onclick="setC(\''+c.id+'\')">'+c.icon+' '+c.name+'</button>'}).join('');
+ document.getElementById('c1').style.display='none';document.getElementById('c1').innerHTML=H.curricula.map(function(c){return '<button class="chip'+(c.id==ST.c?' on':'')+'" onclick="setC(\''+c.id+'\')">'+c.icon+' '+c.name+'</button>'}).join('');
  document.getElementById('c2').innerHTML=H.grades[ST.c].map(function(g){return '<button class="chip'+(g.id==ST.g?' on':'')+'" onclick="setG(\''+g.id+'\')">'+g.name+'</button>'}).join('');
  document.getElementById('c3').innerHTML=H.terms[ST.c+'/'+ST.g].map(function(t){return '<button class="chip'+(t.id==ST.t?' on':'')+'" onclick="setT(\''+t.id+'\')">'+t.name+'</button>'}).join('')}
+var SKO=['النحو','البلاغة','الإملاء','الكتابة','التذوق الأدبي','الشعر','القصة والسرد','النص المعلوماتي','الاستماع','التحدث','القرآن والحديث','التقويم','دروس أخرى'],SKF={quran:'القرآن والحديث',poem:'الشعر',story:'القصة والسرد',listen:'الاستماع',talk:'التحدث',write:'الكتابة',grammar:'النحو',info:'النص المعلوماتي',eval:'التقويم'};
+function skillOf(l){var t=l.title||'';
+ if(/المدح والذم|كم الاستفهامية/.test(t))return 'النحو';
+ if(/الهمزة|همزة|التاء المربوطة|الإملاء|الألف اللينة|الترقيم|الاملاء/.test(t))return 'الإملاء';
+ if(/التشبيه|الاستعارة|الكناية|المجاز|الصور الخيالية|المحسنات|الطباق|الجناس|السجع|المقابلة|الأسلوب|أسلوب|الإيجاز|الإطناب|البلاغة|التعبير المجازي/.test(t))return 'البلاغة';
+ if(/الموسيقى|الوحدة الفنية|العلاقات بين الجمل|التذوق|الشرح الأدبي|خصائص النصوص/.test(t))return 'التذوق الأدبي';
+ if(/كتابة|فقرة|مقال|رسالة|لوحة|حوار|مشهد|موقف|مقطع|إعادة صياغة|الكتابة|تلخيص/.test(t))return 'الكتابة';
+ if(/الإعراب|الجملة|الفعل|الفاعل|المفعول|الحال|الظرف|كان|كاد|إن وأخواتها|النعت|البدل|العطف|الأسماء|الممنوع|المبتدأ|الملحقات|اللازم|المبني|نائب|التوكيد|المضاف|الصرف|النداء|الاستثناء|العدد|ظن|النحو|القواعد/.test(t))return 'النحو';
+ if(/عبقرية|العبرات|عودة الروح|كفاح|الأرض|شمس وليل|وا إسلاماه|رجل تحت|صح النوم|حكايات|الشيخ والبحر|رواية|قصة/.test(t))return 'القصة والسرد';
+ return SKF[kindOf(t)]||'دروس أخرى'}
+function skchips(L){var c={};L.forEach(function(l){var s=skillOf(l);c[s]=(c[s]||0)+1});var h='<button class="chip'+(!ST.sk?' on':'')+'" onclick="setK(\'\')">كل المهارات</button>';
+ SKO.forEach(function(s){if(c[s])h+='<button class="chip'+(ST.sk===s?' on':'')+'" onclick="setK(\''+s+'\')">'+s+' · '+ar(c[s])+'</button>'});document.getElementById('c4').innerHTML=h}
+function setK(s){ST.sk=s;draw()}
 function save(){try{localStorage.setItem('bags-scope',JSON.stringify(ST))}catch(e){}}
-function setC(c){ST.c=c;ST.g=H.grades[c][0].id;ST.t=H.terms[c+'/'+ST.g][0].id;save();draw()}
-function setG(g){ST.g=g;ST.t=H.terms[ST.c+'/'+g][0].id;save();draw()}
-function setT(t){ST.t=t;save();draw()}
+function setC(c){ST.sk='';ST.c=c;ST.g=H.grades[c][0].id;ST.t=H.terms[c+'/'+ST.g][0].id;save();draw()}
+function setG(g){ST.sk='';ST.g=g;ST.t=H.terms[ST.c+'/'+g][0].id;save();draw()}
+function setT(t){ST.sk='';ST.t=t;save();draw()}
 function tgl(){ST.only=!ST.only;save();draw()}
 function ar(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
 function draw(){chips();document.getElementById('sw').className='sw'+(ST.only?' on':'');
- var L=H.lessons[scope()]||[],all=L.length,rd=L.filter(ready),show=ST.only?rd:L,g=document.getElementById('g');
+ var L=H.lessons[scope()]||[],all=L.length,rd=L.filter(ready),show=ST.only?rd:L,g=document.getElementById('g');skchips(ST.only?rd:L);if(ST.sk)show=show.filter(function(l){return skillOf(l)===ST.sk});
  document.getElementById('cnt').textContent=ar(rd.length)+' جاهزة من '+ar(all);
  if(!show.length){g.innerHTML='<div class="empty">'+(all?'لا توجد حقائب جاهزة في هذا الفصل بعد.':'لم تُضَف دروس هذا الفصل بعد.')+(all?'<br><button class="chip" onclick="tgl()">عرض كل الحقائب</button>':'')+'</div>';return}
  g.innerHTML=show.map(function(l){var i=L.indexOf(l),t=theme(l.title),o=isOpen(l),r=ready(l);
-  return '<button class="bag'+(r?'':' soon')+'" onclick="openS('+i+')">'+art(l)+'<div class="shade'+(/#top$/.test(img(l))?' t':'')+'"></div><span class="tag">'+(l.unit?String(l.unit).split(':')[0].slice(0,18):t[4])+'</span><span class="num">'+ar(i+1)+'</span>'+(r&&!o?'<div class="lock"><b>🔒</b>يفتحها لك معلمك</div>':'')+'<div class="info"><div class="ttl">'+l.title+'</div><div class="dots">'+H.sections.map(function(s){var f=l.s[s[0]];return '<span class="'+(f&&f.length?'y':'')+'">'+s[2]+'</span>'}).join('')+'</div></div></button>'}).join('')}
+  return '<button class="bag'+(r?'':' soon')+'" onclick="openS('+i+')">'+art(l)+'<div class="shade'+(/#top$/.test(img(l))?' t':'')+'"></div><span class="tag">'+skillOf(l)+'</span><span class="num">'+ar(i+1)+'</span>'+(r&&!o?'<div class="lock"><b>🔒</b>يفتحها لك معلمك</div>':'')+'<div class="info"><div class="ttl">'+l.title+'</div><div class="dots">'+H.sections.map(function(s){var f=l.s[s[0]];return '<span class="'+(f&&f.length?'y':'')+'">'+s[2]+'</span>'}).join('')+'</div></div></button>'}).join('')}
 var SUBT={lesson:'اقرأ الشرح التفاعلي خطوة بخطوة',video:'شاهد شرح الدرس',map:'راجع الدرس في صفحة واحدة',hw:'طبّق ما تعلمته واختبر نفسك',exam:'تدرّب على أسئلة بنمط الامتحان'},COL={lesson:'#7fc8f8',video:'#f5b36b',map:'#9ee0b8',hw:'#f6d77a',exam:'#b9b4f0'};
 function openS(i){var L=(H.lessons[scope()]||[])[i];if(!L)return;CUR=L;var o=isOpen(L),t=theme(L.title);
  var h='<div class="hero">'+art(L)+'<div class="shade'+(/#top$/.test(img(L))?' t':'')+'"></div><button class="x" onclick="closeS()">×</button><div class="info"><span class="tag" style="position:static;display:inline-block;margin-bottom:6px">🎒 حقيبة درس</span><div class="ttl">'+L.title+'</div></div></div>';
@@ -143,4 +159,5 @@ window.addEventListener('popstate',function(){var v=document.getElementById('vw'
  if(sb.classList.contains('on')&&st!=='sheet'&&st!=='viewer')shut()});
 function openList(arr,t){var D2='<!DOCTYPE html><html dir="rtl"><head><meta charset="utf-8"><link rel="stylesheet" href="bank-font.css"><style>body{margin:0;background:#0b2540;font-family:serif;padding:14px}a{display:block;background:#fff;border:2px solid #c9a227;border-radius:14px;padding:16px;margin-bottom:10px;font-size:1.3rem;font-weight:700;color:#0b2540;text-decoration:none}h2{color:#f6d77a}</style></head><body><h2>'+t+'</h2>'+arr.map(function(m){return '<a href="'+m[1]+'">'+m[0]+'</a>'}).join('')+'</body></html>';nf(function(n){n.srcdoc=D2});document.getElementById('vw').classList.add('on');history.pushState({b:'viewer'},'')}
 loadGrants().then(draw);
+window.addEventListener('focus',function(){var o=ST.c;syncC();if(ST.c!==o){save();draw()}});window.addEventListener('storage',function(){var o=ST.c;syncC();if(ST.c!==o){save();draw()}});
 </script></body></html>
