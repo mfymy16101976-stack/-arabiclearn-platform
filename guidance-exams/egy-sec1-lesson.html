@@ -39,6 +39,10 @@
 .res{text-align:center;padding:26px 18px;border-radius:24px;background:linear-gradient(135deg,#064e3b,#0b6e4f);color:#fff}.res .big{font:800 3.2rem var(--ui);color:#a7f3d0}
 .ess{padding:14px 18px;border-radius:20px;border:3px solid #cfe3d8;margin-bottom:12px;font-size:1.35rem;line-height:2.2}.ess .an{display:none;margin-top:10px;padding:10px 16px;border-radius:14px;background:#dcf5e7;border-inline-start:6px solid #0f8a4b;font-size:1.25rem}.ess .an.on{display:block}
 .fin{display:flex;justify-content:center;margin:24px 0}.fin button{padding:18px 44px;border:0;border-radius:999px;background:linear-gradient(135deg,#10b981,#065f46);color:#fff;font:800 1.3rem var(--ui);box-shadow:0 16px 26px -14px #065f46;cursor:pointer}.fin button.d{background:#0f8a4b}
+.tabs{position:sticky;top:34px;z-index:9;display:flex;gap:8px;overflow-x:auto;padding:8px 2px 10px;margin:14px 0 0;background:rgba(241,247,244,.96);-webkit-overflow-scrolling:touch}
+.tb{flex:1 0 auto;min-width:108px;display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 12px;border-radius:18px;border:3px solid color-mix(in srgb,var(--t) 45%,#fff);background:#fff;color:#1b3a2d;font:800 1rem/1.4 var(--ui);cursor:pointer;white-space:nowrap}
+.tb em{font-style:normal;font-size:1.5rem;line-height:1}.tb.on{background:var(--t);border-color:var(--t);color:#fff;box-shadow:0 8px 16px -8px var(--t)}
+.sc.hid{display:none}.stgnav{display:flex;justify-content:space-between;gap:10px;margin:6px 0 0}
 .pop{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:50}.pop i{position:absolute;top:-20px;width:10px;height:16px;border-radius:3px;animation:fall 1.6s ease-in forwards}@keyframes fall{to{transform:translateY(105vh) rotate(540deg);opacity:.6}}
 @media(max-width:680px){.fl{width:calc(50% - 7px)}.hero{min-height:190px}body{font-size:18px}}
 </style></head><body><div class="wrap"><div class="prog"><span>تقدّمك في الدرس</span><div class="b"><i id="pb"></i></div><span id="pp">0٪</span></div><div id="app"></div></div>
@@ -90,6 +94,16 @@ function build(L){
  /* 6 كتابة */
  b=stage("✍️","اكتب بنفسك","#c2410c","أجب في كراستك أولًا ثم اطلع على التوجيه");
  L.write.forEach(function(w,i){var e=E('<div class="ess"><div>'+(i+1)+'. '+w.p+'</div><p><button class="btn">أظهر التوجيه</button></p><div class="an"><b>توجيه الإجابة: </b>'+w.g+'</div></div>');e.querySelector("button").onclick=function(){var a=e.querySelector(".an");a.classList.toggle("on");this.textContent=a.classList.contains("on")?"إخفاء التوجيه":"أظهر التوجيه";prog(6)};b.appendChild(e)});
+
+ var scs=[].slice.call(app.querySelectorAll(".sc")),tabs=E('<nav class="tabs"></nav>'),cur=0;
+ var cols=["#10b981","#06b6d4","#8b5cf6","#f59e0b","#3b82f6","#c2410c"];
+ scs.forEach(function(sc,i){var h=sc.querySelector("h2"),ic=h.querySelector("em").textContent,tt=h.childNodes[1].textContent;var t=E('<button class="tb" style="--t:'+cols[i%6]+'"><em>'+ic+'</em><span>'+tt+'</span></button>');t.onclick=function(){go(i)};tabs.appendChild(t);
+  var nv2=E('<div class="stgnav"></div>');if(i>0){var pb=E('<button class="btn">→ السابق</button>');pb.onclick=function(){go(i-1)};nv2.appendChild(pb)}else nv2.appendChild(document.createElement("span"));
+  if(i<scs.length-1){var nb=E('<button class="btn p">التالي ←</button>');nb.onclick=function(){go(i+1)};nv2.appendChild(nb)}
+  sc.querySelector(".bd").appendChild(nv2)});
+ app.insertBefore(tabs,scs[0]);
+ function go(i){cur=i;scs.forEach(function(sc,j){sc.classList.toggle("hid",j!=i)});[].forEach.call(tabs.children,function(t,j){t.classList.toggle("on",j==i)});var tp=tabs.getBoundingClientRect().top+window.scrollY-40;window.scrollTo({top:Math.max(0,app.querySelector(".hero").offsetHeight>0&&i>=0?tabs.offsetTop-44:0),behavior:"smooth"});tabs.children[i].scrollIntoView({inline:"center",block:"nearest"})}
+ go(0);
  var fin=E('<div class="fin"><button>'+(SV[key]?"🏆 أنهيتَ هذا الدرس":"أنهيتُ هذا الدرس")+'</button></div>');app.appendChild(fin);
  fin.firstChild.onclick=function(){SV[key]=1;try{localStorage.setItem("sec1l",JSON.stringify(SV))}catch(e){}this.textContent="🏆 أنهيتَ هذا الدرس";this.className="d";conf()};
 }
