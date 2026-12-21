@@ -219,5 +219,5 @@ stage.addEventListener("click",function(e){if(!moved&&e.target==stage||e.target=
 function fade(){$("#hint").style.opacity=0}
 setTimeout(fade,7000);
 window.addEventListener("resize",function(){fitView()});
-load("nahw");
+load((function(){var m=location.search.match(/[?&]k=([a-z]+)/);return m&&MAPS[m[1]]?m[1]:"nahw"})());
 </script></body></html>
