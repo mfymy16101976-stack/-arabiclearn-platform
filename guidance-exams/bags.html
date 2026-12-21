@@ -46,6 +46,7 @@ h1{margin:0;font-size:1.75rem;color:#0b2540;font-weight:700;display:flex;align-i
 .viewer iframe{flex:1;border:0;background:#fff;width:100%}
 @media(min-width:760px){.sheetbg{align-items:center}.sheet{max-width:760px;border-radius:26px;border:4px solid #c9a227}.secs{grid-template-columns:1fr 1fr}.secs .sec:last-child:nth-child(odd){grid-column:1/-1}.hero{height:240px}}
 @media(min-width:1100px){.grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr));max-width:1320px;gap:18px}.top{max-width:1320px}.ttl{font-size:1.25rem}}
+.vpan{margin:14px;background:#fff8e1;border:2px dashed #c9a227;border-radius:16px;padding:12px;color:#0b2540}.vpan b{display:block;font-size:1.15rem;margin-bottom:8px}.vpan input{width:100%;box-sizing:border-box;border:2px solid #d9c27a;border-radius:10px;padding:10px;font:inherit;font-size:1rem}.vb{display:flex;gap:8px;margin-top:8px}.vb button{flex:1;border:0;border-radius:10px;padding:10px;font:inherit;font-weight:700;background:#0f7b6c;color:#fff}.vb .d{background:#8a5a5a}#vmsg{margin-top:6px;font-size:.95rem}
 </style></head><body>
 <div class="top"><h1>🎒 الحقائب التعليمية</h1><div class="sub">لكل درس حقيبة مستقلة: الدرس، والفيديو، والخريطة، والواجبات، وأسئلة الامتحان</div>
 <div class="chips" id="c1"></div><div class="chips" id="c2"></div><div class="chips" id="c3"></div><div class="chips" id="c4"></div>
@@ -109,7 +110,8 @@ function art(l,big){var t=theme(l.title),im=img(l);
 function scope(){return ST.c+'/'+ST.g+'/'+ST.t}
 function bagKey(l){var s=scope();return 'bag:'+(s=='egyptian/sec1/t1'?'sec1t1':s.replace(/\//g,'-'))+':'+l.id}
 function isOpen(l){return OPEN===true||!!(OPEN&&OPEN[bagKey(l)])}
-function ready(l){return H.sections.some(function(s){var f=l.s[s[0]];return f&&f.length})}
+var CV={};function sec(l,k){if(k==='video'){var c=CV[bagKey(l)];if(c&&c.url)return c.url}return l.s[k]}
+function ready(l){return H.sections.some(function(s){var f=sec(l,s[0]);return f&&f.length})}
 async function loadGrants(){try{var pf=JSON.parse(localStorage.getItem('atqan-sb-profile-v1')||'null');if(pf&&pf.role==='teacher'){OPEN=true;return}var s=JSON.parse(localStorage.getItem(SK)||'null');if(!s){OPEN={};return}var t=s.access_token;if(s.expires_at-60<=Date.now()/1e3){var r=await fetch(SB+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:s.refresh_token})});var j=await r.json();t=j.access_token;if(t)localStorage.setItem(SK,JSON.stringify({access_token:t,refresh_token:j.refresh_token,expires_at:j.expires_at||Math.floor(Date.now()/1e3)+3600,user:j.user||s.user}))}var q=await fetch(SB+'/rest/v1/grants?select=item_key,expires_at&user_id=eq.'+s.user.id,{headers:{apikey:KEY,Authorization:'Bearer '+t}});var g=await q.json();OPEN={};(g||[]).forEach(function(x){if(!x.expires_at||new Date(x.expires_at)>new Date()){OPEN[x.item_key]=1;if(x.item_key==='*')OPEN=true}});if(OPEN===true)return}catch(e){OPEN={}}}
 function chips(){
  document.getElementById('c1').style.display='none';document.getElementById('c1').innerHTML=H.curricula.map(function(c){return '<button class="chip'+(c.id==ST.c?' on':'')+'" onclick="setC(\''+c.id+'\')">'+c.icon+' '+c.name+'</button>'}).join('');
@@ -141,15 +143,36 @@ function draw(){chips();document.getElementById('sw').className='sw'+(ST.only?' 
  g.innerHTML=show.map(function(l){var i=L.indexOf(l),t=theme(l.title),o=isOpen(l),r=ready(l);
   return '<button class="bag'+(r?'':' soon')+'" onclick="openS('+i+')">'+art(l)+'<div class="shade'+(/#top$/.test(img(l))?' t':'')+'"></div><span class="tag">'+skillOf(l)+'</span><span class="num">'+ar(i+1)+'</span>'+(r&&!o?'<div class="lock"><b>🔒</b>يفتحها لك معلمك</div>':'')+'<div class="info"><div class="ttl">'+l.title+'</div><div class="dots">'+H.sections.map(function(s){var f=l.s[s[0]];return '<span class="'+(f&&f.length?'y':'')+'">'+s[2]+'</span>'}).join('')+'</div></div></button>'}).join('')}
 var SUBT={lesson:'اقرأ الشرح التفاعلي خطوة بخطوة',video:'شاهد شرح الدرس',map:'راجع الدرس في صفحة واحدة',hw:'طبّق ما تعلمته واختبر نفسك',exam:'تدرّب على أسئلة بنمط الامتحان'},COL={lesson:'#7fc8f8',video:'#f5b36b',map:'#9ee0b8',hw:'#f6d77a',exam:'#b9b4f0'};
-function openS(i){var L=(H.lessons[scope()]||[])[i];if(!L)return;CUR=L;var o=isOpen(L),t=theme(L.title);
+function openS(i){openSBody(i);document.getElementById('sb').classList.add('on');document.body.style.overflow='hidden';history.pushState({b:'sheet'},'')}
+function openSBody(i){var L=(H.lessons[scope()]||[])[i];if(!L)return;CUR=L;var o=isOpen(L),t=theme(L.title);
  var h='<div class="hero">'+art(L)+'<div class="shade'+(/#top$/.test(img(L))?' t':'')+'"></div><button class="x" onclick="closeS()">×</button><div class="info"><span class="tag" style="position:static;display:inline-block;margin-bottom:6px">🎒 حقيبة درس</span><div class="ttl">'+L.title+'</div></div></div>';
  h+='<div class="sub2">'+(o?'محتويات الحقيبة':'🔒 هذه الحقيبة لم تُفتح لك بعد — يفتحها لك معلمك')+'</div><div class="secs">';
- H.sections.forEach(function(s,k){var f=L.s[s[0]],on=!!(f&&f.length)&&o;
+ H.sections.forEach(function(s,k){var f=sec(L,s[0]),on=!!(f&&f.length)&&o;
   h+='<button class="sec" style="--c:'+COL[s[0]]+'" '+(on?'onclick="openSec(\''+s[0]+'\')"':'disabled')+'><span class="ic">'+s[2]+'</span><span><b>'+s[1]+'</b><small>'+(f&&f.length?SUBT[s[0]]:'سيُضاف قريبًا')+'</small></span><span class="st">'+(f&&f.length?(o?'افتح':'مقفلة'):'قريبًا')+'</span></button>'});
- document.getElementById('sh').innerHTML=h+'</div>';document.getElementById('sb').classList.add('on');document.body.style.overflow='hidden';history.pushState({b:'sheet'},'')}
+ document.getElementById('sh').innerHTML=h+'</div>'+vpanel(L)}
 function shut(){document.getElementById('sb').classList.remove('on');document.body.style.overflow=''}
 function closeS(){if(document.getElementById('sb').classList.contains('on'))history.back()}
-function openSec(k){var f=CUR.s[k];if(Array.isArray(f))openList(f,CUR.title);else openV(f)}
+function openSec(k){var f=sec(CUR,k);if(Array.isArray(f))openList(f,CUR.title);else if(k==='video'&&CV[bagKey(CUR)])openVid(f);else openV(f)}
+function vEmbed(u){u=(u||'').trim();var m;
+ if(m=u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|live\/))([\w-]{11})/))return{t:'f',u:'https://www.youtube.com/embed/'+m[1]+'?rel=0'};
+ if(m=u.match(/vimeo\.com\/(?:video\/)?(\d+)/))return{t:'f',u:'https://player.vimeo.com/video/'+m[1]};
+ if(m=u.match(/drive\.google\.com\/file\/d\/([\w-]+)/))return{t:'f',u:'https://drive.google.com/file/d/'+m[1]+'/preview'};
+ if(/\.(mp4|webm|ogg|mov)(\?|#|$)/i.test(u))return{t:'v',u:u};
+ return{t:'f',u:u}}
+function openVid(u){var e=vEmbed(u);if(e.t==='v'){var d='<!DOCTYPE html><html><body style="margin:0;background:#000;display:flex;align-items:center;height:100vh"><video src="'+e.u.replace(/"/g,'&quot;')+'" controls playsinline autoplay style="width:100%;max-height:100vh"></video></body></html>';nf(function(n){n.srcdoc=d});document.getElementById('vw').classList.add('on');history.pushState({b:'viewer'},'')}else{nf(function(n){n.allow='autoplay; fullscreen; encrypted-media; picture-in-picture';n.allowFullscreen=true});openV(e.u)}}
+function isT(){try{var pf=JSON.parse(localStorage.getItem('atqan-sb-profile-v1')||'null');return !!(pf&&pf.role==='teacher')}catch(e){return false}}
+async function tkn(){try{var s=JSON.parse(localStorage.getItem(SK)||'null');return s&&s.access_token}catch(e){return null}}
+async function loadCV(){try{var t=await tkn();var q=await fetch(SB+'/rest/v1/bag_videos?select=item_key,url,title',{headers:{apikey:KEY,Authorization:'Bearer '+(t||KEY)}});if(!q.ok)return;var a=await q.json();CV={};(a||[]).forEach(function(x){CV[x.item_key]=x})}catch(e){}}
+async function saveVid(del){var L=CUR,k=bagKey(L),m=document.getElementById('vmsg'),u=(document.getElementById('vurl').value||'').trim(),t=await tkn();
+ if(!del&&!/^https?:\/\//i.test(u)){m.textContent='⚠️ الصق رابطًا صحيحًا يبدأ بـ https://';return}
+ m.textContent='جارٍ الحفظ…';
+ try{var h={apikey:KEY,Authorization:'Bearer '+t,'Content-Type':'application/json'},r;
+  if(del)r=await fetch(SB+'/rest/v1/bag_videos?item_key=eq.'+encodeURIComponent(k),{method:'DELETE',headers:h});
+  else r=await fetch(SB+'/rest/v1/bag_videos?on_conflict=item_key',{method:'POST',headers:Object.assign({Prefer:'resolution=merge-duplicates,return=minimal'},h),body:JSON.stringify({item_key:k,url:u,title:L.title})});
+  if(!r.ok){var tx=await r.text();m.textContent=/bag_videos/.test(tx)&&/exist|schema|relation/i.test(tx)?'⚠️ جدول الفيديوهات غير مُنشأ بعد في Supabase (نفّذ ملف SQL المرسل لك مرة واحدة).':'⚠️ تعذّر الحفظ: '+tx.slice(0,120);return}
+  if(del)delete CV[k];else CV[k]={item_key:k,url:u,title:L.title};
+  m.textContent=del?'✅ حُذف الفيديو':'✅ تم حفظ الفيديو';var i=(H.lessons[scope()]||[]).indexOf(L),mm=m.textContent;openSBody(i);draw();document.getElementById('vmsg').textContent=mm}catch(e){m.textContent='⚠️ تعذّر الاتصال: '+e.message}}
+function vpanel(L){if(!isT())return '';var c=CV[bagKey(L)];return '<div class="vpan"><b>🎬 إدراج فيديو في محطة الفيديو</b><input id="vurl" dir="ltr" placeholder="الصق رابط الفيديو (YouTube / Vimeo / Drive / mp4)" value="'+(c?c.url.replace(/"/g,'&quot;'):'')+'"><div class="vb"><button onclick="saveVid(0)">حفظ الفيديو</button>'+(c?'<button class="d" onclick="saveVid(1)">حذف</button>':'')+'</div><div id="vmsg"></div></div>'}
 function nf(fn){var o=document.getElementById('fr'),n=document.createElement('iframe');n.id='fr';n.title='المحتوى';if(fn)fn(n);o.replaceWith(n)}
 function openV(f){nf(function(n){n.src=f});document.getElementById('vw').classList.add('on');history.pushState({b:'viewer'},'')}
 function hideV(){document.getElementById('vw').classList.remove('on');nf()}
@@ -158,6 +181,6 @@ window.addEventListener('popstate',function(){var v=document.getElementById('vw'
  if(v.classList.contains('on')&&st!=='viewer'){hideV();return}
  if(sb.classList.contains('on')&&st!=='sheet'&&st!=='viewer')shut()});
 function openList(arr,t){var D2='<!DOCTYPE html><html dir="rtl"><head><meta charset="utf-8"><link rel="stylesheet" href="bank-font.css"><style>body{margin:0;background:#0b2540;font-family:serif;padding:14px}a{display:block;background:#fff;border:2px solid #c9a227;border-radius:14px;padding:16px;margin-bottom:10px;font-size:1.3rem;font-weight:700;color:#0b2540;text-decoration:none}h2{color:#f6d77a}</style></head><body><h2>'+t+'</h2>'+arr.map(function(m){return '<a href="'+m[1]+'">'+m[0]+'</a>'}).join('')+'</body></html>';nf(function(n){n.srcdoc=D2});document.getElementById('vw').classList.add('on');history.pushState({b:'viewer'},'')}
-loadGrants().then(draw);
+Promise.all([loadGrants(),loadCV()]).then(draw);
 window.addEventListener('focus',function(){var o=ST.c;syncC();if(ST.c!==o){save();draw()}});window.addEventListener('storage',function(){var o=ST.c;syncC();if(ST.c!==o){save();draw()}});
 </script></body></html>
