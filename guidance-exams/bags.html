@@ -98,11 +98,17 @@ function openS(i){var L=(H.lessons[scope()]||[])[i];if(!L)return;CUR=L;var o=isO
  h+='<div class="sub2">'+(o?'محتويات الحقيبة':'🔒 هذه الحقيبة لم تُفتح لك بعد — يفتحها لك معلمك')+'</div><div class="secs">';
  H.sections.forEach(function(s,k){var f=L.s[s[0]],on=!!(f&&f.length)&&o;
   h+='<button class="sec" style="--c:'+COL[s[0]]+'" '+(on?'onclick="openSec(\''+s[0]+'\')"':'disabled')+'><span class="ic">'+s[2]+'</span><span><b>'+s[1]+'</b><small>'+(f&&f.length?SUBT[s[0]]:'سيُضاف قريبًا')+'</small></span><span class="st">'+(f&&f.length?(o?'افتح':'مقفلة'):'قريبًا')+'</span></button>'});
- document.getElementById('sh').innerHTML=h+'</div>';document.getElementById('sb').classList.add('on');document.body.style.overflow='hidden'}
-function closeS(){document.getElementById('sb').classList.remove('on');document.body.style.overflow=''}
+ document.getElementById('sh').innerHTML=h+'</div>';document.getElementById('sb').classList.add('on');document.body.style.overflow='hidden';history.pushState({b:'sheet'},'')}
+function shut(){document.getElementById('sb').classList.remove('on');document.body.style.overflow=''}
+function closeS(){if(document.getElementById('sb').classList.contains('on'))history.back()}
 function openSec(k){var f=CUR.s[k];if(Array.isArray(f))openList(f,CUR.title);else openV(f)}
-function openV(f){document.getElementById('fr').removeAttribute('srcdoc');document.getElementById('fr').src=f;document.getElementById('vw').classList.add('on')}
-function closeV(){document.getElementById('vw').classList.remove('on');document.getElementById('fr').src='about:blank'}
-function openList(arr,t){var w=document.getElementById('fr');w.srcdoc='<!DOCTYPE html><html dir="rtl"><head><meta charset="utf-8"><link rel="stylesheet" href="bank-font.css"><style>body{margin:0;background:#0b2540;font-family:serif;padding:14px}a{display:block;background:#fff;border:2px solid #c9a227;border-radius:14px;padding:16px;margin-bottom:10px;font-size:1.3rem;font-weight:700;color:#0b2540;text-decoration:none}h2{color:#f6d77a}</style></head><body><h2>'+t+'</h2>'+arr.map(function(m){return '<a href="'+m[1]+'">'+m[0]+'</a>'}).join('')+'</body></html>';w.removeAttribute('src');document.getElementById('vw').classList.add('on')}
+function nf(fn){var o=document.getElementById('fr'),n=document.createElement('iframe');n.id='fr';n.title='المحتوى';if(fn)fn(n);o.replaceWith(n)}
+function openV(f){nf(function(n){n.src=f});document.getElementById('vw').classList.add('on');history.pushState({b:'viewer'},'')}
+function hideV(){document.getElementById('vw').classList.remove('on');nf()}
+function closeV(){if(document.getElementById('vw').classList.contains('on'))history.back()}
+window.addEventListener('popstate',function(){var v=document.getElementById('vw'),sb=document.getElementById('sb');var st=history.state&&history.state.b;
+ if(v.classList.contains('on')&&st!=='viewer'){hideV();return}
+ if(sb.classList.contains('on')&&st!=='sheet'&&st!=='viewer')shut()});
+function openList(arr,t){var D2='<!DOCTYPE html><html dir="rtl"><head><meta charset="utf-8"><link rel="stylesheet" href="bank-font.css"><style>body{margin:0;background:#0b2540;font-family:serif;padding:14px}a{display:block;background:#fff;border:2px solid #c9a227;border-radius:14px;padding:16px;margin-bottom:10px;font-size:1.3rem;font-weight:700;color:#0b2540;text-decoration:none}h2{color:#f6d77a}</style></head><body><h2>'+t+'</h2>'+arr.map(function(m){return '<a href="'+m[1]+'">'+m[0]+'</a>'}).join('')+'</body></html>';nf(function(n){n.srcdoc=D2});document.getElementById('vw').classList.add('on');history.pushState({b:'viewer'},'')}
 loadGrants().then(draw);
 </script></body></html>
