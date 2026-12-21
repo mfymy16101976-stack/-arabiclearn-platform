@@ -20,12 +20,33 @@ button.go{background:#0d8467;color:#fff;border:0;border-radius:12px;padding:12px
 button.back{background:#16507a;color:#fff;border:0;border-radius:20px;padding:6px 14px;font:inherit;cursor:pointer;margin-bottom:10px}
 .err{color:#b3261e;font-size:.95rem;min-height:20px}.hint{font-size:.85rem;color:#4b5a66}
 table{width:100%;border-collapse:collapse;font-size:.95rem}td{padding:6px 2px;border-bottom:1px solid #eef2f4}
+
+.hero{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#0b2540,#134e6a 60%,#0f3d3a);border:2px solid #c9a227;border-radius:20px;padding:14px;margin-bottom:12px;box-shadow:0 8px 20px #0004;color:#fff}
+.hero .av{width:56px;height:56px;font-size:1.6rem;background:linear-gradient(180deg,#f6d77a,#c9a227);color:#0b2540}
+.hero b{font-size:1.25rem;color:#f6d77a;display:block}.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.chip{background:#ffffff1f;border:1px solid #f6d77a77;color:#fff;border-radius:20px;padding:0 12px;font-size:.9rem;line-height:1.9}.chip.g{background:#c9a227;color:#0b2540;border-color:#c9a227;font-weight:700}
+.ring{margin-inline-start:auto;text-align:center;background:#ffffff14;border:2px solid #f6d77a;border-radius:16px;padding:4px 12px;font-size:.8rem}.ring b{font-size:1.5rem;display:block;line-height:1.3}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px}.pills button{font:inherit;font-size:1rem;border:2px solid #c9a227;background:#fff;color:#0b2540;border-radius:30px;padding:2px 16px;cursor:pointer}.pills button.on{background:#0b2540;color:#f6d77a;border-color:#0b2540;font-weight:700}
+.mdl,.bg{display:flex;align-items:center;gap:12px;background:#fffdf6;border:2px solid #e6dcc0;border-inline-start:8px solid #b9c6cc;border-radius:16px;padding:10px 14px;margin-bottom:8px;color:#0b2540;transition:.2s}
+.mdl{background:linear-gradient(90deg,#fff7dc,#fffdf6);border-color:#c9a227;border-inline-start-color:#c9a227}
+.bg.on,.mdl.on{border-inline-start-color:#0d8467;box-shadow:0 4px 12px #0d846733}
+.bg .ic,.mdl .ic{flex:none;width:44px;height:44px;border-radius:50%;background:#eef4f6;display:grid;place-items:center;font-size:1.4rem}
+.bg.on .ic{background:#dcf5ea}.bg .tx,.mdl .tx{flex:1;font-size:1.1rem;line-height:1.5}.bg .tx small,.mdl .tx small{display:block;font-size:.8rem;color:#4b5a66}
+.sw{flex:none;position:relative;width:62px;height:34px;border-radius:20px;border:0;background:#9aa8b0;cursor:pointer;transition:.2s;padding:0}
+.sw i{position:absolute;top:4px;right:4px;width:26px;height:26px;border-radius:50%;background:#fff;box-shadow:0 2px 5px #0005;transition:.2s}.sw.on{background:#0d8467}.sw.on i{right:32px}
+.sec-t{color:#f6d77a;font-size:1.15rem;margin:10px 0 6px}
+.bulk{display:flex;gap:8px;margin:0 0 10px}.bulk button{flex:1;font:inherit;font-size:1rem;border:0;border-radius:12px;padding:9px;cursor:pointer;color:#fff}.bulk .o{background:#0d8467}.bulk .c{background:#6b7a86}
+.warn{background:#fff3cd;border:2px solid #c9a227;border-radius:14px;padding:8px 12px;margin-bottom:10px;color:#5b4300;font-size:.95rem}
+.sg{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}.sg label{display:flex;align-items:center;gap:6px;background:#eef4f6;border:2px solid #dce7ec;border-radius:20px;padding:2px 12px 2px 8px;font-size:.95rem;color:#0b2540;cursor:pointer}.sg label.on{background:#dcf5ea;border-color:#0d8467}.sg input{width:auto;margin:0}
+.gst{flex:none;font-size:.8rem;border-radius:12px;padding:0 10px;line-height:1.9;background:#e3ebee;color:#4b5a66}.gst.all{background:#dcf5ea;color:#0a6b52}.gst.part{background:#fff3cd;color:#7a5a00}
+.mini2{display:flex;gap:6px}.mini2 button{font:inherit;font-size:.9rem;border:0;border-radius:10px;padding:4px 12px;cursor:pointer;color:#fff}.mini2 .o{background:#0d8467}.mini2 .c{background:#6b7a86}
+#p4 .bg,#p4 .mdl{flex-wrap:wrap}#p4 .tx{flex:1 1 60%}.gctl{flex:1 1 100%;display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px dashed #e0d6b8;padding-top:6px}
 </style></head><body><div class="frame"><h1>🎛️ لوحة المعلم</h1>
-<div class="tabs"><button id="t1" class="on" onclick="tab(1)">شجرة الدروس</button><button id="t3" onclick="tab(3)">خريطة الإنجاز</button><button id="t2" onclick="tab(2)">أداء الطلاب</button></div>
-<div id="p1"></div><div id="p3" style="display:none"></div><div id="p2" style="display:none"></div></div>
+<div class="tabs"><button id="t1" class="on" onclick="tab(1)">شجرة الدروس</button><button id="t3" onclick="tab(3)">خريطة الإنجاز</button><button id="t2" onclick="tab(2)">أداء الطلاب</button><button id="t4" onclick="tab(4)">🎒 تفعيل جماعي</button></div>
+<div id="p1"></div><div id="p3" style="display:none"></div><div id="p2" style="display:none"></div><div id="p4" style="display:none"></div></div>
 <script>
 var H=window.HUB,SB="https://rscrkltibqfjwpwmmfup.supabase.co",KEY="sb_publishable_Daxk49FDSzamuqRgcDDAmA_k98-WBRY",SK="atqan-sb-session-v1";
-function tab(n){[1,2,3].forEach(function(k){document.getElementById('p'+k).style.display=n==k?'':'none';document.getElementById('t'+k).className=n==k?'on':''});if(n==2&&!window._loaded){window._loaded=1;loadStudents()}if(n==3)overview()}
+function tab(n){[1,2,3,4].forEach(function(k){document.getElementById('p'+k).style.display=n==k?'':'none';document.getElementById('t'+k).className=n==k?'on':''});if((n==2||n==4)&&!window._loaded){window._loaded=1;loadStudents().then(function(){if(n==4)groupUI()})}else if(n==4)groupUI();if(n==3)overview()}
 /* ---- tree ---- */
 var ST={};try{ST=JSON.parse(localStorage.getItem('hub-status')||'{}')}catch(e){}
 var LB=['⬜','🟨','✅'];var SC={c:'egyptian',g:'sec1',t:'t1'};
@@ -72,13 +93,72 @@ function show(i){var u=ALL[i],a=u.ana;var bars=a.sk.length?a.sk.map(function(k){
  var need=a.weak.length?a.weak.map(function(x){return esc(x.n)}).join(' · '):(a.T?'لا توجد نقاط ضعف واضحة':'—');
  document.getElementById('p2').innerHTML='<button class="back" onclick="listUI()">→ القائمة</button><div class="box"><div style="display:flex;align-items:center;gap:10px"><div class="av">'+esc((u.full_name||'؟').slice(0,1))+'</div><div style="flex:1"><b style="font-size:1.2rem">'+esc(u.full_name||'')+'</b><div class="hint">'+esc(u.grade||'')+'</div></div><span class="lv">'+a.lv+'</span></div></div>'+
  '<div class="box"><div class="row"><div class="m">متوسط الإجابات الصحيحة<b>'+(a.avg==null?'—':a.avg+'%')+'</b></div><div class="m">أسئلة محلولة<b>'+a.T+'</b></div><div class="m">دروس مكتملة<b>'+a.lessons+'</b></div><div class="m">أخطاء محفوظة<b>'+a.mist+'</b></div></div><b>الأداء حسب المهارة</b>'+bars+'<div style="margin-top:10px"><b>يحتاج إلى:</b> '+need+'</div></div>'+
- '<div class="box"><b>🎒 حقائب الدروس</b><div id="bags" style="margin-top:8px">جارٍ التحميل…</div><div class="err" id="be"></div></div><div class="box"><b>📲 التواصل مع ولي الأمر</b><label style="margin-top:8px">رقم ولي الأمر (بصيغة دولية، مثال: 201012345678 أو 971501234567)</label><input id="ph" dir="ltr" type="tel" value="'+esc(gphone(u))+'"><button class="go" style="margin:8px 0;background:#16507a" onclick="savePh('+i+')">حفظ الرقم</button><label>نوع الرسالة</label><select id="tp" onchange="msg('+i+')"><option value="0">تقرير مستوى الطالب</option><option value="1">تنبيه: ضعف في مهارات</option><option value="2">تشجيع على التحسن</option></select><textarea id="tx" rows="5" style="margin:8px 0"></textarea><div class="err" id="er"></div><button class="go" onclick="wa('+i+')">فتح واتساب بالرسالة</button><div id="sm" style="margin-top:6px;color:#0d8467;font-weight:700"></div><div class="hint" style="margin-top:6px">يُفتح واتساب والرسالة جاهزة، وتضغط أنت «إرسال».</div></div>';bags(i);msg(i)}
-var GR={};async function bags(i){var u=ALL[i],el=document.getElementById('bags');try{var g=await api('/rest/v1/grants?select=item_key&user_id=eq.'+u.id);GR[u.id]={};g.forEach(function(x){GR[u.id][x.item_key]=1});drawBags(i)}catch(e){el.textContent='تعذّر تحميل الحقائب: '+e.message}}
-function bsc(i,k,v){SC[k]=v;if(k=='c'){SC.g=H.grades[v][0].id;SC.t='t1'}if(k=='g'){var ts=H.terms[SC.c+'/'+v];if(!ts.some(function(x){return x.id==SC.t}))SC.t='t1'}drawBags(i)}
-function drawBags(i){var u=ALL[i],ls=lessonsOf(),G=GR[u.id]||{},all=!!G['*'],n=ls.filter(function(l){return G[bk(SC,l.id)]}).length;var sel=scopeSel('bsc'+i+'_').replace(/bsc(\d+)_\(/g,'bsc($1,');document.getElementById('bags').innerHTML=sel.replace(/onchange="bsc(\d+)_?\(?/g,'onchange="bsc('+i+',')+(ls.length?'<button class="go" style="margin:8px 0" onclick="bagAll('+i+')">'+(n==ls.length?'إغلاق كل حقائب هذا الفصل':'فتح كل حقائب هذا الفصل بضغطة واحدة')+'</button>':'<div class="hint" style="margin:8px 0">لا توجد دروس لهذا الفصل بعد.</div>')+ls.map(function(l){var o=G[bk(SC,l.id)];return '<div class="stu" style="cursor:default"><span style="flex:1">'+l.icon+' حقيبة درس: '+l.title+'</span><button class="back" style="margin:0;background:'+(o?'#0d8467':'#8a96a0')+'" onclick="bagTg('+i+',\''+l.id+'\')">'+(o?'مفتوحة ✓':'مغلقة')+'</button></div>'}).join('')+(all?'<div class="hint">للطالب اشتراك شامل يفتح كل شيء.</div>':'')}
-async function bagSet(u,id,on){var k=bk(SC,id);if(on)await api('/rest/v1/grants',{method:'POST',body:JSON.stringify({user_id:u.id,item_key:k,source:'manual'}),headers:{Prefer:'return=minimal'}});else await api('/rest/v1/grants?user_id=eq.'+u.id+'&item_key=eq.'+encodeURIComponent(k),{method:'DELETE'});GR[u.id][k]=on?1:0}
-async function bagTg(i,id){var u=ALL[i];try{await bagSet(u,id,!GR[u.id][bk(SC,id)]);drawBags(i)}catch(e){document.getElementById('be').textContent=e.message}}
-async function bagAll(i){var u=ALL[i],ls=lessonsOf(),G=GR[u.id]||{};var on=!ls.every(function(l){return G[bk(SC,l.id)]});try{for(var j=0;j<ls.length;j++){var has=!!G[bk(SC,ls[j].id)];if(on!==has)await bagSet(u,ls[j].id,on)}drawBags(i)}catch(e){document.getElementById('be').textContent=e.message}}
+ '<div id="bagsbox"></div><div class="box"><b>📲 التواصل مع ولي الأمر</b><label style="margin-top:8px">رقم ولي الأمر (بصيغة دولية، مثال: 201012345678 أو 971501234567)</label><input id="ph" dir="ltr" type="tel" value="'+esc(gphone(u))+'"><button class="go" style="margin:8px 0;background:#16507a" onclick="savePh('+i+')">حفظ الرقم</button><label>نوع الرسالة</label><select id="tp" onchange="msg('+i+')"><option value="0">تقرير مستوى الطالب</option><option value="1">تنبيه: ضعف في مهارات</option><option value="2">تشجيع على التحسن</option></select><textarea id="tx" rows="5" style="margin:8px 0"></textarea><div class="err" id="er"></div><button class="go" onclick="wa('+i+')">فتح واتساب بالرسالة</button><div id="sm" style="margin-top:6px;color:#0d8467;font-weight:700"></div><div class="hint" style="margin-top:6px">يُفتح واتساب والرسالة جاهزة، وتضغط أنت «إرسال».</div></div>';bags(i);msg(i)}
+
+var GR={},BT={},BM={};
+function stripG(x){return (x||'').trim().replace(/^الصف\s+/,'')}
+var EGM={'الرابع الابتدائي':['prim4','primary-4'],'الخامس الابتدائي':['prim5','primary-5'],'السادس الابتدائي':['prim6','primary-6'],'الأول الإعدادي':['prep1','prep-1'],'الثاني الإعدادي':['prep2','prep-2'],'الثالث الإعدادي':['prep3','prep-3'],'الأول الثانوي':['sec1','secondary-1'],'الثاني الثانوي':['sec2','secondary-2'],'الثالث الثانوي':['sec3','secondary-3'],'البكالوريا':['bac','baccalaureate']};
+var AEN=['الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر','الحادي عشر','الثاني عشر'];
+var SAM={'التاسع':['mid3','saudi-prep-3'],'العاشر':['sec1','saudi-sec-1'],'الحادي عشر':['sec2','saudi-sec-2'],'الثاني عشر':['sec3','saudi-sec-3']};
+function cname(c){return H.curricula.filter(function(x){return x.id==c})[0].name}
+function gname(c,g){return H.grades[c].filter(function(x){return x.id==g})[0].name}
+function scopeOf(u){var g=stripG(u.grade),sch=u.school||'',c=/مصري/.test(sch)?'egyptian':/سعودي/.test(sch)?'saudi':/إماراتي/.test(sch)?'emirati':(EGM[g]?'egyptian':AEN.indexOf(g)>=0?'emirati':null);if(!c)return null;var r=null;
+ if(c=='egyptian'&&EGM[g])r={g:EGM[g][0],pk:EGM[g][1]};else if(c=='emirati'&&AEN.indexOf(g)>=0)r={g:'g'+(AEN.indexOf(g)+3),pk:'grade-'+(AEN.indexOf(g)+3)};else if(c=='saudi'&&SAM[g])r={g:SAM[g][0],pk:SAM[g][1]};
+ if(!r)return null;r.c=c;r.cn=cname(c);r.gn=gname(c,r.g);r.model='pack:'+c+':'+r.pk+':bank';return r}
+function bkS(c,g,t,id){return bk({c:c,g:g,t:t},id)}
+function sw(on,fn){return '<button class="sw'+(on?' on':'')+'" onclick="'+fn+'" aria-pressed="'+(on?'true':'false')+'"><i></i></button>'}
+function termPills(c,g,t,fn){return '<div class="pills">'+(H.terms[c+'/'+g]||[]).map(function(x){return '<button class="'+(x.id==t?'on':'')+'" onclick="'+fn+'(\''+x.id+'\')">'+x.name+'</button>'}).join('')+'</div>'}
+async function bags(i){var u=ALL[i],el=document.getElementById('bagsbox');el.innerHTML='<div class="box">جارٍ التحميل…</div>';try{var g=await api('/rest/v1/grants?select=item_key&user_id=eq.'+u.id);GR[u.id]={};g.forEach(function(x){GR[u.id][x.item_key]=1});drawBags(i)}catch(e){el.innerHTML='<div class="box err">تعذّر تحميل الحقائب: '+esc(e.message)+'</div>'}}
+function bsc(i,k,v){var u=ALL[i],m=BM[u.id]=BM[u.id]||{c:'egyptian',g:'sec1'};m[k]=v;if(k=='c')m.g=H.grades[v][0].id;drawBags(i)}
+function drawBags(i){var u=ALL[i],S=scopeOf(u),G=GR[u.id]||{},man=false,h='';
+ if(!S){man=true;var m=BM[u.id]=BM[u.id]||{c:'egyptian',g:'sec1'};S={c:m.c,g:m.g,cn:cname(m.c),gn:gname(m.c,m.g),model:null}}
+ var t=BT[u.id]||'t1';if(!(H.terms[S.c+'/'+S.g]||[]).some(function(x){return x.id==t}))t='t1';
+ var ls=H.lessons[S.c+'/'+S.g+'/'+t]||[],n=ls.filter(function(l){return G[bkS(S.c,S.g,t,l.id)]}).length,all=!!G['*'];
+ h+='<div class="hero"><div class="av">'+esc((u.full_name||'؟').slice(0,1))+'</div><div><b>'+esc(u.full_name||'')+'</b><div class="chips"><span class="chip">'+(H.curricula.filter(function(x){return x.id==S.c})[0].icon)+' '+S.cn+'</span><span class="chip g">'+S.gn+'</span></div></div><div class="ring">حقائب الفصل المفتوحة<b>'+n+' من '+ls.length+'</b></div></div>';
+ if(man){var sv0=[SC.c,SC.g];SC.c=S.c;SC.g=S.g;var sel=scopeSel('bsc'+i+'_').replace(/bsc(\d+)_\(/g,'bsc($1,');h+='<div class="warn">لم يتحدد صف الطالب من بيانات تسجيله ('+esc(u.grade||'—')+')، اختر صفه يدويًا:<div style="margin-top:6px">'+sel.replace(/onchange="bsc(\d+)_?\(?/g,'onchange="bsc('+i+',').replace(/<div><label>الفصل<\/label>.*?<\/select><\/div>$/,'')+'</div></div>';SC.c=sv0[0];SC.g=sv0[1]}
+ if(S.model)h+='<div class="mdl'+(G[S.model]?' on':'')+'"><div class="ic">🧾</div><div class="tx">النماذج الاسترشادية وبنك الأسئلة<small>خاصة بصف '+S.gn+' فقط</small></div>'+sw(!!G[S.model],'modTg('+i+')')+'</div>';
+ h+='<div class="sec-t">🎒 حقائب '+S.gn+'</div>'+termPills(S.c,S.g,t,'bterm'+i+'_').replace(/bterm(\d+)_\(/g,'bterm($1,');
+ h=h.replace(/onclick="bterm(\d+)_?\('?/g,'onclick="bterm('+i+',\'');
+ if(ls.length)h+='<div class="bulk"><button class="o" onclick="bagAll('+i+',1)">فتح كل حقائب الفصل</button><button class="c" onclick="bagAll('+i+',0)">إغلاق الكل</button></div>';else h+='<div class="hint" style="color:#cfe3ea;margin:6px 0">لا توجد دروس لهذا الفصل بعد.</div>';
+ h+=ls.map(function(l){var o=!!G[bkS(S.c,S.g,t,l.id)];return '<div class="bg'+(o?' on':'')+'"><div class="ic">'+l.icon+'</div><div class="tx">حقيبة درس: '+l.title+'<small>'+(o?'مفتوحة للطالب':'مغلقة')+'</small></div>'+sw(o,"bagTg("+i+",'"+l.id+"')")+'</div>'}).join('')+(all?'<div class="hint" style="color:#cfe3ea">للطالب اشتراك شامل يفتح كل شيء.</div>':'')+'<div class="err" id="be" style="color:#ffb4a8"></div>';
+ document.getElementById('bagsbox').innerHTML=h}
+function bterm(i,t){BT[ALL[i].id]=t;drawBags(i)}
+function curS(i){var u=ALL[i],S=scopeOf(u);if(!S){var m=BM[u.id]||{c:'egyptian',g:'sec1'};S={c:m.c,g:m.g}}S.t=BT[u.id]||'t1';return S}
+async function grSet(u,k,on){if(on)await api('/rest/v1/grants',{method:'POST',body:JSON.stringify({user_id:u.id,item_key:k,source:'manual'}),headers:{Prefer:'return=minimal'}});else await api('/rest/v1/grants?user_id=eq.'+u.id+'&item_key=eq.'+encodeURIComponent(k),{method:'DELETE'});GR[u.id][k]=on?1:0}
+async function bagTg(i,id){var u=ALL[i],S=curS(i),k=bkS(S.c,S.g,S.t,id);try{await grSet(u,k,!GR[u.id][k]);drawBags(i)}catch(e){document.getElementById('be').textContent=e.message}}
+async function modTg(i){var u=ALL[i],S=scopeOf(u);try{await grSet(u,S.model,!GR[u.id][S.model]);drawBags(i)}catch(e){document.getElementById('be').textContent=e.message}}
+async function bagAll(i,on){var u=ALL[i],S=curS(i),ls=H.lessons[S.c+'/'+S.g+'/'+S.t]||[],G=GR[u.id]||{};try{for(var j=0;j<ls.length;j++){var k=bkS(S.c,S.g,S.t,ls[j].id);if(on!=!!G[k])await grSet(u,k,!!on)}drawBags(i)}catch(e){document.getElementById('be').textContent=e.message}}
+/* ---- group ---- */
+var GS={k:'',sel:{},t:'t1'},GG={};
+function groupsOf(){var m={};ALL.forEach(function(u){var S=scopeOf(u);if(!S)return;var k=S.c+'|'+S.g;(m[k]=m[k]||{S:S,us:[]}).us.push(u)});return m}
+async function loadGG(){var ids=Object.keys(GS.sel).filter(function(x){return GS.sel[x]});GG={};if(!ids.length)return;var r=await api('/rest/v1/grants?select=user_id,item_key&user_id=in.('+ids.join(',')+')');r.forEach(function(x){(GG[x.user_id]=GG[x.user_id]||{})[x.item_key]=1})}
+function gcount(k,ids){return ids.filter(function(id){return GG[id]&&GG[id][k]}).length}
+function gst(k,ids){var n=gcount(k,ids);return n==0?'<span class="gst">مغلقة للكل</span>':n==ids.length?'<span class="gst all">مفتوحة للكل ('+n+')</span>':'<span class="gst part">مفتوحة لـ '+n+' من '+ids.length+'</span>'}
+function groupUI(){var G=groupsOf(),ks=Object.keys(G).sort(),el=document.getElementById('p4');
+ if(!ks.length){el.innerHTML='<div class="box">لا يوجد طلاب بصف محدد بعد.</div>';return}
+ if(!G[GS.k])GS.k=ks[0];var g=G[GS.k],S=g.S,ids=g.us.map(function(u){return u.id}),sel=ids.filter(function(x){return GS.sel[x]});
+ var t=GS.t;if(!(H.terms[S.c+'/'+S.g]||[]).some(function(x){return x.id==t}))t=GS.t='t1';var ls=H.lessons[S.c+'/'+S.g+'/'+t]||[];
+ var h='<div class="hero"><div class="av">👥</div><div><b>تفعيل لمجموعة طلاب</b><div class="chips"><span class="chip">اختر الصف ثم الطلاب ثم الحقائب</span></div></div><div class="ring">المحدَّدون<b>'+sel.length+' من '+ids.length+'</b></div></div>';
+ h+='<div class="box"><label>الصف</label><select onchange="gsel(this.value)">'+ks.map(function(k){var x=G[k];return '<option value="'+k+'"'+(k==GS.k?' selected':'')+'>'+x.S.cn+' — '+x.S.gn+' ('+x.us.length+' طلاب)</option>'}).join('')+'</select><div class="mini2" style="margin:8px 0"><button class="o" onclick="gall(1)">تحديد الكل</button><button class="c" onclick="gall(0)">إلغاء التحديد</button></div><div class="sg">'+g.us.map(function(u){return '<label class="'+(GS.sel[u.id]?'on':'')+'"><input type="checkbox" '+(GS.sel[u.id]?'checked':'')+' onchange="gone(\''+u.id+'\',this.checked)">'+esc(u.full_name||'بدون اسم')+'</label>'}).join('')+'</div></div>';
+ if(!sel.length)h+='<div class="warn">حدّد طالبًا أو أكثر لتظهر حقائبهم وأزرار التفعيل.</div>';
+ else{h+='<div class="mdl"><div class="ic">🧾</div><div class="tx">النماذج الاسترشادية وبنك الأسئلة<small>خاصة بصف '+S.gn+' فقط</small></div>'+'<div class="gctl">'+gst(S.model,sel)+'<div class="mini2"><button class="o" onclick="gset(\''+S.model+'\',1)">فتح</button><button class="c" onclick="gset(\''+S.model+'\',0)">إغلاق</button></div></div></div>';
+  h+='<div class="sec-t">🎒 حقائب '+S.gn+'</div>'+termPills(S.c,S.g,t,'gterm');
+  if(ls.length)h+='<div class="bulk"><button class="o" onclick="gbulk(1)">فتح كل حقائب الفصل للمحدَّدين</button><button class="c" onclick="gbulk(0)">إغلاق الكل</button></div>';
+  h+=ls.map(function(l){var k=bkS(S.c,S.g,t,l.id);return '<div class="bg'+(gcount(k,sel)==sel.length?' on':'')+'"><div class="ic">'+l.icon+'</div><div class="tx">حقيبة درس: '+l.title+'</div><div class="gctl">'+gst(k,sel)+'<div class="mini2"><button class="o" onclick="gset(\''+k+'\',1)">فتح</button><button class="c" onclick="gset(\''+k+'\',0)">إغلاق</button></div></div></div>'}).join('')}
+ h+='<div class="err" id="ge" style="color:#ffb4a8"></div>';el.innerHTML=h}
+function gsel(k){GS.k=k;GS.sel={};GG={};groupUI()}
+function gall(on){var g=groupsOf()[GS.k];g.us.forEach(function(u){GS.sel[u.id]=!!on});loadGG().then(groupUI).catch(gerr)}
+function gone(id,on){GS.sel[id]=on;loadGG().then(groupUI).catch(gerr)}
+function gterm(t){GS.t=t;groupUI()}
+function gerr(e){var x=document.getElementById('ge');if(x)x.textContent=e.message}
+function selIds(){var g=groupsOf()[GS.k];return g.us.map(function(u){return u.id}).filter(function(x){return GS.sel[x]})}
+async function gops(keys,on){var ids=selIds(),rows=[];keys.forEach(function(k){ids.forEach(function(id){var has=GG[id]&&GG[id][k];if(on&&!has)rows.push({user_id:id,item_key:k,source:'manual'})})});
+ if(on){if(rows.length)await api('/rest/v1/grants',{method:'POST',body:JSON.stringify(rows),headers:{Prefer:'return=minimal'}})}
+ else await api('/rest/v1/grants?user_id=in.('+ids.join(',')+')&item_key=in.('+keys.map(function(k){return '"'+k+'"'}).join(',')+')',{method:'DELETE'});
+ ids.forEach(function(id){GG[id]=GG[id]||{};keys.forEach(function(k){if(on)GG[id][k]=1;else delete GG[id][k]});if(GR[id])keys.forEach(function(k){GR[id][k]=on?1:0})});groupUI()}
+function gset(k,on){gops([k],!!on).catch(gerr)}
+function gbulk(on){var g=groupsOf()[GS.k],S=g.S,ls=H.lessons[S.c+'/'+S.g+'/'+GS.t]||[];gops(ls.map(function(l){return bkS(S.c,S.g,GS.t,l.id)}),!!on).catch(gerr)}
+
 function msg(i){var u=ALL[i],a=u.ana,n=u.full_name||'الطالب',w=a.weak.map(function(x){return x.n}).join('، ');var T=['السلام عليكم ولي أمر الطالب '+n+'، تقرير اللغة العربية: متوسط إجاباته الصحيحة '+(a.avg==null?'غير متاح بعد':a.avg+'%')+' (المستوى: '+a.lv+'). '+(w?'يحتاج إلى مراجعة: '+w+'. ':'')+'مع تحياتي، الأستاذ محمد السيد.','السلام عليكم ولي أمر الطالب '+n+'، نود تنبيهكم إلى ضعف في '+(w||'بعض المهارات')+' في اللغة العربية، ونرجو متابعته في الواجبات. مع تحياتي، الأستاذ محمد السيد.','السلام عليكم ولي أمر الطالب '+n+'، لاحظنا اجتهاده وتحسنه في اللغة العربية ونشجعه على الاستمرار. مع تحياتي، الأستاذ محمد السيد.'];document.getElementById('tx').value=T[document.getElementById('tp').value];sentMark(i)}
 function norm(p){var d=(p||'').replace(/[^0-9]/g,'');if(d.indexOf('00')==0)d=d.slice(2);return d}
 async function savePh(i){var u=ALL[i],d=norm(document.getElementById('ph').value),e=document.getElementById('er');e.textContent='';if(d.length<10||d.charAt(0)=='0'){e.textContent='اكتب الرقم بصيغة دولية بدون صفر في البداية.';return}
