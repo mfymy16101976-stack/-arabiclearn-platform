@@ -115,7 +115,7 @@ function tabsFin(app){
 function build2(L){
  document.documentElement.style.setProperty("--c",L.color||"#0b6e4f");document.title=L.title;
  var app=document.getElementById("app"),n=0;total=L.stages.length;
- app.appendChild(E('<header class="hero"><small>الصف الأول الثانوي · الترم الأول · '+L.kind+(L.page?' · ص '+L.page:'')+'</small><h1>'+L.title+'</h1><p>'+(L.sub||"اقرأ النص، افهم أفكاره، ثم طبّق.")+'</p></header>'));
+ app.appendChild(E('<header class="hero"><small>'+(L.badge||'الصف الأول الثانوي · الترم الأول · '+L.kind)+(L.page?' · ص '+L.page:'')+'</small><h1>'+L.title+'</h1><p>'+(L.sub||"اقرأ النص، افهم أفكاره، ثم طبّق.")+'</p></header>'));
  function stage(g){n++;var s=E('<section class="sc" style="--s:'+g.col+'"><h2><em>'+g.ic+'</em>'+g.title+'<span class="stg">المرحلة '+n+' من '+total+'</span></h2><div class="bd">'+(g.tip?'<p class="tip">'+g.tip+'</p>':'')+'</div></section>');app.appendChild(s);return s.querySelector(".bd")}
  var vm={};(L.vocab||[]).forEach(function(v){vm[v.word]=v});
  L.stages.forEach(function(g,gi){var b=stage(g),id=gi+1;
