@@ -2,8 +2,8 @@
 <link rel="stylesheet" href="bank-font.css?v=1"><script src="hub-manifest.js?v=1797925839"></script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;background:#f5efdf url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80'%3E%3Cpath d='M40 6l8 19 19-8-8 19 19 8-19 8 8 19-19-8-8 19-8-19-19 8 8-19-19-8 19-8-8-19 19 8z' fill='none' stroke='%230b2540' stroke-opacity='.06' stroke-width='1.2'/%3E%3C/svg%3E");font-family:"Noto Naskh Arabic","Amiri","Cairo",serif;color:#0b2540}
-.top{position:sticky;top:0;z-index:4;background:linear-gradient(180deg,#f5efdf 86%,rgba(245,239,223,0));padding:14px 16px 10px;max-width:1180px;margin:0 auto}
+body{margin:0;background:#f5efdf;font-family:"Noto Naskh Arabic","Amiri","Cairo",serif;color:#0b2540}
+.cbg{position:fixed;inset:0;z-index:-1;opacity:.42;background:#f5efdf 50% 0/cover no-repeat;transition:opacity .3s}.top{position:sticky;top:0;z-index:4;background:none;padding:14px 16px 10px;max-width:1180px;margin:0 auto}
 h1{margin:0;font-size:1.75rem;color:#0b2540;font-weight:700;display:flex;align-items:center;gap:10px}
 .sub{color:#4a5a66;font-size:1.02rem;margin:2px 0 10px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 8px;scrollbar-width:none}.chips::-webkit-scrollbar{display:none}
@@ -66,7 +66,7 @@ h1{margin:0;font-size:1.75rem;color:#0b2540;font-weight:700;display:flex;align-i
 @media(min-width:760px){.sheet{max-width:600px}.hero{height:170px}}
 @media(max-height:820px){.hero{height:130px}.sheet{max-height:94vh}.sub2{margin:4px 14px}}
 .its{margin:6px 14px 12px;padding:8px 10px;border-radius:14px;background:rgba(255,255,255,.1);border:1px solid rgba(240,180,41,.5);color:#fff;font-size:1.05rem;line-height:1.8}.its b{display:block;color:#f6d77a;margin-bottom:2px}.its span{display:block;padding:1px 0}.its i{font-style:normal;background:#f0b429;color:#102a43;border-radius:8px;padding:0 7px;margin-inline-start:4px;font-size:.85rem}
-</style></head><body>
+</style></head><body><div class="cbg" id="cbg"></div>
 <div class="top"><h1><span class="bi" style="font-size:1.35em;margin-inline-end:8px"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="1em" height="1em" style="vertical-align:-.15em"><defs><linearGradient id="bgb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1aa59a"/><stop offset="1" stop-color="#0a4a5a"/></linearGradient><linearGradient id="bgg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f8dc84"/><stop offset="1" stop-color="#c9971c"/></linearGradient></defs><path d="M24 12c0-5 3.5-8 8-8s8 3 8 8" fill="none" stroke="url(#bgg)" stroke-width="3.5" stroke-linecap="round"/><rect x="11" y="11" width="42" height="49" rx="15" fill="url(#bgb)" stroke="#f0cf6a" stroke-width="2"/><path d="M11 28c9 5 33 5 42 0" fill="none" stroke="#f0cf6a" stroke-width="2" opacity=".8"/><rect x="19" y="36" width="26" height="17" rx="6" fill="#0a3d47" stroke="url(#bgg)" stroke-width="2"/><path d="M24 43h16" stroke="url(#bgg)" stroke-width="2.4" stroke-linecap="round"/><circle cx="32" cy="43" r="2.6" fill="url(#bgg)"/><path d="M18 17c3-3 8-4 12-4" stroke="#fff" stroke-opacity=".35" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></span>الحقائب التعليمية</h1><div class="sub">لكل درس حقيبة مستقلة: الدرس، والفيديو، والخريطة، والواجبات، وأسئلة الامتحان</div>
 <div class="chips" id="c1"></div><div class="flt"><div class="fs" id="c2"></div><div class="fs" id="c3"></div><div class="fs" id="c4"></div></div>
 <div class="row"><span class="sw on" id="sw" onclick="tgl()"><i></i> الحقائب الجاهزة فقط</span><span id="cnt"></span></div></div>
@@ -163,7 +163,8 @@ function setG(g){ST.sk='';ST.g=g;ST.t=H.terms[ST.c+'/'+g][0].id;save();draw()}
 function setT(t){ST.sk='';ST.t=t;save();draw()}
 function tgl(){ST.only=!ST.only;save();draw()}
 function ar(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})}
-function draw(){chips();document.getElementById('sw').className='sw'+(ST.only?' on':'');
+function bgc(){var u={egyptian:'egypt',emirati:'emirati',saudi:'saudi'}[ST.c];var e=document.getElementById('cbg');if(e&&u)e.style.backgroundImage='url(/brand/hero-'+u+'-full.jpg)'}
+function draw(){bgc();chips();document.getElementById('sw').className='sw'+(ST.only?' on':'');
  var L=H.lessons[scope()]||[],all=L.length,rd=L.filter(ready),show=ST.only?rd:L,g=document.getElementById('g');skchips(ST.only?rd:L);if(ST.sk)show=show.filter(function(l){return skillOf(l)===ST.sk});
  document.getElementById('cnt').textContent=ar(rd.length)+' جاهزة من '+ar(all);
  if(!show.length){g.innerHTML='<div class="empty">'+(all?'لا توجد حقائب جاهزة في هذا الفصل بعد.':'لم تُضَف دروس هذا الفصل بعد.')+(all?'<br><button class="chip" onclick="tgl()">عرض كل الحقائب</button>':'')+'</div>';return}
