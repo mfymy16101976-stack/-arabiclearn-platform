@@ -40036,3 +40036,9 @@ html[data-cur="egyptian"] .fixed-page-frame__content--question-bank,html[data-cu
 html[data-cur="emirati"] .fixed-page-frame__content--question-bank,html[data-cur="emirati"] .qbg main,html[data-cur="emirati"] .qbg{background:linear-gradient(rgba(6,30,24,.28),rgba(6,30,24,.28)),url(/brand/hero-emirati-full.jpg) center/cover no-repeat !important}
 html[data-cur="saudi"] .fixed-page-frame__content--question-bank,html[data-cur="saudi"] .qbg main,html[data-cur="saudi"] .qbg{background:linear-gradient(rgba(6,30,24,.28),rgba(6,30,24,.28)),url(/brand/hero-saudi-full.jpg) center/cover no-repeat !important}
 .qd-t{background:rgba(255,255,255,.94);border:3px solid #d4a032;border-radius:16px;padding:6px 14px;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.qd-a{text-decoration:none;color:inherit;min-height:84px;font-family:"Noto Naskh Arabic","Amiri",serif}
+.qd-a .qbg-skill__body b{font-size:1.2rem}
+.qd-a .qbg-skill__body small{font-size:.98rem;font-weight:700;color:#475569}
+.qd-a .qbg-skill__go{font-size:1rem}
+.qd-a .qbg-skill__count b{font-size:1.5rem}
+.qd-grid:has(.qd-a){grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
