@@ -39907,3 +39907,55 @@ html[data-cur="egyptian"] .home-fixed--home .lib-hero.lib-band{
   linear-gradient(180deg,rgba(5,52,48,.5) 0%,rgba(6,58,54,.72) 50%,rgba(4,44,42,.86) 100%),
   url("/brand/hero-egypt.jpg") 35% top/cover no-repeat!important}
 }
+
+/* === خلفية الواجهة: الإماراتي === */
+html[data-cur="emirati"] .home-fixed--home .lib-hero.lib-band{
+ background:
+  linear-gradient(270deg,rgba(5,40,38,.72) 0%,rgba(6,46,42,.6) 34%,rgba(6,50,46,.3) 62%,rgba(6,50,46,.1) 100%),
+  linear-gradient(180deg,rgba(4,44,42,.0) 50%,rgba(4,44,42,.45) 100%),
+  url("/brand/hero-emirati.jpg") 50% 55%/cover no-repeat!important;
+}
+@media(max-width:900px){
+ html[data-cur="emirati"] .home-fixed--home .lib-hero.lib-band{background:
+  linear-gradient(180deg,rgba(5,52,48,.5) 0%,rgba(6,58,54,.72) 50%,rgba(4,44,42,.86) 100%),
+  url("/brand/hero-emirati.jpg") 62% top/cover no-repeat!important}
+}
+
+/* === خلفية الواجهة: السعودي === */
+html[data-cur="saudi"] .home-fixed--home .lib-hero.lib-band{
+ background:
+  linear-gradient(270deg,rgba(5,40,38,.72) 0%,rgba(6,46,42,.6) 34%,rgba(6,50,46,.3) 62%,rgba(6,50,46,.1) 100%),
+  linear-gradient(180deg,rgba(4,44,42,.0) 50%,rgba(4,44,42,.45) 100%),
+  url("/brand/hero-saudi.jpg") 50% 40%/cover no-repeat!important;
+}
+@media(max-width:900px){
+ html[data-cur="saudi"] .home-fixed--home .lib-hero.lib-band{background:
+  linear-gradient(180deg,rgba(5,52,48,.5) 0%,rgba(6,58,54,.72) 50%,rgba(4,44,42,.86) 100%),
+  url("/brand/hero-saudi.jpg") 48% top/cover no-repeat!important}
+}
+
+/* === خلفية الواجهة: الإماراتي === */
+html[data-cur="emirati"] .home-fixed--home .lib-hero.lib-band{
+ background:
+  linear-gradient(270deg,rgba(5,40,38,.72) 0%,rgba(6,46,42,.6) 34%,rgba(6,50,46,.3) 62%,rgba(6,50,46,.1) 100%),
+  linear-gradient(180deg,rgba(4,44,42,.0) 50%,rgba(4,44,42,.45) 100%),
+  url("/brand/hero-emirati.jpg") 50% 55%/cover no-repeat!important;
+}
+@media(max-width:900px){
+ html[data-cur="emirati"] .home-fixed--home .lib-hero.lib-band{background:
+  linear-gradient(180deg,rgba(5,52,48,.5) 0%,rgba(6,58,54,.72) 50%,rgba(4,44,42,.86) 100%),
+  url("/brand/hero-emirati.jpg") 62% top/cover no-repeat!important}
+}
+
+/* === خلفية الواجهة: السعودي === */
+html[data-cur="saudi"] .home-fixed--home .lib-hero.lib-band{
+ background:
+  linear-gradient(270deg,rgba(5,40,38,.72) 0%,rgba(6,46,42,.6) 34%,rgba(6,50,46,.3) 62%,rgba(6,50,46,.1) 100%),
+  linear-gradient(180deg,rgba(4,44,42,.0) 50%,rgba(4,44,42,.45) 100%),
+  url("/brand/hero-saudi.jpg") 50% 40%/cover no-repeat!important;
+}
+@media(max-width:900px){
+ html[data-cur="saudi"] .home-fixed--home .lib-hero.lib-band{background:
+  linear-gradient(180deg,rgba(5,52,48,.5) 0%,rgba(6,58,54,.72) 50%,rgba(4,44,42,.86) 100%),
+  url("/brand/hero-saudi.jpg") 48% top/cover no-repeat!important}
+}
