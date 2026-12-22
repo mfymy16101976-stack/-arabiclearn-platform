@@ -1,0 +1,125 @@
+<!doctype html><html lang="ar" dir="ltr"><head><meta charset="utf-8"><style>
+@font-face{font-family:NK;src:url(/teacher-library/fonts/noto-naskh-arabic-arabic-700-normal.woff2);font-weight:700}
+*{box-sizing:border-box;margin:0}
+html,body{margin:0;height:100%;background:#fbf6e8;overflow:hidden}
+#stage{direction:rtl;width:1344px;height:756px;background:#fbf6e8;transform-origin:0 0;position:absolute;left:0;top:0;font-family:NK,serif;font-weight:700;color:#1c2b3a;position:relative;overflow:hidden}
+.frame{position:absolute;inset:10px;border:3px solid #c9a227;border-radius:18px}
+.frame:after{content:"";position:absolute;inset:6px;border:1px solid #e3cf8a;border-radius:13px}
+h1{position:absolute;top:24px;left:0;right:0;text-align:center;font-size:36px;color:#12294a;line-height:1.5}
+svg{position:absolute;inset:0}
+.abs{position:absolute}
+.core{left:527px;top:305px;width:290px;height:200px;background:linear-gradient(#fffdf5,#f6ecc9);border:4px solid #c9a227;border-radius:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-size:42px;color:#12294a;line-height:1.5}
+.core small{font-size:22px;color:#6b5314}
+.br{width:150px;height:96px;border-radius:16px;color:#fff;font-size:26px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.4;padding:4px 8px}
+.card{background:#fff;border:3px solid;border-radius:14px;overflow:hidden}
+.card h3{color:#fff;font-size:24px;padding:5px 10px;line-height:1.5;text-align:center}
+.card div.r{font-size:21px;line-height:1.55;padding:8px 14px;border-top:1px solid #e8e0c8}
+.card div.r b{color:var(--c)}
+.card div.r:first-of-type{border-top:0}
+.ex{color:#b45309;white-space:nowrap}
+
+.br{cursor:pointer;transition:transform .2s,box-shadow .2s}.br:active{transform:scale(.96)}
+.br.on{box-shadow:0 0 0 5px rgba(201,162,39,.55)}
+.card,.cn{transition:opacity .45s,transform .45s}
+.hid{opacity:0;pointer-events:none;transform:scale(.92)}
+.cn.hid{transform:none}
+.card.hl{box-shadow:0 0 0 5px rgba(201,162,39,.7)}
+.core{cursor:pointer}
+#bar{position:fixed;bottom:10px;left:0;right:0;display:flex;gap:10px;justify-content:center;z-index:9;direction:rtl}
+#bar button{font-family:NK,serif;font-weight:700;font-size:20px;padding:8px 22px;border-radius:999px;border:2px solid #12294a;background:#12294a;color:#fff;cursor:pointer}
+#bar button.alt{background:#fff;color:#12294a}
+#hint{position:absolute;left:0;right:0;bottom:2px;text-align:center;font-size:18px;color:#6b5314}
+</style></head><body><div id="stage"><div class="frame"></div>
+<h1>الجُمْلَةُ الفِعْلِيَّةُ: أَرْكَانُهَا وَأَنْوَاعُ أَفْعَالِهَا</h1>
+<svg id="s" width="1344" height="756"></svg>
+<div class="abs core" id="core">الجُمْلَةُ الفِعْلِيَّةُ<small>خَرِيطَةٌ ذِهْنِيَّةٌ لِلْبَكَالُورِيَا</small></div>
+
+<div class="abs br" id="bA" style="background:#0f766e;left:846px;top:238px">أَرْكَانُ الجُمْلَةِ الفِعْلِيَّةِ</div>
+<div class="abs card" id="a1" style="--c:#0f766e;border-color:#0f766e;left:1018px;top:92px;width:308px">
+ <h3 style="background:#0f766e">الفِعْلُ: يُبْنَى أَوْ يُعْرَبُ</h3>
+ <div class="r">مَاضٍ وَأَمْرٌ: <b>مَبْنِيَّانِ</b></div>
+ <div class="r">مُضَارِعٌ: <b>مُعْرَبٌ</b> إِلَّا فِي حَالَتَيِ النُّونِ</div></div>
+<div class="abs card" id="a2" style="--c:#0f766e;border-color:#0f766e;left:1018px;top:272px;width:308px">
+ <h3 style="background:#0f766e">الفَاعِلُ: مَنْ قَامَ بِالفِعْلِ</h3>
+ <div class="r"><b>اسْمٌ ظَاهِرٌ:</b> <span class="ex">نَضِجَ الثَّمَرُ</span></div>
+ <div class="r"><b>ضَمِيرٌ مُتَّصِلٌ:</b> <span class="ex">فَهِمْتُ / كَتَبُوا</span></div>
+ <div class="r"><b>ضَمِيرٌ مُسْتَتِرٌ:</b> <span class="ex">الطَّالِبُ كَتَبَ الدَّرْسَ</span></div>
+ <div class="r"><b>مَصْدَرٌ مُؤَوَّلٌ:</b> <span class="ex">يَسُرُّنِي أَنْ تَنْجَحَ</span></div></div>
+
+<div class="abs br" id="bB" style="background:#b7791f;left:846px;top:606px;height:80px">المَفْعُولُ بِهِ</div>
+<div class="abs card" id="b1" style="--c:#b7791f;border-color:#b7791f;left:1018px;top:578px;width:308px">
+ <h3 style="background:#b7791f">المَفْعُولُ بِهِ</h3>
+ <div class="r">يَقَعُ عَلَيْهِ فِعْلُ الفَاعِلِ، وَيَكُونُ <b>مَنْصُوبًا دَائِمًا</b></div></div>
+
+<div class="abs br" id="bC" style="background:#1e3a8a;left:352px;top:357px">أَنْوَاعُ الأَفْعَالِ</div>
+<div class="abs card" id="c1" style="--c:#1e3a8a;border-color:#1e3a8a;left:18px;top:88px;width:308px">
+ <h3 style="background:#1e3a8a">مِنْ حَيْثُ التَّمَامِ وَالنُّقْصَانِ</h3>
+ <div class="r"><b>نَاقِصَةٌ:</b> تَرْفَعُ المُبْتَدَأَ وَتَنْصِبُ الخَبَرَ <span class="ex">(كَانَ وَأَخَوَاتُهَا)</span></div>
+ <div class="r"><b>تَامَّةٌ:</b> تَكْتَفِي بِمَرْفُوعِهَا فَاعِلًا <span class="ex">(أَشْرَقَتْ فَكَانَ النُّورُ)</span></div></div>
+<div class="abs card" id="c2" style="--c:#1e3a8a;border-color:#1e3a8a;left:18px;top:346px;width:308px">
+ <h3 style="background:#1e3a8a">مِنْ حَيْثُ اللُّزُومِ وَالتَّعَدِّي</h3>
+ <div class="r"><b>لَازِمَةٌ:</b> تَكْتَفِي بِفَاعِلِهَا</div>
+ <div class="r"><b>مُتَعَدِّيَةٌ:</b> تَنْصِبُ مَفْعُولًا بِهِ أَوْ أَكْثَرَ</div></div>
+<div class="abs card" id="c3" style="--c:#1e3a8a;border-color:#1e3a8a;left:18px;top:531px;width:308px">
+ <h3 style="background:#1e3a8a">مِنْ حَيْثُ الصِّحَّةِ وَالِاعْتِلَالِ</h3>
+ <div class="r"><b>صَحِيحَةٌ:</b> خَالِيَةٌ مِنْ حُرُوفِ العِلَّةِ</div>
+ <div class="r"><b>مُعْتَلَّةٌ:</b> أَحَدُ حُرُوفِهَا عِلَّةٌ <span class="ex">(قَضَى، يَسْعَى)</span></div></div>
+<script>window.FP=document.fonts.load("700 24px NK").then(function(){return document.fonts.ready});</script><script>FP.then(function(){
+(function(){const g=id=>document.getElementById(id);
+function stack(ids,top,bottom){const hs=ids.map(i=>g(i).offsetHeight),tot=hs.reduce((a,b)=>a+b,0),gap=Math.max(12,(bottom-top-tot)/(ids.length-1));let y=top;ids.forEach((i,k)=>{g(i).style.top=y+'px';y+=hs[k]+gap});}
+stack(['c1','c2','c3'],88,726);
+const a1=g('a1'),a2=g('a2');a1.style.top='92px';a2.style.top=(92+a1.offsetHeight+16)+'px';
+const bh=g('b1').offsetHeight;g('b1').style.top=(726-bh)+'px';
+const mid=(i,b)=>{const e=g(i);return e.offsetTop+e.offsetHeight/2-g(b).offsetHeight/2};
+g('bA').style.top=((a1.offsetTop+a2.offsetTop+a2.offsetHeight)/2-g('bA').offsetHeight/2)+'px';
+g('bB').style.top=mid('b1','bB')+'px';
+g('bC').style.top=((88+726)/2-g('bC').offsetHeight/2)+'px';
+g('core').style.top=((88+726)/2-g('core').offsetHeight/2)+'px';
+})();
+});</script>
+<script>FP.then(function(){
+const S=document.getElementById('s'),NS='http://www.w3.org/2000/svg';
+function R(id){const e=document.getElementById(id);return {left:e.offsetLeft,top:e.offsetTop,right:e.offsetLeft+e.offsetWidth,bottom:e.offsetTop+e.offsetHeight,width:e.offsetWidth,height:e.offsetHeight}}
+function curve(x1,y1,x2,y2,c,gr){const p=document.createElementNS(NS,'path');p.setAttribute('class','cn');p.dataset.g=gr;const m=(x1+x2)/2;p.setAttribute('d',`M${x1} ${y1} C${m} ${y1} ${m} ${y2} ${x2} ${y2}`);p.setAttribute('fill','none');p.setAttribute('stroke',c);p.setAttribute('stroke-width','5');p.setAttribute('stroke-linecap','round');S.appendChild(p)}
+const core=R('core'),cx=core.left,cr=core.right,cy=core.top+core.height/2;
+const A=R('bA'),B=R('bB'),C=R('bC');
+curve(cr,cy-20,A.left,A.top+A.height/2,'#0f766e','A');
+curve(cr,cy+20,B.left,B.top+B.height/2,'#b7791f','B');
+curve(cx,cy,C.right,C.top+C.height/2,'#1e3a8a','C');
+[['a1','#0f766e',A,'A'],['a2','#0f766e',A,'A'],['b1','#b7791f',B,'B']].forEach(([id,c,b,gg])=>{const r=R(id);curve(b.right,b.top+b.height/2,r.left,r.top+Math.min(40,r.height/2),c,id)});
+['c1','c2','c3'].forEach(id=>{const r=R(id);curve(C.left,C.top+C.height/2,r.right,r.top+Math.min(40,r.height/2),'#1e3a8a',id)});
+});</script>
+<script>FP.then(function(){
+(function(){
+var stage=document.getElementById('stage');
+function fit(){var w=innerWidth,h=innerHeight-58,k=Math.min(w/1344,h/756);stage.style.transform='scale('+k+')';stage.style.left=((w-1344*k)/2)+'px';stage.style.top='0px'}
+fit();addEventListener('resize',fit);
+var cards=['a1','a2','b1','c1','c2','c3'];
+var branches={bA:['a1','a2'],bB:['b1'],bC:['c1','c2','c3']};
+var cnG={A:'bA',B:'bB',C:'bC'};
+var order=[['bA','a1'],['bA','a2'],['bB','b1'],['bC','c1'],['bC','c2'],['bC','c3']];
+var shown={};var step=0;
+function el(i){return document.getElementById(i)}
+function paths(id){return [].slice.call(document.querySelectorAll('.cn')).filter(function(p){return p.dataset.g===id})}
+function setCard(id,on){shown[id]=on;el(id).classList.toggle('hid',!on);paths(id).forEach(function(p){p.classList.toggle('hid',!on)})}
+function refresh(){
+ ['A','B','C'].forEach(function(g){var b=cnG[g],any=branches[b].some(function(c){return shown[c]});paths(g).forEach(function(p){p.classList.toggle('hid',!any)});el(b).classList.toggle('on',any)});
+}
+function hideAll(){cards.forEach(function(c){setCard(c,false)});refresh();step=0;updBtn()}
+function showAll(){cards.forEach(function(c){setCard(c,true)});refresh();step=order.length;updBtn()}
+function hl(id){cards.forEach(function(c){el(c).classList.remove('hl')});if(id)el(id).classList.add('hl')}
+function next(){if(step>=order.length){hideAll();return}var s=order[step];setCard(s[1],true);refresh();hl(s[1]);step++;updBtn()}
+function updBtn(){el('nx').textContent=step>=order.length?'↺ البداية':'التالي ◀ ('+(step+1)+'/'+order.length+')'}
+function tapBranch(b){var ids=branches[b],allOn=ids.every(function(c){return shown[c]});ids.forEach(function(c){setCard(c,!allOn)});refresh();hl(null)}
+['bA','bB','bC'].forEach(function(b){el(b).addEventListener('click',function(){tapBranch(b)})});
+cards.forEach(function(c){el(c).addEventListener('click',function(){hl(c)})});
+el('core').addEventListener('click',function(){var all=cards.every(function(c){return shown[c]});all?hideAll():showAll()});
+var bar=document.createElement('div');bar.id='bar';
+bar.innerHTML='<button id="nx"></button><button class="alt" id="sa">عرض الكل</button><button class="alt" id="ha">إخفاء الكل</button><button class="alt" id="fs">ملء الشاشة</button>';
+document.body.appendChild(bar);
+el('nx').onclick=next;el('sa').onclick=showAll;el('ha').onclick=hideAll;
+el('fs').onclick=function(){var d=document.documentElement;if(document.fullscreenElement)document.exitFullscreen();else if(d.requestFullscreen)d.requestFullscreen()};
+var hint=document.createElement('div');hint.id='hint';hint.textContent='اضغط على أي فرع لإظهار تفاصيله، أو استخدم «التالي» للشرح خطوة بخطوة';stage.appendChild(hint);
+setTimeout(function(){hideAll()},60);
+})();
+});</script></div></body></html>
