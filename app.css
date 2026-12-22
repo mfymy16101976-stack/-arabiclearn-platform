@@ -39844,3 +39844,52 @@ main:has(.tch-hero) {
 .lib-stat:nth-child(3):not(.lib-stat--wide)::before { background-color: #eeedfe; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23534ab7' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 9 12 5 2 9l10 4 10-4v6'/%3E%3Cpath d='M6 10.6V16a6 3 0 0 0 12 0v-5.4'/%3E%3C/svg%3E"); }
 .lib-stat:nth-child(4):not(.lib-stat--wide)::before { background-color: #e6f1fb; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='%23185fa5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2'/%3E%3Cpath d='M9 3h6v4H9z'/%3E%3Cpath d='m9 14 2 2 4-4'/%3E%3C/svg%3E"); }
 a.lib-cat{text-decoration:none}
+
+/* === header + hero background (approved 2026-12-22) === */
+/* ===== رأس المنصة الجديد ===== */
+header.platform-header .lib-nav,header.platform-header .lib-burger{display:none!important}
+header.platform-header .lib-header__row{justify-content:space-between!important;padding-top:10px!important;padding-bottom:10px!important;min-height:76px!important;gap:12px!important}
+header.platform-header .lib-logo{gap:14px!important}
+header.platform-header .lib-logo__mark,header.platform-header .lib-logo img{width:56px!important;height:56px!important}
+header.platform-header .lib-logo__mark img{border-radius:17px!important;box-shadow:0 0 0 2px #fff6dc,0 0 0 4px #8a6216,0 10px 20px -8px rgba(60,40,5,.55)!important}
+header.platform-header .lib-logo__name{gap:1px!important}
+header.platform-header .lib-logo__name b{font-size:26px!important;font-weight:800!important;color:#24190a!important;text-shadow:0 1px 0 rgba(255,255,255,.55)}
+header.platform-header .lib-logo__name small{font-size:18px!important;font-weight:800!important;color:#6b4a0c!important;letter-spacing:.3px}
+header.platform-header .lib-account{gap:10px!important}
+header.platform-header .lib-btn-gold{height:46px!important;padding:0 26px!important;border-radius:999px!important;font-size:16px!important;font-weight:800!important;border:1px solid #c9992e!important;box-shadow:0 10px 18px -10px rgba(27,20,56,.9),inset 0 1px 0 rgba(255,255,255,.18)!important}
+header.platform-header .lib-btn-ghost,header.platform-header .lib-user{height:46px!important;border-radius:999px!important;font-size:15px!important;font-weight:800!important;padding:0 18px!important;border-width:1.5px!important}
+header.platform-header .lib-btn-ghost{width:46px!important;padding:0!important;justify-content:center}
+header.platform-header .lib-wrap::after{content:"";display:block;height:1px;margin:0 auto 4px;width:min(520px,70%);background:linear-gradient(90deg,transparent,rgba(138,98,22,.7),transparent)}
+@media(max-width:900px){
+ header.platform-header .lib-header__row{min-height:60px!important;padding-top:6px!important;padding-bottom:6px!important;gap:6px!important}
+ header.platform-header .lib-logo{gap:9px!important}
+ header.platform-header .lib-logo__mark,header.platform-header .lib-logo img{width:42px!important;height:42px!important}
+ header.platform-header .lib-logo__name b{font-size:16px!important}
+ header.platform-header .lib-logo__name small{font-size:13px!important}
+ header.platform-header .lib-account{gap:6px!important}
+ header.platform-header .lib-account .lib-hide-sm{display:inline-flex!important}
+ header.platform-header .lib-account a.lib-user:not([href="/teacher"]){display:none!important}
+ header.platform-header .lib-account a.lib-user[href="/teacher"]{padding:0 11px!important;font-size:12.5px!important;height:38px!important}
+ header.platform-header .lib-btn-gold{height:38px!important;padding:0 14px!important;font-size:13.5px!important}
+ header.platform-header .lib-btn-ghost{width:38px!important;height:38px!important}
+}
+.home-fixed--home .lib-hero.lib-band{
+ background:
+  linear-gradient(270deg,rgba(5,52,48,.88) 0%,rgba(6,58,54,.78) 32%,rgba(6,62,58,.5) 55%,rgba(6,62,58,.38) 100%),
+  linear-gradient(180deg,rgba(4,44,42,.0) 50%,rgba(4,44,42,.45) 100%),
+  url("/brand/hero-bg.jpg") 78% 30%/cover no-repeat!important;
+}
+.home-fixed--home .lib-hero .lib-hero__grid h1,.home-fixed--home .lib-hero .lib-hero__grid p{text-shadow:0 2px 10px rgba(4,30,28,.8)}
+@media(max-width:900px){
+ .home-fixed--home .lib-hero.lib-band{background:
+  linear-gradient(180deg,rgba(5,52,48,.5) 0%,rgba(6,58,54,.72) 50%,rgba(4,44,42,.86) 100%),
+  url("/brand/hero-bg.jpg") 40% top/cover no-repeat!important}
+}
+/* بروز نصوص الواجهة */
+.home-fixed--home .lib-hero h1.lib-display{font-size:clamp(30px,4.3vw,52px)!important;font-weight:900!important;line-height:1.25!important;color:#fff!important;letter-spacing:.3px;
+ text-shadow:0 2px 0 rgba(4,30,28,.9),0 6px 18px rgba(0,0,0,.65),0 0 34px rgba(246,210,122,.28)!important}
+.home-fixed--home .lib-hero h1.lib-display .lib-gold,.home-fixed--home .lib-hero h1.lib-display span{background:linear-gradient(180deg,#fff3c4 0%,#f6d27a 45%,#d9a437 100%)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;-webkit-text-fill-color:transparent!important;
+ filter:drop-shadow(0 3px 6px rgba(0,0,0,.7)) drop-shadow(0 0 14px rgba(246,210,122,.35));text-shadow:none!important}
+.home-fixed--home .lib-hero .lib-hero__grid p{color:#fffaf0!important;font-size:clamp(15px,1.35vw,17.5px)!important;font-weight:700!important;line-height:1.9!important;text-shadow:0 2px 3px rgba(0,0,0,.75),0 0 16px rgba(0,0,0,.55)!important}
+.home-fixed--home .lib-hero .lib-hero__grid h1::after{content:"";display:block;width:110px;height:4px;margin-top:6px;border-radius:4px;background:linear-gradient(90deg,#f6d27a,rgba(246,210,122,0));box-shadow:0 2px 8px rgba(0,0,0,.4)}
+.home-fixed--home .lib-hero .lib-pill,.home-fixed--home .lib-hero [class*="pill"]{background:rgba(4,40,38,.7)!important;border:1px solid rgba(246,210,122,.65)!important;color:#fff3c4!important;font-weight:800!important;backdrop-filter:blur(6px)}
