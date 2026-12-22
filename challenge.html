@@ -28,13 +28,18 @@ a.back{display:inline-block;color:#f6e7b4;text-decoration:none;font-size:18px;ma
 .r .n{width:34px;text-align:center;font-size:24px}.r .p{margin-right:auto;color:#0d6b66}.r.me{background:#fff3cd;border-radius:10px}
 .big{text-align:center;font-size:56px}.res{text-align:center;font-size:24px;line-height:1.8}
 .note{font-size:17px;color:#35575d;text-align:center;padding:6px}
+.ctx{background:#fff8e6;border:3px solid #f1d58a;border-radius:14px;padding:10px 12px;margin:8px 0}.ctx summary{font-size:22px;color:#8a5a00;cursor:pointer}.ctx div{font-size:23px;line-height:2;white-space:pre-line;margin-top:6px;color:#12343b;max-height:300px;overflow:auto}
+.tag{display:inline-block;background:#e3f3f1;color:#0d6b66;border-radius:10px;padding:2px 10px;font-size:16px;margin-bottom:4px}
+.gl{display:flex;justify-content:space-between;align-items:center;gap:8px;background:rgba(255,255,255,.08);border-radius:12px;padding:6px 12px;margin:8px 0 0;font-size:17px;color:#e8f6f3}.gl button{background:#f4c542;color:#123d32;border:0;border-radius:10px;padding:5px 12px;font-size:16px;cursor:pointer}
+.pk button{display:block;width:100%;text-align:right;background:#eef6f5;border:3px solid #cfe5e2;border-radius:14px;padding:12px 14px;font-size:23px;color:#12343b;margin:8px 0;cursor:pointer}
 </style></head><body>
 <a class="back" href="/">← العودة للمنصة</a>
 <div class="top"><div class="av">🦉</div><div class="nm"><b id="nm">طالب</b><small id="lv"></small><div class="bar"><i id="xp"></i></div></div></div>
+<div class="gl" id="gl" style="display:none"><span id="gtx"></span><button id="gbt">تغيير الصف</button></div>
 <div class="st"><div><b id="fl">0</b>أيام متتالية 🔥</div><div><b id="pt">0</b>نقطة</div><div><b id="rk">—</b>ترتيبك</div></div>
 <div class="card" id="ch"><div class="note">جارٍ التحميل…</div></div>
 <div class="card"><h2>🏅 شاراتي</h2><div class="bd" id="bd"></div></div>
-<div class="card" id="lbc" style="display:none"><h2>🏆 لوحة الشرف</h2><div id="lb"></div><div class="note">الترتيب بمجموع النقاط، ويُعرض الاسم الأول فقط</div></div>
+<div class="card" id="lbc" style="display:none"><h2 id="lbh">🏆 لوحة الشرف</h2><div id="lb"></div><div class="note">الترتيب بمجموع النقاط، ويُعرض الاسم الأول فقط</div></div>
 <script>
 /* ===== نظام التقدّم المشترك مع المنصة (نفس المفتاح ونفس الجدول) ===== */
 var KEY="atqan-progress-v1",SK="atqan-sb-session-v1",PK="atqan-sb-profile-v1",URL0="https://rscrkltibqfjwpwmmfup.supabase.co",AK="sb_publishable_Daxk49FDSzamuqRgcDDAmA_k98-WBRY";
@@ -58,11 +63,11 @@ try{var r=await fetch(URL0+"/auth/v1/token?grant_type=refresh_token",{method:"PO
 async function rest(path,opt,t){var r=await fetch(URL0+"/rest/v1/"+path,Object.assign({},opt,{headers:Object.assign({apikey:AK,"Content-Type":"application/json",Authorization:"Bearer "+t},(opt||{}).headers||{})}));if(!r.ok)throw new Error(r.status);var x=await r.text();return x?JSON.parse(x):null}
 async function pull(){var s=J(SK);if(!s)return;try{var t=await token();if(!t)return;var d=await rest("progress?user_id=eq."+s.user.id+"&select=data",{},t);P=merge(load(),d&&d[0]&&d[0].data);W(KEY,P)}catch(e){}synced=true}
 async function push(){var s=J(SK);if(!s)return;try{var t=await token();if(!t)return;await rest("progress?on_conflict=user_id",{method:"POST",headers:{Prefer:"resolution=merge-duplicates,return=minimal"},body:JSON.stringify({user_id:s.user.id,data:P,points:P.points,updated_at:new Date().toISOString()})},t)}catch(e){}}
-async function board(){var s=J(SK);if(!s)return;try{var t=await token();if(!t)return;var rows=await rest("progress?select=user_id,points&order=points.desc&limit=10",{},t);if(!rows||rows.length<2)return;
-var ids=rows.map(function(r){return r.user_id}).join(",");var pr=await rest("profiles?id=in.("+ids+")&select=id,full_name",{},t);var nm={};(pr||[]).forEach(function(p){nm[p.id]=p.full_name});
+async function board(){var s=J(SK);if(!s)return;try{var t=await token();if(!t)return;var rows=await rest("progress?select=user_id,points&order=points.desc&limit="+(PG?200:10),{},t);if(!rows||rows.length<2)return;
+var ids=rows.map(function(r){return r.user_id}).join(",");var pr=await rest("profiles?id=in.("+ids+")&select=id,full_name,grade",{},t);var nm={};(pr||[]).forEach(function(p){nm[p.id]=p.full_name;p.g=p.grade});if(PG){var gs={};(pr||[]).forEach(function(p){if(p.grade===PG)gs[p.id]=1});rows=rows.filter(function(r){return gs[r.user_id]});if(rows.length<2)return;rows=rows.slice(0,10)}
 var me=rows.findIndex(function(r){return r.user_id===s.user.id});var m=["🥇","🥈","🥉"];
 document.getElementById("lb").innerHTML=rows.map(function(r,i){var n=(nm[r.user_id]||"طالب").trim().split(/\s+/)[0];var you=r.user_id===s.user.id;return'<div class="r'+(you?' me':'')+'"><span class="n">'+(m[i]||i+1)+'</span>'+n+(you?' (أنت)':'')+'<span class="p">'+r.points+' نقطة</span></div>'}).join("");
-document.getElementById("lbc").style.display="block";if(me>=0)document.getElementById("rk").textContent="#"+(me+1)}catch(e){}}
+if(PG)document.getElementById("lbh").textContent="🏆 لوحة شرف صفّك";document.getElementById("lbc").style.display="block";if(me>=0)document.getElementById("rk").textContent="#"+(me+1)}catch(e){}}
 /* ===== بنك الأسئلة (الأول في كل سؤال هو الصحيح، ويُخلط عند العرض) ===== */
 var Q=[
 ["إعراب «المجتهدُ» في: نجحَ المجتهدُ؟",["فاعل مرفوع","مفعول به منصوب","مبتدأ مرفوع","مضاف إليه مجرور"],"الفاعل اسم مرفوع يأتي بعد الفعل."],
@@ -104,8 +109,35 @@ var Q=[
 ];
 function rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;var t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function shuf(a,r){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(r()*(i+1));var x=a[i];a[i]=a[j];a[j]=x}return a}
-function dayQs(){var d=today().split("-").map(Number),n=Math.floor(Date.UTC(d[0],d[1]-1,d[2])/864e5),r=rng(n*7919+13);
-var ids=shuf(Q.map(function(_,i){return i}),r).slice(0,5);return ids.map(function(i){var q=Q[i];var o=shuf(q[1].map(function(t,k){return{t:t,ok:k===0}}),r);return{id:i,q:q[0],o:o,why:q[2]}})}
+function esc(t){return String(t==null?"":t).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;")}
+function hsh(t){var h=7;for(var i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))|0;return Math.abs(h)}
+function dayQs(){var d=today().split("-").map(Number),n=Math.floor(Date.UTC(d[0],d[1]-1,d[2])/864e5),r=rng(n*7919+13+hsh(GKEY||"gen"));
+var all=shuf(BANK.Q.map(function(_,i){return i}),r),cnt={},ids=[];
+for(var z=0;z<all.length&&ids.length<5;z++){var it=BANK.Q[all[z]],g=it.p>=0?"p"+it.p:"s"+(it.s||"x");if((cnt[g]||0)>=2)continue;cnt[g]=(cnt[g]||0)+1;ids.push(all[z])}
+for(var y=0;y<all.length&&ids.length<5;y++)if(ids.indexOf(all[y])<0)ids.push(all[y]);
+return ids.map(function(i){var q=BANK.Q[i];var o=shuf(q.o.map(function(t,k){return{t:t,ok:k===q.a}}),r);return{id:(GKEY||"gen")+"#"+i,q:q.q,o:o,why:q.e||"",ctx:q.p>=0?BANK.P[q.p]:"",sk:q.s||""}})}
+/* ===== الصف والمنهج ===== */
+var BANK=null,GKEY=null,GEN=false,PG="";var GK="atqan-ch-grade-v1",ORD={"الثالث":3,"الرابع":4,"الخامس":5,"السادس":6,"السابع":7,"الثامن":8,"التاسع":9,"العاشر":10,"الحادي عشر":11,"الثاني عشر":12};
+var EG={"الرابع الابتدائي":"prim4","الخامس الابتدائي":"prim5","السادس الابتدائي":"prim6","الأول الإعدادي":"prep1","الثاني الإعدادي":"prep2","الثالث الإعدادي":"prep3","الأول الثانوي":"sec1","الثاني الثانوي":"sec2","الثالث الثانوي":"sec3","البكالوريا":"bac"};
+var CUR=[["egyptian","المنهج المصري",["الرابع الابتدائي","الخامس الابتدائي","السادس الابتدائي","الأول الإعدادي","الثاني الإعدادي","الثالث الإعدادي","الأول الثانوي","الثاني الثانوي","الثالث الثانوي","البكالوريا"].map(function(g){return["egyptian:"+EG[g],g]})],["emirati","المنهج الإماراتي",["الرابع","الخامس","السادس","السابع","الثامن","التاسع","العاشر","الحادي عشر","الثاني عشر"].map(function(g){return["emirati:g"+ORD[g],"الصف "+g]})],["saudi","المنهج السعودي",["الرابع","الخامس","السادس","السابع","الثامن","التاسع","العاشر","الحادي عشر","الثاني عشر"].map(function(g){return["saudi:g"+ORD[g],"الصف "+g]})]];
+function keyFrom(pf){if(!pf||!pf.grade)return null;var g=String(pf.grade).trim(),sc=String(pf.school||"");
+if(EG[g]&&!/الإمارات|السعود/.test(sc))return"egyptian:"+EG[g];
+if(ORD[g]){return(/السعود/.test(sc)?"saudi:g":"emirati:g")+ORD[g]}return null}
+function lblOf(k){var r="";CUR.forEach(function(c){c[2].forEach(function(g){if(g[0]===k)r=c[1]+" · "+g[1]})});return r}
+function pickGrade(cu){var c=el("ch");el("gl").style.display="none";
+if(!cu){c.innerHTML='<h2>🎓 اختر منهجك</h2><div class="pk">'+CUR.map(function(x,i){return'<button data-c="'+i+'">'+x[1]+'</button>'}).join("")+'</div><div class="note">يُحفظ اختيارك على هذا الجهاز، وتظهر لك أسئلة صفك فقط</div>';
+c.querySelectorAll("button").forEach(function(b){b.onclick=function(){pickGrade(CUR[+b.dataset.c])}});return}
+c.innerHTML='<h2>📚 '+cu[1]+' — اختر صفك</h2><div class="pk">'+cu[2].map(function(g,i){return'<button data-k="'+g[0]+'">'+g[1]+'</button>'}).join("")+'</div><button class="btn" id="bk">← رجوع</button>';
+c.querySelectorAll(".pk button").forEach(function(b){b.onclick=function(){W(GK,b.dataset.k);T=null;cur=0;corr=0;wrong=[];start()}});el("bk").onclick=function(){pickGrade()}}
+async function resolveKey(){var pf=J(PK),k=null;if(pf&&pf.grade){PG=pf.grade;k=keyFrom(pf)}
+var s=J(SK);if(s&&(!PG||!k)){try{var t=await token();if(t){var d=await rest("profiles?id=eq."+s.user.id+"&select=grade,school",{},t);if(d&&d[0]){PG=d[0].grade||"";k=keyFrom(d[0])}}}catch(e){}}
+return J(GK)||k}
+async function loadBank(k){try{var r=await fetch("/challenge-bank/"+k.replace(":","-")+".json");if(r.ok){var b=await r.json();if(b&&b.Q&&b.Q.length>=5){BANK=b;return true}}}catch(e){}
+BANK={P:[],Q:Q.map(function(x){return{q:x[0],o:x[1],a:0,e:x[2],p:-1,s:""}})};GEN=true;return false}
+
+async function start(){var c=el("ch");c.innerHTML='<div class="note">جارٍ التحميل…</div>';GKEY=await resolveKey();if(!GKEY){pickGrade();return}
+var ok=await loadBank(GKEY);el("gl").style.display="flex";el("gtx").textContent="تحدّي: "+lblOf(GKEY)+(ok?"":" (أسئلة عامة: لم يُجهَّز بنك هذا الصف بعد)");
+el("gbt").onclick=function(){T=null;cur=0;corr=0;wrong=[];pickGrade()};show()}
 /* ===== الواجهة ===== */
 var T=null,cur=0,corr=0,wrong=[];
 function el(i){return document.getElementById(i)}
@@ -115,15 +147,15 @@ var pf=J(PK);var nm=(pf&&pf.full_name)||(S0&&S0.user&&S0.user.user_metadata&&S0.
 el("bd").innerHTML=BADGES.map(function(b){return'<div class="b '+(b[3](P)?'':'l')+'"><em>'+b[1]+'</em>'+b[2]+'</div>'}).join("")}
 function show(){var c=el("ch"),k="daily:"+today();
 if(P.done[k]){var s=P.counters["dq:"+today()]||0;c.innerHTML='<h2>✅ أنهيتَ تحدّي اليوم</h2><div class="big">'+(s===5?'🏆':'👏')+'</div><div class="res">نتيجتك: '+s+' من ٥<br>عُد غدًا بأسئلة جديدة وحافظ على سلسلتك 🔥</div>';return}
-if(!T)T=dayQs();
+if(!BANK){start();return}if(!T)T=dayQs();
 if(cur>=5){finish();return}
 var q=T[cur],pg="";for(var i=0;i<5;i++)pg+='<span class="'+(i<cur?'d':i===cur?'c':'')+'"></span>';
-c.innerHTML='<h2>⚡ تحدّي اليوم — دقيقتان</h2><div class="pg">'+pg+'</div><div class="q">'+q.q+'</div>'+q.o.map(function(o,i){return'<button class="o" data-i="'+i+'">'+o.t+'</button>'}).join("")+'<div class="fb" id="fb"></div>';
+c.innerHTML='<h2>⚡ تحدّي اليوم — دقيقتان</h2><div class="pg">'+pg+'</div>'+(q.sk&&q.sk.length<70?'<span class="tag">'+esc(q.sk)+'</span>':'')+(q.ctx?'<details class="ctx" open><summary>📖 اقرأ النص</summary><div>'+esc(q.ctx)+'</div></details>':'')+'<div class="q">'+esc(q.q)+'</div>'+q.o.map(function(o,i){return'<button class="o" data-i="'+i+'">'+esc(o.t)+'</button>'}).join("")+'<div class="fb" id="fb"></div>';
 c.querySelectorAll(".o").forEach(function(b){b.onclick=function(){pick(+b.dataset.i)}})}
 var lock=false;
 function pick(i){if(lock)return;lock=true;var q=T[cur],bs=document.querySelectorAll(".o");
 bs.forEach(function(b,j){if(q.o[j].ok)b.classList.add("ok")});
-var f=el("fb");if(q.o[i].ok){corr++;f.innerHTML="✅ أحسنت! +٥ نقاط<small>"+q.why+"</small>"}else{bs[i].classList.add("no");wrong.push({q:q,pick:i});f.innerHTML="❌ الإجابة الصحيحة مظلّلة بالأخضر<small>"+q.why+"</small>"}
+var f=el("fb"),ct=esc(q.o.filter(function(o){return o.ok})[0].t),wy=q.why?"<br>"+esc(q.why):"";if(q.o[i].ok){corr++;f.innerHTML="✅ أحسنت! +٥ نقاط<small>"+(q.why?esc(q.why):"")+"</small>"}else{bs[i].classList.add("no");wrong.push({q:q,pick:i});f.innerHTML="❌ الإجابة الصحيحة مظلّلة بالأخضر<small>الصحيح: "+ct+wy+"</small>"}
 var b=document.createElement("button");b.className="btn";b.textContent=cur===4?"اعرف نتيجتك":"السؤال التالي";b.onclick=function(){cur++;lock=false;show()};el("ch").appendChild(b)}
 function finish(){var t=today(),k="daily:"+t;if(P.done[k]){show();return}
 var perfect=corr===5,add=corr*5+(perfect?10:0),bonus=0;
@@ -134,6 +166,6 @@ BADGES.forEach(function(b){if(!P.badges[b[0]]&&b[3](P))P.badges[b[0]]=Date.now()
 if(tot>0)P.log=[{t:Date.now(),pts:tot,why:"التحدّي اليومي: "+corr+" من 5"}].concat(P.log).slice(0,200);
 W(KEY,P);head();
 el("ch").innerHTML='<h2>🎉 أحسنتَ!</h2><div class="big">'+(perfect?'🏆':'👏')+'</div><div class="res">'+corr+' من ٥ صحيحة<br>+'+tot+' نقطة'+(perfect?' (منها ١٠ مكافأة العلامة الكاملة)':'')+(bonus?' (و٥ مكافأة أول نشاط اليوم)':'')+'<br>سلسلتك الآن 🔥 '+P.streak.count+(wrong.length?'<br><small style="font-size:19px">الأسئلة التي أخطأتَ فيها أُضيفت لمراجعتك لاحقًا</small>':'')+'</div>';push().then(board)}
-head();show();
-Promise.race([pull(),new Promise(function(r){setTimeout(r,3500)})]).then(function(){head();if(!T)show();board()});
+head();
+(async function(){await Promise.race([pull(),new Promise(function(r){setTimeout(r,3500)})]);head();await start();board()})();
 </script></body></html>
