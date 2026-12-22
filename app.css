@@ -40042,3 +40042,6 @@ html[data-cur="saudi"] .fixed-page-frame__content--question-bank,html[data-cur="
 .qd-a .qbg-skill__go{font-size:1rem}
 .qd-a .qbg-skill__count b{font-size:1.5rem}
 .qd-grid:has(.qd-a){grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+
+.tl-fixed-frame .tl-fixed-iframe,.qbm-frame .tl-fixed-iframe{border-radius:0!important;overflow:hidden}
+.tl-fixed-frame{isolation:isolate}

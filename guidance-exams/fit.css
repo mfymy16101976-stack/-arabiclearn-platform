@@ -1,0 +1,5 @@
+/* يُحمَّل في صفحات النماذج والمراجعات: النشاط يملأ الإطار تمامًا ويُمرَّر داخله */
+html.fit,html.fit body{height:100%;margin:0;overflow:hidden!important;overscroll-behavior:none}
+#__fit{position:fixed;inset:0;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#c08a1e transparent}
+.nav{flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#c08a1e transparent;max-width:100%;padding-bottom:8px}
+.nav button{flex:none!important}
