@@ -40030,3 +40030,9 @@ html[data-cur="egyptian"] header.platform-header.lib-band .lib-logo .lib-logo__m
 .qd-soon b{font-size:1.5rem}
 @media(max-width:720px){.qd-dd{grid-template-columns:1fr 1fr;gap:8px}.qd-dd .qd-f:first-child{grid-column:1/-1}.qd-f{padding:4px 10px 5px}.qd-f select{font-size:1.05rem}.qd-t{font-size:1.05rem;margin:4px 2px 8px}.qd-grid{grid-template-columns:1fr}.qd-no{font-size:3rem}}
 @media(prefers-reduced-motion:reduce){.qd-rv,.qd-md{transition:none}}
+
+/* خلفية بنك الأسئلة حسب المنهج */
+html[data-cur="egyptian"] .fixed-page-frame__content--question-bank,html[data-cur="egyptian"] .qbg main,html[data-cur="egyptian"] .qbg{background:linear-gradient(rgba(6,30,24,.28),rgba(6,30,24,.28)),url(/brand/hero-egypt-full.jpg) center/cover no-repeat !important}
+html[data-cur="emirati"] .fixed-page-frame__content--question-bank,html[data-cur="emirati"] .qbg main,html[data-cur="emirati"] .qbg{background:linear-gradient(rgba(6,30,24,.28),rgba(6,30,24,.28)),url(/brand/hero-emirati-full.jpg) center/cover no-repeat !important}
+html[data-cur="saudi"] .fixed-page-frame__content--question-bank,html[data-cur="saudi"] .qbg main,html[data-cur="saudi"] .qbg{background:linear-gradient(rgba(6,30,24,.28),rgba(6,30,24,.28)),url(/brand/hero-saudi-full.jpg) center/cover no-repeat !important}
+.qd-t{background:rgba(255,255,255,.94);border:3px solid #d4a032;border-radius:16px;padding:6px 14px;box-shadow:0 4px 0 rgba(0,0,0,.15)}
