@@ -39970,3 +39970,25 @@ html[data-cur="egyptian"] .home-fixed--home .lib-hero.lib-band{background:
   linear-gradient(180deg,rgba(4,40,38,0) 55%,rgba(4,40,38,.5) 100%),
   url("/brand/hero-egypt-full.jpg") 50% 0/cover no-repeat fixed!important}
 @media(max-width:900px){html[data-cur="egyptian"] header.platform-header.lib-band{background-position:38% 0!important}html[data-cur="egyptian"] .home-fixed--home .lib-hero.lib-band{background:linear-gradient(180deg,rgba(5,52,48,.45) 0%,rgba(6,58,54,.7) 50%,rgba(4,44,42,.86) 100%),url("/brand/hero-egypt-full.jpg") 38% 0/cover no-repeat fixed!important}}
+
+/* === الإماراتي: الصورة كاملة عبر الترويسة والواجهة === */
+html[data-cur="emirati"] header.platform-header.lib-band{background:linear-gradient(180deg,rgba(4,26,24,.5) 0%,rgba(4,26,24,.12) 100%),url("/brand/hero-emirati-full.jpg") 50% 0/cover no-repeat fixed!important;border:0!important;outline:0!important;box-shadow:none!important;backdrop-filter:none!important}
+html[data-cur="emirati"] header.platform-header.lib-band::before,html[data-cur="emirati"] header.platform-header.lib-band::after,html[data-cur="emirati"] header.platform-header.lib-band .lib-wrap::after,html[data-cur="emirati"] header.platform-header.lib-band .lib-header__row::after{display:none!important;content:none!important;background:none!important;border:0!important}
+html[data-cur="emirati"] header.platform-header.lib-band .lib-logo{background:rgba(8,28,26,.58)!important;backdrop-filter:blur(6px);border:1px solid rgba(246,210,122,.7);border-radius:16px;padding:6px 14px 6px 10px}
+html[data-cur="emirati"] header.platform-header.lib-band .lib-logo *{color:#fff3c4!important;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+html[data-cur="emirati"] .home-fixed--home .lib-hero.lib-band{background:
+  linear-gradient(270deg,rgba(5,36,34,.66) 0%,rgba(6,42,40,.52) 34%,rgba(6,46,42,.22) 62%,rgba(6,46,42,.04) 100%),
+  linear-gradient(180deg,rgba(4,40,38,0) 55%,rgba(4,40,38,.5) 100%),
+  url("/brand/hero-emirati-full.jpg") 50% 0/cover no-repeat fixed!important}
+@media(max-width:900px){html[data-cur="emirati"] header.platform-header.lib-band{background-position:38% 0!important}html[data-cur="emirati"] .home-fixed--home .lib-hero.lib-band{background:linear-gradient(180deg,rgba(5,52,48,.45) 0%,rgba(6,58,54,.7) 50%,rgba(4,44,42,.86) 100%),url("/brand/hero-emirati-full.jpg") 38% 0/cover no-repeat fixed!important}}
+
+/* === السعودي: الصورة كاملة عبر الترويسة والواجهة === */
+html[data-cur="saudi"] header.platform-header.lib-band{background:linear-gradient(180deg,rgba(4,26,24,.5) 0%,rgba(4,26,24,.12) 100%),url("/brand/hero-saudi-full.jpg") 50% 0/cover no-repeat fixed!important;border:0!important;outline:0!important;box-shadow:none!important;backdrop-filter:none!important}
+html[data-cur="saudi"] header.platform-header.lib-band::before,html[data-cur="saudi"] header.platform-header.lib-band::after,html[data-cur="saudi"] header.platform-header.lib-band .lib-wrap::after,html[data-cur="saudi"] header.platform-header.lib-band .lib-header__row::after{display:none!important;content:none!important;background:none!important;border:0!important}
+html[data-cur="saudi"] header.platform-header.lib-band .lib-logo{background:rgba(8,28,26,.58)!important;backdrop-filter:blur(6px);border:1px solid rgba(246,210,122,.7);border-radius:16px;padding:6px 14px 6px 10px}
+html[data-cur="saudi"] header.platform-header.lib-band .lib-logo *{color:#fff3c4!important;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+html[data-cur="saudi"] .home-fixed--home .lib-hero.lib-band{background:
+  linear-gradient(270deg,rgba(5,36,34,.66) 0%,rgba(6,42,40,.52) 34%,rgba(6,46,42,.22) 62%,rgba(6,46,42,.04) 100%),
+  linear-gradient(180deg,rgba(4,40,38,0) 55%,rgba(4,40,38,.5) 100%),
+  url("/brand/hero-saudi-full.jpg") 50% 0/cover no-repeat fixed!important}
+@media(max-width:900px){html[data-cur="saudi"] header.platform-header.lib-band{background-position:38% 0!important}html[data-cur="saudi"] .home-fixed--home .lib-hero.lib-band{background:linear-gradient(180deg,rgba(5,52,48,.45) 0%,rgba(6,58,54,.7) 50%,rgba(4,44,42,.86) 100%),url("/brand/hero-saudi-full.jpg") 38% 0/cover no-repeat fixed!important}}
