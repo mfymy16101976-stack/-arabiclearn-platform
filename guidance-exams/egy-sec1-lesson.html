@@ -67,7 +67,13 @@
 .tc{position:relative;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;padding:22px 14px 18px;border-radius:28px;border:4px solid var(--t);background:linear-gradient(180deg,color-mix(in srgb,var(--t) 16%,#fff),#fff);box-shadow:0 10px 0 color-mix(in srgb,var(--t) 40%,#fff);cursor:pointer;font-family:inherit;transition:transform .15s}.tc:active{transform:translateY(4px)}
 .te{font-size:4.4rem;line-height:1.1}.tc b{font:900 1.5rem/1.5 var(--ui);color:#0b3d2e}.tc small{font:700 1rem/1.7 var(--ui);color:#4b6358}.tn{position:absolute;top:10px;right:14px;background:var(--t);color:#fff;border-radius:50%;width:34px;height:34px;display:grid;place-items:center;font:900 1.1rem var(--ui)}
 .bk{margin-bottom:10px;font-size:1.1rem}
-.cbg{position:fixed;inset:0;z-index:-1;background-size:cover;background-position:50% 0;opacity:.42;pointer-events:none}@media(max-width:900px){.cbg{background-position:38% 0}}body{background:#f1f7f4}</style></head><body><div class="wrap"><div class="prog"><span>تقدّمك في الدرس</span><div class="b"><i id="pb"></i></div><span id="pp">0٪</span></div><div id="app"></div></div>
+.cbg{position:fixed;inset:0;z-index:-1;background-size:cover;background-position:50% 0;opacity:.42;pointer-events:none}@media(max-width:900px){.cbg{background-position:38% 0}}body{background:#f1f7f4}.tg{grid-template-columns:repeat(auto-fill,minmax(clamp(140px,17vw,200px),1fr))!important;gap:clamp(10px,1.6vw,16px)!important}
+.tc{padding:12px 8px 12px!important;border-width:3px!important;border-radius:20px!important;box-shadow:0 6px 0 color-mix(in srgb,var(--t) 40%,#fff)!important;gap:3px!important;min-height:0}
+.te{font-size:clamp(2.2rem,6.5vmin,3.4rem)!important}.tc b{font-size:clamp(1.05rem,2.6vmin,1.3rem)!important;line-height:1.45!important}.tc small{font-size:.82rem!important;line-height:1.5!important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tn{width:26px!important;height:26px!important;font-size:.9rem!important;top:6px!important;right:8px!important}.tph{font-size:1.3rem!important;margin:10px 4px 8px!important}
+@media(max-height:560px){.tc small{display:none}}
+.chips span{font-size:clamp(.78rem,2.2vmin,.95rem)!important;padding:3px 10px!important}@media(max-width:560px){.hero h1{font-size:1.5rem!important}.hero p{font-size:1rem!important}}@media(max-height:620px){.hero{padding-top:12px!important;padding-bottom:12px!important}.hero h1{font-size:1.7rem!important;margin:0 0 2px!important}}
+</style></head><body><div class="wrap"><div class="prog"><span>تقدّمك في الدرس</span><div class="b"><i id="pb"></i></div><span id="pp">0٪</span></div><div id="app"></div></div>
 <script>
 (function(){
 var q=new URLSearchParams(location.search),key=(q.get("d")||"hatem").replace(/[^a-z0-9_-]/gi,""),bag=(q.get("bag")||"").replace(/[^a-z0-9]/gi,"");
