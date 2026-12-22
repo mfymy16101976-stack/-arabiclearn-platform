@@ -39992,3 +39992,8 @@ html[data-cur="saudi"] .home-fixed--home .lib-hero.lib-band{background:
   linear-gradient(180deg,rgba(4,40,38,0) 55%,rgba(4,40,38,.5) 100%),
   url("/brand/hero-saudi-full.jpg") 50% 0/cover no-repeat fixed!important}
 @media(max-width:900px){html[data-cur="saudi"] header.platform-header.lib-band{background-position:38% 0!important}html[data-cur="saudi"] .home-fixed--home .lib-hero.lib-band{background:linear-gradient(180deg,rgba(5,52,48,.45) 0%,rgba(6,58,54,.7) 50%,rgba(4,44,42,.86) 100%),url("/brand/hero-saudi-full.jpg") 38% 0/cover no-repeat fixed!important}}
+
+/* === الترويسة: الشعار فقط === */
+html[data-cur="egyptian"] header.platform-header.lib-band .lib-logo,html[data-cur="emirati"] header.platform-header.lib-band .lib-logo,html[data-cur="saudi"] header.platform-header.lib-band .lib-logo{background:none!important;border:0!important;padding:0!important;backdrop-filter:none!important;box-shadow:none!important}
+html[data-cur="egyptian"] header.platform-header.lib-band .lib-logo .lib-logo__name,html[data-cur="emirati"] header.platform-header.lib-band .lib-logo .lib-logo__name,html[data-cur="saudi"] header.platform-header.lib-band .lib-logo .lib-logo__name{display:none!important}
+html[data-cur="egyptian"] header.platform-header.lib-band .lib-logo .lib-logo__mark,html[data-cur="emirati"] header.platform-header.lib-band .lib-logo .lib-logo__mark,html[data-cur="saudi"] header.platform-header.lib-band .lib-logo .lib-logo__mark{filter:drop-shadow(0 3px 8px rgba(0,0,0,.55))}
