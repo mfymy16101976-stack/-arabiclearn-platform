@@ -177,7 +177,7 @@ function openSBody(i){var L=(H.lessons[scope()]||[])[i];if(!L)return;CUR=L;var o
  h+='<div class="sub2">'+(o?'محتويات الحقيبة':'🔒 هذه الحقيبة لم تُفتح لك بعد — يفتحها لك معلمك')+'</div><div class="secs">';
  H.sections.forEach(function(s,k){var f=sec(L,s[0]),on=!!(f&&f.length)&&o;
   h+='<button class="sec" style="--c:'+COL[s[0]]+'" '+(on?'onclick="openSec(\''+s[0]+'\')"':'disabled')+'><span class="ic">'+s[2]+'</span><span><b>'+s[1]+'</b><small>'+(f&&f.length?SUBT[s[0]]:'سيُضاف قريبًا')+'</small></span><span class="st">'+(f&&f.length?(o?'افتح':'مقفلة'):'قريبًا')+'</span></button>'});
- var its=L.items?'<div class="its"><b>دروس هذه الحقيبة (ص الكتاب)</b>'+L.items.map(function(z){return '<span>'+z.t+' <i>'+ar(z.pg)+'</i></span>'}).join('')+'</div>':'';document.getElementById('sh').innerHTML=h+'</div>'+its+vpanel(L)}
+ var its=L.items?'<div class="its"><b>دروس هذه الحقيبة (ص الكتاب)</b>'+L.items.map(function(z){return '<span>'+z.t+' <i>'+ar(z.pg)+'</i></span>'}).join('')+'</div>':'';var _sh=document.getElementById('sh'),_im=img(L).replace(/#top$/,'');_sh.style.background=_im?'linear-gradient(180deg,rgba(6,20,38,.55),rgba(6,20,38,.82)),url('+_im+') center/cover no-repeat':'';_sh.innerHTML=h+'</div>'+its+vpanel(L)}
 function shut(){document.getElementById('sb').classList.remove('on');document.body.style.overflow=''}
 function closeS(){if(document.getElementById('sb').classList.contains('on'))history.back()}
 function fitV(){var v=document.getElementById('vw');if(!v)return;var t=0,b=0;try{var fe=window.frameElement;if(fe){var P=window.parent,r=fe.getBoundingClientRect(),h=P.document.querySelector('header'),hb=0;if(h){var cs=P.getComputedStyle(h);if(cs.position==='sticky'||cs.position==='fixed')hb=h.getBoundingClientRect().bottom}
