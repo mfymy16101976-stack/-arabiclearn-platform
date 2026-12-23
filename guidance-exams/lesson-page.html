@@ -88,6 +88,18 @@ table.hid td.c{color:transparent;position:relative;cursor:pointer}table.hid td.c
 .sm button.sel{border-color:var(--g);background:#fbf0cc}.sm button.ok{background:#dcfce7;border-color:var(--ok);pointer-events:none}.sm button.no{border-color:var(--no);background:#fee2e2}
 .smm{font-size:22px;font-weight:700;color:var(--ok);text-align:center}
 #sl .card{min-height:min(56vh,480px)}.mb{min-height:58px}.q{min-height:min(48vh,420px)}.cert{min-height:240px;display:flex;flex-direction:column;justify-content:center}.goal{min-height:0}
+
+.fc .x{min-height:340px}
+.fc .f,.fc .b{padding:16px 20px;border:4px solid var(--g);box-shadow:0 10px 26px -12px rgba(6,41,43,.6);line-height:1.8;font-weight:700}
+.fc .f{background:radial-gradient(circle at 50% 0,#127a76,#06292b 78%);color:#fff;font-size:32px}
+.fc .f small{display:block;color:#f6d77a;font-size:22px;margin-bottom:8px;font-weight:800}
+.fc .b{background:linear-gradient(180deg,#fffdf6,#f8efd2);color:#10302f;font-size:34px}
+.fc .b>*{margin:0}
+.fc .b .bn{font-size:44px;color:#0a3d3f;line-height:1.5;border-bottom:4px solid var(--g);display:inline-block;margin:0 auto 8px;padding:0 18px;font-weight:800}
+.fc .b small{display:block;color:#10302f;font-size:30px;line-height:1.8;font-weight:700;margin-top:4px}
+.fc .b .ba{margin-top:10px;background:#0a3d3f;color:#fff;border-radius:14px;padding:8px 14px;font-size:26px;line-height:1.7}
+.fc .b .ba i{font-style:normal;color:#f6d77a}
+.cnt{font-size:22px;color:#f3dc8f}
 </style></head><body>
 <div class="top"><div class="row"><h1 id="h1"><small>لغة عربية · البكالوريا المصرية</small><span id="tt"></span></h1><span class="lvb" id="lv">مبتدئ</span><div class="mini" id="rg"><div id="pc">٠٪</div></div></div><div class="tabs" id="tabs"></div></div>
 <main id="mn"><div class="empty">جارٍ التحميل…</div></main>
@@ -110,7 +122,7 @@ var SL=[];
 main.concat(traps).forEach(function(b){var w=traps.indexOf(b)>-1;SL.push({b:b,w:w,mem:/للحفظ/.test(b.h)})});
 /* flashcards */
 var FC=[];
-main.forEach(function(b){if(b.forms)b.forms.groups.forEach(function(g){g.items.forEach(function(it){if(FC.length<24)FC.push(['<small>'+(b.forms.ql||'ما الصورة؟')+'</small>'+it.x.replace(/<\/?mark>/g,''),it.n+'<br><small>'+it.d+'</small>'])})})});
+main.forEach(function(b){if(b.forms)b.forms.groups.forEach(function(g){g.items.forEach(function(it){if(FC.length<24)FC.push(['<small>'+(b.forms.ql||'ما الصورة؟')+'</small>'+it.x.replace(/<\/?mark>/g,''),'<div class="bn">'+it.n+'</div><small>'+it.d+'</small>'+(it.a?'<div class="ba"><i>مَوْضِعُهُ:</i> '+it.a+'</div>':'')])})})});
 main.forEach(function(b){if(b.table&&!b.nofc){var hd=b.table.head;b.table.rows.forEach(function(r){for(var j=1;j<r.length&&FC.length<16;j++)FC.push(['<small>'+hd[0]+'</small>'+r[0]+'<br><small>ما: '+hd[j]+'؟</small>',r[j]])})}});
 main.forEach(function(b){if(FC.length<16&&b.tag==='بطاقة مهارة'&&b.html&&b.html[0])FC.push(['<small>بطاقة</small>'+b.h,b.html[0]]);else if(FC.length<16&&b.html&&b.html[0]&&!b.table&&!b.ex&&!/للحفظ/.test(b.h))FC.push(['<small>سؤال</small>ما '+b.h+'؟',b.html.slice(0,2).join('<br>')])});
 /* classify */
