@@ -93,7 +93,7 @@ async function main(){
  var mp=pairs(S.map,'الخريطة الذهنية');for(var i=0;i<mp.length;i++){var r=await mapImg(mp[i][1]);if(r)maps.push([mp[i][0],r])}
  var hp=pairs(S.hw,'الواجبات');for(i=0;i<hp.length;i++){var q=await qsOf(hp[i][1]);if(q&&q.length)hw.push([hp[i][0],q])}
  var ep=pairs(S.exam,'أسئلة بنمط الامتحان');for(i=0;i<ep.length;i++){q=await qsOf(ep[i][1]);if(q&&q.length)ex.push([ep[i][0],q])}
- var bg='/books/img/bg/'+ID+'.jpg';var hasBg=await img(bg);
+ var bg='/books/img/bg/'+ID+'.jpg';var hasBg=await img(bg);if(!hasBg){bg='/books/img/'+ID+'-cover.jpg';hasBg=await img(bg)}
  var toc=[];if(maps.length)toc.push('الخَرَائِطُ الذِّهْنِيَّةُ');if(hw.length)toc.push('الوَاجِبَاتُ');if(ex.length)toc.push('أَسْئِلَةٌ بِنَمَطِ الِامْتِحَانِ');
  var h='<div class="cv">'+(hasBg?'<div class="bg" style="background-image:url('+bg+')"></div>':'')+'<div class="ov"></div><div class="in"><img class="lg" src="/brand/atqan-logo.png"><div class="pl">أَتْقِنِ اللُّغَةَ العَرَبِيَّةَ وَمَارِسْهَا</div><div class="url">www.arabiclearn.us.com</div><h1>'+title+'</h1>'+(unit?'<h2>'+unit+'</h2>':'')+'<div class="cl">'+line+'</div><div class="toc">'+toc.map(function(t,k){return '<div><b>'+ar(k+1)+'</b><span>'+t+'</span></div>'}).join('')+'</div><div class="stu"><div>اسْمُ الطَّالِبِ:</div><div>الفَصْلُ:</div></div><div class="tg">حَقِيبَةُ الدَّرْسِ • اطْبَعْ حَقِيبَتَكَ</div></div></div>';
  maps.forEach(function(m,k){h+='<div class="mp"><div class="mh"><span>🗺️ '+(maps.length>1?'الخَرِيطَةُ '+(MAPN[k]||ar(k+1)):'الخَرِيطَةُ الذِّهْنِيَّةُ')+'</span><i></i><em>'+m[0]+'</em></div><div class="fr"><img src="'+m[1]+'"></div></div>'});
