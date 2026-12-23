@@ -24,7 +24,7 @@ document.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="
 </script>
 <script>
 /* تحميل ذكي: يقرأ رقم الإصدار من version.json بدون تخزين مؤقت ثم يحمّل الواجهة، فلا تظهر نسخة قديمة بعد أي نشر */
-(function(){var F="1798044375";function go(v){window.__APPV=v;var l=document.createElement("link");l.rel="stylesheet";l.href="/app.css?v="+v;document.head.appendChild(l);var s=document.createElement("script");s.src="/app.js?v="+v;s.charset="utf-8";document.body.appendChild(s)}
+(function(){var F="1798045739";function go(v){window.__APPV=v;var l=document.createElement("link");l.rel="stylesheet";l.href="/app.css?v="+v;document.head.appendChild(l);var s=document.createElement("script");s.src="/app.js?v="+v;s.charset="utf-8";document.body.appendChild(s)}
 var done=0;function once(v){if(done)return;done=1;go(v)}
 try{var t=setTimeout(function(){once(F)},4000);fetch("/version.json?r="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){clearTimeout(t);once(String(j.v||F))}).catch(function(){clearTimeout(t);once(F)})}catch(e){once(F)}})();
 </script>
@@ -35,6 +35,11 @@ try{var t=setTimeout(function(){once(F)},4000);fetch("/version.json?r="+Date.now
 setTimeout(function(){fix("تأخّر تحميل المنصة. اضغط الزر لمسح النسخة المخزّنة وإعادة المحاولة.")},25000);
 window.addEventListener("error",function(e){if(e&&e.message&&document.getElementById("boot"))fix("تعذّر تشغيل المنصة: "+String(e.message).slice(0,120))})})();
 </script>
+<script>/* طيّ الأزرار العائمة: زر صغير يخفيها/يظهرها ويحفظ اختيار الطالب */(function(){var K="atqan-fabs-off",h=document.documentElement,st=null;try{st=localStorage.getItem(K)}catch(e){}
+var off=st===null?(innerWidth<700):st==="1";var css=document.createElement("style");css.textContent="html.fabs-off .wa-fab,html.fabs-off .ufy-fab,html.fabs-off #chal-fab{display:none!important}#fabs-tg{position:fixed;left:10px;bottom:74px;z-index:9100;width:38px;height:38px;border-radius:50%;border:2px solid #c9a227;background:#0b2540;color:#ffe08a;font:800 18px/1 Tahoma,Arial,sans-serif;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;box-shadow:0 3px 10px #0006;opacity:.92}@media print{#fabs-tg{display:none}}";document.head.appendChild(css);
+function set(v){off=v;h.classList.toggle("fabs-off",v);var b=document.getElementById("fabs-tg");if(b){b.textContent=v?"＋":"✕";b.title=v?"إظهار الأزرار العائمة":"إخفاء الأزرار العائمة";b.setAttribute("aria-label",b.title)}try{localStorage.setItem(K,v?"1":"0")}catch(e){}}
+function init(){var b=document.createElement("button");b.id="fabs-tg";b.type="button";b.onclick=function(){set(!off)};document.body.appendChild(b);set(off);var n=0,t=setInterval(function(){var a=document.querySelector('a[href="/challenge.html"]');if(a&&!a.id)a.id="chal-fab";if(++n>40||(a&&a.id))clearInterval(t)},250)}
+if(document.body)init();else addEventListener("DOMContentLoaded",init)})();</script>
 <script>if("serviceWorker" in navigator){addEventListener("load",function(){navigator.serviceWorker.register("/sw.js").catch(function(){})})}</script>
 <script>/* زر تحدّي اليوم */(function(){var a=document.createElement("a");a.href="/challenge.html";a.textContent="⚡ تحدّي اليوم";a.style.cssText="position:fixed;bottom:224px;left:12px;z-index:9000;background:#e6b84a;color:#123d32;font:800 15px Tahoma,Arial,sans-serif;padding:10px 14px;border-radius:24px;box-shadow:0 4px 14px rgba(0,0,0,.3);text-decoration:none";document.body.appendChild(a);setInterval(function(){a.style.display=/^\/(login|admin|teacher)/.test(location.pathname)?"none":"block"},1000)})();</script>
 <script>(function(){function fit(){try{var fs=document.querySelectorAll('main iframe[src^="/guidance-exams/"]');for(var i=0;i<fs.length;i++){var f=fs[i];if(f.closest('.tl-fixed-frame')){if(f.__h){f.__h=0;f.style.removeProperty('height');f.style.removeProperty('min-height')}continue}var t=f.getBoundingClientRect().top+(window.pageYOffset||0),h=Math.max(420,window.innerHeight-t);if(f.__h!==h){f.__h=h;f.style.setProperty('height',h+'px','important');f.style.setProperty('min-height','0','important')}}}catch(e){}}
