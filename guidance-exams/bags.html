@@ -1,5 +1,5 @@
 <!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>الحقائب التعليمية</title>
-<link rel="stylesheet" href="bank-font.css?v=1"><script src="hub-manifest.js?v=1798057460"></script>
+<link rel="stylesheet" href="bank-font.css?v=1"><script src="hub-manifest.js?v=1798057571"></script>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 body{margin:0;background:#f5efdf;font-family:"Noto Naskh Arabic","Amiri","Cairo",serif;color:#0b2540}
@@ -39,7 +39,7 @@ h1{margin:0;font-size:1.75rem;color:#0b2540;font-weight:700;display:flex;align-i
 .ttl{font-size:1.14rem;font-weight:700;line-height:1.5;text-shadow:0 2px 6px rgba(0,0,0,.6);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .dots{display:flex;gap:5px;margin-top:8px}.dots span{width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:.8rem;opacity:.45}.dots span.y{background:#fff;opacity:1;box-shadow:0 0 0 2px rgba(246,215,122,.9)}
 .lock{position:absolute;z-index:4;top:8px;left:8px;width:30px;height:30px;border-radius:50%;background:rgba(5,15,28,.82);border:2px solid #f6d77a;display:flex;align-items:center;justify-content:center;font-size:0;padding:0}.lock b{font-size:.9rem;line-height:1}.bag:has(.lock) .num{display:none}.bag:has(.lock){filter:saturate(.8) brightness(.92)}
-.bag.soon{filter:grayscale(.55) brightness(.8)}.bag.full.soon{filter:none}.bag.soon .tag{background:#cfd8dc}
+.bag.soon{filter:grayscale(.55) brightness(.8)}.bag.full.soon{filter:none}.bag.soon.img{filter:none}.bag.img .shade{background:linear-gradient(180deg,rgba(0,0,0,0) 50%,rgba(4,16,30,.78) 100%)}.bag.img .art:before{background:none}.bag.soon .tag{background:#cfd8dc}
 .empty{grid-column:1/-1;text-align:center;color:#4a5a66;font-size:1.2rem;padding:40px 14px}.empty button{margin-top:12px}
 .sheetbg{position:fixed;inset:0;background:rgba(2,10,20,.72);z-index:8;display:none;align-items:flex-end;justify-content:center}.sheetbg.on{display:flex}
 .sheet{width:100%;max-width:640px;max-height:92vh;overflow:auto;background:#0b2540;border-radius:26px 26px 0 0;border-top:4px solid #c9a227;animation:up .22s ease-out}
@@ -182,7 +182,7 @@ function draw(){document.getElementById('rpb').style.display=isT()?'':'none';bgc
  document.getElementById('cnt').textContent=ar(rd.length)+' جاهزة من '+ar(all);
  if(!show.length){g.innerHTML='<div class="empty">'+(all?'لا توجد حقائب جاهزة في هذا الفصل بعد.':'لم تُضَف دروس هذا الفصل بعد.')+(all?'<br><button class="chip" onclick="tgl()">عرض كل الحقائب</button>':'')+'</div>';return}
  g.innerHTML=show.map(function(l){var i=L.indexOf(l),t=theme(l.title),o=isOpen(l),r=ready(l);
-  return '<button class="bag'+(r?'':' soon')+(BGS[l.id]==3?' full':'')+'" onclick="openS('+i+')">'+art(l)+'<div class="shade'+(/#top$/.test(img(l))?' t':'')+'"></div><span class="tag">'+skillOf(l)+'</span><span class="num">'+ar(i+1)+'</span>'+(r&&!o?'<div class="lock"><b>🔒</b>يفتحها لك معلمك</div>':'')+'<div class="info"><div class="ttl">'+l.title+'</div>'+mis(l)+'<div class="dots">'+H.sections.map(function(s){var f=l.s[s[0]];return '<span class="'+(f&&f.length?'y':'')+'">'+s[2]+'</span>'}).join('')+'</div></div></button>'}).join('')}
+  return '<button class="bag'+(r?'':' soon')+(BGS[l.id]==3?' full':'')+(BGS[l.id]?' img':'')+'" onclick="openS('+i+')">'+art(l)+'<div class="shade'+(/#top$/.test(img(l))?' t':'')+'"></div><span class="tag">'+skillOf(l)+'</span><span class="num">'+ar(i+1)+'</span>'+(r&&!o?'<div class="lock"><b>🔒</b>يفتحها لك معلمك</div>':'')+'<div class="info"><div class="ttl">'+l.title+'</div>'+mis(l)+'<div class="dots">'+H.sections.map(function(s){var f=l.s[s[0]];return '<span class="'+(f&&f.length?'y':'')+'">'+s[2]+'</span>'}).join('')+'</div></div></button>'}).join('')}
 var SUBT={lesson:'اقرأ الشرح التفاعلي خطوة بخطوة',video:'شاهد شرح الدرس',map:'راجع الدرس في صفحة واحدة',hw:'طبّق ما تعلمته واختبر نفسك',exam:'تدرّب على أسئلة بنمط الامتحان'},COL={lesson:'#7fc8f8',video:'#f5b36b',map:'#9ee0b8',hw:'#f6d77a',exam:'#b9b4f0'};
 function openS(i){openSBody(i);document.getElementById('sb').classList.add('on');document.body.style.overflow='hidden';history.pushState({b:'sheet'},'')}
 function openSBody(i){var L=(H.lessons[scope()]||[])[i];if(!L)return;CUR=L;var o=isOpen(L),t=theme(L.title);
