@@ -60,6 +60,11 @@ html,body{margin:0;font-family:NK,serif;font-weight:700;color:#14213a;font-size:
 .o i{flex:none;font-style:normal;width:26px;height:26px;border-radius:50%;border:2px solid var(--teal);text-align:center;line-height:22px;font-size:12pt;color:var(--teal);font-family:KF;font-weight:800;margin-top:3px}
 .ln{margin:2px 0 0;padding-inline-start:44px}.ln div{border-bottom:2px dotted #9aa8b8;height:30px}
 .tag{font-size:11pt;color:#fff;background:var(--gold);border-radius:8px;padding:0 9px;margin-inline-start:6px}
+
+.ps{border:2px solid #c9971c;border-radius:14px;background:#fffdf5;padding:6px 14px;margin:0 0 9px;font-size:14.5pt;line-height:2}
+.ps small{display:block;color:#0f6b6b;font-family:KF;font-size:11pt}
+.ps img{display:block;max-width:100%;max-height:55mm;margin:4px auto;border-radius:10px}
+.ps p{margin:4px 0;font-size:13.5pt!important;line-height:1.95!important}
 @media print{html,body{background:#fff}.bar,#st{display:none!important}#doc{transform:none!important;margin:0!important;width:auto!important}.cv{margin:0}}
 </style></head><body>
 <div class="bar"><b>🖨️ اطبع حقيبتك</b><button class="p" onclick="window.print()">🖨️ طباعة / حفظ PDF</button><a class="s" id="nt" target="_blank" rel="noopener">↗ فتح في صفحة مستقلة</a><small>اضغط «طباعة» ثم اختر «حفظ كملف PDF» أو اختر الطابعة. الملف يُبنى من محتوى الحقيبة الحالي.</small></div>
@@ -78,6 +83,21 @@ async function mapImg(u){var m=u.split('?')[0],d=m.replace(/[^\/]*$/,''),b=m.rep
  var c=[d+b+'.jpg',d+b+'.png',d+'snap/'+b+'.jpg'];for(var i=0;i<c.length;i++){var r=await img(c[i]);if(r)return r}return null}
 async function qsOf(u){var m=u.match(/lesson-exam\.html\?(.*)$/);if(!m)return null;var p=new URLSearchParams(m[1]),s=(p.get('s')||'').replace(/[^\w-]/g,''),l=p.get('l');
  try{var d=await J('/guidance-exams/lesson-exams/'+s+'.json');return (d.L||{})[l]||null}catch(e){return null}}
+function bookGroups(u){return new Promise(function(ok){
+ var m=u.match(/bag-view\.html\?(.*)$/);if(!m)return ok(null);var p=new URLSearchParams(m[1]),B=(p.get('b')||'').replace(/[^\w-]/g,''),L=p.get('l');
+ if(!B||!L)return ok(null);var f=document.createElement('iframe');f.style.cssText='position:fixed;left:-9999px;top:0;width:900px;height:700px;border:0';
+ var done=false;function fin(v){if(done)return;done=true;try{f.remove()}catch(e){}ok(v)}
+ f.onload=function(){var w=f.contentWindow,t=0;(function a(){t++;if(done)return;
+  if(typeof w.openL!=='function'){if(t<60)return setTimeout(a,150);return fin(null)}
+  var i=L,E=null;try{E=w.eval('typeof LES!=="undefined"?LES:null')}catch(e){}
+  if(E&&w.Array.isArray(E)){i=E.findIndex(function(x){return x.key===L});if(i<0)return fin(null)}
+  try{w.openL(i)}catch(e){if(t<60)return setTimeout(a,150);return fin(null)}
+  var n=0;(function b(){n++;var S=w.__EVS,g=[];
+   function cv(EV){return EV.map(function(x){return x.k==='m'&&x.o?{t:'mcq',q:x.q,o:x.o,a:x.c}:{t:'task',q:x.q}})}
+   if(S&&(S.act||S.eval)){if(S.act&&S.act.EV&&S.act.EV.length)g.push(['أنشطة الدرس',cv(S.act.EV),S.act.pass||'']);if(S.eval&&S.eval.EV&&S.eval.EV.length)g.push(['التقييم',cv(S.eval.EV),S.eval.pass||''])}
+   else if(w.__EV&&w.__EV.length)g.push(['التقييم',cv(w.__EV),w.__PASS||'']);
+   if(!g.length&&n<40)return setTimeout(b,150);fin(g.length?g:null)})()})()};
+ document.body.appendChild(f);f.src='/books/'+B+'.html';setTimeout(function(){fin(null)},15000)})}
 function qhtml(qs,n){var o='';qs.forEach(function(q){n++;
  if(q.t==='mcq')o+='<div class="q"><div class="qh"><span class="n">'+ar(n)+'</span><div class="qt">'+strip(q.q)+'</div></div><div class="og">'+q.o.map(function(x,j){return '<div class="o"><i>'+LET[j]+'</i><span>'+x+'</span></div>'}).join('')+'</div></div>';
  else o+='<div class="q"><div class="qh"><span class="n">'+ar(n)+'</span><div class="qt">'+strip(q.q)+'<span class="tag">كِتَابِيٌّ</span></div></div><div class="ln"><div></div><div></div><div></div></div></div>'});return[o,n]}
@@ -92,14 +112,14 @@ async function main(){
  var line=[gl,tm?tm.name:'',cn].filter(Boolean).join(' — ');
  var S=L.s||{},maps=[],hw=[],ex=[];
  var mp=pairs(S.map,'الخريطة الذهنية');for(var i=0;i<mp.length;i++){var r=await mapImg(mp[i][1]);if(r)maps.push([mp[i][0],r])}
- var hp=pairs(S.hw,'الواجبات');for(i=0;i<hp.length;i++){var q=await qsOf(hp[i][1]);if(q&&q.length)hw.push([hp[i][0],q])}
+ var hp=pairs(S.hw,'الواجبات');for(i=0;i<hp.length;i++){var q=await qsOf(hp[i][1]);if(q&&q.length)hw.push([hp[i][0],q]);else{var bg2=await bookGroups(hp[i][1]);if(bg2)bg2.forEach(function(g){hw.push([g[0],g[1],g[2]])})}}
  var ep=pairs(S.exam,'أسئلة بنمط الامتحان');for(i=0;i<ep.length;i++){q=await qsOf(ep[i][1]);if(q&&q.length)ex.push([ep[i][0],q])}
  var bg='/books/img/bg/'+ID+'.jpg';var hasBg=await img(bg);if(!hasBg){bg='/books/img/'+ID+'-cover.jpg';hasBg=await img(bg)}
  var toc=[];if(maps.length)toc.push('الخَرَائِطُ الذِّهْنِيَّةُ');if(hw.length)toc.push('الوَاجِبَاتُ');if(ex.length)toc.push('أَسْئِلَةٌ بِنَمَطِ الِامْتِحَانِ');
  var h='<div class="cv">'+(hasBg?'<div class="bg" style="background-image:url('+bg+')"></div>':'')+'<div class="ov"></div><div class="in"><img class="lg" src="/brand/atqan-logo.png"><div class="pl">أَتْقِنِ اللُّغَةَ العَرَبِيَّةَ وَمَارِسْهَا</div><div class="url">www.arabiclearn.us.com</div><h1>'+title+'</h1>'+(unit?'<h2>'+unit+'</h2>':'')+'<div class="cl">'+line+'</div><div class="toc">'+toc.map(function(t,k){return '<div><b>'+ar(k+1)+'</b><span>'+t+'</span></div>'}).join('')+'</div><div class="stu"><div>اسْمُ الطَّالِبِ:</div><div>الفَصْلُ:</div></div><div class="tg">حَقِيبَةُ الدَّرْسِ • اطْبَعْ حَقِيبَتَكَ</div></div></div>';
  maps.forEach(function(m,k){h+='<div class="mp"><div class="mpi"><div class="mh"><span>🗺️ '+(maps.length>1?'الخَرِيطَةُ '+(MAPN[k]||ar(k+1)):'الخَرِيطَةُ الذِّهْنِيَّةُ')+'</span><i></i><em>'+m[0]+'</em></div><div class="fr"><img src="'+m[1]+'"></div></div></div>'});
  var hdr=function(t){return '<div class="hdr"><img src="/brand/atqan-logo.png"><b>'+t+'</b><small>'+title+'</small></div>'};
- if(hw.length){h+='<div class="dv">'+hdr('الوَاجِبَاتُ');var n=0;hw.forEach(function(g,k){h+=sec(hw.length>1?ORD[k]+': '+g[0]:g[0],'✍️');var r=qhtml(g[1],n);h+=r[0];n=r[1]});h+='</div>'}
+ if(hw.length){h+='<div class="dv">'+hdr('الوَاجِبَاتُ');var n=0;hw.forEach(function(g,k){h+=sec(hw.length>1?ORD[k]+': '+g[0]:g[0],'✍️');if(g[2])h+='<div class="ps"><small>📖 اقرأ النص ثم أجب</small>'+g[2]+'</div>';var r=qhtml(g[1],n);h+=r[0];n=r[1]});h+='</div>'}
  if(ex.length){h+='<div class="dv">'+hdr('أَسْئِلَةٌ بِنَمَطِ الِامْتِحَانِ');n=0;ex.forEach(function(g,k){h+=sec(ex.length>1?ORD[k]+': '+g[0]:g[0],'📝');var r=qhtml(g[1],n);h+=r[0];n=r[1]});h+='</div>'}
  document.getElementById('doc').innerHTML=h;document.getElementById('st').style.display='none';document.title='حقيبة '+title;
  fit()}
