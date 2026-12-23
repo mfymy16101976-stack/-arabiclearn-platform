@@ -41,8 +41,9 @@ fetch('/guidance-exams/gen-bac/data.json').then(function(r){return r.json()}).th
   d.hw.forEach(function(q,i){h+='<div class="card" data-a="'+q.a+'"><div><span class="n">'+AR(i+1)+'</span>'+q.q+'</div>'+q.o.map(function(o,j){return '<button class="o" data-j="'+j+'">'+o+'</button>'}).join('')+'<div class="fb">'+q.key+'</div></div>'});
  }
  w.innerHTML=h;
+ if(sec==='map'&&!d.mapfile&&window.MapTools)MapTools.btn(function(){MapTools.print(document,w,d.title+' — خريطة ذهنية')});
  w.addEventListener('click',function(e){var b=e.target.closest('.o');if(!b)return;var c=b.closest('.card');if(c.dataset.done)return;c.dataset.done=1;
   var a=+c.dataset.a;[].forEach.call(c.querySelectorAll('.o'),function(o,j){if(j===a)o.classList.add('ok');else if(o===b)o.classList.add('no')});c.querySelector('.fb').classList.add('on')});
 });
 })();
-</script></body></html>
+</script><script src="map-tools.js"></script></body></html>

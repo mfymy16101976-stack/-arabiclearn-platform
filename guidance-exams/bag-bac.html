@@ -8,7 +8,7 @@ if(!/^[a-z0-9-]+$/i.test(P||'')||['lesson','map','hw'].indexOf(SEC)<0){document.
 var HWR=/اختبر نفسك|حصاد قراءتي/,MPR=/^\s*(الخلاصة في خريطة|الخريطة الذهنية)/;
 function kind(t){t=(t||'').replace(/^[^\u0600-\u06FF]+/,'');return HWR.test(t)?'hw':MPR.test(t)?'map':'lesson'}
 var f=document.getElementById('f');
-f.onload=function(){var w=f.contentWindow,d=f.contentDocument,ok=function(){document.getElementById('m').style.display='none'};
+f.onload=function(){var w=f.contentWindow,d=f.contentDocument,ok=function(){document.getElementById('m').style.display='none';if(SEC==='map'&&window.MapTools)MapTools.btn(function(){var n=d.querySelectorAll('.slide.on');if(!n.length){var v=d.querySelector('[id^=v-map]');if(v)n=[v]}if(!n.length){n=[].filter.call(d.querySelectorAll('section.s,section.sec'),function(x){return x.style.display!=='none'})}MapTools.print(d,n,(d.title||'الدرس')+' — خريطة ذهنية')})};
  var st=d.createElement('style');d.head.appendChild(st);
  setTimeout(function(){
   var tabs=d.getElementById('tabs');
@@ -41,4 +41,4 @@ f.onload=function(){var w=f.contentWindow,d=f.contentDocument,ok=function(){docu
 function TT_html(w,d){var ar=function(n){return String(n).replace(/\d/g,function(c){return '٠١٢٣٤٥٦٧٨٩'[c]})};var TT=w.eval('TT');return TT.map(function(t,i){return '<a data-i="'+i+'"><b>'+ar(i+1)+'</b>'+t+'</a>'}).join('')}
 f.src='/bac-lessons/'+P+'.html';
 })();
-</script></body></html>
+</script><script src="map-tools.js"></script></body></html>

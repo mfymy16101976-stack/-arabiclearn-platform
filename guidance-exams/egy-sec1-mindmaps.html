@@ -44,8 +44,8 @@ svg#links{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
 #sheet button{padding:9px 20px;border-radius:999px;border:2px solid #0b6e4f;background:#fff;color:#064e3b;font:800 .9rem KufiB;cursor:pointer}
 #sheet button.p{background:#0b6e4f;color:#fff}
 .tag{display:inline-block;padding:1px 12px;border-radius:99px;background:var(--c);color:#fff;font:800 .75rem KufiB;margin-bottom:4px}
-</style></head><body><div id="app">
-<header><h1>🗺️ الخرائط الذهنية – الأول الثانوي (الترم الأول)</h1></header>
+@page{size:A4 landscape;margin:6mm}@media print{html,body{overflow:visible!important;height:auto!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}#app{position:static!important;display:block!important}.tabs,#pbtn{display:none!important}#stage{height:175mm!important;width:100%!important}}</style></head><body><div id="app">
+<header><img src="/brand/atqan-logo.png" style="width:38px;height:38px;border-radius:9px"><h1>🗺️ الخرائط الذهنية – الأول الثانوي (الترم الأول)</h1><button id="pbtn" onclick="window.print()" style="font:800 .85rem KufiB,sans-serif;padding:6px 14px;border-radius:999px;border:2px solid #5eead4;background:transparent;color:#eafff5;cursor:pointer">🖨 طباعة</button></header>
 <div class="tabs" id="tabs"></div>
 <div id="stage"><div id="world"><svg id="links"></svg></div>
 <div class="prog"><span id="pt">0 / 0</span><i><b id="pb"></b></i></div>

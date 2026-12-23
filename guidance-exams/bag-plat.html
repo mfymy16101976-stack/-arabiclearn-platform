@@ -63,8 +63,9 @@ fetch('/guidance-exams/plat-bac/data.json').then(function(r){return r.json()}).t
    T.forEach(function(b){h+='<div class="card blk"><h3>'+b.h+'<span class="tag">صفحة '+AR(+b.pg)+'</span></h3>'+b.items.map(function(i){return '<div class="ans"><small>'+(i.n?'بند '+AR(i.n):'نموذج إجابة')+'</small>'+i.a.replace(/\n/g,'<br>')+(i.w?'<br><span style="color:#7a4b06;font-size:19px">'+i.w+'</span>':'')+'</div>'}).join('')+'</div>'})}
  }
  w.innerHTML=h;
+ if(sec==='map'&&window.MapTools)MapTools.btn(function(){MapTools.print(document,w,d.title+' — خريطة ذهنية')});
  w.addEventListener('click',function(e){var b=e.target.closest('.o');if(!b)return;var c=b.closest('.card');if(c.dataset.done)return;c.dataset.done=1;
   var a=+c.dataset.a;[].forEach.call(c.querySelectorAll('.o'),function(o,j){if(j===a)o.classList.add('ok');else if(o===b)o.classList.add('no')});c.querySelector('.fb').classList.add('on')});
 });
 })();
-</script></body></html>
+</script><script src="map-tools.js"></script></body></html>
