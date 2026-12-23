@@ -47,6 +47,7 @@ fetch('/guidance-exams/plat-bac/data.json').then(function(r){return r.json()}).t
    h+='</div>'});
   h+='<div class="note">مصادر هذه الحقيبة: '+d.src.join(' · ')+'</div>';
  }else if(sec==='map'){
+  if(d.mapfile){h+='<div style="text-align:center"><iframe src="'+d.mapfile+'" allowfullscreen style="width:100%;height:80vh;min-height:430px;border:2px solid #b7791f;border-radius:14px;background:#fbf6e8"></iframe></div>';w.innerHTML=h;return}
   var m=d.map;if(!m.b.length){empty('لا توجد خريطة ذهنية لهذا الدرس داخل المنصة بعد.');return}
   h+='<div class="tree"><div class="ctr">'+m.c+'</div>';
   m.b.forEach(function(b){h+='<div class="br"><b>'+b[0]+'</b><div class="lf">'+b[1].map(function(x){return '<span>'+x+'</span>'}).join('')+'</div></div>'});
