@@ -1,0 +1,68 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح الدرس – اللغة العربية – الثالث الثانوي</title>
+<style>
+@font-face{font-family:NK;src:url(/teacher-library/fonts/noto-naskh-arabic-arabic-700-normal.woff2) format("woff2");font-weight:700}
+@font-face{font-family:NK;src:url(/teacher-library/fonts/noto-naskh-arabic-arabic-400-normal.woff2) format("woff2");font-weight:400}
+:root{--navy:#12294a;--gold:#c9a227;--cream:#fbf6e8;--teal:#0f766e;--ink:#1c2b3a}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font-family:NK,"Noto Naskh Arabic",serif;font-weight:700;color:var(--ink);background:var(--cream);display:flex;flex-direction:column;font-size:22px;line-height:1.9}
+header{background:linear-gradient(135deg,var(--navy),#1d4577);color:#fff;padding:10px 16px 8px;border-bottom:5px solid var(--gold)}
+header h1{margin:0;font-size:26px;line-height:1.5}header small{color:#ffe08a;font-size:17px;display:block}
+#strip{display:flex;gap:7px;overflow-x:auto;padding:8px 2px 2px;scrollbar-width:none}#strip::-webkit-scrollbar{display:none}
+#strip button{flex:none;min-width:44px;height:44px;border-radius:12px;border:2px solid #ffe08a;background:transparent;color:#ffe08a;font:inherit;font-size:21px;cursor:pointer}
+#strip button.on{background:#ffe08a;color:var(--navy)}#strip button.dn:not(.on){background:rgba(255,224,138,.25)}
+main{flex:1;overflow:auto;padding:14px 14px 18px;max-width:1000px;width:100%;margin:0 auto}
+.card{background:#fff;border:3px solid var(--gold);border-radius:20px;padding:16px 18px;margin-bottom:14px;box-shadow:0 6px 18px rgba(18,41,74,.08)}
+.card h2{margin:0 0 8px;font-size:30px;color:var(--navy);line-height:1.5}
+.rule{background:#fff8dc;border-inline-start:8px solid var(--gold);border-radius:12px;padding:8px 14px;margin:8px 0;font-size:23px}
+.rule b{color:#8a4b00}
+table{width:100%;border-collapse:collapse;margin:8px 0;font-size:23px}
+th{background:var(--navy);color:#fff;padding:7px 8px;font-size:21px}td{border:2px solid #e3cf8a;padding:6px 8px;text-align:center;background:#fffdf5}
+td b,mark{background:#ffe08a;color:#7a3e00;padding:0 5px;border-radius:6px}
+.note{background:#e8f5f2;border-inline-start:8px solid var(--teal);border-radius:12px;padding:8px 14px;margin:8px 0;font-size:22px}
+.note:before{content:"ملحوظة: ";color:var(--teal)}
+.ex{background:#f4f7fc;border-radius:12px;padding:6px 14px;margin:8px 0;font-size:23px}
+.ex:before{content:"مثال: ";color:#1e5aa8}
+.chk{border:3px dashed var(--navy);border-radius:16px;padding:10px 14px;margin-top:12px;background:#f7faff}
+.chk .q{font-size:24px;color:var(--navy)}.chk .o{display:block;width:100%;text-align:right;margin:6px 0;padding:8px 14px;border-radius:12px;border:3px solid #9cb3d1;background:#fff;font:inherit;font-size:23px;cursor:pointer}
+.chk .o.ok{background:#d9f3e3;border-color:#0f8a4b}.chk .o.no{background:#fde8d4;border-color:#c2410c}
+.chk .fb{display:none;margin-top:6px;color:#0b5a33}.chk .fb.on{display:block}
+footer{display:flex;gap:10px;padding:8px 14px;background:#fff;border-top:3px solid var(--gold)}
+footer button{flex:1;font:inherit;font-size:24px;padding:10px;border-radius:14px;border:0;background:var(--navy);color:#fff;cursor:pointer}footer button:disabled{opacity:.35}
+.goals ul{margin:6px 0 0;padding-inline-start:26px}.goals li{margin:2px 0}
+</style></head><body>
+<header><small id="u"></small><h1 id="t"></h1><div id="strip"></div></header>
+<main id="m"></main>
+<footer><button id="pv">▸ السابق</button><button id="nx">التالي ◂</button></footer>
+<script>
+(function(){
+var AR=function(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d]})};
+var q=new URLSearchParams(location.search),key=(q.get('d')||'').replace(/[^a-z0-9_-]/gi,'');
+var D,cur=0,done={};
+try{done=JSON.parse(localStorage.getItem('s3n-'+key)||'{}')}catch(e){}
+function save(){try{localStorage.setItem('s3n-'+key,JSON.stringify(done))}catch(e){}}
+function tbl(t){return '<table><tr>'+t.head.map(function(h){return '<th>'+h+'</th>'}).join('')+'</tr>'+t.rows.map(function(r){return '<tr>'+r.map(function(c){return '<td>'+c+'</td>'}).join('')+'</tr>'}).join('')+'</table>'}
+function page(i){
+ var m=document.getElementById('m');
+ if(i===0){m.innerHTML='<div class="card goals"><h2>🎯 أهداف الدرس</h2>'+D.goals.map(function(g){return '<div>◀ '+g+'</div>'}).join('')+'</div>'+
+   '<div class="card"><h2>📘 ما في هذه الحقيبة؟</h2><div>'+D.cards.map(function(c,k){return AR(k+1)+' – '+c.title}).join('<br>')+'</div></div>';return}
+ var c=D.cards[i-1],h='<div class="card"><h2>'+AR(i)+' – '+c.title+'</h2>';
+ (c.blocks||[]).forEach(function(b){
+  if(b.r)h+='<div class="rule">'+b.r+'</div>';
+  if(b.t)h+=tbl(b.t);
+  if(b.n)h+='<div class="note">'+b.n+'</div>';
+  if(b.e)h+='<div class="ex">'+b.e+'</div>'});
+ if(c.chk){h+='<div class="chk" data-c="'+i+'"><div class="q">✍️ جرّب: '+c.chk.q+'</div>'+c.chk.o.map(function(o,j){return '<button class="o" data-j="'+j+'">'+o+'</button>'}).join('')+'<div class="fb">'+c.chk.fb+'</div></div>'}
+ m.innerHTML=h+'</div>'}
+function nav(){var s=document.getElementById('strip');s.innerHTML='';for(var i=0;i<=D.cards.length;i++){var b=document.createElement('button');b.textContent=i?AR(i):'🎯';b.dataset.i=i;if(i===cur)b.className='on';else if(done[i])b.className='dn';s.appendChild(b)}
+ document.getElementById('pv').disabled=cur===0;document.getElementById('nx').disabled=cur===D.cards.length;
+ var on=s.querySelector('.on');if(on&&on.scrollIntoView)on.scrollIntoView({block:'nearest',inline:'center'})}
+function go(i){cur=i;if(i>0){done[i]=done[i]||1;save()}page(i);nav();document.getElementById('m').scrollTop=0}
+document.getElementById('strip').addEventListener('click',function(e){var b=e.target.closest('button');if(b)go(+b.dataset.i)});
+document.getElementById('pv').onclick=function(){go(cur-1)};document.getElementById('nx').onclick=function(){go(cur+1)};
+document.getElementById('m').addEventListener('click',function(e){var b=e.target.closest('.o');if(!b)return;var w=b.closest('.chk'),c=D.cards[+w.dataset.c-1].chk;if(w.dataset.d)return;w.dataset.d=1;
+ w.querySelectorAll('.o').forEach(function(x,j){if(j===c.a)x.classList.add('ok');else if(x===b)x.classList.add('no')});w.querySelector('.fb').classList.add('on')});
+fetch('/guidance-exams/lessons-sec3/'+key+'.json').then(function(r){return r.json()}).then(function(d){D=d;document.getElementById('t').textContent=d.title;document.getElementById('u').textContent=d.unit;go(0)})
+ .catch(function(){document.getElementById('m').innerHTML='<p style="text-align:center">تعذّر تحميل الدرس.</p>'});
+})();
+</script></body></html>
