@@ -133,7 +133,7 @@ async function main(){
  var tm=(HUB.terms[C.split('/').slice(0,2).join('/')]||[]).filter(function(x){return x.id===C.split('/')[2]})[0];
  var line=[gl,tm?tm.name:'',cn].filter(Boolean).join(' — ');
  var S=L.s||{},maps=[],hw=[],ex=[];
- var mp=pairs(S.map,'الخريطة الذهنية');for(var i=0;i<mp.length;i++){var dm=await dataMap(mp[i][1]);if(dm){maps.push(dm);continue}var r=await mapImg(mp[i][1]);if(r)maps.push([mp[i][0],r])}
+ var mp=pairs((S.map||[]).concat(S.pmap||[]),'الخريطة الذهنية');for(var i=0;i<mp.length;i++){var dm=await dataMap(mp[i][1]);if(dm){maps.push(dm);continue}var r=await mapImg(mp[i][1]);if(r)maps.push([mp[i][0],r])}
  var hp=pairs(S.hw,'الواجبات');for(i=0;i<hp.length;i++){var q=await qsOf(hp[i][1]);if(q&&q.length)hw.push([hp[i][0],q]);else{var dg=await dataHw(hp[i][1]);if(dg)dg.forEach(function(g){hw.push([g[0],g[1]])});else{var bg2=await bookGroups(hp[i][1]);if(bg2)bg2.forEach(function(g){hw.push([g[0],g[1],g[2]])})}}}
  var ep=pairs(S.exam,'أسئلة بنمط الامتحان');for(i=0;i<ep.length;i++){q=await qsOf(ep[i][1]);if(q&&q.length)ex.push([ep[i][0],q])}
  var bg='/books/img/cover-bg-default.jpg',hasBg=true,bgPos='center',lt=true;var orig=null,origPos='center';
