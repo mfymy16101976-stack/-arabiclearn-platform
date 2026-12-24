@@ -192,4 +192,4 @@ document.addEventListener("click",function(e){if(!window.__interactive)return;va
 var __st={},__sc=0;function star(k){if(__st[k])return;__st[k]=1;__sc++;var e=document.getElementById('scb');if(!e){e=document.createElement('div');e.id='scb';e.className='scb';document.body.appendChild(e)}e.textContent='⭐ '+__sc;e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump');var m=['أحسنت! 👏','رائع! 🌟','ممتاز! 🎉','بطل! 💪','يا سلام! 🚀'][__sc%5];var t=document.createElement('div');t.className='toast';t.textContent=m;document.body.appendChild(t);setTimeout(function(){t.remove()},1100);if(__sc%6==0)conf()}
 function conf(){var p=document.createElement("div");p.className="pop";var cs=["#10b981","#06b6d4","#3b82f6","#8b5cf6","#f59e0b"];for(var i=0;i<46;i++){var e=document.createElement("i");e.style.left=Math.random()*100+"%";e.style.background=cs[i%5];e.style.animationDelay=Math.random()*.6+"s";p.appendChild(e)}document.body.appendChild(p);setTimeout(function(){p.remove()},2300)}
 })();
-</script></body></html>
+</script><script src="/voice-rec.js"></script></body></html>
