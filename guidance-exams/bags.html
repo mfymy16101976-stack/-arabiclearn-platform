@@ -386,6 +386,14 @@ function cardImg(q,n,ans){var W=900,P=26,FN='"Noto Naskh Arabic","Amiri",serif',
  if(key.length){y+=4;rr(P,y,W-2*P,key.length*44+16,16);x.fillStyle='#fbf0cc';x.fill();x.fillStyle='#5b4508';x.font='700 28px '+FN;key.forEach(function(s,m){x.fillText(s,W-P-14,y+30+m*44)})}
  return new Promise(function(ok){var im=new Image();im.onload=function(){ok(im)};im.src=c.toDataURL('image/png')})}
 async function putQ(q,n,ans){try{if(document.fonts&&document.fonts.load)await document.fonts.load('700 30px "Noto Naskh Arabic"')}catch(e){}var im=await cardImg(q,n,ans),r=cv.getBoundingClientRect(),w=Math.min(.86,(r.height*.58)/(r.width*im.naturalHeight/im.naturalWidth));var ar=im.naturalHeight/im.naturalWidth,bt=0;S.forEach(function(s){if(s.im){var e=s.y+s.w*r.width*s.ar/r.height;if(e>bt)bt=e}});var yy=bt?bt+.015:.02;if(yy+w*r.width*ar/r.height>1)yy=Math.max(.01,1-w*r.width*ar/r.height);S.push({im:im,ar:ar,w:w,x:(1-w)/2,y:yy});redraw()}
+function deepDoc(w,dep){try{var d=w.document,fs=d.querySelectorAll('iframe');for(var i=0;i<fs.length;i++){var r=fs[i].getBoundingClientRect();if(r.width>300&&r.height>200&&dep<3){var x=deepDoc(fs[i].contentWindow,dep+1);if(x)return x}}return d}catch(e){return null}}
+function ldjs(u){return new Promise(function(ok){if(window.html2canvas)return ok(1);var s=document.createElement('script');s.src=u;s.onload=function(){ok(1)};s.onerror=function(){ok(0)};document.head.appendChild(s)})}
+async function snapLesson(){try{var fr=$('fr'),d=deepDoc(fr.contentWindow,0);if(!d)return false;if(!await ldjs('/guidance-exams/html2canvas.min.js'))return false;
+ var w=d.defaultView,el=d.querySelector('main')||d.body,rs=[];var cand=[el].concat([].slice.call(d.querySelectorAll('main,section,.panel,#app,#main,.wrap,.stage')));
+ cand.forEach(function(x){if(x.scrollHeight>x.clientHeight+4){rs.push([x,x.style.cssText]);x.style.setProperty('overflow','visible','important');x.style.setProperty('height','auto','important');x.style.setProperty('max-height','none','important')}});
+ var tg=d.body,cs=await window.html2canvas(tg,{backgroundColor:'#ffffff',scale:1.5,useCORS:true,logging:false,windowWidth:Math.max(tg.scrollWidth,w.innerWidth),windowHeight:tg.scrollHeight});
+ rs.forEach(function(z){z[0].style.cssText=z[1]});
+ var im=await ldimg(cs.toDataURL('image/jpeg',.92));if(!im)return false;putImg(im);return true}catch(e){return false}}
 async function mapPlace(u){u=u.split('?')[0];var im=null;if(/\.(jpe?g|png|webp)$/i.test(u))im=await ldimg(u);
  var m=u.match(/(bag-plat|bag-gen)\.html\?l=([^&]+)/);
  if(!im&&m){try{var D=await (await fetch(m[1]==='bag-plat'?'/guidance-exams/plat-bac/data.json':'/guidance-exams/gen-bac/data.json')).json(),x=D[decodeURIComponent(m[2])];if(x){if(x.mapimg)im=await ldimg(x.mapimg.split('?')[0]);else if(x.mapfile){im=await mapCand(x.mapfile.split('?')[0])}else{var mm=x.map,c=m[1]==='bag-plat'?(mm&&mm.c):(mm&&mm[0]),b=m[1]==='bag-plat'?(mm&&mm.b):(mm&&mm[1]);if(b&&b.length){var s=c+'\n';b.forEach(function(br){s+='\n● '+br[0]+'\n'+br[1].map(function(y){return '   - '+y}).join('\n')});putText(s,'#0f6b6b',30);return true}}}}catch(e){}}
@@ -398,10 +406,11 @@ function addVid(u){var e=vEmbed(u),h=document.createElement('div');h.className='
  rz.onpointerdown=function(ev){ev.preventDefault();rz.setPointerCapture(ev.pointerId);var sx=ev.clientX,sy=ev.clientY,ow=h.offsetWidth,oh=h.offsetHeight,ol=h.offsetLeft;rz.onpointermove=function(q){var nw=Math.max(200,ow-(q.clientX-sx)),nh=Math.max(140,oh+(q.clientY-sy));h.style.width=nw+'px';h.style.height=nh+'px';h.style.left=(ol+ow-nw)+'px'};rz.onpointerup=function(){rz.onpointermove=null}}}
 var dTab='map';
 async function draw2(){var d=$('wbd'),L=CUR;if(!L){d.innerHTML='<div class="ms">افتح حقيبة أولًا</div>';return}
- var tabs=[['map','🗺️ الخرائط'],['hw','✍️ الواجبات'],['exam','📝 نمط الامتحان'],['video','🎬 الفيديو']];
+ var tabs=[['lesson','📘 الشرح'],['map','🗺️ الخرائط'],['hw','✍️ الواجبات'],['exam','📝 نمط الامتحان'],['video','🎬 الفيديو']];
  var h='<h3><span>📚 استدعاء من الحقيبة: '+esc(L.title)+'</span><button id="wbdx">✕</button></h3><div class="tb">'+tabs.map(function(x){return '<button data-t="'+x[0]+'" class="'+(x[0]===dTab?'on':'')+'">'+x[1]+'</button>'}).join('')+'</div><div id="wbdb"><div class="ms">جارٍ التحميل…</div></div>';
  d.innerHTML=h;d.querySelector('#wbdx').onclick=function(){d.classList.remove('on')};[].forEach.call(d.querySelectorAll('[data-t]'),function(b){b.onclick=function(){dTab=b.dataset.t;draw2()}});
- var bx=d.querySelector('#wbdb'),def={map:'الخريطة الذهنية',hw:'الواجبات',exam:'أسئلة بنمط الامتحان',video:'فيديو الشرح'}[dTab],v=sec(L,dTab),items=Array.isArray(v)||typeof v==='string'?nrm(v,def):[];
+ var bx=d.querySelector('#wbdb'),def={map:'الخريطة الذهنية',hw:'الواجبات',exam:'أسئلة بنمط الامتحان',video:'فيديو الشرح'}[dTab],v=dTab==='map'?[].concat(sec(L,'map')&&typeof sec(L,'map')!=='string'?sec(L,'map'):(sec(L,'map')?[[def,sec(L,'map')]]:[]),(L.s&&L.s.pmap)||[]):sec(L,dTab),items=dTab==='lesson'?[]:Array.isArray(v)||typeof v==='string'?nrm(v,def):[];
+ if(dTab==='lesson'){bx.innerHTML='<div class="ms">افتح الشرح في الحقيبة وانتقل إلى الشاشة التي تريدها، ثم اضغط الزر ليُنقل ما يظهر أمامك كصورة إلى السبورة.</div><div class="row"><span>📘 الشرح الظاهر الآن</span><button id="wbsn">📥 إلى السبورة</button></div>';bx.querySelector('#wbsn').onclick=async function(){var b=this;b.textContent='…';var ok=await snapLesson();b.textContent=ok?'✓ تم':'تعذّر النقل';if(ok)$('wbd').classList.remove('on')};return}
  if(!items.length){bx.innerHTML='<div class="ms">لا يوجد محتوى في هذا القسم</div>';return}
  bx.innerHTML='';
  for(var i=0;i<items.length;i++){(function(it){var nm=it[0],u=new URL(it[1],location.href).pathname+new URL(it[1],location.href).search;if(/^https?:/.test(it[1]))u=it[1];
