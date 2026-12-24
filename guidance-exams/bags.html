@@ -294,7 +294,7 @@ function pos(e){var r=cv.getBoundingClientRect();return[(e.clientX-r.left)/r.wid
 function place(){var h=0;$('vw').style.setProperty('--bh',h+'px');wb.style.top=sp?'':h+'px'}
 function open(){place();wb.classList.add('on');size()}
 function init(){wb=$('wb');cv=$('wbc');
- cv.addEventListener('pointerdown',function(e){if(e.pointerType==='pen')pen=true;if(pen&&e.pointerType==='touch')return;e.preventDefault();if(mv){startMove(e);return}if(tx){startText(e);return}cv.setPointerCapture(e.pointerId);cur={c:col,w:er?wd*3:wd,e:er,p:[pos(e)]};S.push(cur);redraw()});
+ cv.addEventListener('pointerdown',function(e){if(e.pointerType==='pen')pen=true;if(pen&&e.pointerType==='touch')return;e.preventDefault();if(mv){startMove(e);return}if(tx){startText(e);return}if(!er){var rr=cv.getBoundingClientRect(),qx=e.clientX-rr.left,qy=e.clientY-rr.top;for(var qi=S.length-1;qi>=0;qi--)if(S[qi].sp&&hit(qi,qx,qy)){cv.setPointerCapture(e.pointerId);drag={i:qi,sx:e.clientX,sy:e.clientY,o:[S[qi].x,S[qi].y]};return}}cv.setPointerCapture(e.pointerId);cur={c:col,w:er?wd*3:wd,e:er,p:[pos(e)]};S.push(cur);redraw()});
  cv.addEventListener('pointermove',function(e){if(drag){e.preventDefault();doMove(e);return}if(!cur)return;e.preventDefault();var ev=e.getCoalescedEvents?e.getCoalescedEvents():[e];if(!ev.length)ev=[e];ev.forEach(function(x){cur.p.push(pos(x))});redraw()});
  var up=function(){cur=null;if(drag){drag=null;redraw()}};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
  [].forEach.call(document.querySelectorAll('#wbp [data-c]'),function(b){b.onclick=function(){col=b.dataset.c;er=false;if(mv)mvOff();if(ta)ta.style.color=col;$('wbe').classList.remove('on');mark()}});
@@ -320,7 +320,7 @@ function startText(e){commit();var r=cv.getBoundingClientRect(),wr=wb.getBoundin
  ta.onkeydown=function(k){k.stopPropagation();if(k.key==='Enter'&&!k.shiftKey){k.preventDefault();commit()}else if(k.key==='Escape'){ta.value='';commit()}};
  ta.onblur=function(){setTimeout(commit,0)};wb.appendChild(ta);setTimeout(function(){ta&&ta.focus()},30)}
 function wrap(s,z,W){cx.save();cx.font='700 '+z+'px "Noto Naskh Arabic","Amiri",serif';cx.direction='rtl';var out=[],ln='';s.split(/\s+/).forEach(function(w){var tr=ln?ln+' '+w:w;if(cx.measureText(tr).width>W&&ln){out.push(ln);ln=w}else ln=tr});if(ln)out.push(ln);cx.restore();return out}
-function say(s){s=s.trim();if(!s)return;var r=cv.getBoundingClientRect(),z=fs(),ls=wrap(s,z,r.width*.9);S.push({t:ls.join('\n'),c:col,z:z,x:.96,y:vy});vy+=(ls.length*z*1.5+14)/r.height;redraw()}
+function say(s){s=s.trim();if(!s)return;var r=cv.getBoundingClientRect(),z=fs(),ls=wrap(s,z,r.width*.9);var px=.96,pn=$('wbp'),hd=$('wbhd'),mn=.04;try{var pr=pn.getBoundingClientRect();if(pr.width&&pr.left>r.left+r.width*.5)px=Math.min(.96,(pr.left-r.left-16)/r.width);if(hd&&hd.offsetHeight)mn=(hd.getBoundingClientRect().bottom-r.top+14)/r.height}catch(x){}if(vy<mn)vy=mn;S.push({t:ls.join('\n'),c:col,z:z,x:px,y:vy,sp:1});vy+=(ls.length*z*1.5+14)/r.height;redraw()}
 function lbl(m,e){var l=$('wbl');l.textContent=m;l.classList.toggle('on',!!m);l.classList.toggle('err',!!e)}
 function stopRec(){recOn=false;if(rec){try{rec.stop()}catch(x){}}rec=null;$('wbr').classList.remove('rec');$('wbr').textContent='🎤 تسجيل الكلام';lbl('')}
 function startRec(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){lbl('المتصفح لا يدعم تحويل الكلام إلى نص — استخدم Chrome',1);setTimeout(function(){lbl('')},4000);return}
