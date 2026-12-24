@@ -24,9 +24,23 @@ document.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="
 </script>
 <script>
 /* تحميل ذكي: يقرأ رقم الإصدار من version.json بدون تخزين مؤقت ثم يحمّل الواجهة، فلا تظهر نسخة قديمة بعد أي نشر */
-(function(){var F="1798058074";function go(v){window.__APPV=v;var l=document.createElement("link");l.rel="stylesheet";l.href="/app.css?v="+v;document.head.appendChild(l);var s=document.createElement("script");s.src="/app.js?v="+v;s.charset="utf-8";document.body.appendChild(s)}
+(function(){var F="1798085054";function go(v){window.__APPV=v;var l=document.createElement("link");l.rel="stylesheet";l.href="/app.css?v="+v;document.head.appendChild(l);var s=document.createElement("script");s.src="/app.js?v="+v;s.charset="utf-8";document.body.appendChild(s)}
 var done=0;function once(v){if(done)return;done=1;go(v)}
-try{var t=setTimeout(function(){once(F)},4000);fetch("/version.json?r="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){clearTimeout(t);once(String(j.v||F))}).catch(function(){clearTimeout(t);once(F)})}catch(e){once(F)}})();
+try{var t=setTimeout(function(){once(F)},9000);fetch("/version.json?r="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){clearTimeout(t);once(String(j.v||F))}).catch(function(){clearTimeout(t);once(F)})}catch(e){once(F)}})();
+</script>
+<script>
+/* مراقب التحديث: يتحقق من version.json عند العودة للتطبيق وكل دقيقتين ويحدّث تلقائيًا إن وُجدت نسخة أحدث (يؤجَّل أثناء الكتابة أو تشغيل وسائط) */
+(function(){var busy=0,LK="atqan-upd-try";
+function idle(){try{var a=document.activeElement;if(a&&(/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)||a.isContentEditable))return false;var m=document.querySelectorAll("video,audio");for(var i=0;i<m.length;i++)if(!m[i].paused&&!m[i].ended)return false;var f=document.querySelectorAll("iframe");for(var j=0;j<f.length;j++){try{var d=f[j].contentDocument;if(!d)continue;var x=d.activeElement;if(x&&(/^(INPUT|TEXTAREA|SELECT)$/.test(x.tagName)||x.isContentEditable))return false;var mm=d.querySelectorAll("video,audio");for(var k=0;k<mm.length;k++)if(!mm[k].paused&&!mm[k].ended)return false;if(f[j].contentWindow.__busy)return false}catch(e){}}if(window.__busy)return false}catch(e){}return true}
+function toast(t){var d=document.getElementById("upd-toast");if(!d){d=document.createElement("div");d.id="upd-toast";d.style.cssText="position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:99999;background:#0b2540;color:#ffe08a;border:2px solid #c9a227;border-radius:12px;padding:10px 18px;font:800 1rem Tahoma,Arial,sans-serif;box-shadow:0 6px 20px #0008;direction:rtl";document.body.appendChild(d)}d.textContent=t}
+function chk(){if(busy||!window.__APPV||document.hidden)return;busy=1;
+try{if(navigator.serviceWorker)navigator.serviceWorker.getRegistration().then(function(r){r&&r.update().catch(function(){})}).catch(function(){})}catch(e){}
+fetch("/version.json?r="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){busy=0;var v=String(j&&j.v||"");if(!v||v===String(window.__APPV))return;var last="";try{last=sessionStorage.getItem(LK)||""}catch(e){}if(last===v)return;
+if(!idle()){toast("يتوفر تحديث جديد — سيُطبَّق عند التوقف عن الكتابة");return}
+try{sessionStorage.setItem(LK,v)}catch(e){}toast("تم تحديث المنصة… جارٍ التحميل");setTimeout(function(){location.reload()},1200)}).catch(function(){busy=0})}
+document.addEventListener("visibilitychange",function(){if(!document.hidden)setTimeout(chk,300)});
+addEventListener("focus",function(){setTimeout(chk,300)});addEventListener("online",function(){setTimeout(chk,500)});addEventListener("pageshow",function(e){if(e.persisted)setTimeout(chk,300)});
+setInterval(chk,120000);setTimeout(chk,20000)})();
 </script>
 <script>/* التقاط نافذة التثبيت مبكرًا قبل اكتمال تحميل الواجهة */window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__bip=e;try{window.dispatchEvent(new Event("bip-ready"))}catch(x){}});window.addEventListener("appinstalled",function(){window.__bip=null});</script>
 <script>
