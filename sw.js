@@ -55,54 +55,44 @@ self.addEventListener("fetch", (event) => {
   }
 
   // الصفحات وملفات json/js الخاصة بالمحتوى: الشبكة أولًا (دائمًا الأحدث) وتُحفظ نسخة لتعمل بلا إنترنت
-  const fresh = isNav || request.destination === "iframe" || /\.(html|json|js)$/.test(requestUrl.pathname);
-  if (fresh) {
+  // وضع عدم الاتصال: كل ما يُفتح مع الإنترنت يُحفظ تلقائيًا ويُعرض من الذاكرة عند انقطاعه
+  const p = requestUrl.pathname;
+  if (request.headers.has("range") || /\.(mp4|webm|mov|pdf)$/i.test(p)) return;
+  const isMedia = /\.(png|jpe?g|webp|gif|svg|ico|mp3|m4a|ogg|wav|woff2?|ttf)$/i.test(p);
+  const fresh = isNav || request.destination === "iframe" || /\.(html|json|js|css)$/.test(p);
+  const RT = "atqan-rt-v1";
+  const store = (res) => {
+    if (res && res.ok && res.type === "basic") {
+      const copy = res.clone();
+      caches.open(RT).then((c) => c.put(request, copy).then(() => trim(c)));
+    }
+    return res;
+  };
+  const offline = () =>
+    caches.match(request).then((hit) =>
+      hit || caches.match(request, { ignoreSearch: true }).then((h2) =>
+        h2 || (isNav ? caches.match("/") : Response.error())));
+  if (isMedia && !isNav) {
+    // الصور والصوت: من الذاكرة أولًا ثم تُحدَّث في الخلفية
     event.respondWith(
-      fetch(request, { cache: "no-store" })
-        .then((res) => {
-          if (res && res.ok) {
-            const copy = res.clone();
-            caches.open(RT_CACHE).then((c) => c.put(isNav && requestUrl.pathname === "/" ? "/" : request, copy).then(() => trim(c)));
-          }
-          return res;
-        })
-        .catch(async () => {
-          const rt = await caches.open(RT_CACHE);
-          const sh = await caches.open(CACHE_NAME);
-          for (const c of [rt, sh]) {
-            const a = await c.match(request);
-            if (a) return a;
-          }
-          for (const c of [rt, sh]) {
-            const a = await c.match(request, { ignoreSearch: true });
-            if (a) return a;
-          }
-          if (isNav) {
-            for (const c of [rt, sh]) {
-              const a = await c.match("/");
-              if (a) return a;
-            }
-          }
-          return Response.error();
-        }),
+      caches.match(request).then((hit) => {
+        const net = fetch(request).then(store).catch(() => hit || Response.error());
+        return hit || net;
+      }),
     );
     return;
   }
-
-  // الصور والخطوط والصوتيات وغيرها: من الذاكرة فورًا ثم تُحدَّث في الخلفية
   event.respondWith(
-    caches.open(RT_CACHE).then((cache) =>
-      cache.match(request).then((hit) => {
-        const net = fetch(request)
-          .then((res) => {
-            if (res && res.ok && res.status === 200) {
-              cache.put(request, res.clone()).then(() => trim(cache));
-            }
-            return res;
-          })
-          .catch(() => hit || Response.error());
-        return hit || net;
-      }),
-    ),
+    fetch(request, fresh ? { cache: "no-store" } : undefined).then(store).catch(offline),
   );
 });
+
+let trimming = false;
+function trim(c) {
+  if (trimming) return;
+  trimming = true;
+  c.keys().then((ks) => {
+    const extra = ks.length - 900;
+    return extra > 0 ? Promise.all(ks.slice(0, extra).map((k) => c.delete(k))) : null;
+  }).finally(() => { trimming = false; });
+}
