@@ -1,0 +1,20 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>شرح – الصور البيانية الجزئية</title>
+<style>
+@font-face{font-family:NK;src:url(/teacher-library/fonts/noto-naskh-arabic-arabic-700-normal.woff2) format("woff2");font-weight:700}
+:root{--navy:#12294a;--gold:#c9a227;--cream:#fbf6e8}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font-family:NK,"Noto Naskh Arabic",serif;font-weight:700;color:#1c2b3a;background:var(--cream);display:flex;flex-direction:column;font-size:22px}
+header{background:linear-gradient(135deg,var(--navy),#1d4577);color:#fff;padding:10px 16px 8px;border-bottom:5px solid var(--gold)}
+header small{color:#ffe08a;font-size:17px;display:block}header h1{margin:0;font-size:26px;line-height:1.5}
+#tabs{display:flex;gap:8px;padding:8px 0 2px}
+#tabs button{flex:1;font:inherit;font-size:23px;padding:6px;border-radius:12px;border:2px solid #ffe08a;background:transparent;color:#ffe08a;cursor:pointer}
+#tabs button.on{background:#ffe08a;color:var(--navy)}
+iframe{flex:1;width:100%;border:0;background:var(--cream)}
+</style><script src="/guidance-exams/bg-bag.js"></script></head><body>
+<header><small>اللغة العربية – الثالث الثانوي – الفصل الدراسي الأول</small><h1>الصُّوَرُ البَيَانِيَّةُ الجُزْئِيَّةُ</h1>
+<div id="tabs"><button class="on" data-u="/guidance-exams/maps-sec3/tashbih.html">التَّشْبِيهُ</button><button data-u="/guidance-exams/maps-sec3/istiara.html">الِاسْتِعَارَةُ</button></div></header>
+<iframe id="f" src="/guidance-exams/maps-sec3/tashbih.html" title="خريطة الصور البيانية"></iframe>
+<script>
+var f=document.getElementById('f');document.getElementById('tabs').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;this.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',x===b)});f.src=b.dataset.u});
+</script></body></html>
