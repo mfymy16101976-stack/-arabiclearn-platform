@@ -337,7 +337,13 @@ function startText(e){commit();var r=cv.getBoundingClientRect(),wr=wb.getBoundin
  ta.onkeydown=function(k){k.stopPropagation();if(k.key==='Enter'&&!k.shiftKey){k.preventDefault();commit()}else if(k.key==='Escape'){ta.value='';commit()}};
  ta.onblur=function(){setTimeout(commit,0)};wb.appendChild(ta);setTimeout(function(){ta&&ta.focus()},30)}
 function wrap(s,z,W){cx.save();cx.font='700 '+z+'px "Noto Naskh Arabic","Amiri",serif';cx.direction='rtl';var out=[],ln='';s.split(/\s+/).forEach(function(w){var tr=ln?ln+' '+w:w;if(cx.measureText(tr).width>W&&ln){out.push(ln);ln=w}else ln=tr});if(ln)out.push(ln);cx.restore();return out}
-function say(s){s=s.trim();if(!s)return;var r=cv.getBoundingClientRect(),z=fs(),ls=wrap(s,z,r.width*.9);var px=.96,pn=$('wbp'),hd=$('wbhd'),mn=.04;try{var pr=pn.getBoundingClientRect();if(pr.width&&pr.left>r.left+r.width*.5)px=Math.min(.96,(pr.left-r.left-16)/r.width);if(hd&&hd.offsetHeight)mn=(hd.getBoundingClientRect().bottom-r.top+14)/r.height}catch(x){}if(vy<mn)vy=mn;S.push({t:ls.join('\n'),c:col,z:z,x:px,y:vy,sp:1});vy+=(ls.length*z*1.5+14)/r.height;redraw()}
+function sayKind(s){var n=s.replace(/[\u064B-\u0652\u0640]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');
+ if(/(مهم|انتبه|لاحظ|تذكر|احفظ|القاعده|خلاصه|ملاحظه|تنبيه|لا تنس|ممنوع|ينبغي|يجب)/.test(n))return['#c1121f','★ '];
+ if(/(مثال|مثلا|نحو |كقولنا|كقوله|علي سبيل المثال|ومثاله)/.test(n))return['#15803d','◆ '];
+ if(/(تعريف|يعرف|المقصود|يقصد|معناه|اي ان|نسميه|يسمي|اصطلاحا)/.test(n))return['#1d4ed8','● '];
+ if(/(^|\s)(لماذا|كيف|ماذا|هل|ما الفرق|من يستطيع|اذكر|استخرج|اعرب)(\s|$)/.test(n))return['#7c3aed','؟ '];
+ return['#111111','']}
+function say(s){s=s.trim();if(!s)return;var K=sayKind(s);s=K[1]+s;var r=cv.getBoundingClientRect(),z=fs(),ls=wrap(s,z,r.width*.9);var px=.96,pn=$('wbp'),hd=$('wbhd'),mn=.04;try{var pr=pn.getBoundingClientRect();if(pr.width&&pr.left>r.left+r.width*.5)px=Math.min(.96,(pr.left-r.left-16)/r.width);if(hd&&hd.offsetHeight)mn=(hd.getBoundingClientRect().bottom-r.top+14)/r.height}catch(x){}if(vy<mn)vy=mn;S.push({t:ls.join('\n'),c:K[0],z:z,x:px,y:vy,sp:1});vy+=(ls.length*z*1.5+14)/r.height;redraw()}
 function lbl(m,e){var l=$('wbl');l.textContent=m;l.classList.toggle('on',!!m);l.classList.toggle('err',!!e)}
 function stopRec(){recOn=false;if(rec){try{rec.stop()}catch(x){}}rec=null;$('wbr').classList.remove('rec');$('wbr').textContent='🎤 تسجيل الكلام';lbl('')}
 function startRec(){var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){lbl('المتصفح لا يدعم تحويل الكلام إلى نص — استخدم Chrome',1);setTimeout(function(){lbl('')},4000);return}
