@@ -24,7 +24,7 @@ document.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="
 </script>
 <script>
 /* تحميل ذكي: يقرأ رقم الإصدار من version.json بدون تخزين مؤقت ثم يحمّل الواجهة، فلا تظهر نسخة قديمة بعد أي نشر */
-(function(){var F="1798085054";function go(v){window.__APPV=v;var l=document.createElement("link");l.rel="stylesheet";l.href="/app.css?v="+v;document.head.appendChild(l);var s=document.createElement("script");s.src="/app.js?v="+v;s.charset="utf-8";document.body.appendChild(s)}
+(function(){var F="1798085356";function go(v){window.__APPV=v;var l=document.createElement("link");l.rel="stylesheet";l.href="/app.css?v="+v;document.head.appendChild(l);var s=document.createElement("script");s.src="/app.js?v="+v;s.charset="utf-8";document.body.appendChild(s)}
 var done=0;function once(v){if(done)return;done=1;go(v)}
 try{var t=setTimeout(function(){once(F)},9000);fetch("/version.json?r="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){clearTimeout(t);once(String(j.v||F))}).catch(function(){clearTimeout(t);once(F)})}catch(e){once(F)}})();
 </script>
@@ -42,6 +42,7 @@ document.addEventListener("visibilitychange",function(){if(!document.hidden)setT
 addEventListener("focus",function(){setTimeout(chk,300)});addEventListener("online",function(){setTimeout(chk,500)});addEventListener("pageshow",function(e){if(e.persisted)setTimeout(chk,300)});
 setInterval(chk,120000);setTimeout(chk,20000)})();
 </script>
+<script>/* شريط عدم الاتصال */(function(){function bar(){var d=document.getElementById("off-bar"),on=navigator.onLine!==false;if(on){if(d)d.remove();return}if(d)return;d=document.createElement("div");d.id="off-bar";d.style.cssText="position:fixed;bottom:0;left:0;right:0;z-index:99998;background:#7a1f1f;color:#fff;text-align:center;padding:8px 12px;font:700 .95rem Tahoma,Arial,sans-serif;direction:rtl";d.textContent="أنت غير متصل بالإنترنت — تعمل الصفحات والدروس التي فتحتها سابقًا فقط";(document.body||document.documentElement).appendChild(d)}addEventListener("online",bar);addEventListener("offline",bar);addEventListener("DOMContentLoaded",bar)})();</script>
 <script>/* التقاط نافذة التثبيت مبكرًا قبل اكتمال تحميل الواجهة */window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__bip=e;try{window.dispatchEvent(new Event("bip-ready"))}catch(x){}});window.addEventListener("appinstalled",function(){window.__bip=null});</script>
 <script>
 /* حارس التحميل: إن لم تظهر الواجهة خلال 25 ثانية أو وقع خطأ قبل ظهورها تُعرض رسالة وزر إصلاح */
