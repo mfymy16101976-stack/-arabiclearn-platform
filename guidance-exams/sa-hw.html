@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>الواجبات</title>
+<style>
+*{box-sizing:border-box}html,body{margin:0;background:#0b2540;color:#fff;font-family:"Noto Naskh Arabic","Amiri","Traditional Arabic",serif}
+.top{position:sticky;top:0;z-index:5;background:#0b2540;border-bottom:3px solid #f6d77a;padding:10px 12px;display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+h1{margin:0;font-size:1.35rem;font-weight:700;color:#f6d77a}
+button{font:700 1.05rem "Noto Naskh Arabic",serif;border:2px solid #f6d77a;background:#f6d77a;color:#0b2540;border-radius:12px;padding:8px 14px;cursor:pointer}
+button.o{background:transparent;color:#f6d77a}
+.w{max-width:900px;margin:0 auto;padding:12px 12px 40px}
+.h{margin:18px 0 8px;color:#f6d77a;font-size:1.25rem;font-weight:700;border-bottom:2px solid #f6d77a55;padding-bottom:4px}
+.c{background:#fff;color:#111;border-radius:16px;padding:14px;margin:10px 0;border:3px solid #f6d77a}
+.q{font-size:1.45rem;font-weight:700;line-height:2;color:#0b2540}
+.n{display:inline-block;background:#0b2540;color:#f6d77a;border-radius:50%;min-width:34px;height:34px;line-height:34px;text-align:center;margin-left:8px;font-size:1.05rem}
+.a{display:none;margin-top:10px;background:#e8f7ec;border:2px solid #1b7f3a;border-radius:12px;padding:12px;font-size:1.4rem;line-height:2.1;font-weight:700;color:#0d3d1c;white-space:pre-wrap}
+.c.on .a{display:block}.b{margin-top:8px}
+</style></head><body>
+<div class="top"><h1 id="t">الواجبات</h1><div><button id="all">أظهر كل الإجابات</button> <button class="o" id="none">أخفِ الكل</button></div></div>
+<div class="w" id="w">جارٍ التحميل…</div>
+<script src="/guidance-exams/sa-sec3-t2-hw.js"></script>
+<script>
+(function(){var id=new URLSearchParams(location.search).get('l'),D=window.SAHW&&window.SAHW[id],w=document.getElementById('w');
+if(!D){w.textContent='لا توجد واجبات لهذه الحقيبة بعد';return}
+document.getElementById('t').textContent='واجبات: '+D.title;w.innerHTML='';var last='',n=0;
+D.items.forEach(function(it){if(it.h!==last){last=it.h;var h=document.createElement('div');h.className='h';h.textContent=it.h;w.appendChild(h)}
+n++;var c=document.createElement('div');c.className='c';var q=document.createElement('div');q.className='q';var s=document.createElement('span');s.className='n';s.textContent=n;q.appendChild(s);q.appendChild(document.createTextNode(it.q));
+var b=document.createElement('button');b.className='b';b.textContent='الإجابة';var a=document.createElement('div');a.className='a';a.textContent=it.a;
+b.onclick=function(){c.classList.toggle('on');b.textContent=c.classList.contains('on')?'إخفاء الإجابة':'الإجابة'};
+c.appendChild(q);c.appendChild(b);c.appendChild(a);w.appendChild(c)});
+function all(v){[].forEach.call(w.querySelectorAll('.c'),function(c){c.classList.toggle('on',v);c.querySelector('.b').textContent=v?'إخفاء الإجابة':'الإجابة'})}
+document.getElementById('all').onclick=function(){all(true)};document.getElementById('none').onclick=function(){all(false)};
+})();
+</script></body></html>
