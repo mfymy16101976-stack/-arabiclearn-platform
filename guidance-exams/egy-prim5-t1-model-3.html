@@ -233,8 +233,8 @@ function draw(){const it=Q[cur];let h=cardHTML(it,true);
  const n=document.getElementById('next');if(n)n.onclick=()=>{cur++;lesson=LES.findIndex(g=>g.items.includes(cur));draw();};
  const f=document.getElementById('finish');if(f)f.onclick=finish;
  drawNav();drawLessons();}
-function finish(){const MC=Q.filter(it=>it.o.length),s=MC.filter(it=>it.pick===it.a).length,ans=MC.filter(it=>it.pick!=null).length;
- document.getElementById('score').textContent=s+' / '+MC.length;document.getElementById('scoreNote').textContent='أجبت عن '+ans+' من '+MC.length+' بندًا موضوعيًا، والصحيح منها '+s+'. أما البنود المقالية فقارن إجابتك بالنموذجية.';
+function finish(){const MC=Q.filter(it=>it.o.length),tot=MC.reduce((a,b)=>a+b.m,0),s=MC.filter(it=>it.pick===it.a).reduce((a,b)=>a+b.m,0),ans=MC.filter(it=>it.pick!=null).length;
+ document.getElementById('score').textContent=s+' / '+tot;document.getElementById('scoreNote').textContent='أجبت عن '+ans+' من '+MC.length+' أسئلة موضوعية. أما الأسئلة المقالية فقارن إجابتك بالنموذجية. تُصحَّح الورقة من 30 ثم تُضرب ×2 لتصبح من 60.';
  document.getElementById('result').classList.add('on');document.getElementById('result').scrollIntoView({behavior:'smooth'});}
 document.getElementById('again').onclick=()=>{Q.forEach(it=>{it.pick=null;it.show=false;});cur=0;lesson=0;document.getElementById('result').classList.remove('on');draw();scrollTo({top:0,behavior:'smooth'});};
 document.getElementById('keyBody').innerHTML=Q.map(it=>'<tr><td>'+it.n+'</td><td>'+it.les+'<br><small>'+it.out+'</small></td><td>'+(it.o.length?L[it.a]:'—')+'</td><td>'+(it.o.length?it.o[it.a]+'<br><small>'+it.ex+'</small>':it.ex)+'</td><td>'+(it.m||'—')+'</td></tr>').join('');
