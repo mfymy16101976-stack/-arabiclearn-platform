@@ -1,0 +1,19 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>الخريطة الذهنية</title>
+<style>html,body{margin:0;height:100%;background:#f6efdc;font-family:"Noto Naskh Arabic","Amiri",serif}
+#bar{position:fixed;top:8px;left:8px;z-index:5;display:flex;gap:8px}
+#bar button{font:700 26px inherit;font-family:inherit;width:56px;height:56px;border-radius:16px;border:3px solid #12294a;background:#f0b429;color:#12294a;cursor:pointer}
+#w{position:absolute;inset:0;overflow:auto;-webkit-overflow-scrolling:touch;text-align:center}
+#w img{display:block;margin:0 auto;width:100%;max-width:none;height:auto;transform-origin:top center}
+</style></head><body>
+<div id="bar"><button id="zi" aria-label="تكبير">+</button><button id="zo" aria-label="تصغير">−</button><button id="zr" aria-label="ملء الشاشة" style="font-size:20px">⤢</button></div>
+<div id="w"><img id="im" alt="الخريطة الذهنية"></div>
+<script>
+var q=new URLSearchParams(location.search),s=q.get('src')||'';
+if(!/^\/books\/img\/maps\/[\w.-]+$/.test(s))s='';
+var im=document.getElementById('im'),w=document.getElementById('w'),z=1;im.src=s;
+function ap(){var base=im.getBoundingClientRect();im.style.width=(z*100)+'%';im.style.height='auto'}
+function fit(){z=1;im.style.width='100%';im.style.height='100%';im.style.objectFit='contain'}
+var base=1;function set(k){z=Math.max(1,Math.min(4,k));if(z===1){fit();return}im.style.objectFit='';im.style.height='auto';im.style.width=(z*100)+'%'}
+document.getElementById('zi').onclick=function(){set(z+.5)};document.getElementById('zo').onclick=function(){set(z-.5)};document.getElementById('zr').onclick=function(){set(1)};
+im.ondblclick=function(){set(z>1?1:2.5)};fit();
+</script></body></html>
