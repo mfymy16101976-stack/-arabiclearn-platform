@@ -220,26 +220,27 @@ const PRAISE = ["أَحْسَنْتَ يَا بَطَلُ!", "رَائِعٌ ج�
 const CHEER = ["هَيَّا، اِسْتَمِرَّ!", "أَنْتَ تَتَقَدَّمُ بِسُرْعَةٍ!", "رَائِعٌ! بَقِيَ الْقَلِيلُ!"];
 const TRY = ["حَاوِلْ مَرَّةً أُخْرَى، أَنْتَ قَادِرٌ!", "لَا بَأْسَ، جَرِّبْ مِنْ جَدِيدٍ!"];
 const pick = (a) => a[Math.floor(Math.random() * a.length)];
+const SSW = (() => { try { const t = window.top; if (t && t !== window && t.speechSynthesis && t.SpeechSynthesisUtterance) { void t.document; return t; } } catch {} return window; })(); const SS = SSW.speechSynthesis;
 function pickVoice() {
-  const vs = (window.speechSynthesis && speechSynthesis.getVoices()) || [];
+  const vs = (SS && SS.getVoices()) || [];
   const rank = (v) => (/natural|neural|online|premium|enhanced/i.test(v.name) ? 6 : 0) + (/google|hamed|zariyah|maged|laila|tarik|samsung/i.test(v.name) ? 3 : 0) + (/sa|ae|eg/i.test(v.lang) ? 1 : 0) + (v.localService ? 0 : 1);
   voice = vs.filter((v) => /^ar([-_]|$)/i.test(v.lang || "") || /^ar[-_]/i.test(v.name || "") || /arab|عرب/i.test(v.name || "")).sort((a, b) => rank(b) - rank(a))[0] || null;
 }
-try { pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; } catch {}
+try { pickVoice(); SS.onvoiceschanged = pickVoice; } catch {}
 function speak(t, cheer, done) {
   if (muted) { done && done(); return; }
-  try { if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel(); } catch {}
+  try { if (SS.speaking || SS.pending) SS.cancel(); } catch {}
   if (clip) { clip.pause(); clip = null; }
   const src = remoteFor(t) || CLIPS[t];
   if (src) { clip = new Audio(src); clip.onended = () => done && done(); clip.play().catch(() => done && done()); return; }
   try {
     if (!voice) pickVoice();
-    const u = new SpeechSynthesisUtterance(t); u.lang = voice ? voice.lang : "ar-SA"; if (voice) u.voice = voice; window.__utt = u;
+    const u = new SSW.SpeechSynthesisUtterance(t); u.lang = voice ? voice.lang : "ar-SA"; if (voice) u.voice = voice; window.__utt = u;
     u.rate = cheer ? .92 : [...t.replace(/[\u064B-\u0652\u0670]/g, "")].length <= 2 ? .6 : .75; u.pitch = cheer ? 1.25 : 1.05; u.volume = 1; u.onend = () => done && done(); let started = false; u.onstart = () => { started = true; }; u.onerror = () => { if (!started) noArabicVoiceHint(true); };
-    setTimeout(() => { if (!started && !speechSynthesis.speaking) noArabicVoiceHint(true); }, 2500);
+    setTimeout(() => { if (!started && !SS.speaking) noArabicVoiceHint(true); }, 2500);
     /* أندرويد: الإلغاء ثم النطق مباشرة قد يُسكت الصوت؛ نؤخّر قليلًا ونستأنف المحرّك */
-    const busy = speechSynthesis.speaking || speechSynthesis.pending;
-    setTimeout(() => { try { speechSynthesis.resume(); speechSynthesis.speak(u); } catch {} }, busy ? 120 : 0);
+    const busy = SS.speaking || SS.pending;
+    setTimeout(() => { try { SS.resume(); SS.speak(u); } catch {} }, busy ? 120 : 0);
   } catch { done && done(); }
 }
 let hinted = false;
@@ -576,7 +577,7 @@ function openBoard(page) {
     audio.onplay = () => { $("#wbP").textContent = "⏸ إيقاف مؤقت"; loop(); };
     audio.onpause = () => { $("#wbP").textContent = "▶ تابع الشرح"; };
     audio.onended = () => { redraw(Infinity); $("#wbP").textContent = "↺ أعد الشرح"; };
-    $("#wbP").onclick = () => { try { speechSynthesis.cancel(); } catch {} audio.paused ? audio.play() : audio.pause(); };
+    $("#wbP").onclick = () => { try { SS.cancel(); } catch {} audio.paused ? audio.play() : audio.pause(); };
     $("#wbS").oninput = (e) => { if (D()) { audio.currentTime = (e.target.value / 1000) * D(); redraw(audio.currentTime); } };
     if ($("#wbNew")) $("#wbNew").onclick = () => { audio.pause(); editing = false; events = []; redraw(0); teacherUI(); };
     if ($("#wbEdit")) $("#wbEdit").onclick = () => editUI(D);
@@ -973,7 +974,7 @@ document.addEventListener("click", (e) => {
 });
 document.addEventListener("keydown", (e) => { if (e.target.closest("input,textarea")) return; if (e.key === "ArrowLeft") go(cur + 1); if (e.key === "ArrowRight") go(cur - 1); });
 $("#music").onclick = () => { musicOn = !musicOn; $("#music").setAttribute("aria-pressed", String(musicOn)); $("#music").style.background = musicOn ? "#ffe08a" : ""; clearTimeout(musicT); if (musicOn) musicLoop(); };
-$("#mute").onclick = () => { muted = !muted; $("#mute").textContent = muted ? "🔇" : "🔊"; $("#mute").setAttribute("aria-pressed", String(muted)); try { speechSynthesis.cancel(); } catch {} };
+$("#mute").onclick = () => { muted = !muted; $("#mute").textContent = muted ? "🔇" : "🔊"; $("#mute").setAttribute("aria-pressed", String(muted)); try { SS.cancel(); } catch {} };
 if (isTeacher) { $("#recAll").hidden = false; $("#recAll").onclick = openRecAll; } if (isTeacher) { const b = $("#recToggle"); b.hidden = false; b.onclick = () => { if (rec) rec.stop(); recMode = !recMode; b.setAttribute("aria-pressed", String(recMode)); b.textContent = recMode ? "✓ إنهاء التسجيل" : "🎙 وضع التسجيل"; recBanner(recMode ? "وضع التسجيل: اضغط على أي حرف أو بطاقة أو كلمة أو 🎧 لتسجّل صوتك، ثم اضغط مرة أخرى للإيقاف." : "", "info"); if (!recMode && recStream) { recStream.getTracks().forEach((t) => t.stop()); recStream = null; } render(); }; }
 paintStars(); render();
 }
