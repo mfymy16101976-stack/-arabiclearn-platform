@@ -11,7 +11,7 @@ button.o{background:transparent;color:#f6d77a}
 .q{font-size:1.45rem;font-weight:700;line-height:2;color:#0b2540}
 .n{display:inline-block;background:#0b2540;color:#f6d77a;border-radius:50%;min-width:34px;height:34px;line-height:34px;text-align:center;margin-left:8px;font-size:1.05rem}
 .a{display:none;margin-top:10px;background:#e8f7ec;border:2px solid #1b7f3a;border-radius:12px;padding:12px;font-size:1.4rem;line-height:2.1;font-weight:700;color:#0d3d1c;white-space:pre-wrap}
-.c.on .a{display:block}.b{margin-top:8px}
+.c.on .a{display:block}.tx{display:none;margin-top:10px;background:#fff8e1;border:2px solid #b8860b;border-radius:12px;padding:12px;color:#222;font-size:1.45rem;line-height:2.2;font-weight:700}.c.tv .tx{display:block}.tx .tt{color:#8a5a00;margin-bottom:6px}.tx .r{display:flex;gap:10px;justify-content:space-between;border-bottom:1px dotted #c9a24a}.tx .r span{flex:1}.tx .r span+span{text-align:left}.b{margin-top:8px}
 </style></head><body>
 <div class="top"><h1 id="t">الواجبات</h1><div><button id="all">أظهر كل الإجابات</button> <button class="o" id="none">أخفِ الكل</button></div></div>
 <div class="w" id="w">جارٍ التحميل…</div>
@@ -24,7 +24,7 @@ D.items.forEach(function(it){if(it.h!==last){last=it.h;var h=document.createElem
 n++;var c=document.createElement('div');c.className='c';var q=document.createElement('div');q.className='q';var s=document.createElement('span');s.className='n';s.textContent=n;q.appendChild(s);q.appendChild(document.createTextNode(it.q));
 var b=document.createElement('button');b.className='b';b.textContent='الإجابة';var a=document.createElement('div');a.className='a';a.textContent=it.a;
 b.onclick=function(){c.classList.toggle('on');b.textContent=c.classList.contains('on')?'إخفاء الإجابة':'الإجابة'};
-c.appendChild(q);c.appendChild(b);c.appendChild(a);w.appendChild(c)});
+c.appendChild(q);c.appendChild(b);if(it.t){var tb=document.createElement('button');tb.className='b o2';tb.textContent='📜 النص';tb.style.marginRight='8px';var tx=document.createElement('div');tx.className='tx';var tt=document.createElement('div');tt.className='tt';tt.textContent=it.t.t;tx.appendChild(tt);it.t.l.forEach(function(r){var d=document.createElement('div');d.className='r';r.forEach(function(x){var sp=document.createElement('span');sp.textContent=x;d.appendChild(sp)});tx.appendChild(d)});tb.onclick=function(){c.classList.toggle('tv');tb.textContent=c.classList.contains('tv')?'📜 إخفاء النص':'📜 النص'};c.appendChild(tb);c.appendChild(tx)}c.appendChild(a);w.appendChild(c)});
 function all(v){[].forEach.call(w.querySelectorAll('.c'),function(c){c.classList.toggle('on',v);c.querySelector('.b').textContent=v?'إخفاء الإجابة':'الإجابة'})}
 document.getElementById('all').onclick=function(){all(true)};document.getElementById('none').onclick=function(){all(false)};
 })();
