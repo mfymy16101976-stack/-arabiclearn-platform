@@ -24,7 +24,7 @@ document.addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="
 </script>
 <script>
 /* تحميل ذكي: يقرأ رقم الإصدار من version.json بدون تخزين مؤقت ثم يحمّل الواجهة، فلا تظهر نسخة قديمة بعد أي نشر */
-(function(){var F="1798190529";function go(v){window.__APPV=v;try{localStorage.setItem("atqan-lastv",v)}catch(e){}var l=document.createElement("link");l.rel="stylesheet";l.href="/app.css?v="+v;document.head.appendChild(l);var s=document.createElement("script");s.src="/app.js?v="+v;s.charset="utf-8";document.body.appendChild(s)}
+(function(){var F="1798190557";function go(v){window.__APPV=v;try{localStorage.setItem("atqan-lastv",v)}catch(e){}var l=document.createElement("link");l.rel="stylesheet";l.href="/app.css?v="+v;document.head.appendChild(l);var s=document.createElement("script");s.src="/app.js?v="+v;s.charset="utf-8";document.body.appendChild(s)}
 var done=0;function once(v){if(done)return;done=1;go(v)}
 try{var t=setTimeout(function(){var L="";try{L=localStorage.getItem("atqan-lastv")||""}catch(e){}once(L||F)},9000);fetch("/version.json?r="+Date.now(),{cache:"no-store"}).then(function(r){return r.json()}).then(function(j){clearTimeout(t);once(String(j.v||F))}).catch(function(){clearTimeout(t);var L="";try{L=localStorage.getItem("atqan-lastv")||""}catch(e){}once(L||F)})}catch(e){once(F)}})();
 </script>
