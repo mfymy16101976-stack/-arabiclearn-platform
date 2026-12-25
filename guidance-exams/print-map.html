@@ -5,13 +5,14 @@ html,body{margin:0;background:#f6efdc;font-family:"Noto Naskh Arabic","Amiri",se
 #bar button{font:700 24px inherit;font-family:inherit;padding:10px 26px;border-radius:14px;border:3px solid #f0b429;background:#f0b429;color:#12294a;cursor:pointer}
 #pg{width:100%;max-width:1200px;margin:10px auto;padding:0 8px;box-sizing:border-box;text-align:center}
 #pg img{width:100%;height:auto;display:block;border:2px solid #c9a24a;border-radius:8px;background:#fff}
+#pg2{width:100%;max-width:1200px;margin:10px auto;padding:0 8px;box-sizing:border-box;text-align:center}#pg2 img{width:100%;height:auto;display:block;border:2px solid #c9a24a;border-radius:8px;background:#fff}#t2{font-size:26px;font-weight:700;color:#12294a;margin:6px 0 10px}
 #t{font-size:26px;font-weight:700;color:#12294a;margin:6px 0 10px}
-@media print{#bar{display:none}html,body{background:#fff}#pg{max-width:none;margin:0;padding:0;height:100vh}#pg img{max-height:calc(100vh - 16mm);width:auto;max-width:100%;margin:0 auto}#t{font-size:16px;margin:0 0 4px}}
+@media print{#pg2{max-width:none;margin:0;padding:0;height:100vh;page-break-before:always}#pg2 img{max-height:calc(100vh - 16mm);width:auto;max-width:100%;margin:0 auto}#t2{font-size:16px;margin:0 0 4px}#bar{display:none}html,body{background:#fff}#pg{max-width:none;margin:0;padding:0;height:100vh}#pg img{max-height:calc(100vh - 16mm);width:auto;max-width:100%;margin:0 auto}#t{font-size:16px;margin:0 0 4px}}
 </style></head><body>
 <div id="bar"><button onclick="window.print()">🖨️ اطبع الحقيبة</button></div>
-<div id="pg"><div id="t"></div><img id="im" alt="الخريطة الذهنية"></div>
+<div id="pg"><div id="t"></div><img id="im" alt="الخريطة الذهنية"></div><div id="pg2" style="display:none"><div id="t2"></div><img id="im2" alt="الخريطة الذهنية"></div>
 <script>
 var q=new URLSearchParams(location.search),s=q.get('src')||'',t=q.get('t')||'';
 if(!/^\/books\/img\/maps\/[\w.-]+$/.test(s))s='';
-document.getElementById('im').src=s;document.getElementById('t').textContent=t;
+var s2=q.get('src2')||'';if(/^\/books\/img\/maps\/[\w.-]+$/.test(s2)){document.getElementById('pg2').style.display='';document.getElementById('im2').src=s2;document.getElementById('t2').textContent=t}document.getElementById('im').src=s;document.getElementById('t').textContent=t;
 </script></body></html>
