@@ -40056,3 +40056,5 @@ html[data-cur="emirati"]{--cbg:url(/brand/hero-emirati-full.jpg)}
 html[data-cur="saudi"]{--cbg:url(/brand/hero-saudi-full.jpg)}
 html[data-cur] .home-fixed,html[data-cur] .home-fixed__in,html[data-cur] .lib-page-shell,html[data-cur] .mp-page{background:linear-gradient(rgba(6,30,24,.2),rgba(6,30,24,.2)),var(--cbg) center/cover fixed no-repeat !important}
 html[data-cur] .lib-page__card,html[data-cur] .lib-panel{background-color:rgba(255,255,255,.9) !important}
+
+.tch-mini.tch-del{background:#b42318 !important;color:#fff !important;border:2px solid #7a1710 !important}
