@@ -1,0 +1,17 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>طباعة الحقيبة</title>
+<style>@page{size:A4 landscape;margin:8mm}
+html,body{margin:0;background:#f6efdc;font-family:"Noto Naskh Arabic","Amiri",serif}
+#bar{position:sticky;top:0;z-index:5;display:flex;gap:10px;justify-content:center;padding:10px;background:#12294a}
+#bar button{font:700 24px inherit;font-family:inherit;padding:10px 26px;border-radius:14px;border:3px solid #f0b429;background:#f0b429;color:#12294a;cursor:pointer}
+#pg{width:100%;max-width:1200px;margin:10px auto;padding:0 8px;box-sizing:border-box;text-align:center}
+#pg img{width:100%;height:auto;display:block;border:2px solid #c9a24a;border-radius:8px;background:#fff}
+#t{font-size:26px;font-weight:700;color:#12294a;margin:6px 0 10px}
+@media print{#bar{display:none}html,body{background:#fff}#pg{max-width:none;margin:0;padding:0;height:100vh}#pg img{max-height:calc(100vh - 16mm);width:auto;max-width:100%;margin:0 auto}#t{font-size:16px;margin:0 0 4px}}
+</style></head><body>
+<div id="bar"><button onclick="window.print()">🖨️ اطبع الحقيبة</button></div>
+<div id="pg"><div id="t"></div><img id="im" alt="الخريطة الذهنية"></div>
+<script>
+var q=new URLSearchParams(location.search),s=q.get('src')||'',t=q.get('t')||'';
+if(!/^\/books\/img\/maps\/[\w.-]+$/.test(s))s='';
+document.getElementById('im').src=s;document.getElementById('t').textContent=t;
+</script></body></html>
