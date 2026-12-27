@@ -111,9 +111,14 @@ h1{margin:0;font-size:1.75rem;color:#0b2540;font-weight:700;display:flex;align-i
 <script>
 var H=window.HUB,SB='https://rscrkltibqfjwpwmmfup.supabase.co',KEY='sb_publishable_Daxk49FDSzamuqRgcDDAmA_k98-WBRY',SK='atqan-sb-session-v1',OPEN=null,ST={c:'egyptian',g:'bac',t:'t1',only:false},CUR=null;
 try{var sv=JSON.parse(localStorage.getItem('bags-scope')||'null');if(sv&&H.lessons[sv.c+'/'+sv.g+'/'+sv.t]){ST=sv;ST.only=false}}catch(e){}
-function syncC(){var m=null;try{m=localStorage.getItem('atqan-manual-curriculum')}catch(e){}
+function syncC(){if(window.__STU)return;var m=null;try{m=localStorage.getItem('atqan-manual-curriculum')}catch(e){}
  if((m==='egyptian'||m==='emirati'||m==='saudi')&&m!==ST.c&&H.grades[m]){ST.sk='';ST.c=m;ST.g=H.grades[m][0].id;ST.t=H.terms[m+'/'+ST.g][0].id}}
 syncC();
+try{var P0=JSON.parse(localStorage.getItem('atqan-sb-profile-v1')||'null');if(P0&&P0.role==='student'&&P0.grade){var gn0=String(P0.grade).trim(),cm0=null;try{cm0=localStorage.getItem('atqan-manual-curriculum')}catch(e){}
+var cs0=H.curricula.map(function(x){return x.id}).filter(function(c){return (H.grades[c]||[]).some(function(g){return g.name===gn0})});
+var c0=/مصري/.test(P0.school||'')?'egyptian':/سعودي/.test(P0.school||'')?'saudi':/إماراتي/.test(P0.school||'')?'emirati':(cs0.indexOf(cm0)>-1?cm0:cs0[0]);
+var g0=c0&&(H.grades[c0]||[]).filter(function(g){return g.name===gn0})[0];
+if(g0){H.curricula=H.curricula.filter(function(x){return x.id===c0});var ng={};ng[c0]=[g0];H.grades=ng;window.__STU=1;ST.c=c0;ST.g=g0.id;var tt=H.terms[c0+'/'+g0.id]||[];if(!tt.some(function(t){return t.id===ST.t}))ST.t=(tt[0]||{id:'t1'}).id}}}catch(e){}
 var TH=[
  [/قرآن|الوصية في|سورة|وصيّة|وصية/,'#0b5d4b','#23a07a','📖','القرآن والوصايا'],
  [/شعر|قصيدة|استعارة|الاستعارة|بلاغة|التشبيه|البديع|الناس والزمان|أغنية/,'#3b2f86','#6e5bd0','🪶','الأدب والبلاغة'],
