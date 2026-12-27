@@ -40101,3 +40101,5 @@ html,body{max-width:100%;overflow-x:clip}
   .tch{padding-inline:10px}
   img,video,table,iframe{max-width:100%}
 }
+
+.spx-home{display:block;margin:12px auto;max-width:520px;text-align:center;background:#0B3D3A;color:#F6D77A !important;border:2.5px solid #D4A032;border-radius:16px;padding:14px 18px;font:800 22px 'Noto Naskh Arabic','Amiri',serif;text-decoration:none}
