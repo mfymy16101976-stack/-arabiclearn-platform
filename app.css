@@ -40103,3 +40103,14 @@ html,body{max-width:100%;overflow-x:clip}
 }
 
 .spx-home{display:block;margin:12px auto;max-width:520px;text-align:center;background:#0B3D3A;color:#F6D77A !important;border:2.5px solid #D4A032;border-radius:16px;padding:14px 18px;font:800 22px 'Noto Naskh Arabic','Amiri',serif;text-decoration:none}
+
+.spx-gr{display:block;font-size:18px;color:#BFD9D3;font-weight:700}
+.spx-sh{margin:14px 0 8px;font-size:22px;font-weight:800;color:#F6D77A}
+.spx-bags{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:4px}
+.spx-bag{display:flex;flex-direction:column;gap:4px;padding:14px 12px 14px 18px;border-radius:12px 18px 18px 12px;border-right:12px solid #8A6414;text-decoration:none;min-height:150px;text-align:right}
+.spx-bag--on{background:linear-gradient(160deg,#E7BB4E,#C9A24A);color:#2B1D02}
+.spx-bag--lock{background:#2E6E69;color:#F1F7F5;border-right-color:#174A46}
+.spx-bag__i{font-size:30px}
+.spx-bag b{font-size:19px;line-height:1.6;font-weight:800}
+.spx-bag small{font-size:15px;font-weight:700;opacity:.9}
+.spx-bag em{margin-top:auto;font-style:normal;font-size:16px;font-weight:800;background:rgba(255,255,255,.25);border-radius:999px;padding:5px 12px;align-self:flex-start}
