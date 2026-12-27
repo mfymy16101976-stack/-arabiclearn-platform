@@ -115,6 +115,15 @@ button{font-family:inherit;cursor:pointer}
 #zoom.on{display:block}#zoom img{display:block;width:200%;max-width:none;background:#fff}
 #zoom button{position:fixed;top:10px;left:10px;z-index:51;border:0;border-radius:50%;width:54px;height:54px;font-size:30px;background:#fff;color:#c00;box-shadow:0 3px 8px #0006}
 @media(max-width:600px){.tabs{gap:5px;padding:6px 6px}.tabs button{padding:8px 12px;font-size:1.05rem}.op button{font-size:1.4rem}}
+@media(min-width:760px) and (orientation:landscape),(min-width:980px){
+.pad{max-width:min(1240px,96vw)}
+.cbox{max-width:min(96vw,1080px);width:min(96vw,1080px);display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto 1fr;column-gap:30px;align-items:center;text-align:center;padding:22px 30px 24px;direction:rtl}
+.cbox small{grid-column:1;grid-row:1;align-self:end}
+.cbox h1{grid-column:1;grid-row:2;margin:4px 0 6px;font-size:clamp(2.2rem,5vw,3.6rem)}
+.cbox .open{grid-column:1;grid-row:3;align-self:start;justify-self:center;margin-top:18px}
+.cbox img{grid-column:2;grid-row:1/4;max-height:calc(100vh - 170px);max-width:46vw}
+.scene{min-height:min(74vh,620px)}
+}
 </style></head><body>
 <div class="tabs" id="tabs"></div>
 <div class="main" id="main"></div>
