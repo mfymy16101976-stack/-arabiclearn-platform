@@ -113,6 +113,7 @@ function zm(src){var z=document.getElementById('zoom');if(src){document.getEleme
 function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 var VO=null;function say(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';u.rate=.8;speechSynthesis.speak(u)}catch(e){}}
 function bare(w){return w.replace(/[\u064B-\u0652\u0670\u0640]/g,'')}
+function pz(w){return w.replace(/[u064B-u0650u0652]+$/,'').replace(/[u064B-u0650u0652]+(?=[s،.؟!]*$)/,'')}
 function hl(w,ch){return w.split('').map(function(c){return bare(c)===ch?'<span class="L">'+c+'</span>':c}).join('')}
 var secs={},T=[];
 function sec(k,cls){var d=document.createElement('div');d.className='sec '+(cls||'');main.appendChild(d);secs[k]=d;return d}
@@ -155,18 +156,18 @@ if(D){
  function rr(){var l=D.lines[ri],img=D.img||('/books/g1t2/char-'+CK+'.png');
   sc.innerHTML='<div class="cl c1"></div><div class="cl c2"></div><div class="hill"></div><div class="prog">'+D.lines.map(function(_,i){return '<b'+(i==ri?' class="on"':'')+'></b>'}).join('')+'</div><div class="bub"><span class="hd">الجملة '+(ri+1)+' من '+D.lines.length+'</span><button class="sp2" data-s="'+l+'">🔊</button><div class="tx big2">'+l.split(' ').map(function(w){return '<span class="w" data-w="'+w+'">'+hl(w,ch)+'</span>'}).join(' ')+'</div><div class="ctl"><button class="nx" data-n="1"'+(ri==D.lines.length-1?' disabled':'')+'>التالي ◀</button><button data-n="-1"'+(ri==0?' disabled':'')+'>▶ السابق</button></div></div><img class="chk" src="'+img+'" alt="" onerror="this.style.display=\'none\'">'}
  rr();
- rd.onclick=function(e){var n=e.target.closest('[data-n]'),s=e.target.closest('[data-s]'),w=e.target.closest('[data-w]');if(n){ri+=+n.dataset.n;rr();say(D.lines[ri])}else if(s)say(s.dataset.s);else if(w){[].forEach.call(rd.querySelectorAll('.w.on'),function(x){x.classList.remove('on')});w.classList.add('on');say(bare(w.dataset.w).replace(/[؟!،.]/g,''))}};
+ rd.onclick=function(e){var n=e.target.closest('[data-n]'),s=e.target.closest('[data-s]'),w=e.target.closest('[data-w]');if(n){ri+=+n.dataset.n;rr();say(D.lines[ri])}else if(s)say(s.dataset.s);else if(w){[].forEach.call(rd.querySelectorAll('.w.on'),function(x){x.classList.remove('on')});w.classList.add('on');say(pz(w.dataset.w).replace(/[؟!،.]/g,''))}};
  T.push(['r','📖 أقرأ']);
  /* hear */
  var hh='<div class="card"><h2>👂 أَنَا وَحَرْفُ ('+ch+')</h2><p class="h">اضغط على الكلمة لتسمعها، وانتبه لصوت الحرف.</p><div class="g">'+D.pos.map(function(p){return '<div class="wd" data-w="'+p[0]+'">'+hl(p[0],ch)+'</div>'}).join('')+'</div></div><div class="card"><h2>أَيْنَ صَوْتُ ('+ch+') فِي الْكَلِمَةِ؟</h2><div id="q1"></div></div>';
  var hd=pad('h',hh);
- hd.querySelector('.g').onclick=function(e){var w=e.target.closest('.wd');if(w){say(bare(w.dataset.w));w.classList.add('on');setTimeout(function(){w.classList.remove('on')},600)}};
+ hd.querySelector('.g').onclick=function(e){var w=e.target.closest('.wd');if(w){say(pz(w.dataset.w));w.classList.add('on');setTimeout(function(){w.classList.remove('on')},600)}};
  var PO=['أول الكلمة','وسط الكلمة','آخر الكلمة','ليس فيها'];
  quiz(hd.querySelector('#q1'),D.pos.map(function(p){return {q:'أين تسمع صوت ('+ch+')؟',w:hl(p[0],ch),say:bare(p[0]),o:PO,a:p[1]}}));
  T.push(['h','👂 أسمع وأميّز']);
  /* practice */
  var pr=pad('p','<div class="card"><h2>🧩 أَتَدَرَّبُ: مَقْطَعُ الْبِدَايَةِ</h2><p class="h">استمع إلى الكلمة، ثم اختر المقطع الذي تبدأ به.</p><div id="q2"></div></div><div class="card"><h2>📋 أَقْرَأُ الْمَقَاطِعَ وَالْكَلِمَاتِ</h2><p class="h">اضغط لتسمع.</p><div class="g">'+D.syl.concat(D.words).map(function(w){return '<div class="wd" data-w="'+w+'">'+hl(w,ch)+'</div>'}).join('')+'</div></div>');
- pr.querySelector('.card:nth-child(2)').onclick=function(e){var w=e.target.closest('.wd');if(w){say(bare(w.dataset.w));w.classList.add('on');setTimeout(function(){w.classList.remove('on')},600)}};
+ pr.querySelector('.card:nth-child(2)').onclick=function(e){var w=e.target.closest('.wd');if(w){say(pz(w.dataset.w));w.classList.add('on');setTimeout(function(){w.classList.remove('on')},600)}};
  quiz(pr.querySelector('#q2'),D.vow.map(function(v){var o=[v[1]];sh(D.syl.filter(function(s){return s!==v[1]})).slice(0,3).forEach(function(s){o.push(s)});return {q:'بأي مقطع تبدأ الكلمة؟',w:hl(v[0],ch),say:bare(v[0]),o:o,a:0}}));
  T.push(['p','🧩 أتدرّب']);
  /* write */
@@ -182,7 +183,7 @@ if(D){
   var cols=['#ef4444','#3b82f6','#16a34a','#a855f7','#f59e0b','#0891b2'];
   function spawn(){if(!run)return;var g=Math.random()<.6,w=sh(g?good:bad)[0],b=document.createElement('div');b.className='bl';b.style.background=cols[Math.floor(Math.random()*cols.length)];b.style.left=Math.random()*(ga.clientWidth-120)+'px';b.textContent=w;b.dataset.g=g?1:0;ga.appendChild(b);var y=-90,sp=1.4+Math.random()*1.4;
    (function mv(){if(!b.parentNode)return;y+=sp;b.style.bottom=y+'px';if(y>ga.clientHeight)b.remove();else requestAnimationFrame(mv)})();
-   b.onpointerdown=function(){if(!run)return;if(b.dataset.g==='1'){sc++;say(bare(w))}else sc=Math.max(0,sc-1);gs.textContent='النقاط: '+ar(sc);b.remove()}}
+   b.onpointerdown=function(){if(!run)return;if(b.dataset.g==='1'){sc++;say(pz(w))}else sc=Math.max(0,sc-1);gs.textContent='النقاط: '+ar(sc);b.remove()}}
   gb.onclick=function(){ga.innerHTML='';sc=0;gs.textContent='النقاط: ٠';run=1;t0=Date.now();gb.style.display='none';iv=setInterval(spawn,700);var tm=setInterval(function(){var left=30-Math.floor((Date.now()-t0)/1000);gt.textContent='الوقت: '+ar(Math.max(0,left));if(left<=0){clearInterval(tm);clearInterval(iv);run=0;ga.innerHTML='<div class="score" style="padding-top:120px">🌟 النتيجة: '+ar(sc)+' بالونًا</div>';gb.style.display='block';gb.textContent='↻ العب مرة أخرى'}},250)}
  })();
 }
