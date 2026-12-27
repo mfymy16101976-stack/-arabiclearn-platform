@@ -190,7 +190,7 @@ function skillOf(l){if(l.sk)return l.sk;var t=l.title||'';
  if(/عبقرية|العبرات|عودة الروح|كفاح|الأرض|شمس وليل|وا إسلاماه|رجل تحت|صح النوم|حكايات|الشيخ والبحر|رواية|قصة/.test(t))return 'القصة والسرد';
  return SKF[kindOf(t)]||'دروس أخرى'}
 function skchips(L){var c={};L.forEach(function(l){var s=skillOf(l);c[s]=(c[s]||0)+1});var o=[{v:'',t:'كل المهارات · '+ar(L.length),s:'كل المهارات',g:['','']}];
- SKO.forEach(function(s){if(c[s])o.push({v:s,t:s+' · '+ar(c[s]),s:s,g:['','']})});dd('c4','المهارة',o,ST.sk||'',setK)}
+ SKO.forEach(function(s){if(c[s])o.push({v:s,t:s+' · '+ar(c[s]),s:s,g:['','']})});Object.keys(c).forEach(function(s){if(SKO.indexOf(s)<0)o.push({v:s,t:s+' · '+ar(c[s]),s:s,g:['','']})});dd('c4','المهارة',o,ST.sk||'',setK)}
 function setK(s){ST.sk=s;draw()}
 function save(){try{localStorage.setItem('bags-scope',JSON.stringify(ST))}catch(e){}}
 function setC(c){ST.sk='';ST.c=c;ST.g=H.grades[c][0].id;ST.t=H.terms[c+'/'+ST.g][0].id;save();draw()}
