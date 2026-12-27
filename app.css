@@ -40238,3 +40238,7 @@ html,body{max-width:100%;overflow-x:clip}
 .sd-pn--wide{max-width:none}
 .sd-frame{width:100%;height:calc(100dvh - 40px);min-height:520px;border:3px solid #E2B84A;border-radius:16px;background:#fff;display:block}
 @media(max-width:899px){.sd-frame{height:calc(100dvh - 90px)}}
+
+.sd-back{align-self:flex-start;background:#062B28;color:#FFE08A;border:0;border-radius:14px;padding:10px 22px;font:inherit;font-size:20px;font-weight:900;cursor:pointer}
+.sd-embed header,.sd-embed footer{display:none !important}
+.sd-embed body{padding-top:0 !important}
