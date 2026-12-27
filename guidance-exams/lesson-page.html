@@ -121,7 +121,7 @@ td.c:nth-child(2){background:#e1f6ea}td.c:nth-child(3){background:#fff0dc}td.c:n
 
 .mmw{margin:4px 0}.mm{animation:rise .4s both}
 .mmst{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;margin:0 0 8px;font-size:19px}.mmst span{background:#e9e4d2;color:#6b6240;border-radius:999px;padding:0 14px;line-height:2}.mmst span.on{background:var(--c);color:#fff;box-shadow:0 0 0 4px var(--bg)}.mmst span.dn{background:var(--bg);color:var(--cd);border:2px solid var(--c)}.mmst b{color:#b9ad85;font-size:14px}
-.mmg{display:grid;grid-template-columns:1fr 34px auto 34px 1fr;align-items:center;gap:0;min-height:42vh}
+.mmg{display:grid;grid-template-columns:minmax(0,1fr) 22px auto 22px minmax(0,1fr);align-items:center;gap:0;min-height:42vh;max-width:100%}.mmg>*{min-width:0;overflow-wrap:anywhere}.mm .ct{max-width:100%}
 .mm .ln{height:5px;background:var(--c);border-radius:4px;animation:grow .6s both;transform-origin:center}
 .mm .ct{justify-self:center}.tm.big{font-size:32px;padding:6px 22px;border-radius:22px;line-height:1.5;box-shadow:0 5px 0 #0003;animation:pop .5s both;text-align:center}
 .mm .br{background:var(--bg);border:3px solid var(--c);border-radius:18px;padding:8px 12px;color:var(--cd);align-self:stretch;display:flex;flex-direction:column;gap:6px;justify-content:center}
@@ -131,7 +131,7 @@ td.c:nth-child(2){background:#e1f6ea}td.c:nth-child(3){background:#fff0dc}td.c:n
 .mbt{font:inherit;font-size:19px;background:var(--c);color:#fff;border:0;border-radius:999px;padding:0 16px;line-height:2.1;cursor:pointer;align-self:flex-start}.mm .rvb,.mm .anb{background:#fff;border:2px solid var(--c);border-radius:12px;padding:4px 10px;font-size:25px;line-height:1.9}.tst{font-size:22px;color:var(--cd)}
 .mmn{display:flex;justify-content:space-between;gap:8px;margin-top:10px}
 @keyframes grow{from{transform:scaleX(0)}to{transform:none}}
-@media (max-width:760px){.mmg{grid-template-columns:1fr;gap:10px}.mm .ln{display:none}.mm .ct{order:-1}}
+@media (max-width:1000px){.mmg{grid-template-columns:minmax(0,1fr);gap:10px}.tm.big{font-size:26px}.mm .ln{display:none}.mm .ct{order:-1}}
 .mmn .btn.s{background:#fff;color:var(--cd);border:2px solid var(--c);font-size:19px}
 </style></head><body>
 <div class="top"><div class="row"><h1 id="h1"><small>لغة عربية · البكالوريا المصرية</small><span id="tt"></span></h1><span class="lvb" id="lv">مبتدئ</span><div class="mini" id="rg"><div id="pc">٠٪</div></div></div><div class="tabs" id="tabs"></div></div>
