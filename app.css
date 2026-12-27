@@ -40114,3 +40114,30 @@ html,body{max-width:100%;overflow-x:clip}
 .spx-bag b{font-size:19px;line-height:1.6;font-weight:800}
 .spx-bag small{font-size:15px;font-weight:700;opacity:.9}
 .spx-bag em{margin-top:auto;font-style:normal;font-size:16px;font-weight:800;background:rgba(255,255,255,.25);border-radius:999px;padding:5px 12px;align-self:flex-start}
+
+/* تباين فخم لصفحة نتائجي */
+.spx{width:100% !important;max-width:920px !important;margin:18px auto !important;padding:20px !important;border-radius:26px !important;background:radial-gradient(120% 90% at 85% 0%,#0F5A54 0%,#073B37 45%,#04221F 100%) !important;border:3px solid #E2B84A !important;box-shadow:0 0 0 6px #04221F,0 0 0 8px #C9A24A,0 26px 50px -18px rgba(0,0,0,.75),inset 0 0 60px rgba(226,184,74,.12) !important;color:#FFF6DC !important}
+.spx-top{gap:18px !important}
+.spx-top svg{width:104px !important;height:104px !important;filter:drop-shadow(0 0 12px rgba(226,184,74,.55))}
+.spx-top svg circle:first-child{stroke:#0B2F2C !important}
+.spx-top svg circle:nth-child(2){stroke:#F2C94C !important}
+.spx-top svg text{fill:#FFE9A6 !important;font-size:20px !important}
+.spx-top__t h2{font-size:32px !important;color:#FFE08A !important;text-shadow:0 2px 10px rgba(0,0,0,.6);line-height:1.5 !important}
+.spx-gr{font-size:21px !important;color:#CFE9E3 !important}
+.spx-lvl{background:linear-gradient(135deg,#FFE08A,#D4A032) !important;color:#2B1D02 !important;font-size:20px !important;padding:5px 20px !important;box-shadow:0 4px 14px rgba(226,184,74,.45)}
+.spx-cnt{gap:12px !important}
+.spx-cnt>div{background:linear-gradient(180deg,#0C514B,#083A36) !important;border:1.5px solid #C9A24A !important;border-radius:16px !important;padding:12px 6px !important}
+.spx-cnt b{font-size:34px !important;color:#FFE08A !important;line-height:1.3}
+.spx-cnt span{font-size:18px !important;color:#E6F4F1 !important;font-weight:700}
+.spx-sh{font-size:26px !important;color:#FFE08A !important;border-bottom:2px solid rgba(226,184,74,.45);padding-bottom:6px}
+.spx-row{background:linear-gradient(180deg,#FFFFFF,#FBF3DA) !important;border-right-width:10px !important;border-radius:16px !important;padding:14px 16px !important;box-shadow:0 8px 20px -10px rgba(0,0,0,.6)}
+.spx-row__m b{font-size:23px !important;color:#0A2E2A !important}
+.spx-row__m small{font-size:16px !important;color:#4A4A4A !important;font-weight:700}
+.spx-pc{font-size:26px !important;padding:5px 18px !important}
+.spx-doc{width:54px !important;height:54px !important;font-size:26px !important;background:linear-gradient(135deg,#FFE08A,#D4A032) !important;border:2px solid #8A6414 !important}
+.spx-bag{min-height:180px !important;box-shadow:0 14px 26px -12px rgba(0,0,0,.7)}
+.spx-bag--on{background:linear-gradient(160deg,#FFE08A,#D4A032 60%,#B8861F) !important;color:#241800 !important;border-right-color:#7A560F !important}
+.spx-bag--lock{background:linear-gradient(160deg,#1C7A72,#0F4F4A) !important;color:#F4FBF9 !important;border-right-color:#082F2C !important;border:1.5px dashed #E2B84A}
+.spx-bag b{font-size:22px !important}
+.spx-bag small{font-size:17px !important}
+.spx-bag__i{font-size:40px !important}
