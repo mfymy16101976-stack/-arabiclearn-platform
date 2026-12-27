@@ -113,7 +113,7 @@ function zm(src){var z=document.getElementById('zoom');if(src){document.getEleme
 function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 var VO=null;function say(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t);u.lang='ar-SA';u.rate=.8;speechSynthesis.speak(u)}catch(e){}}
 function bare(w){return w.replace(/[\u064B-\u0652\u0670\u0640]/g,'')}
-function pz(w){return w.replace(/[u064B-u0650u0652]+$/,'').replace(/[u064B-u0650u0652]+(?=[s،.؟!]*$)/,'')}
+function pz(w){return w.replace(/[\u064B-\u0650\u0652]+(?=[\s،.؟!]*$)/,'')}
 function hl(w,ch){return w.split('').map(function(c){return bare(c)===ch?'<span class="L">'+c+'</span>':c}).join('')}
 var secs={},T=[];
 function sec(k,cls){var d=document.createElement('div');d.className='sec '+(cls||'');main.appendChild(d);secs[k]=d;return d}
