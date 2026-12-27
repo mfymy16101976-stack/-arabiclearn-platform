@@ -266,7 +266,7 @@ const el=(h)=>{const d=document.createElement('div');d.innerHTML=h;return d.firs
 let stars=0;const star=()=>{stars++;$('#st').textContent=stars};
 const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const store=(k,v)=>{try{if(v===undefined)return localStorage.getItem('kj-'+k)||'';localStorage.setItem('kj-'+k,v)}catch(e){return''}};
-function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/ـ/g,''));u.lang='ar-SA';u.rate=.8;speechSynthesis.speak(u)}catch(e){}}
+function say(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t.replace(/ـ/g,'').replace(/[\u064B-\u0650\u0652]+(?=[\s.،؟!:؛]*$)/,''));u.lang='ar-SA';u.rate=.8;speechSynthesis.speak(u)}catch(e){}}
 /* التبويبات */
 const TABS=['الغلاف','القراءة','المفردات','التراكيب','أنواع الكلمة','أسئلة الفهم','قواعد الإملاء','أتحدث وأكتب','رحلتي والتقييم','🎮 لعبة الكلمات','📝 الامتحان'];
 function go(i){document.querySelectorAll('#tabs button').forEach((b,k)=>b.classList.toggle('on',k==i));document.querySelectorAll('.sec').forEach((s,k)=>s.classList.toggle('on',k==i));window.scrollTo(0,0);cur=i;const b=document.querySelectorAll('#tabs button')[i];b&&b.scrollIntoView({inline:'center',block:'nearest'})}
@@ -651,7 +651,7 @@ if(window.NB_EMBED!=null){document.body.classList.add('emb');go(window.NB_EMBED)
 .ex .hand{font:700 2.3rem/2 "Noto Naskh Arabic",serif;text-align:center;background:#fff;border-radius:14px;padding:6px;border:3px dotted #1f7d93}
 </style><script>(function(){
 var D=document,G=function(i){return D.getElementById(i)};
-function sp(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t.replace(/ـ/g,''));u.lang='ar-SA';u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
+function sp(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t.replace(/ـ/g,'').replace(/[\u064B-\u0650\u0652]+(?=[\s.،؟!:؛]*$)/,''));u.lang='ar-SA';u.rate=.85;speechSynthesis.speak(u)}catch(e){}}
 function sh(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
 function nz(s){return s.replace(/[\u064B-\u0652\u0640.،؟!:؛]/g,'').replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/\s+/g,' ').trim()}
 function st(k,v){try{if(v===undefined)return localStorage.getItem('kj-'+k)||'';localStorage.setItem('kj-'+k,v)}catch(e){return''}}
