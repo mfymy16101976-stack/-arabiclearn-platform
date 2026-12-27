@@ -40058,3 +40058,4 @@ html[data-cur] .home-fixed,html[data-cur] .home-fixed__in,html[data-cur] .lib-pa
 html[data-cur] .lib-page__card,html[data-cur] .lib-panel{background-color:rgba(255,255,255,.9) !important}
 
 .tch-mini.tch-del{background:#b42318 !important;color:#fff !important;border:2px solid #7a1710 !important}
+.stc__sel .tch-cursel{max-width:none;min-width:190px;padding:8px 12px;font-size:1.05rem}
