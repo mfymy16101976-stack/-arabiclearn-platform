@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شرح تفاعلي — البكالوريا</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500;600;700&family=Amiri:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b1f3a;--navy2:#13315c;--teal:#0f766e;--gold:#c9a227;--goldsoft:#f6ecc8;--ink:#101828;--bg:#f4f1e6;--card:#fff;--line:#d6d0b8;--ok:#14633d;--oksoft:#dff3e7;--bad:#9a3412;--badsoft:#ffedd5}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:'Noto Naskh Arabic','Amiri','Traditional Arabic',serif;font-weight:600;font-size:21px;line-height:2;overflow-x:hidden}
+body{padding-bottom:90px}
+.wrap{max-width:900px;margin:0 auto;padding:0 12px}
+header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;padding:14px 0 12px;border-bottom:5px solid var(--gold)}
+header .k{display:inline-block;background:var(--gold);color:var(--navy);border-radius:999px;padding:0 14px;font-size:.78rem;font-weight:700;line-height:1.7}
+header h1{margin:6px 0 2px;font-size:1.65rem;line-height:1.7;font-weight:700;overflow-wrap:anywhere}
+header .s{font-size:.82rem;opacity:.9;line-height:1.7}
+.back{position:absolute;inset-inline-start:10px;top:8px}
+nav{position:sticky;top:0;z-index:20;background:var(--navy);border-bottom:3px solid var(--gold)}
+nav .in{display:flex;gap:6px;overflow-x:auto;padding:8px 10px;max-width:900px;margin:0 auto;scrollbar-width:none}
+nav .in::-webkit-scrollbar{display:none}
+nav button{flex:0 0 auto;font:inherit;font-size:.82rem;font-weight:700;border:2px solid transparent;background:#1c3a66;color:#fff;border-radius:999px;padding:3px 14px;line-height:1.8;cursor:pointer;white-space:nowrap}
+nav button.on{background:var(--gold);color:var(--navy);border-color:#fff}
+.sec{display:none;padding-top:14px}.sec.on{display:block}
+.card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin:12px 0;overflow-wrap:anywhere}
+.card h2{margin:0 0 6px;font-size:1.3rem;color:var(--navy);font-weight:700;line-height:1.8}
+.card h3{margin:8px 0 4px;font-size:1.12rem;color:var(--teal);font-weight:700}
+.hd{display:inline-block;background:var(--navy);color:#fff;border-radius:12px;padding:0 14px;font-size:1.05rem;font-weight:700;line-height:1.9;margin:6px 0}
+.q{background:var(--goldsoft);border-right:6px solid var(--gold);border-radius:12px;padding:6px 14px;margin:8px 0;font-weight:700}
+ul.g{margin:4px 0;padding:0;list-style:none}
+ul.g li{padding:4px 40px 4px 6px;position:relative;border-bottom:1px dashed var(--line)}
+ul.g li:before{content:"✓";position:absolute;right:4px;top:6px;width:28px;height:28px;border-radius:50%;background:var(--teal);color:#fff;text-align:center;line-height:28px;font-size:.9rem}
+.txt p{margin:6px 0;font-size:1.32rem;line-height:2.25;font-weight:700;text-align:justify}
+.sh{border-top:3px solid var(--gold);margin-top:16px;padding-top:6px}
+.sh .t{font-size:1.2rem;color:#7a5b00;font-weight:700;background:var(--goldsoft);display:inline-block;border-radius:10px;padding:0 12px;margin-bottom:4px}
+.fikr{background:#fffbea;border:2px dashed var(--gold);border-radius:12px;padding:4px 12px;font-size:.95rem;margin:6px 0}
+.idea{background:var(--oksoft);border:2px solid #86c9a3;border-radius:12px;padding:4px 12px;font-size:1rem;margin:6px 0;display:none}
+.showid .idea{display:block}
+.vw{border-bottom:4px solid var(--teal);color:#0b4f49;cursor:pointer;background:#e0f5f1;border-radius:6px;padding:0 3px}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.btn{font:inherit;font-size:.9rem;font-weight:700;background:var(--navy);color:#fff;border:0;border-radius:12px;padding:3px 16px;line-height:1.9;cursor:pointer}
+.btn.gold{background:var(--gold);color:var(--navy)}.btn.ghost{background:#e8e4d0;color:var(--navy)}
+.opt{display:block;width:100%;text-align:right;font:inherit;font-size:1.05rem;font-weight:700;background:#fff;border:2px solid var(--line);border-radius:12px;padding:4px 14px;margin:6px 0;line-height:1.9;cursor:pointer;color:var(--ink)}
+.opt.ok{background:var(--oksoft);border-color:var(--ok)}.opt.no{background:var(--badsoft);border-color:var(--bad)}
+.fb{display:none;margin:6px 0;padding:6px 12px;border-radius:12px;font-size:1rem}
+.fb.ok{display:block;background:var(--oksoft);border:2px solid #86c9a3}.fb.no{display:block;background:var(--badsoft);border:2px solid #fdba74}
+textarea{width:100%;min-height:96px;font:inherit;font-size:1.05rem;font-weight:600;border:2px solid var(--line);border-radius:12px;padding:8px 12px;line-height:1.9;background:#fffef8;color:var(--ink)}
+.model{display:none;margin-top:6px;background:var(--oksoft);border:2px solid #86c9a3;border-radius:12px;padding:6px 14px;font-size:1.02rem}.model.on{display:block}
+.model b{color:var(--ok)}
+table{width:100%;border-collapse:collapse;margin:6px 0}
+th,td{border:2px solid var(--line);padding:4px 10px;font-size:1rem;vertical-align:top;text-align:right}
+th{background:var(--navy);color:#fff}
+.flow{display:flex;flex-direction:column;gap:6px;margin:8px 0}
+.node{border-radius:999px;padding:3px 18px;color:#fff;font-weight:700;line-height:1.9}
+.node small{display:block;font-weight:600;font-size:.82rem;opacity:.95;line-height:1.7}
+.arr{text-align:center;color:#b42318;font-size:1.3rem;line-height:1;font-weight:700}
+.tag{display:inline-block;border-radius:8px;padding:0 10px;color:#fff;font-size:.85rem;font-weight:700;line-height:1.8}
+.chip{display:inline-block;background:#e0ecff;color:#0b2a5b;border:2px solid #9db8e8;border-radius:999px;padding:0 12px;margin:3px;font-weight:700;font-size:.95rem}
+.ordw{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.cmark{display:inline-block;width:30px;height:30px;border:2px solid var(--navy);border-radius:8px;text-align:center;line-height:26px;margin-left:8px;font-size:1rem}
+.ck{cursor:pointer;display:block;border:2px solid var(--line);border-radius:12px;padding:3px 12px;margin:6px 0;background:#fff;font-weight:700;font-size:1.05rem}
+.ck.on .cmark{background:var(--teal);color:#fff;border-color:var(--teal)}
+#sheet{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:6px solid var(--teal);border-radius:20px 20px 0 0;box-shadow:0 -8px 30px rgba(0,0,0,.25);padding:10px 16px 16px;transform:translateY(110%);transition:transform .2s;max-height:60vh;overflow:auto}
+#sheet.on{transform:none}
+#sheet .w{font-size:1.5rem;font-weight:700;color:var(--teal)}
+#sheet dl{margin:4px 0}#sheet dt{display:inline;color:var(--navy);font-weight:700}#sheet dd{display:inline;margin:0}
+#sheet .row{margin:2px 0;font-size:1.05rem}
+.x{float:left;font:inherit;border:0;background:#e8e4d0;border-radius:50%;width:36px;height:36px;font-size:1.1rem;cursor:pointer}
+.pillrow{display:flex;gap:6px;flex-wrap:wrap}
+.nextbar{display:flex;justify-content:space-between;margin:14px 0}
+.note{font-size:.85rem;color:#475467;line-height:1.8}
+.kk{background:var(--goldsoft);border:2px solid var(--gold);border-radius:12px;padding:2px 12px;margin:6px 0;font-size:.95rem}
+.tbd{background:#e8e4d0;border:2px dashed #8d8765;border-radius:12px;padding:6px 12px;font-size:.95rem}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+ <div class="k" id="hk"></div>
+ <h1 id="ht"></h1>
+ <div class="s" id="hs"></div>
+</div></header>
+<nav><div class="in" id="nav"></div></nav>
+<main class="wrap" id="main"></main>
+<div id="sheet" role="dialog" aria-live="polite"></div>
+<script src="sharh-data.js?v=1"></script>
+<script>
+(function(){
+var id=(location.search.match(/[?&]l=([^&]+)/)||[])[1]||'bac-p1-01';
+var D=window.SH[id];
+var M=document.getElementById('main');
+if(!D){M.innerHTML='<div class="card">لم يُضَف شرح هذا الدرس بعد.</div>';return}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+document.getElementById('hk').textContent=D.unit;
+document.getElementById('ht').textContent=D.title;
+document.getElementById('hs').textContent=D.kind+' · '+D.pages;
+document.title=D.title+' — شرح تفاعلي';
+var TABS=[['goals','الأهداف'],['text','النص التفاعلي'],['ideas','الأفكار'],['feat','خصائص النص'],['write','كيف أكتب'],['hw','الواجبات'],['exam','أسئلة الامتحان']];
+var nav=document.getElementById('nav'),secs={};
+TABS.forEach(function(t,i){var b=document.createElement('button');b.textContent=(i+1)+'. '+t[1];b.onclick=function(){go(t[0])};b.dataset.k=t[0];nav.appendChild(b)});
+function go(k){Object.keys(secs).forEach(function(x){secs[x].classList.toggle('on',x===k)});[].forEach.call(nav.children,function(b){b.classList.toggle('on',b.dataset.k===k)});window.scrollTo(0,0);try{history.replaceState(null,'','#'+k)}catch(e){}closeSheet();var b=nav.querySelector('.on');if(b&&b.scrollIntoView)b.scrollIntoView({inline:'center',block:'nearest'})}
+function sec(k,html){var s=document.createElement('section');s.className='sec';s.innerHTML=html;secs[k]=s;M.appendChild(s);return s}
+function nextBar(k){var i=TABS.findIndex(function(t){return t[0]===k});var p=TABS[i-1],n=TABS[i+1];return '<div class="nextbar">'+(n?'<button class="btn gold" data-go="'+n[0]+'">التالي: '+n[1]+' ←</button>':'<span></span>')+(p?'<button class="btn ghost" data-go="'+p[0]+'">→ '+p[1]+'</button>':'<span></span>')+'</div>'}
+/* قوالب */
+function mcq(q,i){var h='<div class="card" data-mcq="'+i+'"><div class="q">'+esc(q.q)+'</div>';q.o.forEach(function(o,j){h+='<button class="opt" data-j="'+j+'">'+esc(o)+'</button>'});return h+'<div class="fb"></div></div>'}
+function wireMcq(root,list){[].forEach.call(root.querySelectorAll('[data-mcq]'),function(c){var q=list[+c.dataset.mcq];[].forEach.call(c.querySelectorAll('.opt'),function(b){b.onclick=function(){if(c.dataset.done)return;var j=+b.dataset.j,fb=c.querySelector('.fb');if(j===q.a){c.dataset.done=1;b.classList.add('ok');fb.className='fb ok';fb.innerHTML='<b>إجابة صحيحة.</b> '+esc(q.fb||q.key)}else{b.classList.add('no');fb.className='fb no';fb.innerHTML='حاول مرة أخرى.'}}})})}
+function openq(q,a,ph){return '<div class="card"><div class="q">'+esc(q)+'</div><textarea placeholder="'+(ph||'اكتب إجابتك هنا ثم قارنها بالنموذج…')+'"></textarea><div class="tools"><button class="btn gold" data-rev>أظهر الإجابة النموذجية</button></div><div class="model"><b>إجابة نموذجية:</b> '+esc(a)+'</div></div>'}
+function wireRev(root){[].forEach.call(root.querySelectorAll('[data-rev]'),function(b){b.onclick=function(){var m=b.closest('.card').querySelector('.model');m.classList.toggle('on')}})}
+/* 1 الأهداف */
+var h='<div class="card"><h2>🎯 السؤال المحوري</h2><div class="q" style="font-size:1.3rem">'+esc(D.central)+'</div><h3>🔍 عدسة التحليل</h3><div>'+esc(D.lens)+'</div><h3>❓ كيف تقرأ هذا النص؟</h3><ul class="g">'+D.howRead.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>';
+h+='<div class="card"><h2>🎯 أهداف الدرس</h2><div class="note">بعد الانتهاء من هذا الدرس يُتوقع أن تكون قادرًا على أن:</div><ul class="g">'+D.goals.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>';
+h+='<div class="card"><h2>📖 ما قبل القراءة</h2>'+D.pre.q.map(function(x,i){return '<div'+(i?' class="q"':'')+'>'+esc(x)+'</div>'}).join('')+'<div class="hd">نشاط</div><div>'+esc(D.pre.tickPrompt)+'</div><div id="tick">'+D.pre.tick.map(function(t,i){return '<div class="ck" data-i="'+i+'"><span class="cmark">&nbsp;</span>'+esc(t.t)+'</div>'}).join('')+'</div><div class="fb" id="tickfb"></div></div>'+nextBar('goals');
+var s1=sec('goals',h);
+[].forEach.call(s1.querySelectorAll('#tick .ck'),function(e){e.onclick=function(){[].forEach.call(s1.querySelectorAll('#tick .ck'),function(x){x.classList.remove('on');x.querySelector('.cmark').innerHTML='&nbsp;'});e.classList.add('on');e.querySelector('.cmark').textContent='✓';var t=D.pre.tick[+e.dataset.i],f=document.getElementById('tickfb');f.className='fb '+(t.ok?'ok':'no');f.innerHTML=esc(t.fb)}});
+/* 2 النص */
+h='<div class="card"><h2>📜 النص: '+esc(D.title)+'</h2><div class="note">اضغط على الكلمات الملوّنة بالأخضر لتظهر بطاقة المفردة (معناها في السياق، وضدها، وجملة توضحها).</div><div class="tools"><button class="btn gold" id="tgid">إظهار الفكرة الفرعية لكل مقطع</button></div></div><div class="card txt" id="txt">';
+D.sections.forEach(function(s,i){h+='<div class="sh"><span class="t">◂ '+esc(s.h)+'</span>';if(s.fikr)h+='<div class="fikr">💡 فكّر: '+esc(s.fikr)+'</div>';s.p.forEach(function(p){h+='<p>'+esc(p).replace(/\{\{([^|]+)\|([^}]+)\}\}/g,function(m,w,k){return '<span class="vw" data-v="'+k+'">'+w+'</span>'})+'</p>'});h+='<div class="idea">🔹 الفكرة الفرعية: '+esc(s.idea)+'</div></div>'});
+h+='</div><div class="card"><h2>🧩 المفردات والسياق</h2><table><tr><th>الكلمة</th><th>معناها في السياق</th><th>مضادها</th></tr>';
+Object.keys(D.vocab).forEach(function(k){var v=D.vocab[k];h+='<tr><td><b>'+esc(v.w)+'</b></td><td>'+esc(v.m)+'</td><td>'+esc(v.a)+'</td></tr>'});
+h+='</table><div class="note">جمل التوضيح في كل بطاقة من وضع المنصة، يمكنك أن تكتب جملتك أنت في دفترك.</div></div>'+nextBar('text');
+var s2=sec('text',h);
+document.getElementById('tgid').onclick=function(){s2.classList.toggle('showid');this.textContent=s2.classList.contains('showid')?'إخفاء الأفكار الفرعية':'إظهار الفكرة الفرعية لكل مقطع'};
+var sh=document.getElementById('sheet');
+function closeSheet(){sh.classList.remove('on')}
+s2.addEventListener('click',function(e){var v=e.target.closest&&e.target.closest('.vw');if(!v)return;var d=D.vocab[v.dataset.v];sh.innerHTML='<button class="x" aria-label="إغلاق">✕</button><div class="w">'+esc(d.w)+'</div><div class="row"><dl><dt>معناها في السياق: </dt><dd>'+esc(d.m)+'</dd></dl></div><div class="row"><dl><dt>ضدها: </dt><dd>'+esc(d.a)+'</dd></dl></div><div class="row"><dl><dt>جملة توضح معناها: </dt><dd>'+esc(d.ex)+'</dd></dl></div>';sh.classList.add('on');sh.querySelector('.x').onclick=closeSheet});
+/* 3 الأفكار */
+var m=D.main;h='<div class="card"><h2>💡 الفكرة الرئيسة</h2></div>';
+h+=mcq(m.mcq[0],0);
+h+='<div class="card"><h2>🧭 زاوية الكاتب ونوع الخطاب</h2></div>'+mcq(m.mcq[1],1)+mcq(m.mcq[2],2);
+h+='<div class="card"><h2>🔗 الفكرة والسياق</h2></div>'+m.context.map(function(c){return openq(c.q,c.ans)}).join('');
+h+='<div class="card"><h2>🔢 التسلسل الفكري</h2><div class="q">'+esc(m.order.prompt)+'</div><div class="ordw" id="ordpool"></div><div class="note">ترتيبك:</div><div id="ordans"></div><div class="tools"><button class="btn ghost" id="ordrs">إعادة المحاولة</button></div><div class="fb" id="ordfb"></div><div class="model" id="ordrev"><b>ما الذي يكشفه هذا الترتيب؟</b> '+esc(m.order.reveal)+'</div></div>';
+h+='<div class="card"><h2>🌿 الأفكار الفرعية</h2><ul class="g">'+m.sub.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>';
+h+='<div class="card"><h2>🏷️ اقتراح العناوين</h2><div class="note">يمكن أن يُعنوَن النص بأكثر من عنوان يعبّر عن فكرته:</div>'+m.titles.map(function(x){return '<span class="chip">'+esc(x)+'</span>'}).join('')+'</div>';
+h+='<div class="card"><h2>⚖️ السبب والنتيجة</h2><table><tr><th>السبب</th><th>النتيجة</th></tr>'+m.cause.map(function(c){return '<tr><td><b>'+esc(c.c)+'</b></td><td><span class="vw" style="background:#fff;border:0;border-bottom:0;cursor:pointer" data-cause>اضغط لإظهار النتيجة</span><span hidden>'+esc(c.r)+'</span></td></tr>'}).join('')+'</table></div>'+nextBar('ideas');
+var s3=sec('ideas',h);wireMcq(s3,m.mcq);wireRev(s3);
+[].forEach.call(s3.querySelectorAll('[data-cause]'),function(e){e.onclick=function(){e.hidden=true;e.nextSibling.hidden=false}});
+(function(){var pool=document.getElementById('ordpool'),ans=document.getElementById('ordans'),fb=document.getElementById('ordfb'),pick=[];var items=m.order.items;var shuf=[2,0,3,1];
+function draw(){pool.innerHTML='';ans.innerHTML=pick.map(function(i,n){return '<div class="chip" style="background:#e6f4ef;border-color:#86c9a3">'+(n+1)+'. '+esc(items[i])+'</div>'}).join('');shuf.forEach(function(i){if(pick.indexOf(i)>-1)return;var b=document.createElement('button');b.className='opt';b.style.width='auto';b.textContent=items[i];b.onclick=function(){pick.push(i);draw();if(pick.length===items.length){var ok=pick.every(function(v,n){return v===n});fb.className='fb '+(ok?'ok':'no');fb.innerHTML=ok?'<b>ترتيب صحيح.</b>':'الترتيب غير صحيح، أعد المحاولة وانتبه: ماذا عرض أولًا؟ ومتى طرح السؤال؟ ومتى قدّم الحل؟';if(ok)document.getElementById('ordrev').classList.add('on')}};pool.appendChild(b)})}
+document.getElementById('ordrs').onclick=function(){pick=[];fb.className='fb';document.getElementById('ordrev').classList.remove('on');draw()};draw()})();
+/* 4 الخصائص */
+var f=D.features;h='<div class="card"><h2>🧱 خصائص النص</h2><div>'+esc(f.intro)+'</div></div>';
+h+='<div class="card"><h2>تسلسل الحجة</h2><div class="flow">'+f.structure.map(function(n,i){return (i?'<div class="arr">⌄</div>':'')+'<div class="node" style="background:'+n.c+'">'+esc(n.n)+'<small>'+esc(n.d)+'</small></div>'}).join('')+'</div><div class="note">يكشف ترتيب المراحل أن الكاتب يقنع القارئ بالتدرج: من الواقع، إلى المشكلة، فالأدلة، فمناقشة المخالف، ثم الحل.</div></div>';
+h+='<div class="card"><h2>الحجة الأساسية والحجج الداعمة</h2><div class="kk">'+esc(f.thesis)+'</div>'+f.support.map(function(x){return '<div class="kk" style="background:#e6efff;border-color:#9db8e8">'+esc(x)+'</div>'}).join('')+'</div>';
+h+='<div class="card"><h2>استراتيجيات الإقناع</h2><div class="note">اضغط على الاستراتيجية التي استخدمها الكاتب:</div>'+f.strategies.map(function(s,i){return '<div class="ck" data-s="'+i+'"><span class="cmark">&nbsp;</span>'+esc(s.t)+'<div class="fb" style="margin-top:4px"></div></div>'}).join('')+'</div>';
+h+='<div class="card"><h2>أثر اللغة في تشكيل الموقف</h2></div>'+f.language.map(function(l){return openq(l.q,l.ans)}).join('');
+h+='<div class="card"><h2>أدوات الربط في النص</h2><div class="note">تماسك النص بأدوات ربط تنقل القارئ بين الأفكار:</div>'+f.connectors.map(function(c){return '<span class="chip">'+esc(c)+'</span>'}).join('')+'</div>';
+h+='<div class="card"><h2>معالجة الرأي المخالف</h2></div>'+mcq(f.opposing,0);
+h+='<div class="card"><h2>تحليل فقرة مركبة</h2><div class="note">فقرة «يرى بعضهم أن القانون كافٍ…» إلى «…مخالفة أو كارثة»:</div><table>'+f.analyze.map(function(a){return '<tr><th style="width:32%">'+esc(a.k)+'</th><td>'+esc(a.v)+'</td></tr>'}).join('')+'</table></div>';
+h+='<div class="card"><h2>البناء المنطقي العام</h2><table><tr><th>الفكرة</th><th>الأدلة عليها من النص</th></tr>'+f.logic.map(function(a){return '<tr><td><b>'+esc(a.k)+'</b></td><td>'+esc(a.v)+'</td></tr>'}).join('')+'</table></div>';
+h+='<div class="card"><h2>تقييم قوة الحجة</h2>'+f.evalCriteria.map(function(c){return '<div class="kk"><b>'+esc(c.t)+':</b> '+esc(c.d)+'</div>'}).join('')+'</div>';
+h+=openq(f.objection.q,f.objection.ans)+openq(f.stance.q,f.stance.ans)+nextBar('feat');
+var s4=sec('feat',h);wireMcq(s4,[f.opposing]);wireRev(s4);
+[].forEach.call(s4.querySelectorAll('[data-s]'),function(e){e.onclick=function(){var s=f.strategies[+e.dataset.s],fb=e.querySelector('.fb');e.classList.toggle('on');e.querySelector('.cmark').textContent=e.classList.contains('on')?'✓':'\u00a0';fb.className='fb '+(s.ok?'ok':'no');fb.innerHTML=(s.ok?'<b>استخدمها الكاتب.</b> ':'<b>لم يستخدمها بهذا الشكل.</b> ')+esc(s.ex)}});
+/* 5 كيف أكتب */
+var w=D.write;h='<div class="card"><h2>🎤 هيا نتحدث</h2><div class="q">'+esc(w.speakPrompt)+'</div><h3>إرشادات تساعدك</h3><ul class="g">'+w.speakTips.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul><h3>بطاقة تقويم ذاتي للتحدث</h3>'+w.speakCard.map(function(x){return '<div class="ck"><span class="cmark">&nbsp;</span>'+esc(x)+'</div>'}).join('')+'</div>';
+h+='<div class="card"><h2>✍️ كيف أكتب فقرة حجاجية؟</h2><div class="q">'+esc(w.task)+'</div><div class="note">اضغط على كل جزء لترى مثالًا عليه:</div><div class="flow">'+w.parts.map(function(n,i){return (i?'<div class="arr">⌄</div>':'')+'<div class="node" data-p="'+i+'" style="background:'+n.c+';cursor:pointer">'+(i+1)+'. '+esc(n.n)+'<small>'+esc(n.d)+'</small><small class="ex" hidden style="background:#fff;color:#101828;border-radius:12px;padding:4px 12px;margin-top:4px;font-size:1rem;font-weight:700">'+esc(n.ex)+'</small></div>'}).join('')+'</div><div class="kk">🔗 '+esc(w.link)+'</div><div class="kk">⭐ '+esc(w.rule)+'</div></div>';
+h+='<div class="card"><h2>الآن اكتب أنت</h2><div class="q">'+esc(w.task)+'</div><textarea placeholder="اكتب فقرتك مرتبة على الأجزاء الأربعة…" style="min-height:160px"></textarea><div class="tools"><button class="btn gold" data-rev>قارن بالفقرة النموذجية</button></div><div class="model"><b>فقرة نموذجية:</b> '+w.parts.map(function(p){return esc(p.ex)}).join(' ')+'</div></div>'+nextBar('write');
+var s5=sec('write',h);wireRev(s5);
+[].forEach.call(s5.querySelectorAll('.ck'),function(e){e.onclick=function(){e.classList.toggle('on');e.querySelector('.cmark').textContent=e.classList.contains('on')?'✓':'\u00a0'}});
+[].forEach.call(s5.querySelectorAll('[data-p]'),function(n){n.onclick=function(){var x=n.querySelector('.ex');x.hidden=!x.hidden}});
+/* 6 الواجبات */
+h='<div class="card"><h2>📘 واجبات الدرس من كتاب الأداءات والتقييمات</h2><div class="note">إجابات نموذجية بتصحيح فوري، مع المهارة أمام كل سؤال.</div>'+D.hw.map(function(x){return '<a class="btn gold" style="display:block;text-decoration:none;text-align:center;margin:8px 0;white-space:normal" href="taqyimat.html#p'+x.p+'">'+esc(x.t)+'</a>'}).join('')+'</div>'+nextBar('hw');
+sec('hw',h);
+/* 7 أسئلة الامتحان */
+h='<div class="card"><h2>📝 أسئلة بنمط النماذج الاسترشادية</h2><div class="note">على نص الدرس وبصيغة أسئلة الامتحان (اختيار من متعدد + سؤال مقالي).</div></div>';
+D.exam.forEach(function(q,i){if(q.t==='mcq'){h+=mcq({q:q.q,o:q.o,a:q.a,fb:q.key},i)}else{h+=openq(q.q,q.key,'اكتب إجابتك هنا…')}});
+h+=nextBar('exam');
+var s7=sec('exam',h);wireMcq(s7,D.exam);wireRev(s7);
+M.addEventListener('click',function(e){var g=e.target.closest&&e.target.closest('[data-go]');if(g)go(g.dataset.go)});
+var hs=(location.hash||'').slice(1);go(secs[hs]?hs:'goals');
+})();
+</script>
+</body>
+</html>
