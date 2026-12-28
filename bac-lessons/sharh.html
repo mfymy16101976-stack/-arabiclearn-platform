@@ -116,7 +116,7 @@ var id=(location.search.match(/[?&]l=([^&]+)/)||[])[1]||'bac-p1-01';
 function start(){
 var D=window.SH[id];
 var M=document.getElementById('main');
-var G=(window.GR&&window.GR[id])||[];D.gram={};G.forEach(function(g){D.gram[g.k]=g;var done=false;(D.sections||[]).forEach(function(sc){if(done)return;sc.p=sc.p.map(function(p){if(done)return p;var i=-1,from=0;while((i=p.indexOf(g.f,from))>-1){var pre=p.slice(0,i),o=pre.lastIndexOf('{{'),c=pre.lastIndexOf('}}'),o2=pre.lastIndexOf('[['),c2=pre.lastIndexOf(']]');if((o>c)||(o2>c2)){from=i+1;continue}done=true;return p.slice(0,i)+'[['+g.f+'|'+g.k+']]'+p.slice(i+g.f.length)}return p})});if(!done&&window.console)console.warn('gram not found',g.k)});
+if(!D.cpDone){D.cpDone=1;D.cpN=((window.CP&&window.CP[id])||[]).length;D.exam=((window.CP&&window.CP[id])||[]).concat(D.exam||[])}var G=(window.GR&&window.GR[id])||[];D.gram={};G.forEach(function(g){D.gram[g.k]=g;var done=false;(D.sections||[]).forEach(function(sc){if(done)return;sc.p=sc.p.map(function(p){if(done)return p;var i=-1,from=0;while((i=p.indexOf(g.f,from))>-1){var pre=p.slice(0,i),o=pre.lastIndexOf('{{'),c=pre.lastIndexOf('}}'),o2=pre.lastIndexOf('[['),c2=pre.lastIndexOf(']]');if((o>c)||(o2>c2)){from=i+1;continue}done=true;return p.slice(0,i)+'[['+g.f+'|'+g.k+']]'+p.slice(i+g.f.length)}return p})});if(!done&&window.console)console.warn('gram not found',g.k)});
 if(!D){M.innerHTML='<div class="card">لم يُضَف شرح هذا الدرس بعد.</div>';return}
 function vz(t){return esc(t).replace(/\{\{([^|]+)\|([^}]+)\}\}/g,function(m,w,k){return '<span class="vw" data-v="'+k+'">'+w+'</span>'}).replace(/\[\[([^|]+)\|([^\]]+)\]\]/g,function(m,w,k){return '<span class="gw" data-g="'+k+'">'+w+'</span>'})}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
@@ -210,14 +210,19 @@ var s5=sec('write',h);wireRev(s5);
 h='<div class="card"><h2>📘 واجبات الدرس من كتاب الأداءات والتقييمات</h2><div class="note">إجابات نموذجية بتصحيح فوري، مع المهارة أمام كل سؤال.</div>'+D.hw.map(function(x){return '<a class="btn gold" style="display:block;text-decoration:none;text-align:center;margin:8px 0;white-space:normal" href="taqyimat.html#p'+x.p+'">'+esc(x.t)+'</a>'}).join('')+'</div>'+nextBar('hw');
 sec('hw',h);
 /* 7 أسئلة الامتحان */
-h='<div class="card"><h2>📝 أسئلة بنمط النماذج الاسترشادية</h2><div class="note">على نص الدرس وبصيغة أسئلة الامتحان (اختيار من متعدد + سؤال مقالي).</div></div>';
-D.exam.forEach(function(q,i){if(q.t==='mcq'){h+=mcq({q:q.q,o:q.o,a:q.a,fb:q.key},i)}else{h+=openq(q.q,q.key,'اكتب إجابتك هنا…')}});
+var poem=(D.kind||'').indexOf('شعر')>-1;
+var GL_P=[['الغرض الشعري','نوع القصيدة أو هدفها (وصف، حنين، فخر، رثاء، حكمة).'],['العاطفة / الشعور المسيطر','الحالة الوجدانية للشاعر (شوق، أسى، اعتزاز، حيرة).'],['الصورة البيانية / الخيال','تشبيه أو استعارة أو كناية ترسم مشهدًا ذهنيًّا.'],['الرمز','شيء مادي يمثل معنى أعمق (كالنور للمعرفة).'],['الإيقاع / الموسيقى','الوزن والقافية والتكرار والجناس التي تمنح البيت جرسًا.'],['الأسلوب (خبري / إنشائي)','الخبري لتقرير الحقائق، والإنشائي (أمر، نهي، استفهام) لإثارة الانتباه.'],['دلالة المفردة / الإيحاء','الظلال الشعورية للكلمة لا معناها الحرفي فقط.']];
+var GL_I=[['الادعاء / الأطروحة','الرأي أو الفكرة الأساسية التي يتبناها الكاتب ويدافع عنها.'],['الأدلة والشواهد','الحقائق والأرقام والدراسات أو الأمثلة التي تثبت الادعاء.'],['السبب والنتيجة','العلاقة بين حدث أدّى إلى وقوع حدث آخر.'],['المقارنة والمقابلة','أوجه التشابه والاختلاف بين شيئين أو ظاهرتين.'],['التصنيف / التسلسل','تقسيم المعلومات إلى فئات أو ترتيبها زمنيًّا أو منطقيًّا.'],['المصطلح في سياقه','معنى الكلمة بناءً على الجملة المحيطة بها لا القاموس فقط.'],['التحيّز / الموضوعية','هل الكاتب محايد يعتمد على الوقائع أم منحاز بلغة عاطفية؟'],['الاستنتاج / التعميم','حكم نبنيه على معطيات النص دون أن يكون مكتوبًا حرفيًّا.']];
+var GL_C=[['الفهم المباشر (الصريح)','إجابة موجودة بوضوح في النص.'],['الفهم الضمني / الاستدلال','إجابة نفهمها من القرائن دون تصريح مباشر.'],['إعادة الصياغة','شرح فكرة النص بكلمات الطالب دون نسخ.'],['التلخيص','جمع الأفكار الجوهرية بإيجاز مع حذف الحشو.'],['التقييم / إبداء الرأي','الحكم على جودة الفكرة أو قوة الحجة مع التبرير.'],['الربط بين المقاطع','كيف تخدم فقرة أو بيت ما جاء قبلها أو بعدها.']];
+function gl(a){return a.map(function(x){return '<li><b>'+x[0]+':</b> '+x[1]+'</li>'}).join('')}
+h='<div class="card"><h2>📝 أسئلة الفهم والاستيعاب بمصطلحات الامتحان</h2><div class="note">كل سؤال عليه اسم المهارة (المصطلح) كما يرد في أسئلة الامتحان، ثم أسئلة النماذج الاسترشادية على النص.</div><details style="margin-top:10px"><summary style="cursor:pointer;font-weight:800;color:#8a6a00">📖 مصطلحات أسئلة '+(poem?'النص الشعري':'النص المعلوماتي')+' (اضغط للعرض)</summary><ul style="line-height:2">'+gl(poem?GL_P:GL_I)+'</ul><div style="font-weight:800;margin-top:6px">مصطلحات مشتركة</div><ul style="line-height:2">'+gl(GL_C)+'</ul><div class="note">قبل الإجابة اسأل نفسك: ماذا يقول النص حرفيًّا؟ لماذا قاله الكاتب بهذه الطريقة؟ ما الذي يثبت ذلك؟</div></details></div>';
+D.exam.forEach(function(q,i){if(i===D.cpN)h+='<div class="card" style="margin-top:16px"><h2>🧪 أسئلة بنمط الامتحان (النماذج الاسترشادية)</h2><div class="note">اختيار من متعدد ثم سؤال مقالي بصيغة الامتحان الرسمي.</div></div>';h+='<div class="tbadge" style="display:inline-block;background:#c9a227;color:#10243f;font-weight:800;border-radius:12px;padding:3px 12px;margin:10px 4px 0;font-size:15px">🎯 '+esc(q.sk||'')+'</div>';if(q.t==='mcq'){h+=mcq({q:q.q,o:q.o,a:q.a,fb:q.key},i)}else{h+=openq(q.q,q.key,'اكتب إجابتك هنا…')}});
 h+=nextBar('exam');
 var s7=sec('exam',h);wireMcq(s7,D.exam);wireRev(s7);
 M.addEventListener('click',function(e){var g=e.target.closest&&e.target.closest('[data-go]');if(g)go(g.dataset.go)});
 var hs=(location.hash||'').slice(1);go(secs[hs]?hs:'goals');
 }
-function withGram(){if(window.GR)return start();var g=document.createElement('script');g.src='sharh-gram.js?v=1';g.onload=start;g.onerror=start;document.head.appendChild(g)}
+function ld(src,cb){var g=document.createElement('script');g.src=src;g.onload=cb;g.onerror=cb;document.head.appendChild(g)}function withGram(){ld('sharh-gram.js?v=2',function(){ld('sharh-cp.js?v=1',start)})}
 if(window.SH[id])withGram();else{var sc=document.createElement('script');sc.src='sharh-data-'+id+'.js?v=1';sc.onload=withGram;sc.onerror=start;document.head.appendChild(sc)}
 })();
 </script>
