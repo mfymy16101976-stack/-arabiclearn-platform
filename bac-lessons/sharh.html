@@ -126,7 +126,7 @@ document.getElementById('hs').textContent=D.kind+' · '+D.pages;
 document.title=D.title+' — شرح تفاعلي';
 var TABS=[['goals','الأهداف'],['text','النص التفاعلي'],['ideas','الأفكار'],['feat','خصائص النص'],['write','كيف أكتب'],['hw','الواجبات'],['exam','أسئلة الامتحان']];
 var nav=document.getElementById('nav'),secs={};
-if(D.tabNames)TABS.forEach(function(t){if(D.tabNames[t[0]])t[1]=D.tabNames[t[0]]});var XM=/[?&]mode=exam/.test(location.search);TABS=TABS.filter(function(t){return XM?t[0]==='exam':t[0]!=='exam'});if(XM)nav.style.display='none';
+if(D.tabNames)TABS.forEach(function(t){if(D.tabNames[t[0]])t[1]=D.tabNames[t[0]]});var MD=(/[?&]mode=(exam|hw)/.exec(location.search)||[])[1]||'';var XM=MD==='exam';TABS=TABS.filter(function(t){return MD?t[0]===MD:(t[0]!=='exam'&&t[0]!=='hw')});if(MD)nav.style.display='none';
 TABS.forEach(function(t,i){var b=document.createElement('button');b.textContent=(i+1)+'. '+t[1];b.onclick=function(){go(t[0])};b.dataset.k=t[0];nav.appendChild(b)});
 function go(k){Object.keys(secs).forEach(function(x){secs[x].classList.toggle('on',x===k)});[].forEach.call(nav.children,function(b){b.classList.toggle('on',b.dataset.k===k)});window.scrollTo(0,0);try{history.replaceState(null,'','#'+k)}catch(e){}closeSheet();var b=nav.querySelector('.on');if(b&&b.scrollIntoView)b.scrollIntoView({inline:'center',block:'nearest'})}
 function sec(k,html){var s=document.createElement('section');s.className='sec';s.innerHTML=html;secs[k]=s;M.appendChild(s);return s}
@@ -208,7 +208,7 @@ var s5=sec('write',h);wireRev(s5);
 }
 /* 6 الواجبات */
 h='<div class="card"><h2>📘 واجبات الدرس من كتاب الأداءات والتقييمات</h2><div class="note">إجابات نموذجية بتصحيح فوري، مع المهارة أمام كل سؤال.</div>'+D.hw.map(function(x){return '<a class="btn gold" style="display:block;text-decoration:none;text-align:center;margin:8px 0;white-space:normal" href="taqyimat.html#p'+x.p+'">'+esc(x.t)+'</a>'}).join('')+'</div>'+nextBar('hw');
-sec('hw',h);
+if(MD==='hw')sec('hw',h);
 /* 7 أسئلة الامتحان */
 var poem=(D.kind||'').indexOf('شعر')>-1;
 var GL_P=[['الغرض الشعري','نوع القصيدة أو هدفها (وصف، حنين، فخر، رثاء، حكمة).'],['العاطفة / الشعور المسيطر','الحالة الوجدانية للشاعر (شوق، أسى، اعتزاز، حيرة).'],['الصورة البيانية / الخيال','تشبيه أو استعارة أو كناية ترسم مشهدًا ذهنيًّا.'],['الرمز','شيء مادي يمثل معنى أعمق (كالنور للمعرفة).'],['الإيقاع / الموسيقى','الوزن والقافية والتكرار والجناس التي تمنح البيت جرسًا.'],['الأسلوب (خبري / إنشائي)','الخبري لتقرير الحقائق، والإنشائي (أمر، نهي، استفهام) لإثارة الانتباه.'],['دلالة المفردة / الإيحاء','الظلال الشعورية للكلمة لا معناها الحرفي فقط.']];
@@ -220,7 +220,7 @@ D.exam.forEach(function(q,i){if(i===D.cpN)h+='<div class="card" style="margin-to
 h+=nextBar('exam');
 if(XM){var s7=sec('exam',h);wireMcq(s7,D.exam);wireRev(s7)}
 M.addEventListener('click',function(e){var g=e.target.closest&&e.target.closest('[data-go]');if(g)go(g.dataset.go)});
-var hs=(location.hash||'').slice(1);go(XM?'exam':(secs[hs]?hs:'goals'));
+var hs=(location.hash||'').slice(1);go(MD?MD:(secs[hs]?hs:'goals'));
 }
 function ld(src,cb){var g=document.createElement('script');g.src=src;g.onload=cb;g.onerror=cb;document.head.appendChild(g)}function withGram(){ld('sharh-gram.js?v=2',function(){ld('sharh-cp.js?v=1',start)})}
 if(window.SH[id])withGram();else{var sc=document.createElement('script');sc.src='sharh-data-'+id+'.js?v=1';sc.onload=withGram;sc.onerror=start;document.head.appendChild(sc)}
