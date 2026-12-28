@@ -71,6 +71,15 @@ th{background:var(--navy);color:#fff}
 #sheet .row{margin:2px 0;font-size:1.05rem}#sheet dl{margin:0}#sheet dt{display:inline;color:#7fe0d2;font-weight:700}#sheet dd{display:inline;margin:0;color:#fff}
 .x{position:absolute;top:6px;left:8px;font:inherit;border:0;background:#f6d86a;color:#0b1f3a;border-radius:50%;width:30px;height:30px;font-size:1rem;font-weight:700;cursor:pointer}
 .vw.act{background:var(--gold);color:#0b1f3a;border-bottom-color:#0b1f3a}
+.gw{border-bottom:4px solid #d11a1a;color:#c40000;font-weight:800;cursor:pointer;border-radius:6px;padding:0 3px;background:#fff}
+.gw.act{background:#c40000;color:#fff;border-bottom-color:#7a0000}
+.poembox .gw{background:rgba(255,255,255,.1);color:#ff7a6e;border-bottom:3px solid #ff5a4f}
+.poembox .gw.act{background:#ff5a4f;color:#fff}
+#sheet .gb{display:inline-block;background:#d11a1a;color:#fff;border-radius:20px;padding:2px 12px;font-size:.95rem;font-weight:700;margin-bottom:6px}
+#sheet .gq{font-size:1.15rem;color:#fff;margin:4px 0 8px;line-height:1.9}
+#sheet .gr{display:inline-block;border:0;border-radius:10px;background:#f6d86a;color:#0b1f3a;font:inherit;font-weight:700;padding:6px 16px;cursor:pointer}
+#sheet .ga{display:none;margin-top:8px;border-top:1px dashed #f6d86a;padding-top:8px;color:#fff;font-size:1.1rem;line-height:1.9}
+#sheet .ga b{color:#7fe0d2}#sheet .ga.on{display:block}
 .pillrow{display:flex;gap:6px;flex-wrap:wrap}
 .nextbar{display:flex;justify-content:space-between;margin:14px 0}
 .note{font-size:.85rem;color:#475467;line-height:1.8}
@@ -107,8 +116,9 @@ var id=(location.search.match(/[?&]l=([^&]+)/)||[])[1]||'bac-p1-01';
 function start(){
 var D=window.SH[id];
 var M=document.getElementById('main');
+var G=(window.GR&&window.GR[id])||[];D.gram={};G.forEach(function(g){D.gram[g.k]=g;var done=false;(D.sections||[]).forEach(function(sc){if(done)return;sc.p=sc.p.map(function(p){if(done)return p;var i=-1,from=0;while((i=p.indexOf(g.f,from))>-1){var pre=p.slice(0,i),o=pre.lastIndexOf('{{'),c=pre.lastIndexOf('}}'),o2=pre.lastIndexOf('[['),c2=pre.lastIndexOf(']]');if((o>c)||(o2>c2)){from=i+1;continue}done=true;return p.slice(0,i)+'[['+g.f+'|'+g.k+']]'+p.slice(i+g.f.length)}return p})});if(!done&&window.console)console.warn('gram not found',g.k)});
 if(!D){M.innerHTML='<div class="card">لم يُضَف شرح هذا الدرس بعد.</div>';return}
-function vz(t){return esc(t).replace(/\{\{([^|]+)\|([^}]+)\}\}/g,function(m,w,k){return '<span class="vw" data-v="'+k+'">'+w+'</span>'})}
+function vz(t){return esc(t).replace(/\{\{([^|]+)\|([^}]+)\}\}/g,function(m,w,k){return '<span class="vw" data-v="'+k+'">'+w+'</span>'}).replace(/\[\[([^|]+)\|([^\]]+)\]\]/g,function(m,w,k){return '<span class="gw" data-g="'+k+'">'+w+'</span>'})}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 document.getElementById('hk').textContent=D.unit;
 document.getElementById('ht').textContent=D.title;
@@ -133,8 +143,8 @@ h+='<div class="card"><h2>📖 ما قبل القراءة</h2>'+D.pre.q.map(func
 var s1=sec('goals',h);
 [].forEach.call(s1.querySelectorAll('#tick .ck'),function(e){e.onclick=function(){[].forEach.call(s1.querySelectorAll('#tick .ck'),function(x){x.classList.remove('on');x.querySelector('.cmark').innerHTML='&nbsp;'});e.classList.add('on');e.querySelector('.cmark').textContent='✓';var t=D.pre.tick[+e.dataset.i],f=document.getElementById('tickfb');f.className='fb '+(t.ok?'ok':'no');f.innerHTML=esc(t.fb)}});
 /* 2 النص */
-h='<div class="card"><h2>📜 النص: '+esc(D.title)+'</h2><div class="note">اضغط على الكلمات الملوّنة بالأخضر لتظهر بطاقة المفردة (معناها في السياق، وضدها، وجملة توضحها).</div><div class="tools"><button class="btn gold" id="tgid">إظهار الفكرة الفرعية لكل مقطع</button></div></div><div class="'+(D.poem?'poembox':'card')+' txt" id="txt">';
-D.sections.forEach(function(s,i){h+='<div class="sh"><span class="t">◂ '+esc(s.h)+'</span>';if(s.fikr)h+='<div class="fikr">💡 فكّر: '+esc(s.fikr)+'</div>';s.p.forEach(function(p){if(D.poem){var pp=p.split('*');h+='<div class="verse"><span>'+vz(pp[0])+'</span><span class="sp">✦</span><span>'+(pp[1]?vz(pp[1]):'')+'</span></div>';return}h+='<p>'+esc(p).replace(/\{\{([^|]+)\|([^}]+)\}\}/g,function(m,w,k){return '<span class="vw" data-v="'+k+'">'+w+'</span>'})+'</p>'});h+='<div class="idea">🔹 الفكرة الفرعية: '+esc(s.idea)+'</div></div>'});
+h='<div class="card"><h2>📜 النص: '+esc(D.title)+'</h2><div class="note">اضغط على الكلمات الخضراء لتظهر بطاقة المفردة (معناها وضدها وجملة توضحها)، وعلى الكلمات <b style="color:#c40000">الحمراء</b> لتتدرّب على مهارة نحوية أو صرفية بنمط الامتحان.</div><div class="tools"><button class="btn gold" id="tgid">إظهار الفكرة الفرعية لكل مقطع</button></div></div><div class="'+(D.poem?'poembox':'card')+' txt" id="txt">';
+D.sections.forEach(function(s,i){h+='<div class="sh"><span class="t">◂ '+esc(s.h)+'</span>';if(s.fikr)h+='<div class="fikr">💡 فكّر: '+esc(s.fikr)+'</div>';s.p.forEach(function(p){if(D.poem){var pp=p.split('*');h+='<div class="verse"><span>'+vz(pp[0])+'</span><span class="sp">✦</span><span>'+(pp[1]?vz(pp[1]):'')+'</span></div>';return}h+='<p>'+vz(p)+'</p>'});h+='<div class="idea">🔹 الفكرة الفرعية: '+esc(s.idea)+'</div></div>'});
 h+='</div><div class="card"><h2>🧩 المفردات والسياق</h2><table><tr><th>الكلمة</th><th>معناها في السياق</th><th>مضادها</th></tr>';
 Object.keys(D.vocab).forEach(function(k){var v=D.vocab[k];h+='<tr><td><b>'+esc(v.w)+'</b></td><td>'+esc(v.m)+'</td><td>'+esc(v.a)+'</td></tr>'});
 h+='</table><div class="note">جمل التوضيح في كل بطاقة من وضع المنصة، يمكنك أن تكتب جملتك أنت في دفترك.</div></div>'+nextBar('text');
@@ -142,7 +152,7 @@ var s2=sec('text',h);
 document.getElementById('tgid').onclick=function(){s2.classList.toggle('showid');this.textContent=s2.classList.contains('showid')?'إخفاء الأفكار الفرعية':'إظهار الفكرة الفرعية لكل مقطع'};
 var sh=document.getElementById('sheet');document.body.appendChild(sh);var curV=null;
 function closeSheet(){sh.classList.remove('on');sh.style.display='';sh.style.visibility='';if(curV){curV.classList.remove('act');curV=null}}
-s2.addEventListener('click',function(e){var v=e.target.closest&&e.target.closest('.vw');if(!v)return;if(curV===v){closeSheet();return}closeSheet();curV=v;v.classList.add('act');var d=D.vocab[v.dataset.v];sh.innerHTML='<button class="x" aria-label="إغلاق">✕</button><div class="w">'+esc(d.w)+'</div><div class="row"><dl><dt>معناها في السياق: </dt><dd>'+esc(d.m)+'</dd></dl></div>'+(d.a&&d.a!=='—'?'<div class="row"><dl><dt>ضدها: </dt><dd>'+esc(d.a)+'</dd></dl></div>':'')+'<div class="row"><dl><dt>جملة توضح معناها: </dt><dd>'+esc(d.ex)+'</dd></dl></div>';sh.className='on';sh.style.visibility='hidden';sh.style.display='block';var r=v.getBoundingClientRect(),W=document.documentElement.clientWidth,sw=sh.offsetWidth,sh_=sh.offsetHeight;var left=r.left+r.width/2-sw/2+window.scrollX;left=Math.max(8+window.scrollX,Math.min(left,window.scrollX+W-sw-8));var up=r.top>sh_+20;var top=up?r.top+window.scrollY-sh_-14:r.bottom+window.scrollY+14;sh.style.left=left+'px';sh.style.top=top+'px';sh.className='on '+(up?'up':'dn');sh.style.setProperty('--ax',(r.left+r.width/2+window.scrollX-left)+'px');sh.style.visibility='';sh.querySelector('.x').onclick=function(ev){ev.stopPropagation();closeSheet()};e.stopPropagation()});
+s2.addEventListener('click',function(e){var v=e.target.closest&&e.target.closest('.vw,.gw');if(!v)return;if(curV===v){closeSheet();return}closeSheet();curV=v;v.classList.add('act');var html;if(v.classList.contains('gw')){var g=D.gram[v.dataset.g];html='<button class="x" aria-label="إغلاق">✕</button><span class="gb">🔴 '+esc(g.sk)+'</span><div class="gq">'+esc(g.q)+'</div><button class="gr">أظهر الإجابة</button><div class="ga"><b>الإجابة:</b> '+esc(g.a)+'<br><b>التعليل:</b> '+esc(g.w)+'</div>'}else{var d=D.vocab[v.dataset.v];html='<button class="x" aria-label="إغلاق">✕</button><div class="w">'+esc(d.w)+'</div><div class="row"><dl><dt>معناها في السياق: </dt><dd>'+esc(d.m)+'</dd></dl></div>'+(d.a&&d.a!=='—'?'<div class="row"><dl><dt>ضدها: </dt><dd>'+esc(d.a)+'</dd></dl></div>':'')+'<div class="row"><dl><dt>جملة توضح معناها: </dt><dd>'+esc(d.ex)+'</dd></dl></div>'}sh.innerHTML=html;var gr=sh.querySelector('.gr');var pos=function(){sh.style.visibility='hidden';sh.style.display='block';var r=v.getBoundingClientRect(),W=document.documentElement.clientWidth,sw=sh.offsetWidth,sh_=sh.offsetHeight;var left=r.left+r.width/2-sw/2+window.scrollX;left=Math.max(8+window.scrollX,Math.min(left,window.scrollX+W-sw-8));var up=r.top>sh_+20;var top=up?r.top+window.scrollY-sh_-14:r.bottom+window.scrollY+14;sh.style.left=left+'px';sh.style.top=top+'px';sh.className='on '+(up?'up':'dn');sh.style.setProperty('--ax',(r.left+r.width/2+window.scrollX-left)+'px');sh.style.visibility=''};pos();if(gr)gr.onclick=function(ev){ev.stopPropagation();sh.querySelector('.ga').classList.add('on');gr.style.display='none';pos()};sh.querySelector('.x').onclick=function(ev){ev.stopPropagation();closeSheet()};e.stopPropagation()});
 document.addEventListener('click',function(e){if(curV&&!sh.contains(e.target))closeSheet()});
 
 function blocks(arr){var MQ=[],h='';arr.forEach(function(b){
@@ -207,7 +217,8 @@ var s7=sec('exam',h);wireMcq(s7,D.exam);wireRev(s7);
 M.addEventListener('click',function(e){var g=e.target.closest&&e.target.closest('[data-go]');if(g)go(g.dataset.go)});
 var hs=(location.hash||'').slice(1);go(secs[hs]?hs:'goals');
 }
-if(window.SH[id])start();else{var sc=document.createElement('script');sc.src='sharh-data-'+id+'.js?v=1';sc.onload=start;sc.onerror=start;document.head.appendChild(sc)}
+function withGram(){if(window.GR)return start();var g=document.createElement('script');g.src='sharh-gram.js?v=1';g.onload=start;g.onerror=start;document.head.appendChild(g)}
+if(window.SH[id])withGram();else{var sc=document.createElement('script');sc.src='sharh-data-'+id+'.js?v=1';sc.onload=withGram;sc.onerror=start;document.head.appendChild(sc)}
 })();
 </script>
 </body>
