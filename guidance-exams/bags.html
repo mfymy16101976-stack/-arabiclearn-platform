@@ -208,7 +208,7 @@ document.addEventListener('click',closeDD);
 function chips(){
  document.getElementById('c1').style.display='none';
  dd('c2','الصف',H.grades[ST.c].map(function(g){return{v:g.id,t:g.name,g:grp(g.name)}}),ST.g,setG);
- dd('c3','الفصل',H.terms[ST.c+'/'+ST.g].map(function(t){return{v:t.id,t:t.name,s:t.name.replace(/^الفصل\s+(الدراسي\s+)?/,''),g:['','']}}),ST.t,setT)}
+ dd('c3',(/^(sec3|bac)$/.test(ST.g)?'الجزء':'الفصل'),H.terms[ST.c+'/'+ST.g].map(function(t){return{v:t.id,t:t.name,s:t.name.replace(/^(الفصل\s+(الدراسي\s+)?|الجزء\s+)/,''),g:['','']}}),ST.t,setT)}
 var SKO=['النحو','البلاغة','الإملاء','الكتابة','البلاغة والتذوق الأدبي','التذوق الأدبي','الشعر','القصة والسرد','النص المعلوماتي','الاستماع','القراءة','الأناشيد','النثر','لمحات أدبية','المعجم','التحدث','القرآن والحديث','التقويم','دروس أخرى'],SKF={quran:'القرآن والحديث',poem:'الشعر',story:'القصة والسرد',listen:'الاستماع',talk:'التحدث',write:'الكتابة',grammar:'النحو',info:'النص المعلوماتي',eval:'التقويم'};
 function skillOf(l){if(l.sk)return l.sk;var t=l.title||'';
  if(/المدح والذم|كم الاستفهامية|الأبنية|النواسخ|الأدوات|إعراب/.test(t))return 'النحو';
@@ -237,7 +237,7 @@ function rgo(c,g,t){ST.sk='';ST.c=c;ST.g=g;ST.t=t;ST.only=false;save();document.
 function draw(){document.getElementById('rpb').style.display=isT()?'':'none';bgc();chips();document.getElementById('sw').className='sw'+(ST.only?' on':'');
  var L=H.lessons[scope()]||[],all=L.length,rd=L.filter(ready),show=ST.only?rd:L,g=document.getElementById('g');skchips(ST.only?rd:L);if(ST.sk)show=show.filter(function(l){return skillOf(l)===ST.sk});
  document.getElementById('cnt').textContent=ar(rd.length)+' جاهزة من '+ar(all);
- if(!show.length){g.innerHTML='<div class="empty">'+(all?'لا توجد حقائب جاهزة في هذا الفصل بعد.':'لم تُضَف دروس هذا الفصل بعد.')+(all?'<br><button class="chip" onclick="tgl()">عرض كل الحقائب</button>':'')+'</div>';return}
+ if(!show.length){g.innerHTML='<div class="empty">'+(all?'لا توجد حقائب جاهزة في هذا '+(/^(sec3|bac)$/.test(ST.g)?'الجزء':'الفصل')+' بعد.':'لم تُضَف دروس هذا '+(/^(sec3|bac)$/.test(ST.g)?'الجزء':'الفصل')+' بعد.')+(all?'<br><button class="chip" onclick="tgl()">عرض كل الحقائب</button>':'')+'</div>';return}
  g.innerHTML=show.map(function(l){var i=L.indexOf(l),t=theme(l.title),o=isOpen(l),r=ready(l);
   return '<button class="bag'+(r?'':' soon')+(BGS[l.id]==3?' full':'')+(BGS[l.id]?' img':'')+'" onclick="openG('+i+')">'+art(l)+'<div class="shade'+(/#top$/.test(img(l))?' t':'')+'"></div><span class="tag">'+skillOf(l)+'</span><span class="num">'+ar(i+1)+'</span>'+(r&&!o?'<div class="lock"><b>🔒</b>يفتحها لك معلمك</div>':'')+'<div class="info"><div class="pn"'+bagPal(l)+'>'+bagTt(l.title)+mis(l)+'<div class="dots">'+H.sections.map(function(s){var f=s[0]==='exam'&&l.nb?l.nb:l.s[s[0]];return '<span class="'+(f&&f.length?'y':'')+'">'+(s[0]==='exam'&&l.nb?'📒':s[2])+'</span>'}).join('')+'</div></div></div></button>'}).join('')}
 var SUBT={lesson:'اقرأ الشرح التفاعلي خطوة بخطوة',video:'شاهد شرح الدرس',map:'راجع الدرس في صفحة واحدة',hw:'طبّق ما تعلمته واختبر نفسك',exam:'تدرّب على أسئلة بنمط الامتحان'},COL={lesson:'#7fc8f8',video:'#f5b36b',map:'#9ee0b8',hw:'#f6d77a',exam:'#b9b4f0'};
