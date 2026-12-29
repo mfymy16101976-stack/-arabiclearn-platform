@@ -109,6 +109,7 @@ th{background:var(--navy);color:#fff}
 <nav><div class="in" id="nav"></div></nav>
 <main class="wrap" id="main"></main>
 <div id="sheet" role="dialog" aria-live="polite"></div>
+<script src="/atq-track.js"></script>
 <script src="sharh-data.js?v=1"></script>
 <script>
 (function(){
@@ -133,7 +134,7 @@ function sec(k,html){var s=document.createElement('section');s.className='sec';s
 function nextBar(k){var i=TABS.findIndex(function(t){return t[0]===k});var p=TABS[i-1],n=TABS[i+1];return '<div class="nextbar">'+(n?'<button class="btn gold" data-go="'+n[0]+'">التالي: '+n[1]+' ←</button>':'<span></span>')+(p?'<button class="btn ghost" data-go="'+p[0]+'">→ '+p[1]+'</button>':'<span></span>')+'</div>'}
 /* قوالب */
 function mcq(q,i){var h='<div class="card" data-mcq="'+i+'"><div class="q">'+esc(q.q)+'</div>';q.o.forEach(function(o,j){h+='<button class="opt" data-j="'+j+'">'+esc(o)+'</button>'});return h+'<div class="fb"></div></div>'}
-function wireMcq(root,list){[].forEach.call(root.querySelectorAll('[data-mcq]'),function(c){var q=list[+c.dataset.mcq];[].forEach.call(c.querySelectorAll('.opt'),function(b){b.onclick=function(){if(c.dataset.done)return;var j=+b.dataset.j,fb=c.querySelector('.fb');if(j===q.a){c.dataset.done=1;b.classList.add('ok');fb.className='fb ok';fb.innerHTML='<b>إجابة صحيحة.</b> '+esc(q.fb||q.key)}else{b.classList.add('no');fb.className='fb no';fb.innerHTML='حاول مرة أخرى.'}}})})}
+function wireMcq(root,list){[].forEach.call(root.querySelectorAll('[data-mcq]'),function(c){var q=list[+c.dataset.mcq];[].forEach.call(c.querySelectorAll('.opt'),function(b){b.onclick=function(){if(c.dataset.done)return;var j=+b.dataset.j,fb=c.querySelector('.fb');try{var _h=0,_t=String(q.q);for(var _i=0;_i<_t.length;_i++)_h=(_h*31+_t.charCodeAt(_i))>>>0;window.atqTrack&&atqTrack.answer({kind:'lesson',src:id,title:'درس «'+D.title+'»'+(MD==='exam'?' — أسئلة بنمط الامتحان':MD==='hw'?' — الواجبات':''),qid:_h.toString(36),q:q.q,options:q.o,correct:q.a,picked:j,why:q.fb||q.key})}catch(e){}if(j===q.a){c.dataset.done=1;b.classList.add('ok');fb.className='fb ok';fb.innerHTML='<b>إجابة صحيحة.</b> '+esc(q.fb||q.key)}else{b.classList.add('no');fb.className='fb no';fb.innerHTML='حاول مرة أخرى.'}}})})}
 function openq(q,a,ph){return '<div class="card"><div class="q">'+esc(q)+'</div><textarea placeholder="'+(ph||'اكتب إجابتك هنا ثم قارنها بالنموذج…')+'"></textarea><div class="tools"><button class="btn gold" data-rev>أظهر الإجابة النموذجية</button></div><div class="model"><b>إجابة نموذجية:</b> '+esc(a)+'</div></div>'}
 function wireRev(root){[].forEach.call(root.querySelectorAll('[data-rev]'),function(b){b.onclick=function(){var m=b.closest('.card').querySelector('.model');m.classList.toggle('on')}})}
 /* 1 الأهداف */

@@ -40285,3 +40285,11 @@ html,body{max-width:100%;overflow-x:clip}
 .sp2 details.tch-paper summary{cursor:pointer;font-weight:800}
 @media(max-width:1000px){.sp2 .sp2-cols{grid-template-columns:1fr}.sp2 .sp2-stats{grid-template-columns:repeat(2,1fr)}.sp2 .sp2-body{padding:12px 12px 28px}}
 @media(max-width:560px){.sp2 .sp2-bar{flex-wrap:wrap;padding:8px 12px}.sp2 .sp2-row{grid-template-columns:minmax(0,1fr) 70px 50px}}
+
+/* sp2: أخطاء الطالب مجمّعة حسب النوع */
+.sp2 .sp2-grp{background:#f3faf8;border-color:#bfe0da}
+.sp2 .sp2-grp>summary{font-size:1.02em}
+.sp2 .sp2-src{background:#fff;margin:8px 0 0}
+.sp2 .sp2-src>summary{font-size:.95em;color:#1f3d3a;line-height:1.7}
+.sp2 .sp2-src li{line-height:1.8}
+.sp2 .sp2-src small{white-space:normal;overflow-wrap:anywhere}
