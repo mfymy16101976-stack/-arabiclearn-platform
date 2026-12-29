@@ -23,29 +23,33 @@ header h1{margin:0;font-size:1.35rem;line-height:1.7;font-weight:700;overflow-wr
 .cv{flex:1;overflow:auto;padding:18px 16px 120px;cursor:grab;-webkit-overflow-scrolling:touch}
 .cv.drag{cursor:grabbing;user-select:none}
 .tree{display:inline-block;min-width:min-content}
-/* العقد */
-.n{display:flex;align-items:center;--c:#0b1f3a}
-.nb{position:relative;display:flex;flex-direction:column;gap:0;min-width:7.5em;max-width:17em;border:3px solid var(--c);border-radius:16px;background:#fff;color:var(--ink);padding:5px 14px 6px;cursor:pointer;line-height:1.75;overflow-wrap:anywhere;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+/* العقد — شجرة من أعلى إلى أسفل */
+.n{display:block;--c:#0b1f3a}
+.nb{position:relative;display:flex;flex-direction:column;width:100%;border:3px solid var(--c);border-radius:16px;background:#fff;color:var(--ink);padding:5px 14px 6px;cursor:pointer;line-height:1.75;overflow-wrap:anywhere;box-shadow:0 2px 0 rgba(0,0,0,.12)}
 .nb:focus-visible{outline:4px solid var(--gold);outline-offset:2px}
 .nt{font-size:1.02rem;font-weight:700;color:var(--ink)}
 .ns{font-size:.92rem;font-weight:600;color:#26324a}
 .bd{align-self:flex-start;margin-top:2px;background:var(--c);color:#fff;border-radius:999px;padding:0 10px;font-size:.78rem;font-weight:700;line-height:1.7}
 .lens{position:absolute;inset-inline-end:-6px;top:-10px;background:var(--gold);color:var(--navy);border:2px solid var(--navy);border-radius:999px;font-size:.78rem;line-height:1.5;padding:0 6px;font-weight:700}
-.d0 .nb,.nb.d0{background:var(--navy);color:#fff;border-color:var(--gold);border-width:4px;border-radius:22px;padding:10px 20px;max-width:15em}
-.nb.d0 .nt{color:#fff;font-size:1.3rem}.nb.d0 .ns{color:#f6d86a;font-size:.95rem}
-.nb.d1{background:var(--c);color:#fff;border-radius:20px;padding:7px 16px;max-width:14em}
+.nb.d0{background:var(--navy);color:#fff;border-color:var(--gold);border-width:4px;border-radius:22px;padding:10px 24px;text-align:center;align-items:center}
+.nb.d0 .nt{color:#fff;font-size:1.3rem}.nb.d0 .ns{color:#f6d86a;font-size:.95rem}.nb.d0 .bd{align-self:center;background:var(--gold);color:var(--navy)}
+.nb.d1{background:var(--c);color:#fff;border-radius:20px;padding:7px 16px}
 .nb.d1 .nt{color:#fff;font-size:1.18rem}.nb.d1 .ns{color:#fff}.nb.d1 .bd{background:#fff;color:var(--c)}
-.nb.d2{border-width:3px;background:#fff}
-.nb.d2 .nt{color:var(--c);font-size:1.06rem}
+.nb.d2{background:#fff}.nb.d2 .nt{color:var(--c);font-size:1.06rem}
 .nb.d3{background:#fbfaf4}
-.n.c>.ch{display:none}
-.ch{display:flex;flex-direction:column;justify-content:center;position:relative}
-.ch::before{content:"";position:absolute;inset-inline-start:0;width:22px;top:50%;border-top:3px solid var(--c)}
-.ch>.n{position:relative;padding:5px 0;padding-inline-start:44px}
-.ch>.n::before{content:"";position:absolute;inset-inline-start:22px;width:22px;top:50%;border-top:3px solid var(--c)}
-.ch>.n::after{content:"";position:absolute;inset-inline-start:22px;top:0;bottom:0;border-inline-start:3px solid var(--c)}
-.ch>.n:first-child::after{top:50%}.ch>.n:last-child::after{bottom:50%}.ch>.n:only-child::after{display:none}
 .nb[aria-expanded=true]{box-shadow:0 0 0 4px rgba(201,162,39,.55)}
+.n.c>.ch{display:none}
+/* الجذر في الأعلى ثم الفروع في صف تحته */
+.tree{display:flex;justify-content:center}
+.tree>.n{display:flex;flex-direction:column;align-items:center;max-width:100%}
+.tree>.n>.nb{width:auto;min-width:11em;max-width:20em}
+.tree>.n>.nb::after{content:"";position:absolute;left:50%;top:100%;height:22px;border-inline-start:4px solid var(--navy);transform:translateX(-2px)}
+.tree>.n>.ch{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:22px 16px;margin-top:22px;padding-top:22px;border-top:4px solid var(--navy);max-width:100%}
+.tree>.n>.ch>.n{position:relative;width:15.5em}
+.tree>.n>.ch>.n::before{content:"";position:absolute;left:50%;top:-22px;height:22px;border-inline-start:4px solid var(--c);transform:translateX(-2px)}
+/* أبناء الفرع: قائمة متدلّية تحت الفرع */
+.ch .ch{display:block;margin-top:6px;margin-inline-start:14px;padding-inline-start:12px;border-inline-start:4px solid var(--c)}
+.ch .ch>.n{padding:5px 0}
 /* التفصيل */
 #sh{position:fixed;inset-inline:0;bottom:0;z-index:50;max-height:66vh;overflow:auto;display:none;background:var(--navy);color:#fff;border-top:5px solid var(--gold);border-radius:22px 22px 0 0;padding:12px 18px 22px;box-shadow:0 -10px 30px rgba(0,0,0,.4);line-height:2}
 #sh.on{display:block}
@@ -65,16 +69,13 @@ header h1{margin:0;font-size:1.35rem;line-height:1.7;font-weight:700;overflow-wr
 @media(max-width:819px){
  :root{--fs:19px}
  .cv{cursor:auto;padding:12px 10px 120px}
- .tree{display:block;min-width:0}
- .n{display:block}
- .nb{min-width:0;max-width:none;width:100%}
- .d0 .nb,.nb.d0,.nb.d1{max-width:none}
- .ch{margin-inline-start:12px;padding-inline-start:12px;border-inline-start:4px solid var(--c);display:block}
- .ch::before,.ch>.n::before,.ch>.n::after{display:none}
- .ch>.n{padding:5px 0}
+ .tree{display:block}.tree>.n{display:block}
+ .tree>.n>.nb{max-width:none;width:100%}
+ .tree>.n>.nb::after,.tree>.n>.ch>.n::before{display:none}
+ .tree>.n>.ch{display:block;border-top:0;margin-top:6px;padding-top:0;margin-inline-start:6px;padding-inline-start:12px;border-inline-start:4px solid var(--navy)}
+ .tree>.n>.ch>.n{width:100%;padding:6px 0}
  .lens{inset-inline-end:8px}
  header{padding:6px 10px}header .k{display:none}header h1{font-size:1.1rem;flex-basis:100%}.tools{margin-top:0;gap:5px}.tools button{font-size:.78rem;padding:0 10px;line-height:1.8}.hl{display:none}.hs{display:inline}
- .tree>.n>.ch{margin-inline-start:6px}
 }
 </style>
 </head>
@@ -235,7 +236,7 @@ function start(){
  var first=root.querySelector('.ch>.n');
  [].forEach.call(root.querySelectorAll('.ch>.n'),function(x){if(x.parentNode.parentNode===root)setOpen(x,false)});
  var secs=[].filter.call(root.firstChild.nextSibling.children,function(x){return /محاور/.test(x.firstChild.textContent)})[0];if(secs)setOpen(secs,true);
- if(window.innerWidth>=820)setTimeout(function(){try{root.firstChild.scrollIntoView({block:'center',inline:'end'})}catch(e){}},80);
+ if(window.innerWidth>=820)setTimeout(function(){try{root.firstChild.scrollIntoView({block:'start',inline:'center'})}catch(e){}},80);
  document.getElementById('bAll').onclick=function(){ALL=true;[].forEach.call(T.querySelectorAll('.n'),function(n){if(n.querySelector(':scope>.ch'))setOpen(n,true)})};
  document.getElementById('bNone').onclick=function(){ALL=false;[].forEach.call(T.querySelectorAll('.n'),function(n){if(n!==root&&n.querySelector(':scope>.ch'))setOpen(n,false)})};
  var fs=20;function zf(d){fs=Math.max(16,Math.min(30,fs+d));document.documentElement.style.setProperty('--fs',fs+'px')}
