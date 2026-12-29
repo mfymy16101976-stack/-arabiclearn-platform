@@ -40242,3 +40242,46 @@ html,body{max-width:100%;overflow-x:clip}
 .sd-back{align-self:flex-start;background:#062B28;color:#FFE08A;border:0;border-radius:14px;padding:10px 22px;font:inherit;font-size:20px;font-weight:900;cursor:pointer}
 .sd-embed header,.sd-embed footer{display:none !important}
 .sd-embed body{padding-top:0 !important}
+
+/* ===== صفحة الطالب (المعلم) — تصميم أفقي sp2 ===== */
+.sp2.tch-modal{background:#eef3f6 !important}
+.sp2 .sp2-bar{display:flex;align-items:center;gap:14px;padding:10px 22px;background:linear-gradient(90deg,#0b2540,#0e5a63);border-bottom:4px solid #c9a227;color:#fff}
+.sp2 .sp2-av{width:52px;height:52px;border-radius:50%;background:#c9a227;color:#0b2540;display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:800;flex:none}
+.sp2 .sp2-id{display:flex;flex-direction:column;min-width:0}
+.sp2 .sp2-id .tch-grant__t{color:#fff;font-size:1.45rem;line-height:1.5;white-space:normal;font-weight:800}
+.sp2 .sp2-chips{display:flex;gap:8px;flex-wrap:wrap}
+.sp2 .sp2-chips span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:99px;padding:0 12px;font-size:.85rem;line-height:1.7;font-weight:700}
+.sp2 .sp2-sp{flex:1}
+.sp2 .sp2-open{background:#c9a227 !important;color:#0b2540 !important;border:2px solid #c9a227 !important;font-weight:800;border-radius:12px;padding:3px 18px;white-space:nowrap}
+.sp2 .lsr__x{width:42px;height:42px;border:2px solid rgba(255,255,255,.5);background:transparent;color:#fff;font-size:1.2rem}
+.sp2 .sp2-body{padding:16px 22px 28px;display:grid;gap:14px;align-content:start;color:#0f1f2e;overflow:auto;flex:1;min-height:0}
+.sp2 .sp2-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.sp2 .sp2-st{background:#fff;border:1px solid #dbe4ea;border-top:5px solid var(--c);border-radius:16px;padding:8px 16px;display:flex;align-items:center;gap:14px;box-shadow:0 2px 0 rgba(15,31,46,.06)}
+.sp2 .sp2-ic{width:46px;height:46px;border-radius:14px;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex:none}
+.sp2 .sp2-st b{display:block;font-size:1.8rem;line-height:1.25;color:var(--c)}
+.sp2 .sp2-st span{font-size:.92rem;color:#4b5b6b;font-weight:700}
+.sp2 .sp2-cols{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:14px;align-items:start}
+.sp2 .sp2-col{display:grid;gap:14px;min-width:0}
+.sp2 .sp2-cd{background:#fff;border:1px solid #dbe4ea;border-radius:16px;padding:10px 16px 14px;box-shadow:0 2px 0 rgba(15,31,46,.06);min-width:0}
+.sp2 .sp2-cd h3{margin:0 0 8px;font-size:1.15rem;color:#0b2540;display:flex;align-items:center;gap:8px;border-bottom:2px solid #dbe4ea;padding-bottom:4px;font-weight:800}
+.sp2 .sp2-cd h3 i{font-style:normal}
+.sp2 .sp2-cd h3 em{margin-inline-start:auto;font-style:normal;background:#0b2540;color:#fff;border-radius:99px;padding:0 10px;font-size:.8rem;line-height:1.7}
+.sp2 .sp2-need{background:#fff7e6;border-color:#f0c36b;border-top:5px solid #b45309}
+.sp2 .sp2-needs{margin:0;padding-inline-start:20px;color:#7a3f00;font-weight:700;list-style:disc}
+.sp2 .sp2-needs li{margin:4px 0}
+.sp2 .sp2-row{display:grid;grid-template-columns:minmax(0,1fr) 110px 56px;align-items:center;gap:10px;margin:7px 0;font-size:1rem;font-weight:700}
+.sp2 .sp2-row b{text-align:left;color:#0b2540}
+.sp2 .tch-bar{height:12px;background:#e3eaef}
+.sp2 .tch-bar i{display:block;height:100%;border-radius:99px;background:#15803d}
+.sp2 .tch-bar i[data-low="true"]{background:#c2410c}
+.sp2 .sp2-empty{display:flex;align-items:center;gap:10px;color:#4b5b6b;font-size:1rem;background:#f5f8fa;border:2px dashed #dbe4ea;border-radius:12px;padding:6px 12px;font-weight:700}
+.sp2 .sp2-empty i{font-style:normal;font-size:1.3rem}
+.sp2 .sp2-q{border-top:1px solid #e3eaef;padding:6px 0;font-size:1rem;font-weight:700;overflow-wrap:anywhere}
+.sp2 .sp2-q:first-of-type{border-top:0}
+.sp2 .sp2-q small{display:block;color:#4b5b6b;font-weight:600}
+.sp2 .sp2-list{margin:0;padding-inline-start:20px}
+.sp2 .sp2-files{margin:0;font-weight:700}
+.sp2 details.tch-paper{border:2px solid #dbe4ea;background:#fff;border-radius:12px;padding:4px 12px;margin:6px 0}
+.sp2 details.tch-paper summary{cursor:pointer;font-weight:800}
+@media(max-width:1000px){.sp2 .sp2-cols{grid-template-columns:1fr}.sp2 .sp2-stats{grid-template-columns:repeat(2,1fr)}.sp2 .sp2-body{padding:12px 12px 28px}}
+@media(max-width:560px){.sp2 .sp2-bar{flex-wrap:wrap;padding:8px 12px}.sp2 .sp2-row{grid-template-columns:minmax(0,1fr) 70px 50px}}
