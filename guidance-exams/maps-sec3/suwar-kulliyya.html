@@ -33,6 +33,13 @@ header small{color:#ffe08a;font-size:.8em;display:block}header h1{margin:0;font-
 .cd.hide .b>.tx{filter:blur(9px);user-select:none;cursor:pointer}
 .cd.hide .b:after{content:"👆 اضْغَطْ لِتُظْهِرَ";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--c);font-size:.85em;background:rgba(255,255,255,.4)}
 .cd.hide.seen .b:after{display:none}.cd.hide.seen .b>.tx{filter:none}
+.lk{color:var(--c);text-decoration:underline;text-decoration-thickness:3px;cursor:pointer;background:var(--s);border-radius:8px;padding:0 8px}
+.hint{color:#6b7280;font-size:.75em}
+.pan{display:none;margin-top:8px;border:3px dashed var(--c);border-radius:14px;padding:6px 12px;background:#fffdf5}.pan.on{display:block}
+.pan .poem{text-align:center;line-height:2.1;margin:4px 0;font-size:.95em}.pan .poem.pr{text-align:right}.pan .poem small{display:block;color:#6b7280;font-size:.7em}
+.pan mark{background:#fff1c2;border-radius:6px;padding:0 4px;color:inherit}
+.pan .an{background:var(--s);border-inline-start:6px solid var(--c);border-radius:10px;padding:4px 12px;margin:6px 0;font-size:.9em}
+.tg{display:block;width:max-content;border-radius:8px;padding:0 10px;margin:6px 0 0;color:#fff;font-size:.85em}.tg.s{background:#1e5aa8}.tg.l{background:#c2410c}.tg.m{background:#0f8a4b}
 .more{display:inline-block;margin-top:6px;font:inherit;font-size:.8em;padding:2px 12px;border-radius:10px;border:2px solid var(--c);background:var(--s);color:var(--c);cursor:pointer}
 .ex{display:none;margin-top:8px;background:var(--s);border-inline-start:6px solid var(--c);border-radius:10px;padding:6px 12px;font-size:.88em}.ex.on{display:block}
 .ex .chip{display:inline-block;margin:2px;padding:0 10px;border-radius:10px;border:2px solid var(--c);background:#fff;cursor:pointer}
@@ -71,7 +78,9 @@ var B=[
 {k:3,t:'عَنَاصِرُ البِنَاءِ وَالخُطُوطُ الفَنِّيَّةُ',i:'🎨',c:[
  {t:'الأَجْزَاءُ (عَنَاصِرُ مَادِّيَّةٌ)',x:'شُخُوصٌ، طَبِيعَةٌ، أَشْيَاءُ مَحْسُوسَةٌ تُرَى بِالعَيْنِ.'},
  {t:'الخُطُوطُ الفَنِّيَّةُ',x:'الصَّوْتُ (مَا يُسْمَعُ)، اللَّوْنُ (مَا يُرَى)، الحَرَكَةُ (مَا يُحَسُّ).',ex:{h:'اضْغَطْ عَلَى الخَطِّ لِتَرَى مِثَالَهُ مِنْ أَبْيَاتِ «المَسَاءِ»:',ch:[['🔊 الصَّوْتُ','شَاكٍ، فَيُجِيبُنِي، الرِّيَاحُ الهَوْجَاءُ، صَوْتُ المَوْجِ.'],['🎨 اللَّوْنُ','إِيحَائِيٌّ: زُرْقَةُ البَحْرِ وَلَوْنُ الصَّخْرِ وَرَهْبَةُ المَشْهَدِ.'],['🏃 الحَرَكَةُ','اضْطِرَابَ، هُبُوبُ الرِّيَاحِ، يَنْتَابُهَا مَوْجٌ، يَفُتُّهَا.']]}},
- {t:'نَمَاذِجُ الِامْتِحَانَاتِ',x:'شِعْرُ مُطْرَانَ (المَسَاءُ): الشَّاعِرُ، البَحْرُ، الرِّيَاحُ، الصَّخْرُ، المَوْجُ.<br>نَثْرٌ تَدْرِيبِيٌّ: «حَفِيفًا نَاعِمًا» (خَطُّ الصَّوْتِ).'}]},
+ {t:'نَمَاذِجُ الِامْتِحَانَاتِ',x:'شِعْرُ مُطْرَانَ (<span class="lk" data-p="poem">المَسَاءُ 🔎</span>): الشَّاعِرُ، البَحْرُ، الرِّيَاحُ، الصَّخْرُ، المَوْجُ.<br>نَثْرٌ تَدْرِيبِيٌّ: «<span class="lk" data-p="prose">حَفِيفًا نَاعِمًا 🔎</span>» (خَطُّ الصَّوْتِ).<div class="hint">اضْغَطْ عَلَى الكَلِمَتَيْنِ المُلَوَّنَتَيْنِ لِتَرَى المِثَالَ وَتَحْلِيلَهُ.</div>',
+ pn:{poem:'<div class="poem"><div>شَاكٍ إِلَى البَحْرِ اضْطِرَابَ خَوَاطِرِي … فَيُجِيبُنِي بِرِيَاحِهِ الهَوْجَاءِ</div><div>ثَاوٍ عَلَى صَخْرٍ أَصَمَّ وَلَيْتَ لِي … قَلْبًا كَهَذِي الصَّخْرَةِ الصَّمَّاءِ</div><div>يَنْتَابُهَا مَوْجٌ كَمَوْجِ مَكَارِهِي … وَيَفُتُّهَا كَالسُّقْمِ فِي أَعْضَائِي</div><small>خَلِيل مُطْرَان – «المَسَاءُ»</small></div><div class="an"><b>① الجَوُّ النَّفْسِيُّ:</b> حُزْنٌ وَأَلَمٌ يَمْتَزِجَانِ بِالطَّبِيعَةِ المُضْطَرِبَةِ.</div><div class="an"><b>② الأَجْزَاءُ:</b> الشَّاعِرُ، البَحْرُ، الرِّيَاحُ، الصَّخْرُ، المَوْجُ.</div><div class="an"><b>③ الخُطُوطُ الفَنِّيَّةُ:</b><br><span class="tg s">🔊 الصَّوْتُ</span> شَاكٍ، فَيُجِيبُنِي، الرِّيَاحُ الهَوْجَاءُ، صَوْتُ المَوْجِ.<br><span class="tg l">🎨 اللَّوْنُ</span> إِيحَائِيٌّ: زُرْقَةُ البَحْرِ وَلَوْنُ الصَّخْرِ وَرَهْبَةُ المَشْهَدِ.<br><span class="tg m">🏃 الحَرَكَةُ</span> اضْطِرَابَ، هُبُوبُ الرِّيَاحِ، يَنْتَابُهَا مَوْجٌ، يَفُتُّهَا.</div>',
+ prose:'<div class="poem pr">«انْظُرْ إِلَى المَسَاءِ وَقَدْ أَرْخَى سُدُولَهُ السَّوْدَاءَ، وَسَكَنَتِ الطُّيُورُ إِلَى أَوْكَارِهَا، وَأَخَذَ النَّسِيمُ العَلِيلُ يُدَاعِبُ أَوْرَاقَ الشَّجَرِ فَيُحْدِثُ <mark>حَفِيفًا نَاعِمًا</mark> يَبْعَثُ فِي النَّفْسِ السَّكِينَةَ».<small>فِقْرَةٌ تَدْرِيبِيَّةٌ عَلَى النَّثْرِ الأَدَبِيِّ الوَصْفِيِّ</small></div><div class="an"><b>① الجَوُّ النَّفْسِيُّ:</b> سَكِينَةٌ وَهُدُوءٌ.</div><div class="an"><b>② الأَجْزَاءُ:</b> المَسَاءُ، الطُّيُورُ، الأَوْكَارُ، النَّسِيمُ، أَوْرَاقُ الشَّجَرِ.</div><div class="an"><b>③ الخُطُوطُ الفَنِّيَّةُ:</b><br><span class="tg s">🔊 الصَّوْتُ</span> «حَفِيفًا نَاعِمًا» ← صَوْتُ احْتِكَاكِ الأَوْرَاقِ بِالنَّسِيمِ.<br><span class="tg l">🎨 اللَّوْنُ</span> «السَّوْدَاءَ».<br><span class="tg m">🏃 الحَرَكَةُ</span> «أَرْخَى»، «يُدَاعِبُ».</div>'}}]},
 {k:4,t:'فِي الشِّعْرِ وَالنَّثْرِ الأَدَبِيِّ',i:'⚖️',c:[
  {t:'فِي الشِّعْرِ (الأَوْسَعُ شُيُوعًا)',x:'أَبْيَاتٌ مُتَرَابِطَةٌ + صُوَرٌ جُزْئِيَّةٌ + إِيقَاعٌ وَإِيحَاءٌ عَاطِفِيٌّ.'},
  {t:'فِي النَّثْرِ الأَدَبِيِّ',x:'مَقَالٌ، خَاطِرَةٌ، قِصَّةٌ، رِوَايَةٌ، رَسَائِلُ ذَاتُ رُؤْيَةٍ تَصْوِيرِيَّةٍ وَوَحْدَةٍ شُعُورِيَّةٍ.'},
@@ -84,7 +93,7 @@ function ar(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦
 B.forEach(function(b){var d=document.createElement('section');d.className='br';d.dataset.b=b.k;
  d.innerHTML='<button class="bh"><span class="i">'+b.i+'</span><span>'+b.t+'</span><span class="ar">◀</span></button><div class="cards">'+b.c.map(function(c,j){
   var ex=c.ex?'<button class="more">🔎 تَعَمَّقْ</button><div class="ex"><div>'+c.ex.h+'</div>'+c.ex.ch.map(function(h,q){return '<span class="chip" data-q="'+q+'">'+h[0]+'</span>'}).join('')+'<div class="rx"></div></div>':'';
-  return '<div class="cd" data-b="'+b.k+'" data-j="'+j+'"><button class="t"><span class="n">'+ar(j+1)+'</span>'+c.t+'</button><div class="b"><div class="tx">'+c.x+ex+'</div></div></div>'}).join('')+'</div>';
+  return '<div class="cd" data-b="'+b.k+'" data-j="'+j+'"><button class="t"><span class="n">'+ar(j+1)+'</span>'+c.t+'</button><div class="b"><div class="tx">'+c.x+ex+(c.pn?'<div class="pan"></div>':'')+'</div></div></div>'}).join('')+'</div>';
  grid.appendChild(d)});
 var R=document.createElement('section');R.id='rescue';R.innerHTML='<h2>🛟 رَوْشَتَّةُ الإِنْقَاذِ فِي الِامْتِحَانِ (القَاعِدَةُ الذَّهَبِيَّةُ)</h2><ol><li><span class="ck">✓</span><span>اذْكُرِ الجَوَّ النَّفْسِيَّ العَامَّ لِلَّوْحَةِ (حُزْنٌ، تَفَاؤُلٌ، رَهْبَةٌ...).</span></li><li><span class="ck">✓</span><span>اسْتَخْرِجِ الأَجْزَاءَ المَادِّيَّةَ المَحْسُوسَةَ مِنَ النَّصِّ.</span></li><li><span class="ck">✓</span><span>اسْتَخْرِجِ الخُطُوطَ الفَنِّيَّةَ: الصَّوْتَ + اللَّوْنَ + الحَرَكَةَ مَعَ التَّمْثِيلِ.</span></li></ol><div id="win">🏆 رَائِعٌ! أَتْمَمْتَ الخَرِيطَةَ وَالرَّوْشَتَّةَ.</div>';grid.appendChild(R);
 var prog=document.getElementById('prog');
@@ -107,6 +116,7 @@ addEventListener('resize',place);if(window.ResizeObserver)new ResizeObserver(fun
 wrap.addEventListener('click',function(e){var t=e.target,bh=t.closest('.bh');
  if(bh){bh.parentNode.classList.toggle('shut');place();return}
  var ch=t.closest('.ex .chip');if(ch){var cd=ch.closest('.cd'),q=+ch.dataset.q,b=+cd.dataset.b-1,j=+cd.dataset.j,ex=ch.closest('.ex');ex.querySelectorAll('.chip').forEach(function(c){c.classList.toggle('on',c===ch)});ex.querySelector('.rx').textContent=B[b].c[j].ex.ch[q][1];return}
+ var lk=t.closest('.lk');if(lk){var cd3=lk.closest('.cd'),pn=cd3.querySelector('.pan'),dat=B[+cd3.dataset.b-1].c[+cd3.dataset.j].pn;if(pn.dataset.k===lk.dataset.p&&pn.classList.contains('on')){pn.classList.remove('on')}else{pn.innerHTML=dat[lk.dataset.p];pn.dataset.k=lk.dataset.p;pn.classList.add('on')}mark(cd3);place();return}
  var mo=t.closest('.more');if(mo){mo.parentNode.querySelector('.ex').classList.toggle('on');place();return}
  var cd2=t.closest('.cd');if(cd2){if(cd2.classList.contains('hide')&&!cd2.classList.contains('seen')){cd2.classList.add('seen');mark(cd2);return}var tt=t.closest('.t');if(tt){var tx=cd2.querySelector('.b');tx.style.display=tx.style.display==='none'?'':'none';place()}mark(cd2);return}
  var li=t.closest('#rescue li');if(li){li.classList.toggle('on');chkWin()}});
