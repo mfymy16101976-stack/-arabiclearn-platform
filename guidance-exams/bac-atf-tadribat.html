@@ -1,0 +1,67 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تدريبات إعرابية على العطف</title>
+<style>
+@font-face{font-family:NK;src:url(/teacher-library/fonts/noto-naskh-arabic-arabic-700-normal.woff2) format("woff2");font-weight:700}
+@font-face{font-family:NK;src:url(/teacher-library/fonts/noto-naskh-arabic-arabic-400-normal.woff2) format("woff2");font-weight:400}
+:root{--navy:#12294a;--gold:#c9a227;--cream:#fbf6e8;--teal:#0f766e;--ink:#1c2b3a;--or:#c2410c}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{font-family:NK,"Noto Naskh Arabic",serif;font-weight:700;color:var(--ink);background:var(--cream);display:flex;flex-direction:column;font-size:22px;line-height:1.9}
+header{background:linear-gradient(135deg,var(--navy),#1d4577);color:#fff;padding:10px 16px;border-bottom:5px solid var(--gold)}
+header h1{margin:0;font-size:27px;line-height:1.5}header small{color:#ffe08a;font-size:18px;display:block}
+main{flex:1;overflow:auto;padding:14px;max-width:1000px;width:100%;margin:0 auto}
+.card{background:#fff;border:3px solid var(--gold);border-radius:20px;padding:14px 18px;margin-bottom:14px;box-shadow:0 6px 18px rgba(18,41,74,.08)}
+.card h2{margin:0 0 6px;font-size:26px;color:var(--navy);line-height:1.6}
+.n{display:inline-block;min-width:40px;height:40px;line-height:40px;text-align:center;border-radius:50%;background:var(--navy);color:#fff;font-size:22px;margin-inline-end:8px}
+.s{background:#f4f7fc;border-radius:12px;padding:8px 14px;font-size:26px;color:var(--navy);margin:6px 0}
+.s b{color:var(--or)}
+.go{display:block;width:100%;font:inherit;font-size:23px;padding:10px;border-radius:14px;border:3px solid var(--navy);background:#fff;color:var(--navy);cursor:pointer;margin-top:8px}
+.go.on{background:var(--navy);color:#fff}
+.ans{display:none;margin-top:8px;border-top:3px dashed var(--gold);padding-top:8px}.ans.on{display:block}
+.ans p{margin:6px 0;font-size:23px}.ans p b{color:var(--teal)}
+.fix{background:#fff8dc;border-inline-start:8px solid var(--gold);border-radius:12px;padding:6px 14px;margin:8px 0;font-size:21px}
+.trap{background:#fdf0dc;border-inline-start:8px solid var(--or);border-radius:12px;padding:8px 14px;margin:8px 0;font-size:23px}
+.bar{position:sticky;top:0;background:var(--cream);padding:6px 0;font-size:21px;color:var(--navy);z-index:2}
+</style></head><body>
+<header><small>اللغة العربية – الثالث الثانوي – العطف</small><h1>تَدْرِيبَاتٌ إِعْرَابِيَّةٌ عَلَى العَطْفِ</h1></header>
+<main><div class="bar" id="bar"></div><div id="list"></div>
+<div class="card"><h2>⚠️ مَوَاضِعُ الفِخَاخِ فِي الِاخْتِبَارَاتِ</h2>
+<div class="trap"><b>العَطْفُ أَمِ الجَرُّ الأَصْلِيُّ؟</b> «حَتَّى» قَدْ تَكُونُ عَاطِفَةً وَقَدْ تَكُونُ جَارَّةً؛ فِي «حَتَّىٰ مَطْلَعِ الفَجْرِ» هِيَ جَارَّةٌ لِأَنَّ مَا بَعْدَهَا مَجْرُورٌ بِهَا، وَلَيْسَ مَعْطُوفًا عَلَى اسْمٍ مَرْفُوعٍ أَوْ مَنْصُوبٍ قَبْلَهَا.</div>
+<div class="trap"><b>شُرُوطُ «لَكِنْ» العَاطِفَةِ:</b> تَخْرُجُ عَنِ العَطْفِ إِذَا سَبَقَتْهَا الوَاوُ (فَتَكُونُ حَرْفَ ابْتِدَاءٍ وَاسْتِدْرَاكٍ، وَمَا بَعْدَهَا يُعْرَبُ بِحَسَبِ مَوْقِعِهِ)، أَوْ إِذَا جَاءَ بَعْدَهَا جُمْلَةٌ.</div>
+<div class="trap"><b>«عُمَرُ» فِي الشَّاهِدِ الثَّالِثِ:</b> انْتَبِهْ لِعَدَمِ تَنْوِينِهِ؛ فَالعَطْفُ لَا يُسْقِطُ مَوَانِعَ الصَّرْفِ.</div></div></main>
+<script>
+var Q=[
+{q:'﴿فَوَكَزَهُ مُوسَىٰ فَقَضَىٰ عَلَيْهِ﴾',ask:'أَعْرِبْ: فَقَضَىٰ',a:[
+'<b>الفَاءُ:</b> حَرْفُ عَطْفٍ مَبْنِيٌّ عَلَى الفَتْحِ، يُفِيدُ التَّرْتِيبَ وَالتَّعْقِيبَ.',
+'<b>قَضَىٰ:</b> فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الفَتْحِ المُقَدَّرِ عَلَى الأَلِفِ لِلتَّعَذُّرِ، وَالفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ «هُوَ».',
+'<b>الجُمْلَةُ:</b> فِعْلِيَّةٌ مَعْطُوفَةٌ عَلَى جُمْلَةِ «وَكَزَهُ مُوسَىٰ»، وَلَا مَحَلَّ لَهَا مِنَ الإِعْرَابِ.']},
+{q:'«مَنْ رَأَىٰ مِنْكُمْ مُنْكَرًا فَلْيُغَيِّرْهُ بِيَدِهِ، فَإِنْ لَمْ يَسْتَطِعْ فَبِلِسَانِهِ، ثُمَّ بِقَلْبِهِ»',ask:'أَعْرِبْ: ثُمَّ بِقَلْبِهِ',a:[
+'<b>ثُمَّ:</b> حَرْفُ عَطْفٍ مَبْنِيٌّ عَلَى الفَتْحِ، يُفِيدُ التَّرْتِيبَ وَالتَّرَاخِيَ.',
+'<b>الباءُ:</b> حَرْفُ جَرٍّ مَبْنِيٌّ عَلَى الكَسْرِ. <b>قَلْبِ:</b> اسْمٌ مَجْرُورٌ بِالبَاءِ وَعَلَامَةُ جَرِّهِ الكَسْرَةُ الظَّاهِرَةُ، وَالهَاءُ ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ عَلَى الكَسْرِ فِي مَحَلِّ جَرٍّ مُضَافٌ إِلَيْهِ.',
+'<b>الجَارُّ وَالمَجْرُورُ:</b> مُتَعَلِّقَانِ بِمَحْذُوفٍ مَعْطُوفٍ عَلَى المُتَعَلَّقِ المَحْذُوفِ فِي «بِيَدِهِ» وَ«بِلِسَانِهِ».']},
+{q:'«أَقْسَمَ بِاللهِ أَبُو حَفْصٍ عُمَرُ»',ask:'أَعْرِبْ: أَبُو حَفْصٍ وَعُمَرُ',a:[
+'<b>أَبُو:</b> فَاعِلٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الوَاوُ لِأَنَّهُ مِنَ الأَسْمَاءِ الخَمْسَةِ، وَهُوَ مُضَافٌ.',
+'<b>حَفْصٍ:</b> مُضَافٌ إِلَيْهِ مَجْرُورٌ وَعَلَامَةُ جَرِّهِ الكَسْرَةُ الظَّاهِرَةُ.',
+'<b>عُمَرُ:</b> عَطْفُ بَيَانٍ (وَيَجُوزُ بَدَلٌ) مُوَضِّحٌ لِلْكُنْيَةِ، مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ، وَلَمْ يُنَوَّنْ لِأَنَّهُ مَمْنُوعٌ مِنَ الصَّرْفِ لِلْعَلَمِيَّةِ وَالعَدْلِ.']},
+{q:'«مَا سَافَرَ خَالِدٌ لَكِنْ سَعِيدٌ»',ask:'أَعْرِبْ: لَكِنْ وَسَعِيدٌ',a:[
+'<b>لَكِنْ:</b> حَرْفُ عَطْفٍ لِلِاسْتِدْرَاكِ مَبْنِيٌّ عَلَى السُّكُونِ (لَمْ تَقْتَرِنْ بِالوَاوِ وَسُبِقَتْ بِنَفْيٍ).',
+'<b>سَعِيدٌ:</b> اسْمٌ مَعْطُوفٌ عَلَى «خَالِدٌ» مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ.']},
+{q:'«قُمْتُ أَنَا وَزَيْدٌ»',ask:'أَعْرِبْ: أَنَا وَزَيْدٌ',a:[
+'<b>أَنَا:</b> ضَمِيرٌ مُنْفَصِلٌ مَبْنِيٌّ عَلَى السُّكُونِ فِي مَحَلِّ رَفْعٍ تَوْكِيدٌ لِلضَّمِيرِ المُتَّصِلِ «التَّاءِ» فِي «قُمْتُ» (الفَصْلُ مُسْتَحَبٌّ قَبْلَ العَطْفِ عَلَى ضَمِيرِ الرَّفْعِ المُتَّصِلِ).',
+'<b>الوَاوُ:</b> حَرْفُ عَطْفٍ مَبْنِيٌّ عَلَى الفَتْحِ.',
+'<b>زَيْدٌ:</b> اسْمٌ مَعْطُوفٌ عَلَى الضَّمِيرِ المَرْفُوعِ فِي «قُمْتُ» مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ.']},
+{q:'«مَرَرْتُ بِكَ وَبِزَيْدٍ»',ask:'لِمَاذَا أُعِيدَ حَرْفُ الجَرِّ قَبْلَ «زَيْدٍ»؟ وَأَعْرِبْ: بِزَيْدٍ',a:[
+'<b>الوَاوُ:</b> حَرْفُ عَطْفٍ. <b>الباءُ:</b> حَرْفُ جَرٍّ مَبْنِيٌّ عَلَى الكَسْرِ. <b>زَيْدٍ:</b> اسْمٌ مَجْرُورٌ بِالبَاءِ وَعَلَامَةُ جَرِّهِ الكَسْرَةُ الظَّاهِرَةُ، وَالجَارُّ وَالمَجْرُورُ مَعْطُوفٌ عَلَى «بِكَ».',
+'<b>التَّعْلِيلُ:</b> لِأَنَّ المَعْطُوفَ عَلَيْهِ ضَمِيرٌ مَجْرُورٌ مُتَّصِلٌ، وَجُمْهُورُ البَصْرِيِّينَ يَشْتَرِطُونَ إِعَادَةَ الجَارِّ عِنْدَ العَطْفِ عَلَيْهِ، لِضَعْفِ العَطْفِ المُبَاشِرِ عَلَيْهِ.']},
+{q:'«جَاءَ زَيْدٌ لَا عَمْرٌو»',ask:'أَعْرِبْ: لَا وَعَمْرٌو',a:[
+'<b>لَا:</b> حَرْفُ عَطْفٍ مَبْنِيٌّ عَلَى السُّكُونِ، يُفِيدُ نَفْيَ الحُكْمِ عَمَّا بَعْدَهُ وَإِثْبَاتَهُ لِمَا قَبْلَهُ.',
+'<b>عَمْرٌو:</b> اسْمٌ مَعْطُوفٌ عَلَى «زَيْدٌ» مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ.']},
+{q:'﴿أَأَنْتُمْ أَشَدُّ خَلْقًا أَمِ السَّمَاءُ﴾',ask:'أَعْرِبْ: أَمْ وَالسَّمَاءُ',a:[
+'<b>أَمْ:</b> حَرْفُ عَطْفٍ مُتَّصِلَةٌ (مُعَادِلَةٌ لِهَمْزَةِ الِاسْتِفْهَامِ) مَبْنِيَّةٌ عَلَى السُّكُونِ، تُفِيدُ طَلَبَ التَّعْيِينِ.',
+'<b>السَّمَاءُ:</b> اسْمٌ مَعْطُوفٌ عَلَى الضَّمِيرِ «أَنْتُمْ» مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ.']}
+];
+var seen={};
+function bar(){var n=Object.keys(seen).length;document.getElementById('bar').textContent='حَاوِلْ أَوَّلًا ثُمَّ اكْشِفِ الإِجَابَةَ — كَشَفْتَ '+n+' مِنْ '+Q.length}
+document.getElementById('list').innerHTML=Q.map(function(x,i){return '<div class="card"><h2><span class="n">'+(i+1)+'</span>'+x.ask+'</h2><div class="s">'+x.q+'</div><button class="go" data-i="'+i+'">👁️ أَظْهِرِ الإِجَابَةَ النَّمُوذَجِيَّةَ</button><div class="ans" id="a'+i+'">'+x.a.map(function(l){return '<p>'+l+'</p>'}).join('')+'</div></div>'}).join('');
+document.getElementById('list').onclick=function(e){var b=e.target.closest('.go');if(!b)return;var i=b.dataset.i,a=document.getElementById('a'+i),on=a.classList.toggle('on');b.classList.toggle('on',on);b.textContent=on?'🙈 أَخْفِ الإِجَابَةَ':'👁️ أَظْهِرِ الإِجَابَةَ النَّمُوذَجِيَّةَ';if(on)seen[i]=1;bar()};
+bar();
+</script></body></html>
